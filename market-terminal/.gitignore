@@ -12,3 +12,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# downloaded investor deck PDFs — tracked in Postgres (raw_investor_decks),
+# not in git; can be large and are trivially re-fetchable from SEC.
+data/investor_decks/
+
+# manually-saved investor presentation PDFs — tracked in Postgres
+# (raw_investor_pdfs), not in git.
+data/investor_pdfs/*/*.pdf
