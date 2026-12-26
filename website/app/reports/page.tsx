@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   exchangeReview,
   stablecoinsReport,
+  institutionalAdoption,
   protocolResearch,
   seriesMeta,
   makeSlug,
@@ -134,6 +135,10 @@ export default function ReportsPage() {
       <hr className="border-[#E0DDD8] mb-20" />
 
       <ReportSeries seriesKey="stablecoins-report" reports={stablecoinsReport} />
+
+      <hr className="border-[#E0DDD8] mb-20" />
+
+      <ReportSeries seriesKey="institutional-adoption" reports={institutionalAdoption} />
     </section>
   );
 }

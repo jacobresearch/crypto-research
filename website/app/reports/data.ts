@@ -6,7 +6,7 @@ export type Report = {
   kind: "web" | "pdf" | "medium";
 };
 
-export type SeriesKey = "exchange-review" | "stablecoins-report";
+export type SeriesKey = "exchange-review" | "stablecoins-report" | "institutional-adoption";
 
 export const seriesMeta: Record<
   SeriesKey,
@@ -21,6 +21,11 @@ export const seriesMeta: Record<
     label: "Stablecoins Report",
     description:
       "Monthly analysis of stablecoin market capitalisation, volumes, and regulatory developments.",
+  },
+  "institutional-adoption": {
+    label: "Institutional Adoption",
+    description:
+      "Monthly analysis of institutional digital-asset exposure across ETPs and digital asset treasury companies.",
   },
 };
 
@@ -78,6 +83,8 @@ export const exchangeReview: Report[] = [
   { month: "May", year: 2026, url: "https://data.coindesk.com/reports/exchange-review-may-2026", insight: "Combined volume fell 3.45% to $4.41T, the lowest level since September 2024.", kind: "web" },
   { month: "Jun", year: 2026, url: "https://data.coindesk.com/reports/exchange-review-june-2026", insight: "Combined volume rose 13.0% to $4.99T, the first monthly increase in five months.", kind: "web" },
   { month: "Jul", year: 2026, url: "https://data.coindesk.com/reports/exchange-review-july-2026", insight: "Combined volume fell nearly 24% to $3.76T, the lowest level since November 2023.", kind: "web" },
+  { month: "Aug", year: 2026, url: "https://www.coindesk.com/research/exchange-review-august-2026", insight: "Combined volume rose 12.7% to $4.29T, with spot up 18.7% to $891B, as RWA perps hit an all-time high of $602B.", kind: "web" },
+  { month: "Sep", year: 2026, url: "https://www.coindesk.com/research/exchange-review-september-2026", insight: "Spot volumes rose 27.3% to $1.13T and derivatives 15.7% to $3.94T, as RWA perps fell 19.8% to $413B, their first decline since April.", kind: "web" },
 ];
 
 
@@ -126,6 +133,11 @@ export const stablecoinsReport: Report[] = [
   { month: "Sep", year: 2026, url: "https://data.coindesk.com/reports/stablecoins-tokenized-assets-report-september-2026", insight: "Stablecoin market cap rose 1.29% to $313bn as stablecoin trading volume topped $1T for the first time since March.", kind: "web" },
 ];
 
+export const institutionalAdoption: Report[] = [
+  { month: "Oct", year: 2026, url: "https://www.coindesk.com/research/digital-assets-institutional-adoption-report-october-2026", insight: "Combined ETP and DAT exposure fell 10.3% to $279B as ETPs posted $1.86B in net outflows, with Ethereum products accounting for $1.66B.", kind: "web" },
+  { month: "Nov", year: 2026, url: "https://www.coindesk.com/research/digital-assets-institutional-adoption-november-2026", insight: "Combined ETP and DAT exposure fell 27.4% to $202B as ETPs posted a record $8.35B in net outflows, led by $6.38B from bitcoin products.", kind: "web" },
+];
+
 export function makeSlug(series: SeriesKey, month: string, year: number) {
   return `${series}-${month.toLowerCase()}-${year}`;
 }
@@ -139,6 +151,10 @@ export function allReports() {
     ...stablecoinsReport.map((r) => ({
       ...r,
       series: "stablecoins-report" as SeriesKey,
+    })),
+    ...institutionalAdoption.map((r) => ({
+      ...r,
+      series: "institutional-adoption" as SeriesKey,
     })),
   ];
 }
