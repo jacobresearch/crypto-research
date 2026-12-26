@@ -105,7 +105,9 @@ export default function ReportsPage() {
           Commissioned institutional research on blockchain protocols and infrastructure.
         </p>
         <div className="space-y-6">
+          {/* reversed first so same-month entries show newest-added first */}
           {[...protocolResearch]
+            .reverse()
             .sort((a, b) => {
               const parse = (d: string) => new Date(`1 ${d}`).getTime();
               return parse(b.date) - parse(a.date);
