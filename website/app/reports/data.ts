@@ -332,4 +332,17 @@ export const protocolResearch: ProtocolReport[] = [
     ],
     url: "https://www.coindesk.com/research/the-race-for-the-financial-super-app-the-convergence-of-crypto-exchanges-brokerages-and-fintechs",
   },
+  {
+    slug: "state-of-the-blockchain-2026",
+    title: "State of the Blockchain 2026",
+    date: "Dec 2026",
+    description: [
+      "A year-end review of crypto markets, DeFi, stablecoins, tokenized assets and security in 2026, covering what contracted, what kept growing, and where value accrued.",
+      "Total crypto market cap fell 42.7% through December 15, 2026. Bitcoin fell 47.9% and the CoinDesk 20 fell 52.5%. DeFi TVL dropped 49.7%, from $125B to $63.0B, or 15.8% to $105B at constant January 1 prices.",
+      "Real-world asset TVL rose 85% to $41.9B, and tokenized equity market cap rose 390% YTD to $5.64B. Stablecoin market cap fell 5.1% to $298B, but average daily adjusted transfer volume rose 54.0%, from $6.96B to $10.7B.",
+      "Monthly stablecoin card spending rose 157%, from $576M in January to $1.48B in November. Binance's traditional-asset perps generated about $670B in November, 36% of its perp volume, up from 2% in January. Monthly onchain options premium rose from $30.8M to $168M.",
+      "Among sampled apps, those with positive holder revenue had a median YTD return of -37.0%, versus -75.0% for those without. Security incidents rose from 148 in 2025 to 418 through December 20, 2026, and losses grew from $2.72B to $8.92B.",
+    ],
+    url: "https://www.coindesk.com/research/state-of-the-blockchain-2026",
+  },
 ];
