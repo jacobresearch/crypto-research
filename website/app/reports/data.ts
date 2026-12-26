@@ -319,4 +319,17 @@ export const protocolResearch: ProtocolReport[] = [
     ],
     url: "https://www.coindesk.com/research/goplus-security-h1-2026",
   },
+  {
+    slug: "race-for-the-financial-super-app",
+    title: "The Race for the Financial Super App: The Convergence of Crypto Exchanges, Brokerages and Fintechs",
+    date: "Dec 2026",
+    description: [
+      "Crypto exchanges, brokerages and fintechs are converging on the same goal: a single app for trading, payments, lending and savings. This report compares how Binance, Coinbase, Robinhood, PayPal and others are building toward it.",
+      "Binance processed $16.0T in combined spot and derivatives volume in the first nine months of 2026, including $2.50T in spot, about 16x Robinhood's $156B in crypto notional volume. CEXs held about 80.2% of spot volume in September 2026, versus 19.8% on DEXs.",
+      "About 716 million people owned crypto in 2025, against an estimated 40-70 million active users. Stablecoins on CEXs totaled about $92.5B in October 2026, led by Binance at $55.4B.",
+      "Cross-selling is already visible: 58.5% of early Binance bStocks users also traded perps, direct equities or both, and bStocks passed $40B in cumulative volume by October 15, 2026.",
+      "On lending and payments, Coinbase's Morpho-powered lending originated $3.25B across 95,000+ borrowers, and Robinhood's margin book reached $22.1B. PayPal's roughly $1.79T in 2025 payment volume was about 15x Binance Pay's $121B, though the two aren't directly comparable.",
+    ],
+    url: "https://www.coindesk.com/research/the-race-for-the-financial-super-app-the-convergence-of-crypto-exchanges-brokerages-and-fintechs",
+  },
 ];
