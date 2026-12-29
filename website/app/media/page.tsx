@@ -50,6 +50,7 @@ const appearances: Appearance[] = [
     publisher: "DL News",
     date: "2025-02-27",
     url: "https://www.dlnews.com/articles/snapshot/xrp-etf-inflow-predictions-from-jpmorgan-bitwise/",
+    quote: "This is likely to result in a surge in price if prior examples of Bitcoin and Ethereum ETF approvals are to be taken into account.",
   },
   {
     format: "Press",
@@ -125,6 +126,7 @@ const appearances: Appearance[] = [
     publisher: "CNBC",
     date: "2024-07-05",
     url: "https://www.cnbc.com/2024/07/05/mt-gox-begins-repaying-bitcoin-to-creditors-a-decade-on-from-collapse.html",
+    quote: "A healthy part of the creditors are likely to take a 10% haircut on their holdings to receive the repayment early, and not all holdings are set to be liquidated on the open market, reducing the overall selling pressure.",
   },
   {
     format: "Press",
@@ -206,6 +208,7 @@ const appearances: Appearance[] = [
     publisher: "DL News",
     date: "2024-02-22",
     url: "https://www.dlnews.com/articles/markets/the-winners-and-losers-as-stablecoin-volume-crosses-1tn/",
+    quote: "Acting as a bridge between traditional finance and the digital asset sector, a rise in the supply of stablecoins is often followed by higher trading activity.",
   },
   {
     format: "Press",
@@ -213,6 +216,7 @@ const appearances: Appearance[] = [
     publisher: "DL News",
     date: "2024-01-16",
     url: "https://www.dlnews.com/articles/markets/blackrock-warned-coinbase-size-cannot-prevent-bitcoin-fraud/",
+    quote: "Regardless of whether the volumes are too small to be material in preventing fraud, the largest players in the space seem to be turning to Coinbase for surveillance-sharing agreements.",
   },
   {
     format: "Press",
@@ -228,6 +232,7 @@ const appearances: Appearance[] = [
     publisher: "Bloomberg",
     date: "2023-10-24",
     url: "https://www.bloomberg.com/news/articles/2023-10-24/cryptocurrency-delistings-from-exchanges-are-running-at-a-record-pace-this-year",
+    quote: "Eliminating fragmented liquidity offers a better trading experience to users by reducing the spread and slippage costs.",
   },
   {
     format: "Press",
@@ -243,6 +248,7 @@ const appearances: Appearance[] = [
     publisher: "The Logic",
     date: "2023-10-17",
     url: "https://thelogic.co/news/why-axis/canadian-crypto-firms-revamp-themselves-as-bear-market-drags-on/",
+    quote: "Historical precedent shows that the asset class has weathered substantial adversities in the past and, with time, would likely continue to do so.",
   },
   {
     format: "Press",
@@ -250,6 +256,7 @@ const appearances: Appearance[] = [
     publisher: "Forkast",
     date: "2023-10-16",
     url: "https://forkast.news/binance-one-year-on-from-ftxs-downfall/",
+    quote: "No entity, regardless of its size, is immune to failure, with FTX, Terra/Luna, and especially Mt. Gox — which accounted for nearly 70% of the bitcoin transactions back in 2014 — serving as poignant examples.",
   },
   {
     format: "Press",
@@ -285,6 +292,7 @@ const appearances: Appearance[] = [
     publisher: "CoinDesk",
     date: "2023-08-03",
     url: "https://www.coindesk.com/markets/2023/08/03/south-korean-exchange-upbit-surpasses-coinbase-okx-in-july-trading-volume-to-take-no-2-spot-for-first-time",
+    quote: "This influx of volume, combined with the declining trading activity in other regions, has led to the increased dominance of Korean exchanges.",
   },
   {
     format: "Press",
@@ -299,6 +307,7 @@ const appearances: Appearance[] = [
     publisher: "Business Insider",
     date: "2023-04-24",
     url: "https://www.businessinsider.com/bitcoin-predictions-outlook-50k-halving-august-2024-cuts-supply-analysts-2023-4",
+    quote: "If the collapse of FTX was indeed the bottom of this cycle, then history would suggest that we still have approximately 350 days of ‘accumulation’ before witnessing the characteristic post-halving breakout price action.",
   },
   {
     format: "Press",
@@ -306,6 +315,7 @@ const appearances: Appearance[] = [
     publisher: "Bloomberg",
     date: "2023-04-23",
     url: "https://www.bloomberg.com/news/articles/2023-04-23/bitcoin-btc-halving-in-2024-spurs-predictions-of-rally-past-50-000",
+    quote: "Bitcoin may once again reach a new all-time high in the future, however, it is unlikely to see the same growth as previous cycles due to increased market size and competition from other digital assets.",
   },
   {
     format: "Press",
@@ -320,6 +330,7 @@ const appearances: Appearance[] = [
     publisher: "Business Insider",
     date: "2023-03-08",
     url: "https://www.businessinsider.com/binance-crypto-market-share-sam-bankman-frieds-ftx-investing-exchange-2023-3",
+    quote: "Despite the recent criticism the exchange has received, market participants continue to take shelter on Binance under the premise that the largest exchange is seen as one of the safer trading venues.",
   },
   {
     format: "Press",
@@ -327,6 +338,7 @@ const appearances: Appearance[] = [
     publisher: "CoinDesk via Yahoo Finance",
     date: "2023-03-08",
     url: "https://finance.yahoo.com/news/binance-extends-market-share-fourth-110000412.html",
+    quote: "It is one of the exchanges with the most trading pairs and services available.",
   },
   {
     format: "Press",
@@ -334,6 +346,7 @@ const appearances: Appearance[] = [
     publisher: "Cointelegraph",
     date: "2023-02-03",
     url: "https://cointelegraph.com/magazine/bitcoin-s-big-month-did-us-institutions-prevail-over-asian-retail-traders",
+    quote: "There is no way to confirm that U.S. markets are driven by institutional investors and Asian markets are driven by retail players since we don’t have data related to the identity of traders.",
   },
   {
     format: "Press",
@@ -348,6 +361,7 @@ const appearances: Appearance[] = [
     publisher: "Infobae",
     date: "2022-12-15",
     url: "https://www.infobae.com/america/agencias/2022/12/15/plataforma-de-binance-muestra-mas-temor-tras-colapso-de-este-ano/",
+    quote: "Dado que Binance es la mayor bolsa cripto de derivados, es probable que el cierre de posiciones de los principales participantes institucionales del mercado, que ahora tienen aversión al riesgo, haya impulsado la caída.",
   },
   {
     format: "Press",
@@ -355,6 +369,7 @@ const appearances: Appearance[] = [
     publisher: "Bloomberg via Investing.com",
     date: "2022-10-03",
     url: "https://uk.investing.com/news/cryptocurrency-news/more-than-12000-crypto-coins-become-zombies-in-market-slump-2769365",
+    quote: "In the ongoing bear market, even good projects with utility will struggle to sustain their operations as they lose access to capital and funding.",
   },
   {
     format: "Press",
@@ -362,6 +377,7 @@ const appearances: Appearance[] = [
     publisher: "CNBC",
     date: "2022-08-19",
     url: "https://www.cnbc.com/2022/08/19/ether-eth-price-outpaces-bitcoin-btc-as-ethereum-merge-nears.html",
+    quote: "It is reasonable to believe Ethereum can still rally as we edge closer to the Merge.",
   },
   {
     format: "Press",
@@ -369,6 +385,7 @@ const appearances: Appearance[] = [
     publisher: "CNBC",
     date: "2022-06-30",
     url: "https://www.cnbc.com/2022/06/30/bitcoin-btc-on-track-for-its-worst-quarter-in-more-than-a-decade.html",
+    quote: "This suggests that we could be in for a further drawdown period if the current poor macroeconomic conditions continue to persist.",
   },
   {
     format: "Press",
@@ -424,7 +441,10 @@ export default function MediaPage() {
         if (items.length === 0) return null;
 
         // Feature the newest quoted items; everything else goes under "See more".
-        const quoted = items.filter((item) => item.quote);
+        // If two articles carry the same quote, only the earlier one is featured.
+        const quoted = items.filter(
+          (item, i) => item.quote && !items.slice(i + 1).some((older) => older.quote === item.quote),
+        );
         const featured = (quoted.length > 0 ? quoted : items).slice(0, FEATURED_COUNT);
         const rest = items.filter((item) => !featured.includes(item));
 
