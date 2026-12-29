@@ -7,17 +7,19 @@ export const metadata: Metadata = {
 
 const formats = ["Press", "Research videos", "Podcasts"] as const;
 
-// Only add cleared, published appearances with a direct source link.
-const appearances: {
+type Appearance = {
   format: (typeof formats)[number];
   title: string;
   publisher: string;
   /** ISO date, YYYY-MM-DD, or YYYY-MM when the day is unknown. */
   date: string;
   url: `https://${string}`;
-  /** Jacob’s own words, verbatim. Press items are only shown if they have one. */
+  /** Jacob’s own words, verbatim. Items with a quote are featured first. */
   quote?: string;
-}[] = [
+};
+
+// Only add cleared, published appearances with a direct source link.
+const appearances: Appearance[] = [
   {
     format: "Press",
     title: "Binance’s Spot Crypto Market Share Drops to Lowest Level Since January 2021",
@@ -86,6 +88,22 @@ const appearances: {
     date: "2024-10-02",
     url: "https://www.dlnews.com/articles/markets/why-bitcoin-price-will-rebound-in-60-days-says-blackrock/",
     quote: "As Bitcoin adoption grows and it is increasingly viewed beyond its speculative nature, it has the potential to evolve into a global monetary alternative or a distinct portfolio diversifier, as noted in BlackRock’s latest report.",
+  },
+  {
+    format: "Press",
+    title: "Weeks After Ether ETF Debut, ETH Market Liquidity Has Dropped by 20%",
+    publisher: "CoinDesk",
+    date: "2024-09-06",
+    url: "https://www.coindesk.com/markets/2024/09/06/weeks-after-ether-etf-debut-eth-market-liquidity-has-dropped-by-20",
+    quote: "Although the market liquidity for ETH pairs on centralized exchanges remains greater than what was at the beginning of the year, the liquidity has dropped by nearly 45% since its peak in June.",
+  },
+  {
+    format: "Press",
+    title: "MicroStrategy Cash Flow Raises Some Eyebrows Amid Bitcoin Rally",
+    publisher: "Bloomberg via Yahoo Finance",
+    date: "2024-08-01",
+    url: "https://finance.yahoo.com/news/microstrategy-cash-flow-raises-eyebrows-130000191.html",
+    quote: "The likelihood of MicroStrategy or Michael Saylor selling their Bitcoin holdings seems very low if Michael Saylor’s public statements prove to be true.",
   },
   {
     format: "Press",
@@ -177,6 +195,13 @@ const appearances: {
   },
   {
     format: "Press",
+    title: "‘The Bitcoin Bulls Are Back’ As Cryptocurrency Rallies 12% To Fresh 2-Year High",
+    publisher: "Forbes",
+    date: "2024-02-27",
+    url: "https://www.forbes.com/sites/digital-assets/2024/02/27/the-bitcoin-bulls-are-back-as-cryptocurrency-rallies-12-to-fresh-2-year-high/",
+  },
+  {
+    format: "Press",
     title: "The winners and losers as stablecoin volume crosses $1tn",
     publisher: "DL News",
     date: "2024-02-22",
@@ -191,10 +216,26 @@ const appearances: {
   },
   {
     format: "Press",
+    title: "One year after FTX imploded, here’s how crypto is changing",
+    publisher: "Bloomberg via Yahoo Finance",
+    date: "2023-11-11",
+    url: "https://sg.finance.yahoo.com/news/one-year-after-ftx-imploded-heres-how-crypto-is-changing-032019984.html",
+    quote: "Regulatory bodies have intensified their oversight of centralized exchanges since the collapse of FTX.",
+  },
+  {
+    format: "Press",
     title: "Crypto Delistings From Exchanges Are Already Running at a Record Pace This Year",
     publisher: "Bloomberg",
     date: "2023-10-24",
     url: "https://www.bloomberg.com/news/articles/2023-10-24/cryptocurrency-delistings-from-exchanges-are-running-at-a-record-pace-this-year",
+  },
+  {
+    format: "Press",
+    title: "Central banks want to look under crypto’s hood — Is this a positive sign?",
+    publisher: "Cointelegraph",
+    date: "2023-10-18",
+    url: "https://cointelegraph.com/magazine/central-banks-crypto-s-hood-is-this-a-positive-sign",
+    quote: "Presenting regulators with clear, insightful data is beneficial for the development of reasonable regulatory frameworks.",
   },
   {
     format: "Press",
@@ -237,6 +278,13 @@ const appearances: {
     publisher: "CoinDCX",
     date: "2023-09-04",
     url: "https://coindcx.com/blog/news/top-crypto-news-tether-reshaping-the-crypto-stablecoin-landscape-04-september-2023",
+  },
+  {
+    format: "Press",
+    title: "South Korean Exchange Upbit Surpasses Coinbase, OKX in July Trading Volume to Take No. 2 Spot for First Time",
+    publisher: "CoinDesk",
+    date: "2023-08-03",
+    url: "https://www.coindesk.com/markets/2023/08/03/south-korean-exchange-upbit-surpasses-coinbase-okx-in-july-trading-volume-to-take-no-2-spot-for-first-time",
   },
   {
     format: "Press",
@@ -339,10 +387,27 @@ const formatDate = (date: string) =>
     timeZone: "UTC",
   });
 
-const MAX_PER_FORMAT = 10;
+const FEATURED_COUNT = 10;
+
+const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
+
+function AppearanceItem({ item }: { item: Appearance }) {
+  return (
+    <article className="border-t border-line py-6">
+      {item.quote && (
+        <blockquote className="text-xl leading-snug mb-3" style={serif} cite={item.url}>
+          “{item.quote}”
+        </blockquote>
+      )}
+      <p className="text-sm text-ink-3">
+        {item.publisher} · <time dateTime={item.date}>{formatDate(item.date)}</time>
+      </p>
+      <a href={item.url} className="text-sm hover:text-accent underline underline-offset-4">{item.title}</a>
+    </article>
+  );
+}
 
 export default function MediaPage() {
-  const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
   return (
     <div className="max-w-3xl mx-auto px-6 py-20">
       <h1 className="text-4xl mb-6" style={serif}>Media</h1>
@@ -354,25 +419,30 @@ export default function MediaPage() {
       )}
       {formats.map((format) => {
         const items = appearances
-          .filter((item) => item.format === format && (format !== "Press" || item.quote))
-          .sort((a, b) => b.date.localeCompare(a.date))
-          .slice(0, MAX_PER_FORMAT);
-        return items.length > 0 && (
+          .filter((item) => item.format === format)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        if (items.length === 0) return null;
+
+        // Feature the newest quoted items; everything else goes under "See more".
+        const quoted = items.filter((item) => item.quote);
+        const featured = (quoted.length > 0 ? quoted : items).slice(0, FEATURED_COUNT);
+        const rest = items.filter((item) => !featured.includes(item));
+
+        return (
           <section key={format} className="mt-12">
             <h2 className="text-2xl mb-4" style={serif}>{format}</h2>
-            {items.map((item) => (
-              <article className="border-t border-line py-6" key={item.url}>
-                {item.quote && (
-                  <blockquote className="text-xl leading-snug mb-3" style={serif} cite={item.url}>
-                    “{item.quote}”
-                  </blockquote>
-                )}
-                <p className="text-sm text-ink-3">
-                  {item.publisher} · <time dateTime={item.date}>{formatDate(item.date)}</time>
-                </p>
-                <a href={item.url} className="text-sm hover:text-accent underline underline-offset-4">{item.title}</a>
-              </article>
-            ))}
+            {featured.map((item) => <AppearanceItem item={item} key={item.url} />)}
+            {rest.length > 0 && (
+              <details className="group border-t border-line pt-6">
+                <summary className="inline-block cursor-pointer list-none border border-line px-4 py-2 text-sm hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">See more ({rest.length})</span>
+                  <span className="hidden group-open:inline">See less</span>
+                </summary>
+                <div className="mt-6">
+                  {rest.map((item) => <AppearanceItem item={item} key={item.url} />)}
+                </div>
+              </details>
+            )}
           </section>
         );
       })}
