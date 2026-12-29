@@ -15,6 +15,8 @@ const appearances: {
   /** ISO date, YYYY-MM-DD, or YYYY-MM when the day is unknown. */
   date: string;
   url: `https://${string}`;
+  /** Jacob’s own words, verbatim. Press items are only shown if they have one. */
+  quote?: string;
 }[] = [
   {
     format: "Press",
@@ -22,6 +24,7 @@ const appearances: {
     publisher: "Bloomberg",
     date: "2026-01-14",
     url: "https://www.bloomberg.com/news/articles/2026-01-14/binance-s-spot-crypto-trading-market-share-falls-to-lowest-since-early-2021",
+    quote: "… less like a temporary swing and more like a broader shift in market structure.",
   },
   {
     format: "Press",
@@ -29,6 +32,7 @@ const appearances: {
     publisher: "CNBC Africa",
     date: "2025-12-04",
     url: "https://www.cnbcafrica.com/2025/bitcoin-is-down-nearly-30-from-its-record-high-history-shows-thats-normal",
+    quote: "Looking at previous cycles, volatility of this magnitude appears consistent with long-term trends.",
   },
   {
     format: "Press",
@@ -36,6 +40,7 @@ const appearances: {
     publisher: "DL News",
     date: "2025-05-29",
     url: "https://www.dlnews.com/articles/defi/hyperliquid-airdrop-farming-among-factors-driving-hype-token/",
+    quote: "This buyback programme reduces the token supply and may influence market dynamics by alleviating potential sell pressure.",
   },
   {
     format: "Press",
@@ -50,6 +55,7 @@ const appearances: {
     publisher: "DL News",
     date: "2025-02-18",
     url: "https://www.dlnews.com/articles/markets/xrp-etf-will-attract-800m-inflows-if-sec-approves/",
+    quote: "This is likely to result in a surge in price if prior examples of Bitcoin and Ethereum ETF approvals are to be taken into account.",
   },
   {
     format: "Press",
@@ -71,6 +77,7 @@ const appearances: {
     publisher: "Cointelegraph",
     date: "2024-10-10",
     url: "https://cointelegraph.com/news/trading-binance-cexs-crypto",
+    quote: "Crypto.com’s recent rise seems to be an outlier, likely due to the onboarding of new institutional clients and advanced retail participants.",
   },
   {
     format: "Press",
@@ -78,6 +85,7 @@ const appearances: {
     publisher: "DL News",
     date: "2024-10-02",
     url: "https://www.dlnews.com/articles/markets/why-bitcoin-price-will-rebound-in-60-days-says-blackrock/",
+    quote: "As Bitcoin adoption grows and it is increasingly viewed beyond its speculative nature, it has the potential to evolve into a global monetary alternative or a distinct portfolio diversifier, as noted in BlackRock’s latest report.",
   },
   {
     format: "Press",
@@ -113,6 +121,7 @@ const appearances: {
     publisher: "CNBC",
     date: "2024-07-01",
     url: "https://www.cnbc.com/2024/07/01/mt-gox-about-to-unload-9-billion-of-bitcoin-what-it-means-for-btc.html",
+    quote: "A healthy part of the creditors are likely to take a 10% haircut on their holdings to receive the repayment early, and not all holdings are set to be liquidated on the open market, reducing the overall selling pressure.",
   },
   {
     format: "Press",
@@ -120,6 +129,7 @@ const appearances: {
     publisher: "DL News",
     date: "2024-06-20",
     url: "https://www.dlnews.com/articles/markets/why-isnt-bitcoin-following-nasdaqs-uptrend/",
+    quote: "The market needs the current cooling period or price consolidation before we see the typical rapid price expansion of Bitcoin and other digital assets.",
   },
   {
     format: "Press",
@@ -134,6 +144,7 @@ const appearances: {
     publisher: "DL News",
     date: "2024-06-03",
     url: "https://www.dlnews.com/articles/snapshot/ethereum-etfs-could-see-39-billion-dollars-in-first-100-days/",
+    quote: "Drawing parallels from the netflows of spot Bitcoin ETFs in the US during their initial 100 days, we estimate a potential inflow of $3.9 billion for the US spot Ethereum ETFs.",
   },
   {
     format: "Press",
@@ -148,6 +159,7 @@ const appearances: {
     publisher: "CoinGape",
     date: "2024-05-10",
     url: "https://coingape.com/bloomberg-reveals-what-caused-bitcoin-eth-sol-xrp-shib-prices-to-crash/",
+    quote: "Consistent with patterns observed in the last two cycles, trading activity on centralized exchanges typically slows in the two months following the Bitcoin halving event.",
   },
   {
     format: "Press",
@@ -327,6 +339,8 @@ const formatDate = (date: string) =>
     timeZone: "UTC",
   });
 
+const MAX_PER_FORMAT = 10;
+
 export default function MediaPage() {
   const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
   return (
@@ -339,15 +353,24 @@ export default function MediaPage() {
         </p>
       )}
       {formats.map((format) => {
-        const items = appearances.filter((item) => item.format === format)
-          .sort((a, b) => b.date.localeCompare(a.date));
+        const items = appearances
+          .filter((item) => item.format === format && (format !== "Press" || item.quote))
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, MAX_PER_FORMAT);
         return items.length > 0 && (
           <section key={format} className="mt-12">
             <h2 className="text-2xl mb-4" style={serif}>{format}</h2>
             {items.map((item) => (
-              <article className="border-t border-line py-5" key={item.url}>
-                <p className="text-sm text-ink-3 mb-2">{item.publisher} · <time dateTime={item.date}>{formatDate(item.date)}</time></p>
-                <a href={item.url} className="hover:text-accent underline">{item.title}</a>
+              <article className="border-t border-line py-6" key={item.url}>
+                {item.quote && (
+                  <blockquote className="text-xl leading-snug mb-3" style={serif} cite={item.url}>
+                    “{item.quote}”
+                  </blockquote>
+                )}
+                <p className="text-sm text-ink-3">
+                  {item.publisher} · <time dateTime={item.date}>{formatDate(item.date)}</time>
+                </p>
+                <a href={item.url} className="text-sm hover:text-accent underline underline-offset-4">{item.title}</a>
               </article>
             ))}
           </section>
