@@ -149,12 +149,20 @@ def nearest_calendar_quarter_end(d: date) -> date:
 
 
 def build_aggregate_series(series_by_ticker: dict, tickers: list) -> dict:
-    bucketed = defaultdict(Decimal)
+    """Only compare quarters with exactly one disclosure per constituent."""
+    bucketed = defaultdict(dict)
+    ambiguous = set()
     for ticker in tickers:
         for end_date, value in series_by_ticker.get(ticker, {}).items():
             bucket = nearest_calendar_quarter_end(end_date)
-            bucketed[bucket] += Decimal(value)
-    return dict(bucketed)
+            if ticker in bucketed[bucket]:
+                ambiguous.add(bucket)
+            bucketed[bucket][ticker] = Decimal(value)
+    return {
+        bucket: sum(values.values(), Decimal(0))
+        for bucket, values in bucketed.items()
+        if bucket not in ambiguous and len(values) == len(tickers)
+    }
 
 
 def compute_yoy(series: dict) -> list:

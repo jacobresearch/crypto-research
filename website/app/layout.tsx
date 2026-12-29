@@ -19,7 +19,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Jacob Joseph — Research Analyst",
   description:
-    "Tracking narratives across digital assets, macro markets, and emerging financial themes.",
+    "Independent research by Jacob Joseph on AI, robotics, payments, tokenization, fintech and macro markets.",
 };
 
 // Runs before first paint: applies a saved theme choice (so dark-mode visitors

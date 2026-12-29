@@ -8,7 +8,15 @@ export const metadata: Metadata = {
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
+// Archive dates are English "D Mon YYYY" or "Mon YYYY". Keep month-only precision on screen.
+function archiveKey(date: string) {
+  const [year, month, day] = date.split(" ").reverse();
+  const index = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").indexOf(month);
+  return Number(year) * 10000 + index * 100 + Number(day ?? 0);
+}
+
 export default function ResearchPage() {
+  const latestFirst = [...articles].sort((a, b) => archiveKey(b.date) - archiveKey(a.date));
   return (
     <section className="max-w-3xl mx-auto px-6 py-20">
       <h1 className="text-4xl mb-2" style={serif}>
@@ -19,7 +27,7 @@ export default function ResearchPage() {
       </p>
 
       <div className="space-y-8">
-        {articles.map((a) => (
+        {latestFirst.map((a) => (
           <Link
             key={a.slug}
             href={`/research/${a.slug}`}

@@ -2,121 +2,46 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Media — Jacob Joseph",
+  description: "Interviews, research videos and press coverage featuring Jacob Joseph.",
 };
 
+const formats = ["Press", "Research videos", "Podcasts"] as const;
+
+// Only add cleared, published appearances with a direct source link.
+const appearances: {
+  format: (typeof formats)[number];
+  title: string;
+  publisher: string;
+  date: string;
+  url: `https://${string}`;
+}[] = [];
+
 export default function MediaPage() {
+  const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
   return (
     <div className="max-w-3xl mx-auto px-6 py-20">
-      <h1
-        className="text-4xl mb-2"
-        style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-      >
-        Media
-      </h1>
-      <p className="text-sm text-ink-3 mb-16">
-        Press mentions, videos, and podcasts.
-      </p>
-
-      {/* PRESS */}
-      <section className="mb-16">
-        <h2
-          className="text-xl mb-8"
-          style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-        >
-          Press
-        </h2>
-        <div className="space-y-8">
-          <article className="group">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium text-accent mb-1">
-                  Bloomberg
-                </p>
-                <h3 className="text-base font-medium group-hover:text-accent transition-colors mb-1">
-                  Add your Bloomberg mention here
-                </h3>
-                <p className="text-sm text-ink-3">
-                  Replace with article title and link.
-                </p>
-              </div>
-              <span className="text-xs text-ink-4 whitespace-nowrap pt-1">
-                2025
-              </span>
-            </div>
-          </article>
-
-          <article className="group">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium text-accent mb-1">
-                  Financial Times
-                </p>
-                <h3 className="text-base font-medium group-hover:text-accent transition-colors mb-1">
-                  Add your FT mention here
-                </h3>
-                <p className="text-sm text-ink-3">
-                  Replace with article title and link.
-                </p>
-              </div>
-              <span className="text-xs text-ink-4 whitespace-nowrap pt-1">
-                2025
-              </span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <hr className="border-line mb-16" />
-
-      {/* VIDEOS */}
-      <section className="mb-16">
-        <h2
-          className="text-xl mb-8"
-          style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-        >
-          Videos
-        </h2>
-        {/*
-          To embed a YouTube video, replace the empty state below with:
-          <div className="aspect-video">
-            <iframe
-              src="https://www.youtube.com/embed/VIDEO_ID"
-              title="Video title"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full"
-            />
-          </div>
-        */}
-        <div className="border border-dashed border-line px-8 py-12 text-center">
-          <p className="text-sm text-ink-4">No videos yet</p>
-        </div>
-      </section>
-
-      <hr className="border-line mb-16" />
-
-      {/* PODCASTS */}
-      <section>
-        <h2
-          className="text-xl mb-8"
-          style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-        >
-          Podcasts
-        </h2>
-        {/*
-          To embed a Spotify episode, replace the empty state below with:
-          <iframe
-            src="https://open.spotify.com/embed/episode/EPISODE_ID"
-            width="100%"
-            height="152"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-          />
-        */}
-        <div className="border border-dashed border-line px-8 py-12 text-center">
-          <p className="text-sm text-ink-4">No podcast appearances yet</p>
-        </div>
-      </section>
+      <h1 className="text-4xl mb-6" style={serif}>Media</h1>
+      {appearances.length === 0 && (
+        <p className="text-ink-2">
+          For interview requests or questions about my research,{" "}
+          <a className="underline underline-offset-4" href="/about">get in touch</a>.
+        </p>
+      )}
+      {formats.map((format) => {
+        const items = appearances.filter((item) => item.format === format)
+          .sort((a, b) => b.date.localeCompare(a.date));
+        return items.length > 0 && (
+          <section key={format} className="mt-12">
+            <h2 className="text-2xl mb-4" style={serif}>{format}</h2>
+            {items.map((item) => (
+              <article className="border-t border-line py-5" key={item.url}>
+                <p className="text-sm text-ink-3 mb-2">{item.publisher} · <time>{item.date}</time></p>
+                <a href={item.url} className="hover:text-accent underline">{item.title}</a>
+              </article>
+            ))}
+          </section>
+        );
+      })}
     </div>
   );
 }

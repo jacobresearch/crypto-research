@@ -21,7 +21,7 @@ import CountUp from "@/components/CountUp";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Jacob Joseph — Research Analyst",
+  title: "Jacob Joseph — Finance and Technology Research",
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
@@ -135,7 +135,7 @@ async function getSignalCards(): Promise<{ cards: SignalCard[]; signalCount: num
     cards.push({
       name: "hyperscaler_capex",
       title: "Hyperscaler Capex YoY",
-      blurb: "AMZN, GOOGL, META, MSFT and ORCL combined.",
+      blurb: "Company-wide capex for Amazon, Alphabet, Meta and Microsoft. Oracle is tracked separately.",
       value: capex.value,
       decimals: 1,
       suffix: "%",
@@ -186,17 +186,17 @@ export default async function Home() {
               className="text-xs uppercase tracking-[0.18em] mb-5"
               style={{ color: "var(--hero-ink-2)" }}
             >
-              Research Analyst · Digital Assets &amp; Macro
+              Jacob Joseph · Senior Research Analyst
             </p>
             <h1 className="text-5xl sm:text-6xl mb-5 leading-[1.05]" style={serif}>
-              Tracking Narratives.
+              Tracking the future of finance and technology.
             </h1>
             <p
               className="text-base sm:text-lg max-w-xl leading-relaxed mb-10"
               style={{ color: "var(--hero-ink-2)" }}
             >
-              Monthly research on exchanges, stablecoins and institutional flows, alongside live
-              signals on rates and the AI capex cycle.
+              I use company disclosures and market data to track where businesses invest,
+              how they compete and when those investments start to pay off.
             </p>
           </Reveal>
 
