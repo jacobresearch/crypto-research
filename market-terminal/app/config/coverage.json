@@ -1,0 +1,61 @@
+{
+  "ai": {
+    "Power and energy infrastructure": ["constellation-energy", "ge-vernova", "vistra", "nextera-energy", "bloom-energy", "cameco", "schneider-electric", "eaton", "siemens", "abb"],
+    "Data centres and cooling": ["vertiv", "equinix", "digital-realty", "iron-mountain", "gds", "nextdc", "modine", "nvent", "trane-technologies"],
+    "Semiconductors and accelerators": ["nvidia", "amd", "broadcom", "marvell", "intel", "qualcomm", "tsmc", "samsung-electronics", "globalfoundries", "smic"],
+    "Semiconductor manufacturing equipment": ["asml", "applied-materials", "lam-research", "kla", "tokyo-electron"],
+    "Memory, storage and networking": ["micron", "sk-hynix", "western-digital", "seagate", "sandisk", "arista-networks", "cisco", "ciena", "coherent", "lumentum"],
+    "Server hardware": ["dell-technologies", "super-micro-computer", "hpe", "lenovo"],
+    "Hyperscalers and specialised cloud": ["microsoft", "amazon", "alphabet", "meta", "oracle", "alibaba", "tencent", "baidu", "coreweave", "nebius", "iren", "applied-digital", "core-scientific"],
+    "Foundation models and AI software": ["openai", "anthropic", "xai", "mistral-ai", "cohere", "databricks", "perplexity", "hugging-face", "palantir", "snowflake", "salesforce", "servicenow", "adobe", "sap", "workday", "mongodb", "elastic", "uipath"]
+  },
+  "robotics": {
+    "Industrial robotics": ["fanuc", "yaskawa", "abb-robotics", "kawasaki-heavy-industries", "mitsubishi-electric", "kuka", "estun"],
+    "Industrial automation": ["rockwell-automation", "siemens", "keyence", "omron", "schneider-electric", "emerson", "honeywell"],
+    "Collaborative robotics": ["teradyne", "universal-robots", "mobile-industrial-robots", "doosan-robotics", "techman-robot"],
+    "Precision components and sensors": ["harmonic-drive-systems", "nabtesco", "thk", "hiwin", "nidec", "smc", "nsk", "cognex", "teledyne", "ouster", "hesai"],
+    "Warehouse and logistics robotics": ["symbotic", "autostore", "ocado-group", "daifuku", "kion", "jungheinrich"],
+    "Humanoid robotics": ["tesla", "ubtech", "boston-dynamics", "figure-ai", "agility-robotics", "apptronik", "unitree", "1x-technologies", "sanctuary-ai", "agibot", "xiaomi", "xpeng"],
+    "Autonomous vehicles": ["tesla", "waymo", "aurora", "mobileye", "pony-ai", "weride", "baidu"],
+    "Medical robotics": ["intuitive-surgical", "stryker", "medtronic", "zimmer-biomet", "johnson-johnson", "procept-biorobotics"],
+    "Agricultural robotics": ["deere", "agco", "cnh-industrial", "kubota"]
+  },
+  "payments": {
+    "Payment networks": ["visa", "mastercard", "american-express", "discover", "unionpay", "jcb"],
+    "Processors and merchant acquirers": ["stripe", "adyen", "fiserv", "global-payments", "worldline", "nexi", "shift4", "checkout-com", "nuvei"],
+    "Digital wallets": ["paypal", "block", "mercadolibre", "tencent", "ant-group", "one97-communications"],
+    "Cross-border payments": ["wise", "remitly", "western-union", "airwallex", "nium", "thunes", "euronet"],
+    "B2B payments": ["bill", "corpay", "wex", "flywire", "payoneer"],
+    "Card issuance and financial infrastructure": ["marqeta", "galileo", "lithic", "enfuce", "fis", "jack-henry", "temenos", "aci-worldwide", "finastra"],
+    "Stablecoin payments": ["circle", "ripple", "coinbase", "tether", "paxos", "bridge", "bvnk", "moonpay"],
+    "Consumer financing": ["klarna", "affirm", "zip", "sezzle"]
+  },
+  "tokenization": {
+    "Asset managers": ["blackrock", "franklin-resources", "fidelity", "wisdomtree", "invesco", "amundi", "janus-henderson", "apollo", "kkr", "blackstone", "hamilton-lane", "ares"],
+    "Securities and fund issuance": ["securitize", "superstate", "ondo-finance", "centrifuge", "backed-xstocks", "openeden", "spiko"],
+    "Tokenization infrastructure": ["circle", "tokeny", "taurus", "fireblocks", "digishares", "zoniqx", "dtcc"],
+    "Digital asset exchanges and brokerages": ["bullish", "coinbase", "binance", "kraken", "okx", "bybit", "crypto-com", "robinhood", "interactive-brokers", "etoro", "webull", "swissquote"],
+    "Traditional market infrastructure": ["nasdaq", "ice", "cme-group", "lseg", "deutsche-borse", "six", "cboe", "euronext", "dtcc", "euroclear", "clearstream", "broadridge"],
+    "Custody and asset servicing": ["bny", "state-street", "northern-trust", "anchorage-digital", "bitgo", "copper", "zodia-custody"],
+    "Institutional banking": ["jpmorgan", "goldman-sachs", "morgan-stanley", "citi", "ubs", "hsbc", "standard-chartered", "societe-generale"],
+    "On-chain financing and settlement": ["aave", "sky", "morpho", "maple-finance", "goldfinch", "ethena", "canton-network", "digital-asset", "chainlink"],
+    "Blockchain infrastructure": ["ethereum", "solana", "avalanche", "stellar", "xrp-ledger", "polygon", "arbitrum", "base"]
+  },
+  "fintech": {
+    "Neobanks and digital financial services": ["revolut", "nu-holdings", "chime", "sofi", "monzo", "starling", "n26", "bunq", "kakaobank"],
+    "Digital brokerages": ["robinhood", "interactive-brokers", "etoro", "webull", "futu", "up-fintech", "trade-republic", "flatexdegiro"],
+    "Wealth management": ["charles-schwab", "aj-bell", "hargreaves-lansdown", "wealthfront", "betterment", "scalable-capital"],
+    "Consumer lending and BNPL": ["klarna", "affirm", "upstart", "lendingclub", "pagaya", "enova", "funding-circle"],
+    "Emerging-market fintech": ["nu-holdings", "kaspi-kz", "mercadolibre", "sea", "grab", "goto", "one97-communications", "jumia"],
+    "Business banking and financial infrastructure": ["wise", "qonto", "tide", "mercury", "brex", "ramp", "bill", "marqeta", "temenos", "mambu", "thought-machine"],
+    "Insurtech and financial software": ["lemonade", "root", "oscar-health", "hippo", "intuit", "xero", "sage", "nerdwallet", "lendingtree"]
+  },
+  "macro": {
+    "Consumer and commerce": ["walmart", "costco", "amazon", "visa", "mastercard"],
+    "Freight": ["fedex", "ups", "dhl", "maersk"],
+    "Industrial demand": ["caterpillar", "deere", "siemens"],
+    "Banking and capital markets": ["jpmorgan", "bank-of-america", "wells-fargo", "citi", "goldman-sachs", "morgan-stanley", "blackrock", "blackstone"],
+    "Energy": ["exxonmobil", "chevron", "shell", "bp"],
+    "Real estate": ["prologis", "cbre"]
+  }
+}

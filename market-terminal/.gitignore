@@ -20,3 +20,7 @@ data/investor_decks/
 # manually-saved investor presentation PDFs — tracked in Postgres
 # (raw_investor_pdfs), not in git.
 data/investor_pdfs/*/*.pdf
+
+# Private source material, including nested folders and non-PDF exhibits
+data/investor_pdfs/
+data/disclosures/
