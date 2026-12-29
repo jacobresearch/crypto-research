@@ -33,12 +33,12 @@ export default async function ArticlePage({
     <article className="max-w-3xl mx-auto px-6 py-20">
       <Link
         href="/research"
-        className="text-xs text-[#888] hover:text-[#1A1A1A] transition-colors mb-10 inline-block"
+        className="text-xs text-ink-3 hover:text-ink transition-colors mb-10 inline-block"
       >
         ← Research
       </Link>
 
-      <p className="text-xs font-medium text-[#2D4A6B] uppercase tracking-wide mb-3">
+      <p className="text-xs font-medium text-accent uppercase tracking-wide mb-3">
         Market Spotlight
       </p>
 
@@ -46,19 +46,19 @@ export default async function ArticlePage({
         {article.title}
       </h1>
 
-      <p className="text-xs text-[#AAA] mb-10">{article.date}</p>
+      <p className="text-xs text-ink-4 mb-10">{article.date}</p>
 
-      <p className="text-[#444] leading-relaxed max-w-xl mb-12">
+      <p className="text-ink-2 leading-relaxed max-w-xl mb-12">
         {article.description ?? `Thought piece on ${article.topics}.`}
       </p>
 
-      <hr className="border-[#E0DDD8] mb-10" />
+      <hr className="border-line mb-10" />
 
       <a
         href={article.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#1A1A1A] border border-[#1A1A1A] px-5 py-2.5 hover:bg-[#1A1A1A] hover:text-[#FAFAF8] transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-medium text-ink border border-ink px-5 py-2.5 hover:bg-ink hover:text-bg transition-colors"
       >
         Read on {article.source ?? "Medium"} →
       </a>

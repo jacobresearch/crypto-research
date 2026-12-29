@@ -10,20 +10,23 @@ export type SeriesKey = "exchange-review" | "stablecoins-report" | "institutiona
 
 export const seriesMeta: Record<
   SeriesKey,
-  { label: string; description: string; note?: string }
+  { label: string; description: string; accent: string; note?: string }
 > = {
   "exchange-review": {
     label: "Exchange Review",
+    accent: "var(--series-exchange)",
     description:
       "Monthly analysis of centralized exchange trading volumes and market share.",
   },
-"stablecoins-report": {
+  "stablecoins-report": {
     label: "Stablecoins Report",
+    accent: "var(--series-stablecoins)",
     description:
       "Monthly analysis of stablecoin market capitalisation, volumes, and regulatory developments.",
   },
   "institutional-adoption": {
     label: "Institutional Adoption",
+    accent: "var(--series-institutional)",
     description:
       "Monthly analysis of institutional digital-asset exposure across ETPs and digital asset treasury companies.",
   },
@@ -138,6 +141,17 @@ export const institutionalAdoption: Report[] = [
   { month: "Nov", year: 2026, url: "https://www.coindesk.com/research/digital-assets-institutional-adoption-november-2026", insight: "Combined ETP and DAT exposure fell 27.4% to $202B as ETPs posted a record $8.35B in net outflows, led by $6.38B from bitcoin products.", kind: "web" },
 ];
 
+export const protocolAccent = "var(--series-protocol)";
+
+// Pulls the headline number out of a summary sentence ("…fell 9.7% to $1.02T…"),
+// preferring dollar amounts, then percentages. Returns null if there isn't one.
+export function keyFigure(text: string): string | null {
+  const dollar = text.match(/\$\d[\d,.]*\s?(?:tn|bn|T|B|M|K)?\b/);
+  if (dollar) return dollar[0].trim();
+  const pct = text.match(/[+-]?\d[\d,.]*%/);
+  return pct ? pct[0] : null;
+}
+
 export function makeSlug(series: SeriesKey, month: string, year: number) {
   return `${series}-${month.toLowerCase()}-${year}`;
 }
@@ -167,6 +181,9 @@ export type ProtocolReport = {
   date: string;
   description: string[];
   url: string;
+  /** Optional headline number shown on cards, e.g. "-42.7%". */
+  figure?: string;
+  figureLabel?: string;
 };
 
 export const protocolResearch: ProtocolReport[] = [
@@ -295,6 +312,8 @@ export const protocolResearch: ProtocolReport[] = [
   },
   {
     slug: "stablecoin-landscape-asia-pacific",
+    figure: "91%",
+    figureLabel: "USDT share of APAC stablecoin payments",
     title: "The Definitive Stablecoin Landscape Series: Asia Pacific",
     date: "Sep 2026",
     description: [
@@ -308,6 +327,8 @@ export const protocolResearch: ProtocolReport[] = [
   },
   {
     slug: "goplus-security-h1-2026",
+    figure: "165",
+    figureLabel: "Web3 hacks in H1 2026",
     title: "GoPlus Security H1 2026: Execution Security for AI Agents",
     date: "Sep 2026",
     description: [
@@ -321,6 +342,8 @@ export const protocolResearch: ProtocolReport[] = [
   },
   {
     slug: "race-for-the-financial-super-app",
+    figure: "$16.0T",
+    figureLabel: "Binance volume, first nine months of 2026",
     title: "The Race for the Financial Super App: The Convergence of Crypto Exchanges, Brokerages and Fintechs",
     date: "Dec 2026",
     description: [
@@ -334,6 +357,8 @@ export const protocolResearch: ProtocolReport[] = [
   },
   {
     slug: "state-of-the-blockchain-2026",
+    figure: "-42.7%",
+    figureLabel: "Crypto market cap, 2026 YTD",
     title: "State of the Blockchain 2026",
     date: "Dec 2026",
     description: [

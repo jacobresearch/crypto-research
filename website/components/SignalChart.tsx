@@ -13,7 +13,7 @@ import {
   YAxis,
 } from "recharts";
 
-const NAVY = "#2D4A6B";
+const NAVY = "var(--accent)";
 
 export type ChartPoint = {
   date: string;
@@ -93,8 +93,8 @@ export default function SignalChart({
             onClick={() => setMode("primary")}
             className={
               activeMode === "primary"
-                ? "text-[#1A1A1A] font-medium border-b border-[#2D4A6B]"
-                : "text-[#AAA] hover:text-[#555] transition-colors"
+                ? "text-ink font-medium border-b border-accent"
+                : "text-ink-4 hover:text-ink-2 transition-colors"
             }
           >
             {primaryModeLabel}
@@ -104,8 +104,8 @@ export default function SignalChart({
             onClick={() => setMode("alt")}
             className={
               activeMode === "alt"
-                ? "text-[#1A1A1A] font-medium border-b border-[#2D4A6B]"
-                : "text-[#AAA] hover:text-[#555] transition-colors"
+                ? "text-ink font-medium border-b border-accent"
+                : "text-ink-4 hover:text-ink-2 transition-colors"
             }
           >
             {altModeLabel}
@@ -121,13 +121,13 @@ export default function SignalChart({
           >
             <XAxis
               dataKey="date"
-              tick={{ fontSize: 10, fill: "#AAA" }}
-              axisLine={{ stroke: "#E0DDD8" }}
+              tick={{ fontSize: 10, fill: "var(--ink-4)" }}
+              axisLine={{ stroke: "var(--line)" }}
               tickLine={false}
               minTickGap={40}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: "#AAA" }}
+              tick={{ fontSize: 10, fill: "var(--ink-4)" }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(value: number) => formatValue(value, activeUnit)}
@@ -136,11 +136,11 @@ export default function SignalChart({
             <Tooltip
               contentStyle={{
                 fontSize: 12,
-                borderColor: "#E0DDD8",
+                borderColor: "var(--line)",
                 borderRadius: 4,
-                backgroundColor: "#FAFAF8",
+                backgroundColor: "var(--bg)",
               }}
-              labelStyle={{ color: "#1A1A1A" }}
+              labelStyle={{ color: "var(--ink)" }}
               formatter={(value, name) => [formatValue(Number(value), activeUnit), String(name)]}
             />
             {showLegend && (
@@ -150,7 +150,7 @@ export default function SignalChart({
                 height={20}
                 iconType="plainline"
                 iconSize={10}
-                wrapperStyle={{ fontSize: 11, color: "#888" }}
+                wrapperStyle={{ fontSize: 11, color: "var(--ink-3)" }}
               />
             )}
             {series.map((s, i) =>
@@ -182,7 +182,7 @@ export default function SignalChart({
                 dataKey="date"
                 height={20}
                 stroke={NAVY}
-                fill="#F5F3EF"
+                fill="var(--surface-2)"
                 travellerWidth={8}
                 tickFormatter={(value: string) => value.slice(0, 7)}
               />

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/research", label: "Research" },
@@ -13,27 +14,30 @@ const links = [
 export default function Nav() {
   const pathname = usePathname();
   return (
-    <nav className="max-w-3xl mx-auto px-6 py-8 flex items-center gap-16">
+    <nav className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
       <Link
         href="/"
-        className="text-sm font-medium tracking-wide text-[#1A1A1A]"
+        className="text-sm font-medium tracking-wide text-ink"
       >
         Jacob Joseph
       </Link>
-      <div className="flex gap-8 text-sm">
-        {links.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className={`transition-colors ${
-              pathname === href
-                ? "text-[#1A1A1A] font-medium"
-                : "text-[#555] hover:text-[#1A1A1A]"
-            }`}
-          >
-            {label}
-          </Link>
-        ))}
+      <div className="flex items-center gap-x-6 sm:gap-x-8 gap-y-2 flex-wrap text-sm">
+        {links.map(({ href, label }) => {
+          const active = pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`nav-link transition-colors ${
+                active ? "text-ink font-medium" : "text-ink-2 hover:text-ink"
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
+        <ThemeToggle />
       </div>
     </nav>
   );

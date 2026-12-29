@@ -14,7 +14,7 @@ export default function ResearchPage() {
       <h1 className="text-4xl mb-2" style={serif}>
         Research
       </h1>
-      <p className="text-sm text-[#888] mb-12">
+      <p className="text-sm text-ink-3 mb-12">
         Personal analysis, thought pieces, and market commentary.
       </p>
 
@@ -28,15 +28,15 @@ export default function ResearchPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2
-                  className="text-base font-medium group-hover:text-[#2D4A6B] transition-colors mb-1"
+                  className="text-base font-medium group-hover:text-accent transition-colors mb-1"
                 >
                   {a.title}
                 </h2>
-                <p className="text-sm text-[#888] leading-relaxed">
+                <p className="text-sm text-ink-3 leading-relaxed">
                   {a.description ?? `Thought piece on ${a.topics}.`}
                 </p>
               </div>
-              <span className="text-xs text-[#AAA] whitespace-nowrap pt-0.5">
+              <span className="text-xs text-ink-4 whitespace-nowrap pt-0.5">
                 {a.date}
               </span>
             </div>

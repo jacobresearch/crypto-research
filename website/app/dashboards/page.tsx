@@ -32,13 +32,13 @@ const SIGNAL_TITLES: Record<SignalName, string> = {
 type Status = "green" | "amber" | "red";
 
 const STATUS_COLORS: Record<Status, string> = {
-  green: "#3F7A52",
-  amber: "#B8860B",
-  red: "#B3463D",
+  green: "var(--pos)",
+  amber: "var(--warn)",
+  red: "var(--neg)",
 };
 
-const NAVY = "#2D4A6B";
-const SLATE = "#8C9FAE";
+const NAVY = "var(--accent)";
+const SLATE = "var(--accent-2)";
 
 type SignalPoint = {
   signal_name: string;
@@ -248,8 +248,8 @@ function DashboardTabs({ active }: { active: "rates" | "ai-value-chain" }) {
           href={tab.href}
           className={
             tab.key === active
-              ? "text-[#1A1A1A] font-medium"
-              : "text-[#555] hover:text-[#1A1A1A] transition-colors"
+              ? "text-ink font-medium"
+              : "text-ink-2 hover:text-ink transition-colors"
           }
         >
           {tab.label}
@@ -287,15 +287,15 @@ export default async function DashboardsPage() {
       <h1 className="text-4xl mb-2" style={serif}>
         Dashboards
       </h1>
-      <p className="text-sm text-[#888] mb-6">
+      <p className="text-sm text-ink-3 mb-6">
         Live data, on-chain analytics, and market dashboards.
       </p>
 
       <DashboardTabs active="rates" />
 
       {fetchError ? (
-        <div className="border border-dashed border-[#E0DDD8] px-8 py-12 text-center">
-          <p className="text-sm text-[#AAA]">
+        <div className="border border-dashed border-line px-8 py-12 text-center">
+          <p className="text-sm text-ink-4">
             Unable to load live signals right now. Please check back shortly.
           </p>
         </div>
@@ -318,7 +318,7 @@ export default async function DashboardsPage() {
             const hasChartData = series.some((s) => s.data.length > 1);
 
             return (
-              <div key={name} className="border border-[#E0DDD8] p-6">
+              <div key={name} className="border border-line p-6">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
@@ -331,21 +331,21 @@ export default async function DashboardsPage() {
                     <p className="text-2xl mt-2" style={serif}>
                       {card.valueDisplay}
                     </p>
-                    <p className="text-xs text-[#AAA] mt-1">{card.secondary}</p>
+                    <p className="text-xs text-ink-4 mt-1">{card.secondary}</p>
                   </div>
-                  <span className="text-xs text-[#AAA] whitespace-nowrap pt-0.5">
+                  <span className="text-xs text-ink-4 whitespace-nowrap pt-0.5">
                     {point.date}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#555] leading-relaxed mb-4">
+                <p className="text-sm text-ink-2 leading-relaxed mb-4">
                   {card.interpretation}
                 </p>
 
                 {hasChartData ? (
                   <SignalChart series={series} />
                 ) : (
-                  <p className="text-xs text-[#AAA]">Not enough history to chart yet.</p>
+                  <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
                 )}
               </div>
             );

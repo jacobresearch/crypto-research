@@ -12,7 +12,7 @@ const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
 const API_URL = process.env.MARKET_TERMINAL_API_URL;
 
-const NAVY = "#2D4A6B";
+const NAVY = "var(--accent)";
 
 const COMPANIES = [
   { ticker: "MSFT", name: "Microsoft" },
@@ -85,8 +85,8 @@ function DashboardTabs({ active }: { active: "rates" | "ai-value-chain" }) {
           href={tab.href}
           className={
             tab.key === active
-              ? "text-[#1A1A1A] font-medium"
-              : "text-[#555] hover:text-[#1A1A1A] transition-colors"
+              ? "text-ink font-medium"
+              : "text-ink-2 hover:text-ink transition-colors"
           }
         >
           {tab.label}
@@ -121,13 +121,13 @@ export default async function AiValueChainPage() {
       <h1 className="text-4xl mb-2" style={serif}>
         Dashboards
       </h1>
-      <p className="text-sm text-[#888] mb-6">
+      <p className="text-sm text-ink-3 mb-6">
         Live data, on-chain analytics, and market dashboards.
       </p>
 
       <DashboardTabs active="ai-value-chain" />
 
-      <p className="text-sm text-[#555] leading-relaxed mb-12 max-w-xl">
+      <p className="text-sm text-ink-2 leading-relaxed mb-12 max-w-xl">
         Combined AI infrastructure capital expenditure across the four largest
         US hyperscalers (Microsoft, Amazon, Google, Meta), compared
         year-over-year. Oracle tracked separately given its different scale
@@ -135,8 +135,8 @@ export default async function AiValueChainPage() {
       </p>
 
       {fetchError ? (
-        <div className="border border-dashed border-[#E0DDD8] px-8 py-12 text-center">
-          <p className="text-sm text-[#AAA]">
+        <div className="border border-dashed border-line px-8 py-12 text-center">
+          <p className="text-sm text-ink-4">
             Unable to load live signals right now. Please check back shortly.
           </p>
         </div>
@@ -144,26 +144,26 @@ export default async function AiValueChainPage() {
         <>
           {/* HEADLINE AGGREGATES */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
-            <div className="border border-[#E0DDD8] p-6">
-              <h2 className="text-sm font-medium text-[#2D4A6B] uppercase tracking-wide mb-3">
+            <div className="border border-line p-6">
+              <h2 className="text-sm font-medium text-accent uppercase tracking-wide mb-3">
                 Hyperscaler Capex Growth (YoY)
               </h2>
               <p className="text-4xl" style={serif}>
                 {formatGrowthPct(aggCapex?.value ?? null)}
               </p>
-              <p className="text-xs text-[#AAA] mt-2">
+              <p className="text-xs text-ink-4 mt-2">
                 {aggCapex ? `As of ${aggCapex.date}` : "No data available"}
               </p>
             </div>
 
-            <div className="border border-[#E0DDD8] p-6">
-              <h2 className="text-sm font-medium text-[#2D4A6B] uppercase tracking-wide mb-3">
+            <div className="border border-line p-6">
+              <h2 className="text-sm font-medium text-accent uppercase tracking-wide mb-3">
                 Hyperscaler Revenue Growth (YoY)
               </h2>
               <p className="text-4xl" style={serif}>
                 {formatGrowthPct(aggRevenue?.value ?? null)}
               </p>
-              <p className="text-xs text-[#AAA] mt-2">
+              <p className="text-xs text-ink-4 mt-2">
                 {aggRevenue ? `As of ${aggRevenue.date}` : "No data available"}
               </p>
             </div>
@@ -182,33 +182,33 @@ export default async function AiValueChainPage() {
               ];
 
               return (
-                <div key={ticker} className="border border-[#E0DDD8] p-6">
+                <div key={ticker} className="border border-line p-6">
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div>
                       <h3 className="text-sm font-medium mb-2">
-                        {name} <span className="text-[#AAA]">({ticker})</span>
+                        {name} <span className="text-ink-4">({ticker})</span>
                       </h3>
                       <div className="flex gap-8">
                         <div>
-                          <p className="text-xs text-[#AAA] mb-1">Revenue YoY</p>
+                          <p className="text-xs text-ink-4 mb-1">Revenue YoY</p>
                           <p className="text-2xl" style={serif}>
                             {formatGrowthPct(revenuePoint?.value ?? null)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs text-[#AAA] mb-1">Capex YoY</p>
+                          <p className="text-xs text-ink-4 mb-1">Capex YoY</p>
                           <p className="text-2xl" style={serif}>
                             {formatGrowthPct(capexPoint?.value ?? null)}
                           </p>
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs text-[#AAA] whitespace-nowrap pt-0.5">
+                    <span className="text-xs text-ink-4 whitespace-nowrap pt-0.5">
                       {asOfDate ?? "n/a"}
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#AAA] mb-3">Capex growth (YoY), trailing history</p>
+                  <p className="text-xs text-ink-4 mb-3">Capex growth (YoY), trailing history</p>
 
                   {history.length > 1 ? (
                     <SignalChart
@@ -221,7 +221,7 @@ export default async function AiValueChainPage() {
                       enableBrush
                     />
                   ) : (
-                    <p className="text-xs text-[#AAA]">Not enough history to chart yet.</p>
+                    <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
                   )}
                 </div>
               );

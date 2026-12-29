@@ -57,7 +57,7 @@ export default function AboutPage() {
 
       {/* BIO */}
       <section className="mb-16">
-        <div className="space-y-4 text-[#444] leading-relaxed max-w-2xl">
+        <div className="space-y-4 text-ink-2 leading-relaxed max-w-2xl">
           <p>
             Jacob Joseph is a Senior Research Analyst at CoinDesk, specialising
             in digital asset markets with nearly five years of experience in the
@@ -82,7 +82,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <hr className="border-[#E0DDD8] mb-16" />
+      <hr className="border-line mb-16" />
 
       {/* EXPERIENCE */}
       <section className="mb-16">
@@ -96,18 +96,18 @@ export default function AboutPage() {
           {experience.map(({ period, role, org }) => (
             <div key={`${role}-${org}`} className="flex gap-8">
               <div className="w-44 shrink-0 pt-0.5">
-                <span className="text-xs text-[#AAA]">{period}</span>
+                <span className="text-xs text-ink-4">{period}</span>
               </div>
               <div>
-                <p className="text-sm font-medium text-[#1A1A1A] mb-0.5">{role}</p>
-                <p className="text-xs text-[#2D4A6B] font-medium">{org}</p>
+                <p className="text-sm font-medium text-ink mb-0.5">{role}</p>
+                <p className="text-xs text-accent font-medium">{org}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <hr className="border-[#E0DDD8] mb-16" />
+      <hr className="border-line mb-16" />
 
       {/* EDUCATION */}
       <section className="mb-16">
@@ -121,18 +121,18 @@ export default function AboutPage() {
           {education.map(({ period, qualification, institution }) => (
             <div key={`${qualification}-${institution}`} className="flex gap-8">
               <div className="w-44 shrink-0 pt-0.5">
-                <span className="text-xs text-[#AAA]">{period}</span>
+                <span className="text-xs text-ink-4">{period}</span>
               </div>
               <div>
-                <p className="text-sm font-medium text-[#1A1A1A] mb-0.5">{qualification}</p>
-                <p className="text-xs text-[#2D4A6B] font-medium">{institution}</p>
+                <p className="text-sm font-medium text-ink mb-0.5">{qualification}</p>
+                <p className="text-xs text-accent font-medium">{institution}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <hr className="border-[#E0DDD8] mb-16" />
+      <hr className="border-line mb-16" />
 
       {/* RESUME */}
       <section className="mb-16">
@@ -146,13 +146,13 @@ export default function AboutPage() {
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 border border-[#1A1A1A] px-5 py-2.5 text-sm font-medium hover:bg-[#1A1A1A] hover:text-[#FAFAF8] transition-colors"
+          className="inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-sm font-medium hover:bg-ink hover:text-bg transition-colors"
         >
           Download Resume (PDF)
         </a>
       </section>
 
-      <hr className="border-[#E0DDD8] mb-16" />
+      <hr className="border-line mb-16" />
 
       {/* CONTACT */}
       <section>
@@ -167,18 +167,18 @@ export default function AboutPage() {
             href="https://twitter.com/jacobjoseph97"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 text-[#444] hover:text-[#2D4A6B] transition-colors"
+            className="flex items-center gap-3 text-ink-2 hover:text-accent transition-colors"
           >
-            <span className="w-20 text-[#AAA]">Twitter</span>
+            <span className="w-20 text-ink-4">Twitter</span>
             <span>@jacobjoseph97</span>
           </a>
           <a
             href="https://linkedin.com/in/jacobjoseph97"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 text-[#444] hover:text-[#2D4A6B] transition-colors"
+            className="flex items-center gap-3 text-ink-2 hover:text-accent transition-colors"
           >
-            <span className="w-20 text-[#AAA]">LinkedIn</span>
+            <span className="w-20 text-ink-4">LinkedIn</span>
             <span>@jacobjoseph97</span>
           </a>
         </div>

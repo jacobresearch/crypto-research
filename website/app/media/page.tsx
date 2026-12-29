@@ -13,7 +13,7 @@ export default function MediaPage() {
       >
         Media
       </h1>
-      <p className="text-sm text-[#888] mb-16">
+      <p className="text-sm text-ink-3 mb-16">
         Press mentions, videos, and podcasts.
       </p>
 
@@ -29,17 +29,17 @@ export default function MediaPage() {
           <article className="group">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-[#2D4A6B] mb-1">
+                <p className="text-xs font-medium text-accent mb-1">
                   Bloomberg
                 </p>
-                <h3 className="text-base font-medium group-hover:text-[#2D4A6B] transition-colors mb-1">
+                <h3 className="text-base font-medium group-hover:text-accent transition-colors mb-1">
                   Add your Bloomberg mention here
                 </h3>
-                <p className="text-sm text-[#888]">
+                <p className="text-sm text-ink-3">
                   Replace with article title and link.
                 </p>
               </div>
-              <span className="text-xs text-[#AAA] whitespace-nowrap pt-1">
+              <span className="text-xs text-ink-4 whitespace-nowrap pt-1">
                 2025
               </span>
             </div>
@@ -48,17 +48,17 @@ export default function MediaPage() {
           <article className="group">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-[#2D4A6B] mb-1">
+                <p className="text-xs font-medium text-accent mb-1">
                   Financial Times
                 </p>
-                <h3 className="text-base font-medium group-hover:text-[#2D4A6B] transition-colors mb-1">
+                <h3 className="text-base font-medium group-hover:text-accent transition-colors mb-1">
                   Add your FT mention here
                 </h3>
-                <p className="text-sm text-[#888]">
+                <p className="text-sm text-ink-3">
                   Replace with article title and link.
                 </p>
               </div>
-              <span className="text-xs text-[#AAA] whitespace-nowrap pt-1">
+              <span className="text-xs text-ink-4 whitespace-nowrap pt-1">
                 2025
               </span>
             </div>
@@ -66,7 +66,7 @@ export default function MediaPage() {
         </div>
       </section>
 
-      <hr className="border-[#E0DDD8] mb-16" />
+      <hr className="border-line mb-16" />
 
       {/* VIDEOS */}
       <section className="mb-16">
@@ -88,12 +88,12 @@ export default function MediaPage() {
             />
           </div>
         */}
-        <div className="border border-dashed border-[#E0DDD8] px-8 py-12 text-center">
-          <p className="text-sm text-[#AAA]">No videos yet</p>
+        <div className="border border-dashed border-line px-8 py-12 text-center">
+          <p className="text-sm text-ink-4">No videos yet</p>
         </div>
       </section>
 
-      <hr className="border-[#E0DDD8] mb-16" />
+      <hr className="border-line mb-16" />
 
       {/* PODCASTS */}
       <section>
@@ -113,8 +113,8 @@ export default function MediaPage() {
             loading="lazy"
           />
         */}
-        <div className="border border-dashed border-[#E0DDD8] px-8 py-12 text-center">
-          <p className="text-sm text-[#AAA]">No podcast appearances yet</p>
+        <div className="border border-dashed border-line px-8 py-12 text-center">
+          <p className="text-sm text-ink-4">No podcast appearances yet</p>
         </div>
       </section>
     </div>
