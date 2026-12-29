@@ -237,7 +237,7 @@ export default async function Home() {
                 className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border transition-colors hover:bg-white/10"
                 style={{ borderColor: "rgb(244 241 234 / 0.3)" }}
               >
-                Live dashboards
+                Market intelligence
               </Link>
             </div>
           </Reveal>
@@ -256,7 +256,7 @@ export default async function Home() {
                 <p className="text-sm text-ink-3">Updated daily from the market-terminal pipeline.</p>
               </div>
               <Link href="/dashboards" className="text-sm text-accent hover:underline shrink-0">
-                All dashboards →
+                All categories →
               </Link>
             </div>
           </Reveal>
@@ -265,7 +265,7 @@ export default async function Home() {
             {cards.map((c, i) => (
               <Reveal key={c.name} delay={i * 80}>
                 <Link
-                  href={c.name === "hyperscaler_capex" ? "/dashboards/ai-value-chain" : "/dashboards"}
+                  href={c.name === "hyperscaler_capex" ? "/dashboards/ai" : "/dashboards/macro"}
                   className="card card-hover block p-5 h-full"
                 >
                   <p className="text-xs font-medium text-ink-2 mb-3">{c.title}</p>

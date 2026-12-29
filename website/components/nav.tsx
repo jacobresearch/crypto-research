@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
+  { href: "/dashboards", label: "Market Intelligence" },
   { href: "/research", label: "Research" },
-  { href: "/dashboards", label: "Dashboards" },
   { href: "/reports", label: "Reports" },
   { href: "/media", label: "Media" },
   { href: "/about", label: "About" },

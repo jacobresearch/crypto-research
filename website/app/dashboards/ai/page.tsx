@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import SignalChart, { type ChartPoint, type ChartSeries } from "@/components/SignalChart";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "AI Value Chain — Jacob Joseph",
+  title: "AI — Market Intelligence — Jacob Joseph",
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
@@ -71,31 +70,6 @@ async function fetchCapexHistory(ticker: string): Promise<ChartPoint[]> {
     });
 }
 
-function DashboardTabs({ active }: { active: "rates" | "ai-value-chain" }) {
-  const tabs = [
-    { key: "rates", href: "/dashboards", label: "Rates & Macro" },
-    { key: "ai-value-chain", href: "/dashboards/ai-value-chain", label: "AI Value Chain" },
-  ] as const;
-
-  return (
-    <div className="flex gap-6 text-sm mb-10">
-      {tabs.map((tab) => (
-        <Link
-          key={tab.key}
-          href={tab.href}
-          className={
-            tab.key === active
-              ? "text-ink font-medium"
-              : "text-ink-2 hover:text-ink transition-colors"
-          }
-        >
-          {tab.label}
-        </Link>
-      ))}
-    </div>
-  );
-}
-
 export default async function AiValueChainPage() {
   let latestByName: Record<string, SignalPoint> = {};
   const capexHistoryByTicker: Record<string, ChartPoint[]> = {};
@@ -117,15 +91,13 @@ export default async function AiValueChainPage() {
   const aggRevenue = latestByName[AGG_REVENUE_SIGNAL];
 
   return (
-    <section className="max-w-3xl mx-auto px-6 py-20">
+    <section>
       <h1 className="text-4xl mb-2" style={serif}>
-        Dashboards
+        AI
       </h1>
-      <p className="text-sm text-ink-3 mb-6">
-        Live data, on-chain analytics, and market dashboards.
+      <p className="text-sm text-ink-3 mb-10">
+        Hyperscaler capital expenditure and revenue growth across the AI value chain.
       </p>
-
-      <DashboardTabs active="ai-value-chain" />
 
       <p className="text-sm text-ink-2 leading-relaxed mb-12 max-w-xl">
         Combined AI infrastructure capital expenditure across the four largest

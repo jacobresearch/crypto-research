@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/dashboards/ai-value-chain", destination: "/dashboards/ai", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
