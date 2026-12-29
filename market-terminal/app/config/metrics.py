@@ -17,12 +17,12 @@ GROUPS = {
         customer_deposits loans_outstanding
     """,
     ("count", "stock"): """
-        employees installed_robots warehouse_systems autonomous_vehicles active_customers
+        employees active_accounts daily_active_people installed_robots warehouse_systems autonomous_vehicles active_customers
         merchants institutional_customers distribution_partners customers funded_accounts
         paid_subscriptions
     """,
     ("count", "flow"): """
-        robot_shipments surgical_procedures robotaxi_trips processed_transactions net_customer_additions
+        robot_shipments robot_placements surgical_procedures robotaxi_trips processed_transactions net_customer_additions
     """,
     ("percent", "ratio"): """
         revenue_growth_reported gross_margin operating_margin capex_to_revenue

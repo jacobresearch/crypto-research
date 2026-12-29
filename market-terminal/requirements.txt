@@ -8,3 +8,5 @@ uvicorn
 python-multipart
 huggingface_hub
 beautifulsoup4
+
+pdfplumber==0.11.8
