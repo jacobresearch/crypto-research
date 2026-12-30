@@ -28,3 +28,8 @@ jobs:
 
       - name: Ingest World Bank and OECD indicators
         run: python -m app.ingestion.country_indicators
+
+      # Runs even if the World Bank and OECD import failed.
+      - name: Ingest Eurostat enterprise AI adoption
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.eurostat_ai

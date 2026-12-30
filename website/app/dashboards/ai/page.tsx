@@ -7,6 +7,7 @@ import TokensPerParameter from "./TokensPerParameter";
 import ReasoningEffort from "./ReasoningEffort";
 import CapexIntensity from "./CapexIntensity";
 import ValueChainMargins from "./ValueChainMargins";
+import EuAdoption from "./EuAdoption";
 import DataCenterCapacity from "./DataCenterCapacity";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
@@ -240,6 +241,13 @@ export default async function AiValueChainPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <AiEnergy />
+      </div>
+
+      <h2 id="adoption" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Adoption
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <EuAdoption />
       </div>
 
       <h2 id="hyperscaler-capex" className="text-2xl mb-4 scroll-mt-32" style={serif}>

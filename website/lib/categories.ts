@@ -35,6 +35,7 @@ export const categories: Category[] = [
       { id: "semiconductors", name: "Semiconductors" },
       { id: "data-centres", name: "Data Centres" },
       { id: "energy", name: "Energy" },
+      { id: "adoption", name: "Adoption" },
       { id: "hyperscaler-capex", name: "Hyperscaler Capex" },
     ],
   },
