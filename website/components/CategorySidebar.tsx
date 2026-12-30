@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { categories } from "@/lib/categories";
@@ -8,23 +9,38 @@ const items = [
   ...categories.map((c) => ({ href: `/dashboards/${c.slug}`, label: c.name })),
 ];
 
+// Left column on large screens, a single swipeable row on small ones.
 export default function CategorySidebar() {
   const pathname = usePathname();
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // On small screens, bring the current category into view within the row.
+  useEffect(() => {
+    const list = listRef.current;
+    const current = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !current) return;
+    const offset = current.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    list.scrollLeft += offset - 24;
+  }, [pathname]);
+
   return (
-    <nav aria-label="Market Intelligence categories" className="lg:sticky lg:top-36">
+    <nav aria-label="Market Intelligence" className="lg:sticky lg:top-28 lg:py-10 lg:pl-8 lg:pr-4">
       <p className="hidden lg:block text-xs font-medium uppercase tracking-wide text-ink-3 mb-3 pl-4">
         Market Intelligence
       </p>
-      <ul className="flex flex-wrap gap-2 lg:block lg:border-l lg:border-line text-sm">
+      <ul
+        ref={listRef}
+        className="flex gap-2 overflow-x-auto [scrollbar-width:none] px-6 py-3 text-sm lg:block lg:overflow-visible lg:border-l lg:border-line lg:p-0"
+      >
         {items.map(({ href, label }) => {
           const active =
             pathname === href || (href !== "/dashboards" && pathname.startsWith(`${href}/`));
           return (
-            <li key={href}>
+            <li key={href} className="shrink-0">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`block border px-3 py-1.5 transition-colors lg:border-0 lg:border-l-2 lg:-ml-px lg:px-4 lg:py-2 ${
+                className={`block whitespace-nowrap border px-3 py-1.5 transition-colors lg:border-0 lg:border-l-2 lg:-ml-px lg:px-4 lg:py-2 ${
                   active
                     ? "border-accent text-ink font-medium"
                     : "border-line text-ink-2 hover:text-ink lg:border-transparent"

@@ -3,6 +3,7 @@ import { DM_Serif_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/nav";
 import MarketStrip from "@/components/MarketStrip";
+import CategorySidebar from "@/components/CategorySidebar";
 
 const dmSerifDisplay = DM_Serif_Display({
   variable: "--font-dm-serif",
@@ -45,9 +46,14 @@ export default function RootLayout({
           <Nav />
           <MarketStrip />
         </div>
-        <main className="flex-1">{children}</main>
+        <div className="flex-1 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <aside className="border-b border-line lg:border-b-0 lg:border-r">
+            <CategorySidebar />
+          </aside>
+          <main className="min-w-0">{children}</main>
+        </div>
         <footer className="border-t border-line">
-          <div className="max-w-5xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-6 lg:px-8 py-8 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-ink-4">
               © {new Date().getFullYear()} Jacob Joseph. All rights reserved.
             </p>

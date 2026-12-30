@@ -261,7 +261,7 @@ export default async function Home() {
             </div>
           </Reveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {cards.map((c, i) => (
               <Reveal key={c.name} delay={i * 80}>
                 <Link

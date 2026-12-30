@@ -73,7 +73,7 @@ export default async function MarketStrip() {
 
   return (
     <div className="border-y border-line bg-surface text-xs">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center gap-4 h-9">
+      <div className="px-4 sm:px-6 lg:px-8 flex items-center gap-4 h-9">
         <Link
           href="/dashboards"
           className="flex items-center gap-2 shrink-0 font-medium text-ink hover:text-accent transition-colors"
