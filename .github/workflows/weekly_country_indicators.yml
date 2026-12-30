@@ -1,4 +1,4 @@
-name: Weekly World Bank Update
+name: Weekly Country Indicators Update
 
 on:
   schedule:
@@ -26,5 +26,5 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Ingest World Bank old-age dependency
-        run: python -m app.ingestion.world_bank
+      - name: Ingest World Bank and OECD indicators
+        run: python -m app.ingestion.country_indicators

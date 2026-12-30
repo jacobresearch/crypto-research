@@ -5,8 +5,12 @@ import { usePathname } from "next/navigation";
 import { categories } from "@/lib/categories";
 
 const items = [
-  { href: "/dashboards", label: "Overview" },
-  ...categories.map((c) => ({ href: `/dashboards/${c.slug}`, label: c.name })),
+  { href: "/dashboards", label: "Overview", sections: [] },
+  ...categories.map((c) => ({
+    href: `/dashboards/${c.slug}`,
+    label: c.name,
+    sections: c.sections ?? [],
+  })),
 ];
 
 // Left column on large screens, a single swipeable row on small ones.
@@ -32,7 +36,7 @@ export default function CategorySidebar() {
         ref={listRef}
         className="flex gap-2 overflow-x-auto [scrollbar-width:none] px-6 py-3 text-sm lg:block lg:overflow-visible lg:border-l lg:border-line lg:p-0"
       >
-        {items.map(({ href, label }) => {
+        {items.map(({ href, label, sections }) => {
           const active =
             pathname === href || (href !== "/dashboards" && pathname.startsWith(`${href}/`));
           return (
@@ -48,6 +52,20 @@ export default function CategorySidebar() {
               >
                 {label}
               </Link>
+              {active && sections.length > 0 && (
+                <ul className="hidden lg:block pb-2">
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <Link
+                        href={`${href}#${section.id}`}
+                        className="block py-1 pl-8 pr-4 text-ink-3 hover:text-ink transition-colors"
+                      >
+                        {section.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           );
         })}

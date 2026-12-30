@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import AgeingPopulation from "./AgeingPopulation";
+import HealthSpending from "./HealthSpending";
+import PensionSpending from "./PensionSpending";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartSeries } from "@/components/SignalChart";
 import { chartNotes } from "@/lib/notes";
@@ -353,18 +355,20 @@ export default async function DashboardsPage() {
         Macro
       </h1>
       <p className="text-sm text-ink-3 mb-10">
-        Rates, the yield curve and what is driving moves in real yields.
+        Aging populations and what they cost, and what is driving US Treasury yields.
       </p>
 
-      <h2 className="text-2xl mb-4" style={serif}>
-        Narratives
+      <h2 id="aging-population" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Aging Population
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <AgeingPopulation />
+        <HealthSpending />
+        <PensionSpending />
       </div>
 
-      <h2 className="text-2xl mb-4" style={serif}>
-        Rates
+      <h2 id="yields" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Yields
       </h2>
 
       {fetchError ? (

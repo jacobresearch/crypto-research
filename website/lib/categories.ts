@@ -6,6 +6,8 @@ export type Category = {
   live: boolean;
   /** Overview label for a live category, if not "Live data". */
   liveLabel?: string;
+  /** Groups of charts on the page, listed under the category in the sidebar. */
+  sections?: { id: string; name: string }[];
 };
 
 // Single source for the Market Intelligence sidebar, overview and category pages.
@@ -14,8 +16,12 @@ export const categories: Category[] = [
   {
     slug: "macro",
     name: "Macro",
-    summary: "Rates, the yield curve and what is driving moves in real yields.",
+    summary: "Aging populations and what they cost, and what is driving US Treasury yields.",
     live: true,
+    sections: [
+      { id: "aging-population", name: "Aging Population" },
+      { id: "yields", name: "Yields" },
+    ],
   },
   {
     slug: "ai",

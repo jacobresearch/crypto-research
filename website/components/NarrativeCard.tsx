@@ -20,6 +20,7 @@ export default function NarrativeCard({
   title,
   what,
   unitLabel,
+  valueSuffix = "",
   lines,
   notes,
   source,
@@ -27,6 +28,8 @@ export default function NarrativeCard({
   title: string;
   what: string;
   unitLabel: string;
+  /** Added to values in the legend and tooltip, such as "%". */
+  valueSuffix?: string;
   lines: NarrativeLine[];
   notes: ChartNote[];
   source: { label: string; href: string };
@@ -44,7 +47,8 @@ export default function NarrativeCard({
     }
   }
   const data = [...byYear.values()].sort((a, b) => a.year - b.year);
-  const decades = data.map((d) => d.year).filter((y) => y % 10 === 0);
+  const step = data.length > 30 ? 10 : 5;
+  const ticks = data.map((d) => d.year).filter((y) => y % step === 0);
 
   // Legend with latest values; point at a region to pick out its line, click to keep it.
   const legend = (
@@ -65,6 +69,7 @@ export default function NarrativeCard({
             {line.name}
             <span className="font-medium text-ink tabular-nums">
               {line.data.at(-1)?.value.toFixed(1)}
+              {valueSuffix}
             </span>
           </button>
         </li>
@@ -73,7 +78,7 @@ export default function NarrativeCard({
   );
 
   return (
-    <article className="card p-5 sm:p-6 lg:only:col-span-2">
+    <article className="card p-5 sm:p-6 lg:last:odd:col-span-2">
       <h3 className="text-lg mb-1" style={serif}>
         {title}
       </h3>
@@ -88,7 +93,7 @@ export default function NarrativeCard({
                 dataKey="year"
                 type="number"
                 domain={["dataMin", "dataMax"]}
-                ticks={decades}
+                ticks={ticks}
                 tick={{ fontSize: 10, fill: "var(--ink-3)" }}
                 axisLine={{ stroke: "var(--line)" }}
                 tickLine={false}
@@ -109,7 +114,10 @@ export default function NarrativeCard({
                 labelStyle={{ color: "var(--ink)" }}
                 itemStyle={{ color: "var(--ink-2)", padding: 0 }}
                 itemSorter={(item) => -Number(item.value)}
-                formatter={(value, name) => [Number(value).toFixed(1), String(name)]}
+                formatter={(value, name) => [
+                `${Number(value).toFixed(1)}${valueSuffix}`,
+                String(name),
+              ]}
               />
               {lines.map((line) => (
                 <Line
