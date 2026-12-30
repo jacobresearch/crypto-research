@@ -51,17 +51,16 @@ class BuildMetadata(unittest.TestCase):
 
 class FindProblems(unittest.TestCase):
     def test_good(self):
-        self.assertEqual(em.find_problems(models(), models(), TODAY), [])
+        self.assertEqual(em.find_problems(models(), TODAY), [])
 
     def test_bad(self):
-        for data, stored, expected in (
-            (models(10), None, "only 10"),
-            (models(compute=1e40), None, "out of range"),
-            (models(date="2027-05-01"), None, "future"),
-            (models(310), models(400), "dropped from 400"),
+        for data, expected in (
+            (models(10), "only 10"),
+            (models(compute=1e40), "out of range"),
+            (models(date="2027-05-01"), "future"),
         ):
-            self.assertIn(expected, " ".join(em.find_problems(data, stored, TODAY)))
-        self.assertIn("newest", " ".join(em.find_problems(models(), None, date(2027, 12, 1))))
+            self.assertIn(expected, " ".join(em.find_problems(data, TODAY)))
+        self.assertIn("newest", " ".join(em.find_problems(models(), date(2027, 12, 1))))
 
 
 if __name__ == "__main__":

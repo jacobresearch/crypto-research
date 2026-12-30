@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChipPerformance from "./ChipPerformance";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartPoint, type ChartSeries } from "@/components/SignalChart";
@@ -185,7 +186,8 @@ export default async function AiValueChainPage() {
         AI
       </h1>
       <p className="text-sm text-ink-3 mb-10">
-        The race to train larger models, and the hyperscaler spending behind it.
+        The race to train larger models, the chips it runs on, and the hyperscaler spending behind
+        it.
       </p>
 
       <h2 id="model-training" className="text-2xl mb-4 scroll-mt-32" style={serif}>
@@ -193,6 +195,13 @@ export default async function AiValueChainPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <ModelTraining />
+      </div>
+
+      <h2 id="semiconductors" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Semiconductors
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <ChipPerformance />
       </div>
 
       <h2 id="hyperscaler-capex" className="text-2xl mb-4 scroll-mt-32" style={serif}>

@@ -1,7 +1,8 @@
 import Flop from "@/components/Flop";
 import ModelScatterCard from "@/components/ModelScatterCard";
-import { formatCount, formatMonth, type AiModel } from "@/lib/aiModels";
-import { fetchAiModels } from "@/lib/market";
+import { type AiModel, type AiModelData } from "@/lib/aiModels";
+import { formatCount, formatMonth } from "@/lib/format";
+import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 
 const BASELINE = "GPT-3 175B (davinci)";
@@ -25,7 +26,7 @@ function yearlyGrowth(models: AiModel[]): number {
 }
 
 export default async function ModelTraining() {
-  const data = await fetchAiModels();
+  const data = await fetchSignalMetadata<AiModelData>("ai_model_training_compute");
   if (!data || data.models.length === 0) {
     return (
       <p className="card p-6 text-sm text-ink-3 lg:last:odd:col-span-2">
@@ -61,7 +62,6 @@ export default async function ModelTraining() {
           {known} of the {total} notable models released in the past year.
         </>
       }
-      unitLabel="Training compute in FLOP, log scale. Each dot is a notable model."
       models={models}
       labels={{ ...LANDMARKS, [largest.name]: largest.name }}
       notes={chartNotes(
