@@ -89,6 +89,9 @@ def build_metadata(aime_text: str, gpqa_text: str, names_text: str, today: date)
                 },
             )
             model["scores"][benchmark] = found["bands"]
+    for model in models.values():
+        # The signal's value: the model with the best score at any setting gives it.
+        model["best"] = max(score for bands in model["scores"].values() for _, score in bands.values())
     ordered = sorted(models.values(), key=lambda m: (m["date"], m["name"]), reverse=True)
     return {"as_of": today.isoformat(), "models": ordered}
 
@@ -118,7 +121,7 @@ if __name__ == "__main__":
         [BENCHMARKS["aime"], BENCHMARKS["gpqa"], NAMES_URL],
         SIGNAL_NAME,
         "models",
-        "date",
+        "best",
         build_metadata,
         find_problems,
     )

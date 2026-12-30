@@ -130,6 +130,10 @@ def run(
             )
 
         top = largest(metadata)
+        # The value goes into a numeric column: catch a wrong size_key here, in
+        # preview runs too, rather than as a database error.
+        if not isinstance(top[size_key], (int, float)) or isinstance(top[size_key], bool):
+            raise SystemExit(f"{signal_name}: {size_key} must be a number, got {top[size_key]!r}")
         if conn:
             with conn.cursor() as cur:
                 cur.execute(UPSERT_SQL, (signal_name, today, top[size_key], Json(metadata)))

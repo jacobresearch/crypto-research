@@ -28,6 +28,7 @@ class BuildMetadata(unittest.TestCase):
     def test_bands(self):
         (big,) = ere.build_metadata(AIME, GPQA, NAMES, TODAY)["models"]
         self.assertEqual(big["name"], "Big")
+        self.assertEqual(big["best"], 0.92)
         self.assertEqual(
             big["scores"]["aime"],
             {"off": ["none", 0.4], "low": ["low", 0.7], "highest": ["xhigh", 0.92]},
