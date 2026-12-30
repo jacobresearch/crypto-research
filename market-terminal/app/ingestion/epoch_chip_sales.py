@@ -1,7 +1,8 @@
 """Epoch AI's AI chip sales, stored as one signal for the accelerator shipments chart.
 
 Each calendar quarter's new computing capacity in H100-equivalents (H100e): the
-chips' peak 8-bit operations a second divided by an Nvidia H100's. Epoch's
+chips' peak 8-bit operations a second divided by an Nvidia H100's. Also the
+chips' combined rated power (TDP) in MW, for the energy chart. Epoch's
 estimates come from company filings and analyst reports, so recent quarters
 fill in late, and quarters built on fiscal periods can be part-counted.
 
@@ -15,9 +16,10 @@ from app.ingestion import epoch
 CSV_URL = "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
 SIGNAL_NAME = "ai_chip_shipments"
 
-# Limits outside which the download must be wrong. H100e a quarter.
+# Limits outside which the download must be wrong. H100e and MW a quarter.
 MIN_QUARTERS = 12
 ROW_RANGE = (0, 50_000_000)
+POWER_RANGE = (0, 50_000)
 MIN_LATEST_FULL = 100_000
 MAX_DAYS_SINCE_LAST_FULL = 365
 QUARTER_STARTS = ("01-01", "04-01", "07-01", "10-01")
@@ -39,8 +41,13 @@ def build_metadata(text: str, today: date) -> dict:
             continue
         start = row["Start date"]
         maker = MAKERS.get(row["Chip manufacturer"], row["Chip manufacturer"])
-        quarter = quarters.setdefault(start, {"start": start, "makers": {}, "incomplete": False})
+        quarter = quarters.setdefault(
+            start, {"start": start, "makers": {}, "power": {}, "incomplete": False}
+        )
         quarter["makers"][maker] = quarter["makers"].get(maker, 0) + h100e
+        watts = epoch.number(row["Total TDP (W)"])
+        if watts is not None:
+            quarter["power"][maker] = quarter["power"].get(maker, 0) + watts / 1e6
         quarter["incomplete"] |= row["Incomplete"] == "True"
 
     ordered = [quarters[s] for s in sorted(quarters)]
@@ -51,6 +58,7 @@ def build_metadata(text: str, today: date) -> dict:
         previous_makers = set(q["makers"])
         q["makers"] = {m: float(f"{v:.3g}") for m, v in q["makers"].items()}
         q["total"] = float(f"{sum(q['makers'].values()):.3g}")
+        q["power"] = {m: float(f"{v:.3g}") for m, v in q["power"].items()}
         q["name"] = quarter_name(q["start"])
     return {"as_of": today.isoformat(), "quarters": [epoch.drop_blanks(q) for q in ordered]}
 
@@ -67,6 +75,9 @@ def find_problems(metadata: dict, today: date) -> list:
         for maker, h100e in q["makers"].items():
             if not ROW_RANGE[0] < h100e < ROW_RANGE[1]:
                 problems.append(f"{q['name']} {maker}: {h100e} H100e is out of range")
+        for maker, mw in q.get("power", {}).items():
+            if not POWER_RANGE[0] < mw < POWER_RANGE[1]:
+                problems.append(f"{q['name']} {maker}: {mw} MW is out of range")
     full = [q for q in quarters if not q.get("partial")]
     if not full:
         return problems + ["no complete quarters"]

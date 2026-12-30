@@ -1,18 +1,14 @@
 import ChipShipmentsCard, { type QuarterRow } from "@/components/ChipShipmentsCard";
-import { formatH100e, type ChipQuarter, type ChipSalesData } from "@/lib/aiChipSales";
+import {
+  formatH100e,
+  MAKER_COLORS,
+  type ChipQuarter,
+  type ChipSalesData,
+} from "@/lib/aiChipSales";
 import { OTHER } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 
-// Bottom of the stack first. Colours match the chip performance chart.
-const MAKER_COLORS: Record<string, string> = {
-  NVIDIA: "var(--chart-1)",
-  Google: "var(--chart-2)",
-  AMD: "var(--chart-8)",
-  Amazon: "var(--chart-4)",
-  Huawei: "var(--chart-7)",
-  Cambricon: "var(--chart-9)",
-};
 const CHINESE = ["Huawei", "Cambricon"];
 
 const share = (q: ChipQuarter, makers: string[]) =>

@@ -26,7 +26,7 @@ function CapacityTooltip({
   active?: boolean;
   payload?: { payload: CapacityRow }[];
   colors: Record<string, string>;
-  asOf: number;
+  asOf?: number;
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
@@ -38,7 +38,7 @@ function CapacityTooltip({
     <div className="rounded border border-line bg-surface px-3 py-2 text-xs min-w-44">
       <p className="font-medium text-ink">
         {formatMonth(isoDay(row.time))}
-        {row.time > asOf && <span className="text-ink-3 font-normal"> · projected</span>}
+        {asOf !== undefined && row.time > asOf && <span className="text-ink-3 font-normal"> · projected</span>}
       </p>
       <p className="text-ink-2 mb-1.5 tabular-nums">{formatMw(row.total)} in all</p>
       <dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-0.5">
@@ -56,22 +56,26 @@ function CapacityTooltip({
   );
 }
 
-// Capacity over time, stacked by owner, in steps because each change is a site
-// or building coming online. Everything after the import date is faded as projected.
+// MW over time, stacked by group. In steps by default, for capacity that changes
+// as each site or building comes online. With `asOf`, everything after it is
+// faded as projected.
 export default function CapacityAreaCard({
   rows,
   colors,
   asOf,
+  curve = "stepAfter",
   ...text
 }: CardText & {
   rows: CapacityRow[];
   /** Colour per group, bottom of the stack first. */
   colors: Record<string, string>;
-  /** The import date, as YYYY-MM-DD. */
-  asOf: string;
+  /** The import date, as YYYY-MM-DD, where projections begin. Leave out if there are none. */
+  asOf?: string;
+  /** "linear" joins the points with straight lines, for running totals. */
+  curve?: "stepAfter" | "linear";
 }) {
   const focus = useSeriesFocus();
-  const today = Date.parse(asOf);
+  const today = asOf === undefined ? undefined : Date.parse(asOf);
   const first = rows[0].time;
   const last = rows[rows.length - 1].time;
   const firstYear = new Date(first).getUTCFullYear();
@@ -126,7 +130,7 @@ export default function CapacityAreaCard({
                   dataKey={group}
                   name={group}
                   stackId="capacity"
-                  type="stepAfter"
+                  type={curve}
                   stroke={faded ? "none" : color}
                   strokeWidth={1}
                   fill={color}
@@ -137,20 +141,24 @@ export default function CapacityAreaCard({
               );
             })}
             {/* A veil over the projection, drawn above the areas. */}
-            <ReferenceArea
-              x1={today}
-              x2={last}
-              fill="var(--surface)"
-              fillOpacity={0.5}
-              stroke="none"
-              label={{ value: "Projected", position: "insideTop", fontSize: 11, fill: "var(--ink-3)", dy: -18 }}
-            />
-            <ReferenceLine
-              x={today}
-              stroke="var(--ink-3)"
-              strokeDasharray="3 3"
-              label={{ value: "Today", position: "insideTopRight", fontSize: 11, fill: "var(--ink-2)", dy: -18 }}
-            />
+            {today !== undefined && (
+              <>
+                <ReferenceArea
+                  x1={today}
+                  x2={last}
+                  fill="var(--surface)"
+                  fillOpacity={0.5}
+                  stroke="none"
+                  label={{ value: "Projected", position: "insideTop", fontSize: 11, fill: "var(--ink-3)", dy: -18 }}
+                />
+                <ReferenceLine
+                  x={today}
+                  stroke="var(--ink-3)"
+                  strokeDasharray="3 3"
+                  label={{ value: "Today", position: "insideTopRight", fontSize: 11, fill: "var(--ink-2)", dy: -18 }}
+                />
+              </>
+            )}
           </AreaChart>
         </ResponsiveContainer>
       </div>

@@ -1,7 +1,7 @@
 """Epoch AI's frontier AI data centres, stored as one signal for the capacity chart.
 
 Capacity is IT power: what the chips and servers draw, not counting cooling and
-other overheads. Epoch dates each change from satellite images, permits and
+other overheads. The whole facility's power is stored too, for today only. Epoch dates each change from satellite images, permits and
 company statements, and its timelines run past today with projected openings.
 
     python -m app.ingestion.epoch_data_centers                      # upsert into signals
@@ -40,11 +40,11 @@ def names(cell: str) -> list:
     return [part.split("#")[0].strip() for part in cell.split(",") if part.split("#")[0].strip()]
 
 
-def build_points(rows: list) -> list:
-    """[date, MW] at each change in IT power, from the first time it is above zero."""
+def build_points(rows: list, column: str = "IT power (MW)") -> list:
+    """[date, MW] at each change in `column`, from the first time it is above zero."""
     points = []
     for row in sorted(rows, key=lambda r: r["Date"]):
-        mw = epoch.number(row["IT power (MW)"])
+        mw = epoch.number(row.get(column) or "")
         if mw is None or (not points and mw == 0):
             continue
         if points and points[-1][0] == row["Date"]:
@@ -67,7 +67,8 @@ def build_metadata(timelines_text: str, centres_text: str, today: date) -> dict:
 
     centres = []
     for row in epoch.read_rows(centres_text):
-        points = build_points(timelines.get(row["Name"], []))
+        rows = timelines.get(row["Name"], [])
+        points = build_points(rows)
         if not points:
             continue
         owner = (names(row["Owner"]) or ["Unknown"])[0]
@@ -83,6 +84,7 @@ def build_metadata(timelines_text: str, centres_text: str, today: date) -> dict:
         )
         # Set apart from drop_blanks, which would drop a centre not yet running (0 MW).
         centre["power"] = power_on(points, today.isoformat())
+        centre["facility"] = power_on(build_points(rows, "Power (MW)"), today.isoformat())
         centres.append(centre)
     centres.sort(key=lambda c: -c["power"])
     return {"as_of": today.isoformat(), "centres": centres}

@@ -9,6 +9,8 @@ export type AiDataCenter = {
   country?: string;
   /** Operational IT power in MW on the import date. */
   power: number;
+  /** Power for the whole facility in MW on the import date, cooling included. */
+  facility?: number;
   /** [date, MW] at each change in IT power. Dates after `as_of` are Epoch's projections. */
   points: [string, number][];
 };

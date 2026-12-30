@@ -32,7 +32,10 @@ class BuildPoints(unittest.TestCase):
 
 class BuildMetadata(unittest.TestCase):
     def test_owner_groups_and_today(self):
-        timelines = "Data center,Date,IT power (MW)\nColossus,2026-01-01,300\nColossus,2027-06-01,900\nSmall,2026-05-01,20\nEmpty,2026-05-01,0\n"
+        timelines = (
+            "Data center,Date,IT power (MW),Power (MW)\n"
+            "Colossus,2026-01-01,300,390\nColossus,2027-06-01,900,1170\nSmall,2026-05-01,20,\nEmpty,2026-05-01,0,0\n"
+        )
         centres = (
             "Name,Owner,Users,Country\n"
             'Colossus,SpaceXSI #confident,"Anthropic #confident, SpaceXSI #likely",United States\n'
@@ -42,7 +45,8 @@ class BuildMetadata(unittest.TestCase):
         metadata = edc.build_metadata(timelines, centres, TODAY)
         self.assertEqual(metadata["as_of"], "2026-12-30")
         big, small = metadata["centres"]
-        self.assertEqual((big["org"], big["group"], big["power"]), ("xAI (SpaceX)", "xAI", 300.0))
+        self.assertEqual((big["org"], big["group"], big["power"], big["facility"]), ("xAI (SpaceX)", "xAI", 300.0, 390.0))
+        self.assertEqual(small["facility"], 0.0)
         self.assertEqual(big["users"], ["Anthropic", "xAI (SpaceX)"])
         self.assertEqual((small["org"], small["group"], small["country"]), ("Unknown", "Other", "Malaysia"))
         self.assertNotIn("users", small)
