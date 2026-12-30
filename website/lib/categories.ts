@@ -54,7 +54,13 @@ export const categories: Category[] = [
   {
     slug: "crypto",
     name: "Crypto",
-    summary: "Exchange volumes, stablecoins and institutional flows across digital assets.",
+    summary: "Exchange volumes and institutional flows across digital assets.",
+    live: false,
+  },
+  {
+    slug: "stablecoins",
+    name: "Stablecoins",
+    summary: "Stablecoin supply, issuers, reserves and their use in payments.",
     live: false,
   },
   {
@@ -74,6 +80,30 @@ export const categories: Category[] = [
     slug: "quantum-computing",
     name: "Quantum Computing",
     summary: "Hardware, software and the path to commercial use.",
+    live: false,
+  },
+  {
+    slug: "cybersecurity",
+    name: "Cybersecurity",
+    summary: "Threats, breaches and the spending and companies that defend against them.",
+    live: false,
+  },
+  {
+    slug: "space-economy",
+    name: "Space Economy",
+    summary: "Launches, satellites and the businesses built on access to orbit.",
+    live: false,
+  },
+  {
+    slug: "biotech",
+    name: "Biotech",
+    summary: "Drug development, approvals and the funding behind new therapies.",
+    live: false,
+  },
+  {
+    slug: "energy",
+    name: "Energy",
+    summary: "Power generation, fuels, grids and the shift to low-carbon supply.",
     live: false,
   },
 ];

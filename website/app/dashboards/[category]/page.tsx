@@ -38,7 +38,10 @@ function latestInSeries(series: SeriesKey) {
 
 function relatedReports(slug: string) {
   if (slug === "crypto") {
-    return (["exchange-review", "stablecoins-report", "institutional-adoption"] as const).map(latestInSeries);
+    return (["exchange-review", "institutional-adoption"] as const).map(latestInSeries);
+  }
+  if (slug === "stablecoins") {
+    return [latestInSeries("stablecoins-report")];
   }
   if (slug === "tokenization") {
     return [latestInSeries("stablecoins-report")];

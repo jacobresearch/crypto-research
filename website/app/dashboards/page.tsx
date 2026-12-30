@@ -5,7 +5,7 @@ import { categories } from "@/lib/categories";
 export const metadata: Metadata = {
   title: "Market Intelligence — Jacob Joseph",
   description:
-    "Tracking the narratives and data behind macro, AI, robotics, crypto, tokenization, fintech and quantum computing.",
+    "Tracking the narratives and data behind macro, AI, robotics, crypto, stablecoins, tokenization, fintech, quantum computing, cybersecurity, the space economy, biotech and energy.",
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
