@@ -45,3 +45,7 @@ jobs:
       - name: Ingest Epoch AI benchmark results
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.epoch_benchmarks
+
+      - name: Ingest Epoch AI reasoning effort results
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.epoch_reasoning_effort

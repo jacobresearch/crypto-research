@@ -31,6 +31,7 @@ export const categories: Category[] = [
     sections: [
       { id: "model-training", name: "Model Training" },
       { id: "algorithms-data", name: "Algorithms & Data" },
+      { id: "reasoning", name: "Reasoning" },
       { id: "semiconductors", name: "Semiconductors" },
       { id: "data-centres", name: "Data Centres" },
       { id: "energy", name: "Energy" },
