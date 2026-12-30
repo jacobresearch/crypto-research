@@ -36,6 +36,12 @@ jobs:
       - name: Ingest Hugging Face model snapshot
         run: python -m app.ingestion.huggingface
 
+      # Prices are only kept from the first day recorded, so this runs even if
+      # an earlier step failed.
+      - name: Record Models.dev token prices
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.models_dev
+
       - name: Ingest SEC financials
         run: python -m app.ingestion.sec_financials
 
