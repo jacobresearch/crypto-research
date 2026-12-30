@@ -1,0 +1,38 @@
+name: Weekly Robotics Update
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: market-terminal
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # JARA publishes quarterly and UN Comtrade as countries report, so a
+      # weekly run picks each up within days.
+      - name: Ingest JARA robot statistics
+        run: python -m app.ingestion.jara_robots
+
+      # Runs even if the JARA import failed.
+
+      - name: Ingest UN Comtrade robot trade
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.comtrade_robots

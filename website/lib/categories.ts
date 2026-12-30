@@ -44,7 +44,11 @@ export const categories: Category[] = [
     slug: "robotics",
     name: "Robotics",
     summary: "Industrial automation, humanoids, autonomous vehicles and the components behind them.",
-    live: false,
+    live: true,
+    sections: [
+      { id: "production", name: "Production" },
+      { id: "demand", name: "Demand" },
+    ],
   },
   {
     slug: "crypto",

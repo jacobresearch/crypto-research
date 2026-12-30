@@ -14,9 +14,15 @@ export type MonthSeries = {
 };
 
 type Unit = "percent" | "count";
+type Period = "month" | "quarter";
 type Row = { time: number; month: string } & Record<string, number | string>;
 
 const toTime = (month: string) => Date.parse(`${month}-01T00:00:00Z`);
+/** "Q3 2026" for a quarter keyed by its first month, else "Jul 2026". */
+const periodLabel = (month: string, period: Period) =>
+  period === "quarter"
+    ? `Q${Math.floor((Number(month.slice(5)) - 1) / 3) + 1} ${month.slice(0, 4)}`
+    : formatMonth(`${month}-01`);
 const format = (v: number, unit: Unit) => (unit === "percent" ? `${v.toFixed(1)}%` : formatCount(v));
 const axis = (v: number, unit: Unit) =>
   unit === "percent" ? `${v}%` : v >= 1000 ? `${Number((v / 1000).toPrecision(3))}k` : String(v);
@@ -27,18 +33,20 @@ function MonthTooltip({
   series,
   unit,
   notes,
+  period,
 }: {
   active?: boolean;
   payload?: { payload: Row }[];
   series: MonthSeries[];
   unit: Unit;
   notes: Record<string, string[]>;
+  period: Period;
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
   return (
     <div className="rounded border border-line bg-surface px-3 py-2 text-xs min-w-44 max-w-72">
-      <p className="font-medium text-ink">{formatMonth(`${row.month}-01`)}</p>
+      <p className="font-medium text-ink">{periodLabel(row.month, period)}</p>
       {(notes[row.month] ?? []).map((n) => (
         <p key={n} className="text-ink-3">
           {n}
@@ -61,16 +69,19 @@ function MonthTooltip({
   );
 }
 
-// Monthly values, one line per series. Months with a note, such as a change in
+// Monthly or quarterly values, one line per series. Months with a note, such as a change in
 // how the data is sampled, get a faint vertical line and say so in the tooltip.
 export default function MonthlyLinesCard({
   series,
   unit,
   monthNotes = {},
+  period = "month",
   ...text
 }: CardText & {
   series: MonthSeries[];
   unit: Unit;
+  /** "quarter" when each key is the first month of a quarter. */
+  period?: Period;
   /** Month (YYYY-MM) to notes shown in the tooltip and marked on the chart. */
   monthNotes?: Record<string, string[]>;
 }) {
@@ -129,7 +140,7 @@ export default function MonthlyLinesCard({
               ))}
             <Tooltip
               cursor={{ stroke: "var(--line)" }}
-              content={<MonthTooltip series={series} unit={unit} notes={monthNotes} />}
+              content={<MonthTooltip series={series} unit={unit} notes={monthNotes} period={period} />}
             />
             {series.map((s) => {
               const faded = focus.name !== null && focus.name !== s.name;

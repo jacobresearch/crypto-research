@@ -8,3 +8,4 @@ uvicorn
 python-multipart
 huggingface_hub
 beautifulsoup4
+openpyxl
