@@ -13,7 +13,7 @@ import os
 import time
 from datetime import date
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Optional, Sequence, Union
 
 import requests
 
@@ -67,15 +67,16 @@ def drop_blanks(item: dict) -> dict:
 
 
 def run(
-    url: str,
+    urls: Union[str, Sequence[str]],
     signal_name: str,
     items_key: str,
     size_key: str,
-    build: Callable[[str, date], dict],
+    build: Callable[..., dict],
     find_problems: Callable[[dict, date], list],
 ) -> None:
-    """Import one dataset. `build` returns metadata with its items under
-    `items_key`; the item with the largest `size_key` gives the signal value."""
+    """Import one dataset. `build` takes each CSV's text, in the order of `urls`,
+    then today's date. It returns metadata with its items under `items_key`; the
+    item with the largest `size_key` gives the signal value."""
     parser = argparse.ArgumentParser(description=f"Import {signal_name} from Epoch AI")
     parser.add_argument("--preview", metavar="FILE", help="write the row to FILE instead of the database")
     args = parser.parse_args()
@@ -84,7 +85,8 @@ def run(
         return max(metadata[items_key], key=lambda item: item[size_key])
 
     today = date.today()
-    metadata = build(fetch_csv(url), today)
+    texts = [fetch_csv(u) for u in ([urls] if isinstance(urls, str) else urls)]
+    metadata = build(*texts, today)
     conn, stored = None, None
     if not args.preview:
         import psycopg2

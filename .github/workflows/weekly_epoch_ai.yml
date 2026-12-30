@@ -1,4 +1,4 @@
-name: Weekly AI Models and Chips Update
+name: Weekly Epoch AI Update
 
 on:
   schedule:
@@ -29,7 +29,11 @@ jobs:
       - name: Ingest Epoch AI models
         run: python -m app.ingestion.epoch_models
 
-      # Runs even if the models import failed.
+      # Each import runs even if an earlier one failed.
       - name: Ingest Epoch AI chips
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.epoch_chips
+
+      - name: Ingest Epoch AI data centres
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.epoch_data_centers

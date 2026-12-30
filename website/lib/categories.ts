@@ -26,11 +26,12 @@ export const categories: Category[] = [
   {
     slug: "ai",
     name: "AI",
-    summary: "The race to train larger models, the chips it runs on, and the hyperscaler spending behind it.",
+    summary: "The race to train larger models, the chips and data centres it runs on, and the hyperscaler spending behind it.",
     live: true,
     sections: [
       { id: "model-training", name: "Model Training" },
       { id: "semiconductors", name: "Semiconductors" },
+      { id: "data-centres", name: "Data Centres" },
       { id: "hyperscaler-capex", name: "Hyperscaler Capex" },
     ],
   },
