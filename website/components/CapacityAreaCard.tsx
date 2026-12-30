@@ -11,7 +11,7 @@ import {
   YAxis,
 } from "recharts";
 import { formatMw, type CapacityRow } from "@/lib/aiDataCenters";
-import { formatMonth } from "@/lib/format";
+import { formatMonth, niceTicks } from "@/lib/format";
 import CardFrame, { type CardText } from "./CardFrame";
 import SeriesLegend, { useSeriesFocus } from "./SeriesLegend";
 
@@ -79,13 +79,7 @@ export default function CapacityAreaCard({
   const yearTicks = Array.from({ length: lastYear - firstYear + 1 }, (_, i) =>
     Date.UTC(firstYear + i, 0, 1),
   );
-  // Round steps of 1, 2 or 5 times a power of ten, about five of them.
-  const peak = Math.max(...rows.map((r) => r.total));
-  const rough = peak / 5;
-  const power = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough) ?? power * 10;
-  const top = Math.ceil(peak / step) * step;
-  const mwTicks = Array.from({ length: top / step + 1 }, (_, i) => i * step);
+  const mwTicks = niceTicks(Math.max(...rows.map((r) => r.total)));
 
   return (
     <CardFrame
@@ -112,7 +106,7 @@ export default function CapacityAreaCard({
             />
             <YAxis
               type="number"
-              domain={[0, top]}
+              domain={[0, mwTicks[mwTicks.length - 1]]}
               ticks={mwTicks}
               width={48}
               tickFormatter={(v: number) => v.toLocaleString("en-US")}

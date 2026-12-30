@@ -2,11 +2,10 @@ import CapacityAreaCard from "@/components/CapacityAreaCard";
 import {
   capacityRows,
   formatMw,
-  OTHER,
   totalOn,
   type AiDataCenterData,
 } from "@/lib/aiDataCenters";
-import { formatMonth } from "@/lib/format";
+import { formatMonth, OTHER } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 

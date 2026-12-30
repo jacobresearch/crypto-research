@@ -16,3 +16,14 @@ export const formatMonth = (date: string) =>
     year: "numeric",
     timeZone: "UTC",
   });
+
+/** The grey group for anything without its own colour. Safe to use on the server. */
+export const OTHER = "Other";
+
+/** Axis ticks from 0 in round steps (1, 2 or 5 times a power of ten), about `count` of them. */
+export function niceTicks(peak: number, count = 5): number[] {
+  const rough = peak / count;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough) ?? power * 10;
+  return Array.from({ length: Math.ceil(peak / step) + 1 }, (_, i) => i * step);
+}

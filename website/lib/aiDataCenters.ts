@@ -1,6 +1,3 @@
-/** The grey group for owners without their own colour, as the import names it. */
-export const OTHER = "Other";
-
 /** One frontier AI data centre from Epoch AI. */
 export type AiDataCenter = {
   name: string;

@@ -34,6 +34,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.epoch_chips
 
+      - name: Ingest Epoch AI chip sales
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.epoch_chip_sales
+
       - name: Ingest Epoch AI data centres
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.epoch_data_centers

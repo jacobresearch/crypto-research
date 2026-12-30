@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ChipPerformance from "./ChipPerformance";
+import ChipShipments from "./ChipShipments";
 import DataCenterCapacity from "./DataCenterCapacity";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
@@ -203,6 +204,7 @@ export default async function AiValueChainPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <ChipPerformance />
+        <ChipShipments />
       </div>
 
       <h2 id="data-centres" className="text-2xl mb-4 scroll-mt-32" style={serif}>
