@@ -53,3 +53,20 @@ jobs:
 
       - name: Calculate capex share and margin signals
         run: python -m app.signals.margins
+
+      # The agentic economy imports run last so that a failure in one cannot stop
+      # the steps above. The snapshots keep their own history from the first day
+      # recorded, so each runs even if an earlier step failed.
+      - name: Record ERC-8004 agent registrations
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.erc8004
+
+      - name: Record x402 Bazaar resources and calls
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.x402_bazaar
+
+      # The first run reads the whole registry, which takes about an hour; later
+      # runs read only what changed.
+      - name: Update MCP Registry servers
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.mcp_registry

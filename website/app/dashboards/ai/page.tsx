@@ -8,6 +8,7 @@ import ReasoningEffort from "./ReasoningEffort";
 import CapexIntensity from "./CapexIntensity";
 import ValueChainMargins from "./ValueChainMargins";
 import EuAdoption from "./EuAdoption";
+import AgenticEconomy from "./AgenticEconomy";
 import DataCenterCapacity from "./DataCenterCapacity";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
@@ -248,6 +249,19 @@ export default async function AiValueChainPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <EuAdoption />
+      </div>
+
+      <h2 id="agentic-economy" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Agentic Economy
+      </h2>
+      <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
+        AI is moving from answering prompts to carrying out tasks, calling software and paying
+        for what it uses. These charts track what that takes: how much work people hand to AI,
+        the tools agents can connect to, their on-chain identities and the payments they make.
+        Most of it measures supply and early use, not finished work.
+      </p>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <AgenticEconomy />
       </div>
 
       <h2 id="hyperscaler-capex" className="text-2xl mb-4 scroll-mt-32" style={serif}>
