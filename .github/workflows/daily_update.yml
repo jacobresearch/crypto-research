@@ -50,3 +50,6 @@ jobs:
 
       - name: Calculate hyperscaler signals
         run: python -m app.signals.hyperscaler
+
+      - name: Calculate capex share and margin signals
+        run: python -m app.signals.margins

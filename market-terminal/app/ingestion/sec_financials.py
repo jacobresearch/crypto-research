@@ -19,6 +19,10 @@ COMPANIES = [
     {"ticker": "GOOGL", "cik": "0001652044"},
     {"ticker": "META", "cik": "0001326801"},
     {"ticker": "ORCL", "cik": "0001341439"},
+    # Chip makers, for margins across the AI value chain.
+    {"ticker": "NVDA", "cik": "0001045810"},
+    {"ticker": "AMD", "cik": "0000002488"},
+    {"ticker": "AVGO", "cik": "0001730168"},
 ]
 
 # The us-gaap tag used for a given metric has changed over the years (e.g.
@@ -35,7 +39,18 @@ CAPEX_CONCEPTS = [
     # Amazon uses this tag instead, and stopped using the one above around 2017.
     "PaymentsToAcquireProductiveAssets",
 ]
-CONCEPTS_OF_INTEREST = REVENUE_CONCEPTS + CAPEX_CONCEPTS
+# For margins. Some companies report gross profit; others only the cost of
+# revenue, under either tag, so gross profit is revenue minus that cost.
+GROSS_PROFIT_CONCEPTS = ["GrossProfit"]
+COST_OF_REVENUE_CONCEPTS = ["CostOfRevenue", "CostOfGoodsAndServicesSold"]
+OPERATING_INCOME_CONCEPTS = ["OperatingIncomeLoss"]
+CONCEPTS_OF_INTEREST = (
+    REVENUE_CONCEPTS
+    + CAPEX_CONCEPTS
+    + GROSS_PROFIT_CONCEPTS
+    + COST_OF_REVENUE_CONCEPTS
+    + OPERATING_INCOME_CONCEPTS
+)
 
 
 def main():

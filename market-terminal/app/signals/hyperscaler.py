@@ -92,10 +92,19 @@ def reconstruct_discrete_series(rows) -> dict:
     derived = {}
     for start, entries in groups.items():
         entries.sort(key=lambda e: e[0])
-        prev_value = None
+        prev_end, prev_value = None, None
         for end, value in entries:
-            derived[end] = value if prev_value is None else value - prev_value
-            prev_value = value
+            if prev_end is None:
+                # The opening figure is a quarter only if it spans one: a full
+                # year with nothing before it is not the year's first quarter.
+                if DIRECT_SPAN_MIN_DAYS <= (end - start).days <= DIRECT_SPAN_MAX_DAYS:
+                    derived[end] = value
+            elif DIRECT_SPAN_MIN_DAYS <= (end - prev_end).days <= DIRECT_SPAN_MAX_DAYS:
+                # Only one quarter apart: the difference is that quarter. With a
+                # gap (a missing nine-month figure, say), it would be two quarters
+                # or more, so nothing is derived and another tag can fill in.
+                derived[end] = value - prev_value
+            prev_end, prev_value = end, value
 
     direct = {}
     for start, end, value in clean_rows:

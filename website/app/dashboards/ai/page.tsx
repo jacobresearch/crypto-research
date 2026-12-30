@@ -5,6 +5,8 @@ import AiEnergy from "./AiEnergy";
 import AlgorithmicProgress from "./AlgorithmicProgress";
 import TokensPerParameter from "./TokensPerParameter";
 import ReasoningEffort from "./ReasoningEffort";
+import CapexIntensity from "./CapexIntensity";
+import ValueChainMargins from "./ValueChainMargins";
 import DataCenterCapacity from "./DataCenterCapacity";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
@@ -284,6 +286,12 @@ export default async function AiValueChainPage() {
                 {aggRevenue ? `As of ${aggRevenue.date}` : "No data available"}
               </p>
             </div>
+          </div>
+
+          {/* CAPEX INTENSITY AND MARGINS */}
+          <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+            <CapexIntensity />
+            <ValueChainMargins />
           </div>
 
           {/* PER-COMPANY CARDS */}
