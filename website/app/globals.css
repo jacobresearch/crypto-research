@@ -35,6 +35,11 @@
   --chart-7: #6A4CE2;
   --chart-8: #EC4647;
   --chart-9: #A0522D;
+  /* Ordered steps of one blue, lowest first (e.g. score thresholds). Validated. */
+  --ord-1: #84B9F3;
+  --ord-2: #338CED;
+  --ord-3: #1B64BE;
+  --ord-4: #0E3D7E;
 
   /* Hero band stays dark in both themes */
   --hero-from: #0F1B2D;
@@ -75,6 +80,10 @@
     --chart-7: #9887EF;
     --chart-8: #EB6263;
     --chart-9: #B9704A;
+    --ord-1: #1757AC;
+    --ord-2: #257DE0;
+    --ord-3: #6AABF1;
+    --ord-4: #CCE3FD;
     --hero-from: #0A1220;
     --hero-to: #18294A;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
@@ -109,6 +118,10 @@
   --chart-7: #9887EF;
   --chart-8: #EB6263;
   --chart-9: #B9704A;
+  --ord-1: #1757AC;
+  --ord-2: #257DE0;
+  --ord-3: #6AABF1;
+  --ord-4: #CCE3FD;
   --hero-from: #0A1220;
   --hero-to: #18294A;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);

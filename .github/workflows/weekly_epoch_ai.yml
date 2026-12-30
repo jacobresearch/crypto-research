@@ -41,3 +41,7 @@ jobs:
       - name: Ingest Epoch AI data centres
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.epoch_data_centers
+
+      - name: Ingest Epoch AI benchmark results
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.epoch_benchmarks

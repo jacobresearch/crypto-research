@@ -23,3 +23,7 @@ export type AiModelData = {
   recent_total: number;
   recent_with_compute: number;
 };
+
+/** Tokens trained on for each parameter. Only for models whose dataset counts tokens. */
+export const tokensPerParameter = (m: AiModel) =>
+  m.tokens && m.dataset && m.parameters ? m.dataset / m.parameters : undefined;

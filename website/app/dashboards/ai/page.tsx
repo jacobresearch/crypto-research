@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import ChipPerformance from "./ChipPerformance";
 import ChipShipments from "./ChipShipments";
 import AiEnergy from "./AiEnergy";
+import AlgorithmicProgress from "./AlgorithmicProgress";
+import TokensPerParameter from "./TokensPerParameter";
 import DataCenterCapacity from "./DataCenterCapacity";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
@@ -198,6 +200,14 @@ export default async function AiValueChainPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <ModelTraining />
+      </div>
+
+      <h2 id="algorithms-data" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Algorithms &amp; Data
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <AlgorithmicProgress />
+        <TokensPerParameter />
       </div>
 
       <h2 id="semiconductors" className="text-2xl mb-4 scroll-mt-32" style={serif}>

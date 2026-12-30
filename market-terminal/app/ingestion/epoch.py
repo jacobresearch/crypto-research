@@ -11,6 +11,7 @@ import io
 import json
 import os
 import time
+import zipfile
 from datetime import date
 from pathlib import Path
 from typing import Callable, Optional, Sequence, Union
@@ -35,16 +36,30 @@ UPSERT_SQL = """
 """
 
 
-def fetch_csv(url: str) -> str:
+def fetch_bytes(url: str) -> bytes:
     for attempt in range(1, ATTEMPTS + 1):
         try:
             response = requests.get(url, timeout=TIMEOUT_SECONDS)
             response.raise_for_status()
-            return response.content.decode("utf-8-sig")
+            return response.content
         except requests.RequestException:
             if attempt == ATTEMPTS:
                 raise
             time.sleep(5 * attempt)
+
+
+def fetch_csv(url: str, downloads: Optional[dict] = None) -> str:
+    """A CSV's text. "archive.zip#file.csv" reads one file from inside a zip, and
+    `downloads` keeps each zip so that several files from it cost one download."""
+    url, _, member = url.partition("#")
+    downloads = {} if downloads is None else downloads
+    if url not in downloads:
+        downloads[url] = fetch_bytes(url)
+    content = downloads[url]
+    if member:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            content = archive.read(member)
+    return content.decode("utf-8-sig")
 
 
 def read_rows(text: str) -> list:
@@ -85,7 +100,8 @@ def run(
         return max(metadata[items_key], key=lambda item: item[size_key])
 
     today = date.today()
-    texts = [fetch_csv(u) for u in ([urls] if isinstance(urls, str) else urls)]
+    downloads = {}
+    texts = [fetch_csv(u, downloads) for u in ([urls] if isinstance(urls, str) else urls)]
     metadata = build(*texts, today)
     conn, stored = None, None
     if not args.preview:

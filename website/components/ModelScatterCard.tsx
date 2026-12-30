@@ -6,7 +6,8 @@ import { type CardText } from "./CardFrame";
 import Flop from "./Flop";
 import ScatterCard, { OTHER, type Metric } from "./ScatterCard";
 
-const COLORS = {
+/** Developer colours, shared with other charts of these models. */
+export const COLORS = {
   OpenAI: "var(--chart-1)",
   Google: "var(--chart-2)",
   Meta: "var(--chart-3)",

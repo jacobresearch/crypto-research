@@ -30,6 +30,7 @@ export const categories: Category[] = [
     live: true,
     sections: [
       { id: "model-training", name: "Model Training" },
+      { id: "algorithms-data", name: "Algorithms & Data" },
       { id: "semiconductors", name: "Semiconductors" },
       { id: "data-centres", name: "Data Centres" },
       { id: "energy", name: "Energy" },

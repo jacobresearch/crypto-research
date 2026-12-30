@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   LabelList,
+  ReferenceLine,
   ResponsiveContainer,
   Scatter,
   ScatterChart,
@@ -47,7 +48,13 @@ function AxisTick({
   const value = payload?.value ?? 0;
   return (
     <text x={x} y={y} dy={4} textAnchor="end" fontSize={11} fill="var(--ink-3)">
-      {powers ? "10" : Number(value.toPrecision(3)).toLocaleString("en-US")}
+      {powers
+        ? "10"
+        : value >= 10_000
+          ? `${Number((value / 1000).toPrecision(3)).toLocaleString("en-US")}k`
+          : value < 1
+            ? String(Number(value.toPrecision(1)))
+            : Number(value.toPrecision(3)).toLocaleString("en-US")}
       {powers && (
         <tspan dy={-4} fontSize={9}>
           {Math.round(Math.log10(value))}
@@ -98,6 +105,7 @@ export default function ScatterCard<T extends Item>({
   metrics,
   rows,
   labels,
+  reference,
   ...text
 }: Omit<CardText, "unitLabel"> & {
   items: T[];
@@ -109,6 +117,8 @@ export default function ScatterCard<T extends Item>({
   rows: (item: T) => [string, React.ReactNode][];
   /** Items to name on the chart: full name to short label. */
   labels: Record<string, string>;
+  /** A dashed level across the chart, such as a rule of thumb. */
+  reference?: { y: number; label: string };
 }) {
   const focus = useSeriesFocus();
   const [selected, setSelected] = useState(0);
@@ -196,6 +206,19 @@ export default function ScatterCard<T extends Item>({
               tickLine={false}
             />
             <Tooltip cursor={false} content={<ItemTooltip<T> rows={rows} />} />
+            {reference && (
+              <ReferenceLine
+                y={reference.y}
+                stroke="var(--ink-3)"
+                strokeDasharray="3 3"
+                label={{
+                  value: reference.label,
+                  position: "insideTopLeft",
+                  fontSize: 11,
+                  fill: "var(--ink-2)",
+                }}
+              />
+            )}
             {drawOrder.map((name) => {
               const faded = focus.name !== null && focus.name !== name;
               return (
