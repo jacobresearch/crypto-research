@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories } from "@/lib/categories";
-import { allReports, makeSlug, protocolResearch, seriesMeta, type SeriesKey } from "../../reports/data";
+import { allReports, makeSlug, seriesMeta, type SeriesKey } from "../../reports/data";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
@@ -42,11 +42,6 @@ function relatedReports(slug: string) {
   }
   if (slug === "tokenization") {
     return [latestInSeries("stablecoins-report")];
-  }
-  if (slug === "fintech") {
-    return protocolResearch
-      .filter((r) => r.slug === "race-for-the-financial-super-app")
-      .map((r) => ({ href: `/reports/${r.slug}`, title: r.title, date: r.date }));
   }
   return [];
 }

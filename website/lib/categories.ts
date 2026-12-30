@@ -4,6 +4,8 @@ export type Category = {
   summary: string;
   /** True once the category has its own page with live data. */
   live: boolean;
+  /** Overview label for a live category, if not "Live data". */
+  liveLabel?: string;
 };
 
 // Single source for the Market Intelligence sidebar, overview and category pages.
@@ -43,7 +45,8 @@ export const categories: Category[] = [
     slug: "fintech",
     name: "Fintech",
     summary: "Payments, brokerages and the convergence of financial apps.",
-    live: false,
+    live: true,
+    liveLabel: "Monthly data",
   },
   {
     slug: "quantum-computing",

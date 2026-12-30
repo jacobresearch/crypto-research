@@ -28,7 +28,7 @@ export default function MarketIntelligencePage() {
                 {c.name}
               </h2>
               <span className={`text-xs shrink-0 ${c.live ? "text-pos" : "text-ink-3"}`}>
-                {c.live ? "Live data" : "In development"}
+                {c.live ? (c.liveLabel ?? "Live data") : "In development"}
               </span>
             </div>
             <p className="text-sm text-ink-2 leading-relaxed">{c.summary}</p>
