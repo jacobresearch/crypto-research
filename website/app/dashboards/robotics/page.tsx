@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MonthlyLinesCard from "@/components/MonthlyLinesCard";
 import RankedBarsCard, { type RankedRow } from "@/components/RankedBarsCard";
+import RoboticsMargins from "./RoboticsMargins";
 import { formatCount } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
@@ -248,6 +249,13 @@ export default async function RoboticsPage() {
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <JapanApplications data={jara} />
         <RobotTrade data={trade} />
+      </div>
+
+      <h2 id="companies" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Companies
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <RoboticsMargins />
       </div>
     </section>
   );

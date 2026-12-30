@@ -23,6 +23,12 @@ COMPANIES = [
     {"ticker": "NVDA", "cik": "0001045810"},
     {"ticker": "AMD", "cik": "0000002488"},
     {"ticker": "AVGO", "cik": "0001730168"},
+    # US-listed robotics and automation companies, for the Robotics dashboard.
+    {"ticker": "ISRG", "cik": "0001035267"},  # Intuitive Surgical: surgical robots
+    {"ticker": "SYM", "cik": "0001837240"},  # Symbotic: warehouse automation
+    {"ticker": "TER", "cik": "0000097210"},  # Teradyne: Universal Robots and MiR, with chip testing
+    {"ticker": "ROK", "cik": "0001024478"},  # Rockwell Automation: factory control systems
+    {"ticker": "CGNX", "cik": "0000851205"},  # Cognex: machine vision
 ]
 
 # The us-gaap tag used for a given metric has changed over the years (e.g.

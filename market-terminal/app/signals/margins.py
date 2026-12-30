@@ -8,6 +8,8 @@ signal per company and measure, each quarter's value in percent:
     gross_margin_{ticker}          gross profit ÷ revenue
     operating_margin_{ticker}      operating income ÷ revenue
 
+for the hyperscalers, the chip makers and the robotics companies.
+
 Gross profit is the reported figure where a company gives one, and revenue
 minus cost of revenue where it does not. Oracle reports neither, so it has no
 gross margin.
@@ -36,7 +38,8 @@ from app.signals.hyperscaler import (
 ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
 CHIP_MAKERS = ["NVDA", "AMD", "AVGO"]
-MARGIN_COMPANIES = HYPERSCALERS + CHIP_MAKERS
+ROBOTICS = ["ISRG", "SYM", "TER", "ROK", "CGNX"]
+MARGIN_COMPANIES = HYPERSCALERS + CHIP_MAKERS + ROBOTICS
 
 GROSS_PROFIT_CONCEPTS = ["GrossProfit"]
 COST_OF_REVENUE_CONCEPTS = ["CostOfRevenue", "CostOfGoodsAndServicesSold"]

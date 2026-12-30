@@ -25,6 +25,15 @@ export const CHIP_MAKERS: Company[] = [
   { ticker: "AVGO", name: "Broadcom", color: "var(--chart-6)" },
 ];
 
+/** US-listed robotics and automation companies, for the Robotics dashboard. */
+export const ROBOTICS_COMPANIES: (Company & { business: string })[] = [
+  { ticker: "ISRG", name: "Intuitive Surgical", color: "var(--chart-1)", business: "surgical robots" },
+  { ticker: "ROK", name: "Rockwell Automation", color: "var(--chart-2)", business: "factory control systems" },
+  { ticker: "CGNX", name: "Cognex", color: "var(--chart-3)", business: "machine vision" },
+  { ticker: "TER", name: "Teradyne", color: "var(--chart-4)", business: "collaborative robots and chip testing" },
+  { ticker: "SYM", name: "Symbotic", color: "var(--chart-7)", business: "warehouse automation" },
+];
+
 export type QuarterPoint = { quarter: string; value: number };
 
 /** A signal's quarters since `start`, each placed at its nearest calendar quarter end. */

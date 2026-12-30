@@ -48,6 +48,7 @@ export const categories: Category[] = [
     sections: [
       { id: "production", name: "Production" },
       { id: "demand", name: "Demand" },
+      { id: "companies", name: "Companies" },
     ],
   },
   {
