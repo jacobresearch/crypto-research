@@ -26,8 +26,12 @@ export const categories: Category[] = [
   {
     slug: "ai",
     name: "AI",
-    summary: "Hyperscaler capital expenditure and revenue growth across the AI value chain.",
+    summary: "The race to train larger models, and the hyperscaler spending behind it.",
     live: true,
+    sections: [
+      { id: "model-training", name: "Model Training" },
+      { id: "hyperscaler-capex", name: "Hyperscaler Capex" },
+    ],
   },
   {
     slug: "robotics",

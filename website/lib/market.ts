@@ -2,6 +2,8 @@
 // site-wide market strip. Every helper returns empty data instead of throwing,
 // so a slow or down API never breaks a page — the live sections just hide.
 
+import type { AiModelData } from "@/lib/aiModels";
+
 const API_URL = process.env.MARKET_TERMINAL_API_URL;
 const REVALIDATE_SECONDS = 3600;
 
@@ -49,6 +51,11 @@ export async function fetchSignalHistory(
 ): Promise<{ date: string; value: number }[]> {
   const points = await fetchSignalPoints(signalName, startDate);
   return points.map((p) => ({ date: p.date, value: p.value }));
+}
+
+export async function fetchAiModels(): Promise<AiModelData | null> {
+  const point = await getJson<SignalPoint | null>("/signals/ai_model_training_compute/latest", null);
+  return point ? (point.metadata as AiModelData) : null;
 }
 
 export function daysAgoISO(days: number): string {

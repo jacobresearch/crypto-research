@@ -265,7 +265,7 @@ export default async function Home() {
             {cards.map((c, i) => (
               <Reveal key={c.name} delay={i * 80}>
                 <Link
-                  href={c.name === "hyperscaler_capex" ? "/dashboards/ai" : "/dashboards/macro#yields"}
+                  href={c.name === "hyperscaler_capex" ? "/dashboards/ai#hyperscaler-capex" : "/dashboards/macro#yields"}
                   className="card card-hover block p-5 h-full"
                 >
                   <p className="text-xs font-medium text-ink-2 mb-3">{c.title}</p>
