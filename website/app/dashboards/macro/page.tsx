@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import AgeingPopulation from "./AgeingPopulation";
+import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartSeries } from "@/components/SignalChart";
+import { chartNotes } from "@/lib/notes";
 
 export const revalidate = 3600;
 
@@ -51,7 +54,8 @@ type ChartPoint = { date: string; value: number };
 type Card = {
   valueDisplay: string;
   secondary: string;
-  interpretation: string;
+  what: string;
+  notes: ChartNote[];
   status: Status;
 };
 
@@ -127,39 +131,54 @@ function yieldCurveStatus(value: number): Status {
   return "red";
 }
 
+// Percentiles rank rises above falls, so a sharp fall scores near 0. Measure the
+// distance from the middle, so big moves in either direction stand out.
 function velocityStatus(percentile: number): Status {
-  if (percentile < 75) return "green";
-  if (percentile <= 90) return "amber";
+  const tail = Math.max(percentile, 100 - percentile);
+  if (tail < 75) return "green";
+  if (tail <= 90) return "amber";
   return "red";
 }
 
+// Below 0 or above 100, real yields and breakevens moved in opposite directions.
 function decompositionStatus(realContributionPct: number): Status {
-  if (realContributionPct < 50) return "green";
-  if (realContributionPct <= 100) return "amber";
-  return "red";
+  if (realContributionPct < 0 || realContributionPct > 100) return "red";
+  return realContributionPct < 50 ? "green" : "amber";
 }
 
 function buildYieldCurveCard(point: SignalPoint): Card {
   const value = point.value ?? 0;
   const meta = point.metadata as { dgs10: number; dgs2: number };
-  const status = yieldCurveStatus(value);
-
-  const interpretation =
-    status === "green"
-      ? "The yield curve is normally sloped, with long-term rates above short-term rates."
-      : status === "amber"
-        ? "The curve is flattening, narrowing toward inversion."
-        : "The curve is inverted, a classic recession-risk signal.";
+  const bps = Math.abs(Math.round(value * 100));
 
   return {
     valueDisplay: formatBps(value),
     secondary: `10Y ${meta.dgs10?.toFixed(2)}% · 2Y ${meta.dgs2?.toFixed(2)}%`,
-    interpretation,
-    status,
+    what:
+      bps === 0
+        ? "The 10-year Treasury yields the same as the 2-year."
+        : `The 10-year Treasury yields ${bps} bps ${value > 0 ? "more" : "less"} than the 2-year, so the curve ${value > 0 ? "slopes upward" : "is inverted"}.`,
+    notes: chartNotes(
+      [
+        value >= 0
+          ? "Investors are paid extra to lend for longer, which is the usual state. The smaller the gap, the closer the curve is to inverting."
+          : "Investors accept less to lend for longer, which usually means they expect the Fed to cut rates.",
+        "The curve has inverted before most US recessions of the past 50 years, but the lead time varies widely and it can give false alarms.",
+        "Banks borrow short and lend long, so a flatter curve squeezes lending margins.",
+      ],
+      [
+        "Check which end is moving. A curve that steepens because 2-year yields fall points to expected rate cuts. One that steepens because 10-year yields rise points to inflation or debt worries.",
+        "A move below zero would be the warning sign. So would a fast steepening after an inversion, which has often come closer to the recession itself.",
+      ],
+      [
+        "Term spread: 10-year yield − 2-year yield. The 2-year mostly reflects expected Fed policy. The 10-year adds long-run growth, inflation and the extra return for holding longer debt.",
+      ],
+    ),
+    status: yieldCurveStatus(value),
   };
 }
 
-function buildVelocityCard(point: SignalPoint): Card {
+function buildVelocityCard(point: SignalPoint, kind: "nominal" | "real"): Card {
   const value = point.value ?? 0;
   const meta = point.metadata as {
     percentile: number;
@@ -168,19 +187,52 @@ function buildVelocityCard(point: SignalPoint): Card {
     delta_20d: number;
   };
   const status = velocityStatus(meta.percentile);
-  const percentileText = meta.percentile?.toFixed(0);
+  const rising = value >= 0;
+  const bps = Math.abs(Math.round(value * 100));
+  const size = { green: "within the normal range", amber: "larger than usual", red: "unusually sharp" }[
+    status
+  ];
+  const name = kind === "nominal" ? "10-year yield" : "10-year real yield";
 
-  const interpretation =
-    status === "green"
-      ? `This move is within a normal historical range (${percentileText}th percentile of 10-day moves).`
-      : status === "amber"
-        ? `This move is elevated — in the ${percentileText}th percentile of historical 10-day moves.`
-        : `This move is extreme — in the ${percentileText}th percentile of historical 10-day moves, a sharp and unusual shift.`;
+  const soWhat =
+    kind === "nominal"
+      ? [
+          rising
+            ? "Rising yields lift borrowing costs, including mortgages and corporate debt, and lower what future profits are worth today."
+            : "Falling yields ease borrowing costs and support asset prices, unless they are falling because growth is weakening.",
+          "Speed matters as well as level: markets can absorb a slow move that would cause stress if it happened in two weeks.",
+        ]
+      : [
+          rising
+            ? "Higher real yields raise the return on safe assets after inflation, which weighs on assets that pay no income, such as gold and bitcoin, and on highly valued growth stocks."
+            : "Lower real yields reduce the return on safe assets after inflation, which tends to support gold, bitcoin and highly valued growth stocks.",
+          "Real yields are the inflation-adjusted cost of borrowing, so they show whether financial conditions are really tightening.",
+        ];
+
+  const nowWhat =
+    kind === "nominal"
+      ? [
+          "Compare with the real yield below. If both move together, the cost of money is changing. If only this one moves, inflation expectations are.",
+          "Watch for a move into the top or bottom 10% of past moves, where the dot turns red.",
+        ]
+      : [
+          "Watch how bitcoin, gold and growth stocks react. If they rise while real yields rise, something else is driving them.",
+          "Watch for a move into the top or bottom 10% of past moves, where the dot turns red.",
+        ];
 
   return {
     valueDisplay: `${formatBps(value)} / 10 sessions`,
     secondary: `5d ${formatBps(meta.delta_5d)} · 20d ${formatBps(meta.delta_20d)} · z ${meta.z_score?.toFixed(2)}`,
-    interpretation,
+    what:
+      bps === 0
+        ? `The ${name} is unchanged over the past 10 sessions.`
+        : `The ${name} ${rising ? "rose" : "fell"} ${bps} bps over the past 10 sessions, which is ${size}.`,
+    notes: chartNotes(soWhat, nowWhat, [
+      `Rate of change: today's ${name} minus its level 10 sessions ago, ranked against every 10-session move since 2020.`,
+      ...(kind === "real"
+        ? ["The real yield comes from inflation-protected Treasuries (TIPS)."]
+        : []),
+    ]),
     status,
   };
 }
@@ -194,38 +246,77 @@ function buildDecompositionCard(point: SignalPoint): Card {
     implied_breakeven: number;
   };
 
+  const nowWhat = [
+    "Watch which part leads the next big move. Rises led by real yields have been the harder ones for risk assets.",
+    "If inflation expectations take over, watch inflation data and oil prices, and whether the Fed's tone changes.",
+  ];
+  const framework = [
+    "Fisher equation: nominal yield ≈ real yield + expected inflation. The expected inflation part, called the breakeven, is the 10-year yield minus the 10-year TIPS yield.",
+    "The breakeven also includes risk and liquidity effects, so it is not a pure inflation forecast.",
+  ];
+
   if (point.value === null) {
     return {
       valueDisplay: "n/a",
       secondary: `implied breakeven ${meta.implied_breakeven?.toFixed(2)}%`,
-      interpretation:
-        "The nominal 10Y move over the past 10 sessions is too small for a reliable real/inflation split.",
+      what: "The 10-year yield has barely moved over the past 10 sessions, so there is no reliable split between real yields and inflation expectations.",
+      notes: chartNotes(
+        ["With so small a move, neither real yields nor inflation expectations are sending a clear signal."],
+        nowWhat,
+        framework,
+      ),
       status: "amber",
     };
   }
 
   const value = point.value;
-  const status = decompositionStatus(value);
+  const rising = (meta.dgs10_delta_10d ?? 0) >= 0;
+  const move = `the 10-year yield's ${rising ? "rise" : "fall"} over the past 10 sessions`;
 
-  const interpretation =
-    status === "green"
-      ? "This move is primarily inflation-expectation driven, generally the less threatening configuration for risk assets."
-      : status === "amber"
-        ? "This move carries a meaningful real-yield component alongside shifting inflation expectations."
-        : "This move is real-yield-led, or real yields and breakevens are moving in opposite directions — the more concerning configuration per the research.";
+  let what: string;
+  let meaning: string;
+  if (value < 0 || value > 100) {
+    what = `Real yields and inflation expectations moved in opposite directions during ${move}.`;
+    const realUp = (meta.dfii10_delta_10d ?? 0) > 0;
+    meaning = realUp
+      ? "Real yields up with inflation expectations down is a tightening mix, and usually the hardest one for risk assets."
+      : "Real yields down with inflation expectations up is an easing mix. It tends to help assets seen as inflation hedges.";
+  } else {
+    what = `Real yields account for ${value.toFixed(0)}% of ${move}, and inflation expectations for the rest.`;
+    if (Math.round(value) === 50) {
+      meaning = "The move is evenly split, so it is not clearly about either tighter money or inflation.";
+    } else if (value > 50) {
+      meaning = rising
+        ? "The rise comes mostly from a higher real cost of money, which tends to weigh on risk assets."
+        : "The fall comes mostly from a lower real cost of money, which tends to support risk assets.";
+    } else {
+      meaning = rising
+        ? "The rise comes mostly from higher inflation expectations, which is generally less threatening for risk assets than higher real yields."
+        : "The fall comes mostly from lower inflation expectations, which can be a sign of weaker demand.";
+    }
+  }
 
   return {
-    valueDisplay: `${value.toFixed(0)}% real-yield-led`,
+    valueDisplay:
+      value < 0 || value > 100 ? "Opposite directions" : `${value.toFixed(0)}% real-yield-led`,
     secondary: `nominal ${formatBps(meta.dgs10_delta_10d ?? 0)} · real ${formatBps(meta.dfii10_delta_10d ?? 0)} · breakeven ${formatBps(meta.breakeven_delta_10d ?? 0)}`,
-    interpretation,
-    status,
+    what,
+    notes: chartNotes(
+      [
+        meaning,
+        "The same rise in yields can mean different things: stronger growth or tighter policy lifts real yields, while inflation worries lift expectations.",
+      ],
+      nowWhat,
+      framework,
+    ),
+    status: decompositionStatus(value),
   };
 }
 
 const CARD_BUILDERS: Record<SignalName, (point: SignalPoint) => Card> = {
   yield_curve_2s10s: buildYieldCurveCard,
-  dgs10_velocity: buildVelocityCard,
-  dfii10_velocity: buildVelocityCard,
+  dgs10_velocity: (point) => buildVelocityCard(point, "nominal"),
+  dfii10_velocity: (point) => buildVelocityCard(point, "real"),
   rate_move_decomposition: buildDecompositionCard,
 };
 
@@ -264,6 +355,17 @@ export default async function DashboardsPage() {
       <p className="text-sm text-ink-3 mb-10">
         Rates, the yield curve and what is driving moves in real yields.
       </p>
+
+      <h2 className="text-2xl mb-4" style={serif}>
+        Narratives
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <AgeingPopulation />
+      </div>
+
+      <h2 className="text-2xl mb-4" style={serif}>
+        Rates
+      </h2>
 
       {fetchError ? (
         <div className="border border-dashed border-line px-8 py-12 text-center">
@@ -311,14 +413,16 @@ export default async function DashboardsPage() {
                 </div>
 
                 <p className="text-sm text-ink-2 leading-relaxed mb-4">
-                  {card.interpretation}
+                  {card.what}
                 </p>
 
-                {hasChartData ? (
-                  <SignalChart series={series} />
-                ) : (
-                  <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
-                )}
+                <ChartNotes notes={card.notes}>
+                  {hasChartData ? (
+                    <SignalChart series={series} />
+                  ) : (
+                    <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
+                  )}
+                </ChartNotes>
               </div>
             );
           })}

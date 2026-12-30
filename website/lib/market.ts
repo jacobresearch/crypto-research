@@ -30,18 +30,25 @@ export async function fetchLatestSignals(): Promise<Record<string, SignalPoint>>
   return Object.fromEntries(rows.map((r) => [r.signal_name, r]));
 }
 
-export async function fetchSignalHistory(
+export async function fetchSignalPoints(
   signalName: string,
   startDate: string,
-): Promise<{ date: string; value: number }[]> {
+): Promise<(SignalPoint & { value: number })[]> {
   const rows = await getJson<SignalPoint[]>(
     `/signals/${signalName}?start_date=${startDate}`,
     [],
   );
   return rows
     .filter((r): r is SignalPoint & { value: number } => r.value !== null)
-    .map((r) => ({ date: r.date, value: r.value }))
     .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export async function fetchSignalHistory(
+  signalName: string,
+  startDate: string,
+): Promise<{ date: string; value: number }[]> {
+  const points = await fetchSignalPoints(signalName, startDate);
+  return points.map((p) => ({ date: p.date, value: p.value }));
 }
 
 export function daysAgoISO(days: number): string {

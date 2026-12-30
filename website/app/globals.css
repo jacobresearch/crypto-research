@@ -25,6 +25,14 @@
   --series-institutional: #A8620F;
   --series-protocol: #74407C;
 
+  /* Lines on multi-region charts, in fixed order */
+  --chart-1: #257DE0;
+  --chart-2: #F47230;
+  --chart-3: #00B894;
+  --chart-4: #F2A600;
+  --chart-5: #EE7FAC;
+  --chart-6: #008A17;
+
   /* Hero band stays dark in both themes */
   --hero-from: #0F1B2D;
   --hero-to: #1E3350;
@@ -55,6 +63,12 @@
     --series-stablecoins: #5CC4B6;
     --series-institutional: #E6A75A;
     --series-protocol: #C99AD1;
+    --chart-1: #338CED;
+    --chart-2: #E76624;
+    --chart-3: #00A888;
+    --chart-4: #D28E05;
+    --chart-5: #E24D8B;
+    --chart-6: #0AAC23;
     --hero-from: #0A1220;
     --hero-to: #18294A;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
@@ -80,6 +94,12 @@
   --series-stablecoins: #5CC4B6;
   --series-institutional: #E6A75A;
   --series-protocol: #C99AD1;
+  --chart-1: #338CED;
+  --chart-2: #E76624;
+  --chart-3: #00A888;
+  --chart-4: #D28E05;
+  --chart-5: #E24D8B;
+  --chart-6: #0AAC23;
   --hero-from: #0A1220;
   --hero-to: #18294A;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);

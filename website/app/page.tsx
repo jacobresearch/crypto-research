@@ -135,7 +135,7 @@ async function getSignalCards(): Promise<{ cards: SignalCard[]; signalCount: num
     cards.push({
       name: "hyperscaler_capex",
       title: "Hyperscaler Capex YoY",
-      blurb: "AMZN, GOOGL, META, MSFT and ORCL combined.",
+      blurb: "AMZN, GOOGL, META and MSFT combined.",
       value: capex.value,
       decimals: 1,
       suffix: "%",

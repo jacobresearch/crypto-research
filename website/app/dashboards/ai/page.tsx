@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartPoint, type ChartSeries } from "@/components/SignalChart";
+import { chartNotes } from "@/lib/notes";
 
 export const revalidate = 3600;
 
@@ -13,12 +15,38 @@ const API_URL = process.env.MARKET_TERMINAL_API_URL;
 
 const NAVY = "var(--accent)";
 
+// `payoff` is where the spending has to earn its return; `watch` is what would show it.
 const COMPANIES = [
-  { ticker: "MSFT", name: "Microsoft" },
-  { ticker: "AMZN", name: "Amazon" },
-  { ticker: "GOOGL", name: "Alphabet" },
-  { ticker: "META", name: "Meta" },
-  { ticker: "ORCL", name: "Oracle" },
+  {
+    ticker: "MSFT",
+    name: "Microsoft",
+    payoff: "Azure is the main way this spending turns into revenue, along with AI features sold inside Microsoft's software.",
+    watch: "Watch Azure growth and how much of it Microsoft attributes to AI.",
+  },
+  {
+    ticker: "AMZN",
+    name: "Amazon",
+    payoff: "AWS has to earn the return on the AI part. Amazon's capex also covers warehouses and delivery, so not all of it is AI.",
+    watch: "Watch AWS growth and free cash flow.",
+  },
+  {
+    ticker: "GOOGL",
+    name: "Alphabet",
+    payoff: "The spending serves both outside customers through Google Cloud and Google's own products, including Search.",
+    watch: "Watch Google Cloud growth, and whether AI answers help or hurt Search advertising.",
+  },
+  {
+    ticker: "META",
+    name: "Meta",
+    payoff: "Most of Meta's revenue is advertising, so the spending has to pay off mainly through better ad targeting and more time spent in its apps.",
+    watch: "Watch ad revenue growth against management's capex guidance.",
+  },
+  {
+    ticker: "ORCL",
+    name: "Oracle",
+    payoff: "Oracle is building data centres for a cloud business much smaller than its rivals', so more depends on signed contracts turning into revenue.",
+    watch: "Watch debt, free cash flow, and how much of the contract backlog comes from a few customers.",
+  },
 ] as const;
 
 const AGG_CAPEX_SIGNAL = "hyperscaler_capex_growth_yoy_agg";
@@ -68,6 +96,66 @@ async function fetchCapexHistory(ticker: string): Promise<ChartPoint[]> {
         typeof meta.current_value === "number" ? meta.current_value / 1e9 : undefined;
       return { date: r.date, value: r.value, altValue };
     });
+}
+
+type Company = (typeof COMPANIES)[number];
+
+type Quarter = { current: number; prior: number; end: string };
+
+function quarter(point: SignalPoint | undefined): Quarter | null {
+  const meta = point?.metadata as
+    | { current_value?: number; prior_year_value?: number }
+    | undefined;
+  if (!point || !meta?.current_value || !meta.prior_year_value) return null;
+  return { current: meta.current_value, prior: meta.prior_year_value, end: point.date };
+}
+
+function buildCommentary(
+  company: Company,
+  capexPoint: SignalPoint | undefined,
+  revenuePoint: SignalPoint | undefined,
+): { what: string | null; notes: ChartNote[] } {
+  const capex = quarter(capexPoint);
+  const revenue = quarter(revenuePoint);
+  const soWhat: string[] = [];
+  let what: string | null = null;
+
+  // Only compare the two when they cover the same quarter.
+  if (capex && revenue && capex.end === revenue.end) {
+    const share = (capex.current / revenue.current) * 100;
+    const priorShare = (capex.prior / revenue.prior) * 100;
+    what = `${company.name} spent $${(capex.current / 1e9).toFixed(1)}B on capex in the latest quarter, equal to ${share.toFixed(0)}% of revenue, compared with ${priorShare.toFixed(0)}% a year earlier.`;
+
+    if (share > 100) {
+      soWhat.push(
+        "Capex was larger than revenue for the quarter, so the build-out has to be paid for partly from cash reserves, borrowing or customer prepayments.",
+      );
+    } else if (share > priorShare) {
+      soWhat.push(
+        "Capex is growing faster than revenue. Depreciation on that spending will weigh on margins in later years unless revenue catches up.",
+      );
+    } else {
+      soWhat.push("Revenue is growing at least as fast as capex, so the spending is taking no larger a share of sales than a year ago.");
+    }
+  } else if (capex) {
+    what = `${company.name} spent $${(capex.current / 1e9).toFixed(1)}B on capex in the latest quarter.`;
+  }
+  soWhat.push(company.payoff);
+
+  return {
+    what,
+    notes: chartNotes(
+      soWhat,
+      [
+        company.watch,
+        "The case for the spending weakens if capex keeps rising as a share of revenue while revenue growth slows.",
+      ],
+      [
+        "Capital intensity: capex ÷ revenue. A rising share means the company is spending ahead of sales.",
+        "Growth compares each quarter with the same quarter a year earlier. Capex covers the whole company, because AI spending is not reported separately.",
+      ],
+    ),
+  };
 }
 
 export default async function AiValueChainPage() {
@@ -143,11 +231,14 @@ export default async function AiValueChainPage() {
 
           {/* PER-COMPANY CARDS */}
           <div className="space-y-8">
-            {COMPANIES.map(({ ticker, name }) => {
+            {COMPANIES.map((company) => {
+              const { ticker, name } = company;
               const revenuePoint = latestByName[revenueSignalName(ticker)];
               const capexPoint = latestByName[capexSignalName(ticker)];
               const asOfDate = capexPoint?.date ?? revenuePoint?.date;
               const history = capexHistoryByTicker[ticker] ?? [];
+
+              const { what, notes } = buildCommentary(company, capexPoint, revenuePoint);
 
               const series: ChartSeries[] = [
                 { label: `${ticker} Capex`, color: NAVY, data: history },
@@ -180,21 +271,25 @@ export default async function AiValueChainPage() {
                     </span>
                   </div>
 
-                  <p className="text-xs text-ink-4 mb-3">Capex growth (YoY), trailing history</p>
+                  {what && <p className="text-sm text-ink-2 leading-relaxed mb-4">{what}</p>}
 
-                  {history.length > 1 ? (
-                    <SignalChart
-                      series={series}
-                      unit="%"
-                      altUnit="$B"
-                      primaryModeLabel="Growth %"
-                      altModeLabel="Raw Capex"
-                      altChartType="bar"
-                      enableBrush
-                    />
-                  ) : (
-                    <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
-                  )}
+                  <ChartNotes notes={notes}>
+                    <p className="text-xs text-ink-4 mb-3">Capex growth (YoY), trailing history</p>
+
+                    {history.length > 1 ? (
+                      <SignalChart
+                        series={series}
+                        unit="%"
+                        altUnit="$B"
+                        primaryModeLabel="Growth %"
+                        altModeLabel="Raw Capex"
+                        altChartType="bar"
+                        enableBrush
+                      />
+                    ) : (
+                      <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
+                    )}
+                  </ChartNotes>
                 </div>
               );
             })}
