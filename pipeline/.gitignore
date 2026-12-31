@@ -11,3 +11,6 @@ logs/*
 
 # Python environment for Whisper and the pipeline scripts
 .venv/
+
+# Daily briefings: kept in the database and on this Mac only
+briefings/

@@ -1,0 +1,589 @@
+"""The daily intelligence briefing (Daily Briefing v0 in ROADMAP.md).
+
+    python -m app.run app.briefing            # build, store and save today's briefing
+    python -m app.briefing --dry-run          # build and print, store nothing
+
+Runs on the Mac mini each morning after the 06:00 UTC import. It gathers:
+
+1. System health: failed runs in agent_runs and signals that stopped updating.
+   Written by code, never by the model.
+2. Moves in tracked data since the last briefing: new data points, revisions and
+   unusually large daily moves. Every number is calculated and written by code.
+3. News from the feeds in app/config/sources/news.yaml, with duplicates merged.
+
+The model (Claude Code, or Ollama as a fallback) only chooses and explains: it
+returns JSON that cites news items and data moves by ID. Code then drops any
+entry that cites an unknown ID or states a number its sources don't contain,
+and renders the Markdown with links. The briefing is saved to the briefings
+table and to pipeline/briefings/<date>.md.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+import time
+from calendar import timegm
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from statistics import pstdev
+from typing import Optional
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+FEEDS_PATH = ROOT / "app/config/sources/news.yaml"
+OUTPUT_DIR = ROOT.parent / "pipeline/briefings"
+
+USER_AGENT = "Mozilla/5.0 (compatible; research-briefing/0.1)"
+FEED_TIMEOUT_SECONDS = 25
+DEFAULT_WINDOW_HOURS = 26
+MAX_WINDOW_HOURS = 72
+MAX_PER_SOURCE = 8
+MAX_ITEMS_FOR_MODEL = 120
+SUMMARY_CHARS = 400
+DUPLICATE_SIMILARITY = 0.5
+LONG_SERIES_POINTS = 250
+UNUSUAL_MOVE_Z = 2.5
+
+PRIORITY_SECTORS = "AI, Robotics, Payments, Fintech, Tokenization, Crypto, Stablecoins and Macro"
+
+SCHEMA_STATEMENTS = [
+    """
+    CREATE TABLE IF NOT EXISTS briefings (
+        id BIGSERIAL PRIMARY KEY,
+        briefing_date DATE NOT NULL UNIQUE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        markdown TEXT NOT NULL,
+        content JSONB NOT NULL,
+        provider TEXT NOT NULL,
+        model TEXT NOT NULL,
+        fallback_reason TEXT,
+        signal_baseline JSONB NOT NULL,
+        stats JSONB NOT NULL
+    );
+    """,
+]
+
+STOPWORDS = set("""a an and are as at be by for from has have in into is it its of on or that the
+to was were will with after over new says said amid about up out than this""".split())
+
+
+# --- News -------------------------------------------------------------------
+
+def load_feeds(path: Path = FEEDS_PATH) -> list:
+    import yaml
+    feeds = yaml.safe_load(path.read_text())["feeds"]
+    for feed in feeds:
+        missing = {"name", "url", "category"} - set(feed)
+        if missing:
+            raise ValueError(f"Feed {feed} is missing {', '.join(sorted(missing))}")
+        feed.setdefault("access", "public")
+    return feeds
+
+
+def plain_text(html: str) -> str:
+    from bs4 import BeautifulSoup
+    text = BeautifulSoup(html or "", "html.parser").get_text(" ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def entry_time(entry) -> Optional[datetime]:
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not parsed:
+        return None
+    return datetime.fromtimestamp(timegm(parsed), tz=timezone.utc)
+
+
+def parse_feed(feed: dict, content: bytes, since: datetime, now: datetime) -> list:
+    import feedparser
+    items = []
+    for entry in feedparser.parse(content).entries:
+        published = entry_time(entry)
+        link = (entry.get("link") or "").strip()
+        title = plain_text(entry.get("title", ""))
+        # Entries without a date can't be placed in the window; future dates are clock errors.
+        if not (published and link and title) or published < since or published > now + timedelta(hours=1):
+            continue
+        summary = "" if feed["access"] == "headlines" else plain_text(entry.get("summary", ""))[:SUMMARY_CHARS]
+        items.append({
+            "key": hashlib.sha256(link.encode()).hexdigest()[:16],
+            "title": title,
+            "link": link,
+            "source": feed["name"],
+            "category": feed["category"],
+            "published": published.isoformat(),
+            "summary": summary,
+        })
+    items.sort(key=lambda item: item["published"], reverse=True)
+    return items[:MAX_PER_SOURCE]
+
+
+def fetch_feed(feed: dict, since: datetime, now: datetime) -> tuple:
+    """Returns (items, error or None). Retries once on a network error or rate limit."""
+    for attempt in (1, 2):
+        try:
+            response = requests.get(feed["url"], headers={"User-Agent": USER_AGENT}, timeout=FEED_TIMEOUT_SECONDS)
+            if response.status_code == 429 and attempt == 1:
+                time.sleep(10)
+                continue
+            response.raise_for_status()
+            return parse_feed(feed, response.content, since, now), None
+        except Exception as exc:  # noqa: BLE001 - one broken feed must not stop the briefing
+            if attempt == 2:
+                return [], f"{type(exc).__name__}: {exc}"[:200]
+            time.sleep(5)
+    return [], "rate limited"
+
+
+def fetch_news(feeds: list, since: datetime, now: datetime) -> tuple:
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        results = list(pool.map(lambda feed: fetch_feed(feed, since, now), feeds))
+    items, failures = [], []
+    for feed, (found, error) in zip(feeds, results):
+        items += found
+        if error:
+            failures.append({"feed": feed["name"], "error": error})
+    return items, failures
+
+
+def title_words(title: str) -> set:
+    words = re.findall(r"[a-z0-9$€£%]+", title.lower())
+    return {word for word in words if word not in STOPWORDS and len(word) > 1}
+
+
+def similarity(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def merge_duplicates(items: list) -> list:
+    """Groups stories that share a link or most of their headline words.
+
+    Keeps the earliest report of each story (most likely the original) and lists
+    the other outlets in also_reported_by.
+    """
+    merged = []
+    for item in sorted(items, key=lambda item: item["published"]):
+        words = title_words(item["title"])
+        for kept in merged:
+            if kept["link"] == item["link"] or similarity(kept["_words"], words) >= DUPLICATE_SIMILARITY:
+                if item["source"] not in kept["also_reported_by"] and item["source"] != kept["source"]:
+                    kept["also_reported_by"].append(item["source"])
+                break
+        else:
+            merged.append(dict(item, _words=words, also_reported_by=[]))
+    for kept in merged:
+        del kept["_words"]
+    merged.sort(key=lambda item: (len(item["also_reported_by"]), item["published"]), reverse=True)
+    return merged
+
+
+# --- Data moves --------------------------------------------------------------
+
+def format_value(value: float) -> str:
+    magnitude = abs(value)
+    for size, suffix in ((1e12, "trillion"), (1e9, "billion"), (1e6, "million")):
+        if magnitude >= size and magnitude < 1e15:
+            return f"{value / size:,.2f} {suffix}"
+    if magnitude >= 1e15:
+        return f"{value:.3g}"
+    if magnitude >= 1000:
+        return f"{value:,.0f}"
+    return f"{value:,.3g}" if magnitude < 1 else f"{value:,.2f}"
+
+
+def find_moves(series: dict, baseline: dict) -> list:
+    """Compares each signal's history with what the last briefing saw.
+
+    series:   {signal: [(date, value), ...] oldest first}
+    baseline: {signal: [latest date ISO, latest value]} from the last briefing,
+              or {} on the first run, when only unusual daily moves are reported.
+    """
+    moves = []
+    for name, points in sorted(series.items()):
+        if not points:
+            continue
+        latest_date, latest = points[-1]
+        seen = baseline.get(name)
+        if seen and latest_date.isoformat() > seen[0] and len(points) >= 2:
+            previous_date, previous = points[-2]
+            moves.append({
+                "signal": name, "kind": "new data point",
+                "text": f"{name}: new data for {latest_date}: {format_value(latest)}, "
+                        f"against {format_value(previous)} for {previous_date}.",
+            })
+            continue
+        if seen and latest_date.isoformat() == seen[0] and seen[1] is not None and abs(latest - seen[1]) > 1e-9 * max(1, abs(seen[1])):
+            moves.append({
+                "signal": name, "kind": "revision",
+                "text": f"{name}: the value for {latest_date} was revised from {format_value(seen[1])} "
+                        f"to {format_value(latest)}.",
+            })
+            continue
+        if len(points) > LONG_SERIES_POINTS and (not seen or latest_date.isoformat() > seen[0]):
+            changes = [b - a for (_, a), (_, b) in zip(points[-LONG_SERIES_POINTS - 1:-1], points[-LONG_SERIES_POINTS:])]
+            history, change = changes[:-1], changes[-1]
+            spread = pstdev(history) if len(history) > 1 else 0
+            if spread and abs(change) / spread >= UNUSUAL_MOVE_Z:
+                moves.append({
+                    "signal": name, "kind": "unusual move",
+                    "text": f"{name}: moved {change:+.3g} on {latest_date} to {format_value(latest)}, "
+                            f"{abs(change) / spread:.1f} times its typical daily move over the last "
+                            f"{LONG_SERIES_POINTS} observations.",
+                })
+    return moves
+
+
+def load_series(conn) -> dict:
+    series = {}
+    with conn.cursor() as cur:
+        cur.execute("SELECT signal_name, date, value FROM signals WHERE value IS NOT NULL ORDER BY signal_name, date;")
+        for name, day, value in cur.fetchall():
+            series.setdefault(name, []).append((day, float(value)))
+    return series
+
+
+def baseline_of(series: dict) -> dict:
+    return {name: [points[-1][0].isoformat(), points[-1][1]] for name, points in series.items() if points}
+
+
+# --- Health ------------------------------------------------------------------
+
+def load_health(conn) -> dict:
+    from app.checks import freshness
+
+    failed = []
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('agent_runs');")
+        if cur.fetchone()[0]:
+            # The latest run of each agent in the last 26 hours, if it failed.
+            cur.execute("""
+                SELECT agent, started_at, error, run_url FROM (
+                    SELECT DISTINCT ON (agent) agent, started_at, status, error, run_url
+                    FROM agent_runs
+                    WHERE started_at > NOW() - INTERVAL '26 hours' AND status <> 'running'
+                    ORDER BY agent, started_at DESC
+                ) latest WHERE status = 'failed' ORDER BY agent;
+            """)
+            for agent, started, error, url in cur.fetchall():
+                last_line = (error or "").strip().splitlines()[-1:] or ["no error recorded"]
+                failed.append({"agent": agent, "started": started.isoformat(), "error": last_line[0][:200], "url": url})
+        cur.execute("SELECT NOW()::timestamp;")
+        now = cur.fetchone()[0]
+        cur.execute(freshness.QUERY)
+        stopped, _, current = freshness.classify(cur.fetchall(), now)
+    return {
+        "failed_runs": failed,
+        "stopped_signals": [{"signal": n, "latest": str(d), "days": a} for n, d, a in stopped],
+        "current_signals": len(current),
+    }
+
+
+# --- The model's part ----------------------------------------------------------
+
+SYSTEM = f"""You are the research director preparing a private morning briefing for an
+independent cross-sector market analyst. Priority sectors: {PRIORITY_SECTORS}.
+Write in British English: concise, specific and analytical. No hype, no filler,
+no investment advice. Present any implication as a hypothesis.
+
+Rules:
+- Use only the news items and data moves provided. Cite them by their IDs.
+- Do not state any number that does not appear in the items you cite.
+- Prefer primary sources and stories with real consequences for industry economics,
+  regulation or competitive position. Skip opinion, listicles and price chatter.
+- If little matters today, say so and return fewer entries."""
+
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["headline", "priority", "news", "moves", "research_ideas", "chart_idea"],
+    "properties": {
+        "headline": {"type": "string", "description": "One sentence: what matters most today."},
+        "priority": {
+            "type": "array", "maxItems": 3,
+            "description": "Developments needing the analyst's attention today.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["title", "detail", "cites"],
+                      "properties": {"title": {"type": "string"}, "detail": {"type": "string"},
+                                     "cites": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+        },
+        "news": {
+            "type": "array", "maxItems": 10,
+            "description": "The most significant news items, most important first.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "why_it_matters"],
+                      "properties": {"id": {"type": "string"}, "why_it_matters": {"type": "string"}}},
+        },
+        "moves": {
+            "type": "array",
+            "description": "A short comment on each data move worth noting.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "comment"],
+                      "properties": {"id": {"type": "string"}, "comment": {"type": "string"}}},
+        },
+        "research_ideas": {
+            "type": "array", "maxItems": 3,
+            "items": {"type": "object", "additionalProperties": False, "required": ["idea", "cites"],
+                      "properties": {"idea": {"type": "string"},
+                                     "cites": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+        },
+        "chart_idea": {
+            "type": "object", "additionalProperties": False, "required": ["idea", "cites"],
+            "properties": {"idea": {"type": "string"}, "cites": {"type": "array", "items": {"type": "string"}}},
+        },
+    },
+}
+
+
+def build_prompt(news: list, moves: list, today: date) -> str:
+    from app.llm import untrusted
+
+    lines = [f"Briefing for {today:%A %-d %B %Y}.", "", "DATA MOVES (calculated from the analyst's own database):"]
+    lines += [f"[{move['id']}] {move['text']}" for move in moves] or ["None since the last briefing."]
+    lines += ["", "NEWS ITEMS (from outside feeds):"]
+    for item in news:
+        others = f" Also reported by: {', '.join(item['also_reported_by'])}." if item["also_reported_by"] else ""
+        body = f"{item['title']}\n{item['summary']}".strip()
+        lines.append(f"[{item['id']}] {item['source']} ({item['category']}), {item['published'][:16]}.{others}")
+        lines.append(untrusted(item["id"], body))
+    lines += ["", "Return the briefing as JSON in the required format."]
+    return "\n".join(lines)
+
+
+NUMBER = re.compile(r"(?<![\w.])[$€£]?\d[\d,]*(?:\.\d+)?")
+
+
+def numbers_in(text: str) -> list:
+    """The numbers written in `text`, as their digit strings without commas or currency signs."""
+    return [match.lstrip("$€£").replace(",", "") for match in NUMBER.findall(text)]
+
+
+def supported(value: str, available: list) -> bool:
+    """True if a source holds `value`, allowing the model to round to fewer decimals."""
+    places = len(value.split(".")[1]) if "." in value else 0
+    number = float(value)
+    return any(round(source, places) == number for source in available)
+
+
+def unsupported_numbers(text: str, sources: list) -> set:
+    """Numbers in `text` that none of `sources` contains. Years and small counts are allowed."""
+    available = [float(v) for source in sources for v in numbers_in(source)]
+    missing = set()
+    for value in numbers_in(text):
+        number = float(value)
+        if (number.is_integer() and (number <= 10 or 1990 <= number <= 2100)) or supported(value, available):
+            continue
+        missing.add(value)
+    return missing
+
+
+def check_answer(answer: dict, news: list, moves: list) -> tuple:
+    """Drops entries that cite unknown IDs or state numbers their sources lack.
+
+    Returns (clean answer, list of reasons for each dropped entry).
+    """
+    texts = {item["id"]: f"{item['title']} {item['summary']}" for item in news}
+    texts.update({move["id"]: move["text"] for move in moves})
+    dropped = []
+
+    def keep(entry, section, ids, text):
+        unknown = [i for i in ids if i not in texts]
+        if not ids or unknown:
+            dropped.append(f"{section}: cited unknown or no IDs {unknown or ids}")
+            return False
+        missing = unsupported_numbers(text, [texts[i] for i in ids])
+        if missing:
+            dropped.append(f"{section}: stated {', '.join(sorted(missing))}, not in its sources")
+            return False
+        return True
+
+    clean = {"headline": answer.get("headline", "").strip()}
+    headline_missing = unsupported_numbers(clean["headline"], list(texts.values()))
+    if headline_missing:
+        dropped.append(f"headline: stated {', '.join(sorted(headline_missing))}, not in any source")
+        clean["headline"] = ""
+    clean["priority"] = [p for p in answer.get("priority", [])
+                         if keep(p, "priority", p.get("cites", []), f"{p.get('title', '')} {p.get('detail', '')}")]
+    seen_news = set()
+    clean["news"] = []
+    for entry in answer.get("news", []):
+        if entry.get("id") in seen_news or not entry.get("id", "").startswith("n"):
+            continue
+        if keep(entry, "news", [entry.get("id")], entry.get("why_it_matters", "")):
+            seen_news.add(entry["id"])
+            clean["news"].append(entry)
+    clean["moves"] = [m for m in answer.get("moves", [])
+                      if m.get("id", "").startswith("d") and keep(m, "moves", [m.get("id")], m.get("comment", ""))]
+    clean["research_ideas"] = [r for r in answer.get("research_ideas", [])
+                               if keep(r, "research idea", r.get("cites", []), r.get("idea", ""))]
+    chart = answer.get("chart_idea") or {}
+    clean["chart_idea"] = chart if chart.get("idea") and keep(chart, "chart idea", chart.get("cites", []), chart["idea"]) else None
+    return clean, dropped
+
+
+# --- Rendering -------------------------------------------------------------------
+
+def md(text: str) -> str:
+    """Escapes characters that would turn model or feed text into Markdown links or HTML."""
+    return re.sub(r"([\[\]<>])", r"\\\1", text.strip())
+
+
+def render(today: date, answer: dict, news: list, moves: list, health: dict, failures: list,
+           written_by: str, dropped: list) -> str:
+    items = {item["id"]: item for item in news}
+    move_text = {move["id"]: move["text"] for move in moves}
+
+    def cite(ids):
+        links = []
+        for i in ids:
+            if i in items:
+                links.append(f"[{md(items[i]['source'])}]({items[i]['link']})")
+            elif i in move_text:
+                links.append(f"data: {md(move_text[i].split(':')[0])}")
+        return "; ".join(links)
+
+    out = [f"# Daily briefing — {today:%A %-d %B %Y}", "", f"*{written_by}*", ""]
+    if answer["headline"]:
+        out += [f"**{md(answer['headline'])}**", ""]
+
+    if answer["priority"]:
+        out += ["## Needs your attention", ""]
+        out += [f"- **{md(p['title'])}** {md(p['detail'])} ({cite(p['cites'])})" for p in answer["priority"]]
+        out.append("")
+
+    out += ["## News", ""]
+    if answer["news"]:
+        for n, entry in enumerate(answer["news"], 1):
+            item = items[entry["id"]]
+            others = f" Also: {md(', '.join(item['also_reported_by']))}." if item["also_reported_by"] else ""
+            out.append(f"{n}. **[{md(item['title'])}]({item['link']})** — {md(item['source'])}, {item['category']}.{others}  ")
+            out.append(f"   {md(entry['why_it_matters'])}")
+    else:
+        out.append("Nothing significant in the feeds since the last briefing.")
+    out.append("")
+
+    out += ["## Moves in your data", ""]
+    comments = {m["id"]: m["comment"] for m in answer["moves"]}
+    if moves:
+        for move in moves:
+            comment = f" {md(comments[move['id']])}" if move["id"] in comments else ""
+            out.append(f"- {md(move['text'])}{comment}")
+    else:
+        out.append("No new data points, revisions or unusual moves since the last briefing.")
+    out.append("")
+
+    if answer["research_ideas"] or answer["chart_idea"]:
+        out += ["## Research ideas", ""]
+        out += [f"- {md(r['idea'])} ({cite(r['cites'])})" for r in answer["research_ideas"]]
+        if answer["chart_idea"]:
+            out.append(f"- **Chart idea:** {md(answer['chart_idea']['idea'])} ({cite(answer['chart_idea']['cites'])})")
+        out.append("")
+
+    out += ["## System health", ""]
+    if health["failed_runs"]:
+        out.append(f"**{len(health['failed_runs'])} failed in the last 26 hours:**")
+        for run in health["failed_runs"]:
+            where = f" ([run]({run['url']}))" if run["url"] else ""
+            out.append(f"- `{run['agent']}`: {md(run['error'])}{where}")
+    else:
+        out.append("No failed runs in the last 26 hours.")
+    if health["stopped_signals"]:
+        out.append(f"\n**{len(health['stopped_signals'])} signals stopped updating:** "
+                   + ", ".join(f"`{s['signal']}` ({s['days']} days)" for s in health["stopped_signals"]))
+    out.append(f"\n{health['current_signals']} signals are up to date.")
+    if failures:
+        noun = "feed" if len(failures) == 1 else "feeds"
+        out.append(f"\n**{len(failures)} {noun} could not be read:** " + ", ".join(md(f["feed"]) for f in failures))
+    if dropped:
+        out.append(f"\n{len(dropped)} {'point' if len(dropped) == 1 else 'points'} from the model removed by the source check: "
+                   + "; ".join(md(d) for d in dropped))
+    out.append("")
+    return "\n".join(out)
+
+
+# --- Main ------------------------------------------------------------------------------
+
+def last_briefing(conn) -> Optional[tuple]:
+    with conn.cursor() as cur:
+        cur.execute("SELECT created_at, signal_baseline FROM briefings ORDER BY briefing_date DESC LIMIT 1;")
+        return cur.fetchone()
+
+
+def store(conn, today: date, markdown: str, answer: dict, result, baseline: dict, stats: dict) -> None:
+    with conn.cursor() as cur:
+        cur.execute("""
+            INSERT INTO briefings (briefing_date, markdown, content, provider, model, fallback_reason, signal_baseline, stats)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (briefing_date) DO UPDATE SET
+                created_at = NOW(), markdown = EXCLUDED.markdown, content = EXCLUDED.content,
+                provider = EXCLUDED.provider, model = EXCLUDED.model, fallback_reason = EXCLUDED.fallback_reason,
+                signal_baseline = EXCLUDED.signal_baseline, stats = EXCLUDED.stats;
+        """, (today, markdown, json.dumps(answer), result.provider, result.model, result.fallback_reason,
+              json.dumps(baseline), json.dumps(stats)))
+    conn.commit()
+
+
+def main(argv: Optional[list] = None) -> None:
+    from app.ingestion.agentic import connect
+    from app.llm import generate
+
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--dry-run", action="store_true", help="print the briefing; store and save nothing")
+    args = parser.parse_args(argv)
+
+    now = datetime.now(timezone.utc)
+    today = datetime.now().date()
+    conn = connect()
+    try:
+        with conn.cursor() as cur:
+            for statement in SCHEMA_STATEMENTS:
+                cur.execute(statement)
+        conn.commit()
+
+        previous = last_briefing(conn)
+        if previous:
+            since = max(previous[0], now - timedelta(hours=MAX_WINDOW_HOURS))
+            baseline = previous[1]
+        else:
+            since, baseline = now - timedelta(hours=DEFAULT_WINDOW_HOURS), {}
+
+        series = load_series(conn)
+        moves = find_moves(series, baseline)
+        for n, move in enumerate(moves, 1):
+            move["id"] = f"d{n}"
+        health = load_health(conn)
+
+        raw, failures = fetch_news(load_feeds(), since, now)
+        news = merge_duplicates(raw)[:MAX_ITEMS_FOR_MODEL]
+        for n, item in enumerate(news, 1):
+            item["id"] = f"n{n}"
+
+        result = generate(build_prompt(news, moves, today), system=SYSTEM, task="daily briefing", schema=RESPONSE_SCHEMA)
+        answer, dropped = check_answer(result.data or {}, news, moves)
+        if result.provider == "claude":
+            written_by = f"Written by Claude ({result.model})."
+        else:
+            written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
+                          f"({result.fallback_reason}). Expect weaker judgement than usual.")
+        markdown = render(today, answer, news, moves, health, failures, written_by, dropped)
+        stats = {
+            "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
+            "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),
+            "dropped": dropped, "cost_usd_equivalent": result.cost_usd_equivalent,
+        }
+
+        if args.dry_run:
+            print(markdown)
+            print(json.dumps({k: v for k, v in stats.items() if k != "feed_failures"}, indent=2), file=sys.stderr)
+            return
+        store(conn, today, markdown, answer, result, baseline_of(series), stats)
+    finally:
+        conn.close()
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    path = OUTPUT_DIR / f"{today.isoformat()}.md"
+    path.write_text(markdown)
+    print(f"Briefing saved to {path}: {len(answer['news'])} news items, {len(moves)} data moves, "
+          f"written by {result.provider}.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Installed as ~/Library/LaunchAgents/net.jacobjoseph.briefing.plist.
+     07:30 UK time: after the 06:00 UTC import in both winter and summer time.
+     If the Mac is asleep at 07:30, launchd runs the job when it wakes. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>net.jacobjoseph.briefing</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_briefing.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/briefing.log</string>
+  <key>StandardErrorPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/briefing.log</string>
+</dict>
+</plist>

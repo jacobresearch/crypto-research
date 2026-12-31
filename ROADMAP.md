@@ -136,7 +136,13 @@ read every morning.
    briefing says which model wrote it. Claude writes a short briefing in British
    English: priority items, moves, news, two or three research ideas and one chart idea.
 5. Saves the briefing to the `briefings` table and a Markdown file, and emails it to
-   the user.
+   the user (email paused for now).
+
+**How the model is kept honest:** the model doesn't write the briefing directly. It
+returns JSON that cites news items and data moves by ID. Code drops any entry citing an
+unknown ID, or stating a number its cited sources don't contain (rounding allowed),
+then writes the Markdown with real links. All data moves and system health are
+written by code. Feed text is fenced as untrusted data.
 
 **Done when:**
 
@@ -161,11 +167,11 @@ Each item lists what "done" means. Work top to bottom.
 | 1.1 | Housekeeping: fix `pipeline/.gitignore`, update `README.md`, delete `site-updates` once confirmed | `git status` shows no audio or transcripts. README describes the cross-sector platform. **Done, except deleting `site-updates`.** |
 | 1.2 | `agent_runs` table (migration 008) and run logger | All 33 importers and 6 signals write a run row. Existing tests pass. **Done:** `python -m app.run <module>` wraps any module without changing it, and every scheduled step uses it. Item counts and cost columns exist but stay empty until agents fill them. |
 | 1.2a | Schedule or retire the convergence signal | The 10 `revenue_growth_yoy_*` signals (Fintech) haven't been rewritten in over 45 days because `app.signals.convergence` isn't in any workflow. It is either scheduled or its charts are retired. |
-| 1.3 | Email alerts | A failed import or a signal stale for more than 2 expected intervals sends an email within 15 minutes. Mac mini jobs send through Gmail SMTP with an app password kept in `pipeline/config/.env`. GitHub Actions jobs keep GitHub's failed-run email. Tested by forcing a failure. |
-| 1.3a | Local model setup | Install the `claude` CLI, Whisper, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. **Tools installed (see "Mac mini setup" below); the helper is next.** |
-| 1.4 | Mac mini scheduler | One launchd job that runs a Python entry point, logs to `pipeline/logs/` and writes `agent_runs`. Survives a reboot. |
-| 1.5 | Source registry format and `documents` / `items` tables (migration 009) | One schema reviewed and documented. Content-hash de-duplication tested. |
-| 1.6 | **Daily Briefing v0** (section 3) | The acceptance criteria in section 3. |
+| 1.3 | Email alerts | A failed import or a signal stale for more than 2 expected intervals sends an email within 15 minutes. Mac mini jobs send through Gmail SMTP with an app password kept in `pipeline/config/.env`. GitHub Actions jobs keep GitHub's failed-run email. Tested by forcing a failure. **Paused at the user's request (31 December 2026).** |
+| 1.3a | Local model setup | Install the `claude` CLI, Whisper, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. **Done:** `app/llm.py`. It calls Claude Code with its own short system prompt, no tools and no MCP servers, which cuts each call's overhead from about 31,000 to about 870 tokens. Supports JSON schemas for both models. |
+| 1.4 | Mac mini scheduler | One launchd job that runs a Python entry point, logs to `pipeline/logs/` and writes `agent_runs`. Survives a reboot. **Done:** `pipeline/scripts/run_briefing.sh`, installed as `~/Library/LaunchAgents/net.jacobjoseph.briefing.plist` (a copy is kept in `pipeline/scripts/`). |
+| 1.5 | Source registry format and `documents` / `items` tables (migration 009) | One schema reviewed and documented. Content-hash de-duplication tested. **Partly done:** the news registry is `app/config/sources/news.yaml` (30 feeds). The `documents` and `items` tables come with the podcast pipeline. |
+| 1.6 | **Daily Briefing v0** (section 3) | The acceptance criteria in section 3. **Built and running since 31 December 2026:** `app/briefing.py`, daily at 07:30 UK time. Saved to the `briefings` table and `pipeline/briefings/<date>.md`; no email while alerts are paused. The 7-day unattended check is still to come. |
 
 ### Phase 2: core dashboards
 

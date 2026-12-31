@@ -1,0 +1,103 @@
+import unittest
+from datetime import date, datetime, timedelta, timezone
+
+from app import briefing
+
+NOW = datetime(2026, 12, 31, 7, tzinfo=timezone.utc)
+
+RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+<item><title>Fed holds rates steady</title><link>https://example.com/fed</link>
+<pubDate>Thu, 31 Dec 2026 05:00:00 GMT</pubDate><description>&lt;p&gt;The Fed held at 4.25%.&lt;/p&gt;</description></item>
+<item><title>Old story</title><link>https://example.com/old</link><pubDate>Mon, 21 Dec 2026 05:00:00 GMT</pubDate></item>
+<item><title>No date</title><link>https://example.com/nodate</link></item>
+</channel></rss>"""
+
+
+def item(title, source, hours_ago, link=None):
+    return {"key": title, "title": title, "link": link or f"https://{source}/{hash(title)}", "source": source,
+            "category": "macro", "published": (NOW - timedelta(hours=hours_ago)).isoformat(), "summary": ""}
+
+
+class News(unittest.TestCase):
+    def test_parse_feed_keeps_dated_items_in_window_and_strips_html(self):
+        feed = {"name": "Example", "url": "u", "category": "macro", "access": "public"}
+        items = briefing.parse_feed(feed, RSS, NOW - timedelta(hours=26), NOW)
+        self.assertEqual([i["title"] for i in items], ["Fed holds rates steady"])
+        self.assertEqual(items[0]["summary"], "The Fed held at 4.25%.")
+
+    def test_headlines_access_drops_summary(self):
+        feed = {"name": "Example", "url": "u", "category": "macro", "access": "headlines"}
+        self.assertEqual(briefing.parse_feed(feed, RSS, NOW - timedelta(hours=26), NOW)[0]["summary"], "")
+
+    def test_merge_duplicates_keeps_earliest_and_lists_others(self):
+        merged = briefing.merge_duplicates([
+            item("Stripe acquires stablecoin firm Bridge for $1.1bn", "Decrypt", 2),
+            item("Stripe acquires stablecoin firm Bridge in $1.1bn deal", "The Block", 5),
+            item("Nvidia unveils new robotics chip", "Ars", 1),
+        ])
+        self.assertEqual(len(merged), 2)
+        self.assertEqual((merged[0]["source"], merged[0]["also_reported_by"]), ("The Block", ["Decrypt"]))
+
+
+def daily(values, start=date(2026, 1, 1)):
+    return [(start + timedelta(days=n), v) for n, v in enumerate(values)]
+
+
+class Moves(unittest.TestCase):
+    def test_new_point_and_revision_against_baseline(self):
+        series = {"capex": [(date(2026, 6, 30), 40.0), (date(2026, 9, 30), 55.0)],
+                  "supply": [(date(2026, 12, 31), 280.0)],
+                  "same": [(date(2026, 12, 31), 1.0)]}
+        baseline = {"capex": ["2026-06-30", 40.0], "supply": ["2026-12-31", 278.64], "same": ["2026-12-31", 1.0]}
+        moves = briefing.find_moves(series, baseline)
+        self.assertEqual([(m["signal"], m["kind"]) for m in moves], [("capex", "new data point"), ("supply", "revision")])
+        self.assertIn("55.00", moves[0]["text"])
+
+    def test_first_run_reports_only_unusual_moves(self):
+        calm = [100 + (n % 2) * 0.1 for n in range(300)]
+        self.assertEqual(briefing.find_moves({"yield": daily(calm), "q": daily([1.0, 2.0])}, {}), [])
+        jump = calm + [calm[-1] + 5]
+        moves = briefing.find_moves({"yield": daily(jump)}, {})
+        self.assertEqual(moves[0]["kind"], "unusual move")
+
+
+class SourceCheck(unittest.TestCase):
+    news = [{"id": "n1", "title": "Coinbase revenue rose 45% to $2.1bn", "summary": "", "link": "l", "source": "s",
+             "category": "crypto", "published": "2026-12-31T05:00", "also_reported_by": []}]
+    moves = [{"id": "d1", "signal": "capex", "text": "capex: new data for 2026-09-30: 55.00, against 40.00."}]
+
+    def test_keeps_supported_and_drops_unsupported_or_unknown(self):
+        answer = {
+            "headline": "Exchange revenue is recovering.",
+            "priority": [{"title": "Coinbase", "detail": "Revenue rose 45%.", "cites": ["n1"]},
+                         {"title": "Made up", "detail": "Volumes hit $9.7bn.", "cites": ["n1"]},
+                         {"title": "Ghost", "detail": "Something.", "cites": ["n9"]}],
+            "news": [{"id": "n1", "why_it_matters": "Revenue of 2.1 billion beats 2025."},
+                     {"id": "n1", "why_it_matters": "duplicate"}],
+            "moves": [{"id": "d1", "comment": "Up from 40 to 55."}],
+            "research_ideas": [{"idea": "Compare exchange take rates.", "cites": ["n1", "d1"]}],
+            "chart_idea": {"idea": "Capex share.", "cites": []},
+        }
+        clean, dropped = briefing.check_answer(answer, self.news, self.moves)
+        self.assertEqual([p["title"] for p in clean["priority"]], ["Coinbase"])
+        self.assertEqual(len(clean["news"]), 1)
+        self.assertEqual(len(clean["moves"]), 1)
+        self.assertEqual(len(clean["research_ideas"]), 1)
+        self.assertIsNone(clean["chart_idea"])
+        self.assertTrue(any("9.7" in d for d in dropped))
+        self.assertTrue(any("n9" in d for d in dropped))
+
+    def test_render_links_and_escapes(self):
+        clean, _ = briefing.check_answer({"headline": "Quiet [day]", "priority": [], "news": [
+            {"id": "n1", "why_it_matters": "Matters <b>a lot</b>."}], "moves": [], "research_ideas": [],
+            "chart_idea": None}, self.news, self.moves)
+        health = {"failed_runs": [], "stopped_signals": [], "current_signals": 3}
+        text = briefing.render(date(2026, 12, 31), clean, self.news, self.moves, health, [], "Written by test.", [])
+        self.assertIn("**[Coinbase revenue rose 45% to $2.1bn](l)**", text)
+        self.assertIn("Quiet \\[day\\]", text)
+        self.assertIn("\\<b\\>", text)
+        self.assertIn("Thursday 31 December 2026", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
