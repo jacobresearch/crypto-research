@@ -8,3 +8,6 @@ transcripts/*
 !transcripts/.gitkeep
 logs/*
 !logs/.gitkeep
+
+# Python environment for Whisper and the pipeline scripts
+.venv/

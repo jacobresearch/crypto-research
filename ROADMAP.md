@@ -58,6 +58,20 @@ Last updated: 31 December 2026 (at commit `d1c64eb`).
    workflow. Everything else on it is already in `main`. It can be deleted once
    confirmed.
 
+### Mac mini setup (31 December 2026)
+
+Homebrew on this Mac belongs to the `admin` account, so nothing below uses it or needs `sudo`.
+
+| Tool | Where | Notes |
+|---|---|---|
+| Claude Code 2.1 | `~/.local/bin/claude` (official installer) | Signed in with the claude.ai subscription, not an API key. Even a one-word call carries about 15,000 tokens of Claude Code's built-in context, so agent jobs must call it with a minimal system prompt and no tools. |
+| Whisper | `pipeline/.venv` (`mlx-whisper`, model `whisper-large-v3-turbo`) | Runs on the M4's GPU. A 6-second clip took 6 seconds, including loading the model. |
+| ffmpeg 7.1 | `~/.local/bin/ffmpeg`, linked to the binary bundled with `imageio-ffmpeg` in `pipeline/.venv` | Needed by Whisper to read audio. |
+| Ollama 0.17 with `qwen3:8b` (and `llama3.1`, already present) | `/opt/homebrew/bin/ollama`, run by `~/Library/LaunchAgents/net.jacobjoseph.ollama.plist` | Starts at login, restarts if it stops, and listens only on 127.0.0.1. Logs go to `pipeline/logs/ollama.log`. |
+
+`~/.zshrc` now adds `~/.local/bin` to `PATH`. Scheduled jobs use full paths and don't
+rely on it.
+
 ## 2. Proposed architecture
 
 ```
@@ -148,7 +162,7 @@ Each item lists what "done" means. Work top to bottom.
 | 1.2 | `agent_runs` table (migration 008) and run logger | All 33 importers and 6 signals write a run row. Existing tests pass. **Done:** `python -m app.run <module>` wraps any module without changing it, and every scheduled step uses it. Item counts and cost columns exist but stay empty until agents fill them. |
 | 1.2a | Schedule or retire the convergence signal | The 10 `revenue_growth_yoy_*` signals (Fintech) haven't been rewritten in over 45 days because `app.signals.convergence` isn't in any workflow. It is either scheduled or its charts are retired. |
 | 1.3 | Email alerts | A failed import or a signal stale for more than 2 expected intervals sends an email within 15 minutes. Mac mini jobs send through Gmail SMTP with an app password kept in `pipeline/config/.env`. GitHub Actions jobs keep GitHub's failed-run email. Tested by forcing a failure. |
-| 1.3a | Local model setup | Install the `claude` CLI, `whisper-cpp`, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. |
+| 1.3a | Local model setup | Install the `claude` CLI, Whisper, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. **Tools installed (see "Mac mini setup" below); the helper is next.** |
 | 1.4 | Mac mini scheduler | One launchd job that runs a Python entry point, logs to `pipeline/logs/` and writes `agent_runs`. Survives a reboot. |
 | 1.5 | Source registry format and `documents` / `items` tables (migration 009) | One schema reviewed and documented. Content-hash de-duplication tested. |
 | 1.6 | **Daily Briefing v0** (section 3) | The acceptance criteria in section 3. |
