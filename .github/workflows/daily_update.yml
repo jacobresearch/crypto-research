@@ -66,6 +66,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.signals.convergence
 
+      # Hyperscaler capex guidance against spending, from guidance the Mac mini
+      # extracts each morning and capex in the SEC's company facts.
+      - name: Calculate capex guidance tracker
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.signals.capex_guidance
+
       - name: Calculate rates signals
         if: ${{ !cancelled() }}
         run: python -m app.run app.signals.rates

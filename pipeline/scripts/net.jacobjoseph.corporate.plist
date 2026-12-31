@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Installed as ~/Library/LaunchAgents/net.jacobjoseph.corporate.plist.
+     Daily at 04:40 UK time: filings, then guidance, before the reports job and the briefing. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>net.jacobjoseph.corporate</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_corporate.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>40</integer></dict>
+  <key>StandardOutPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/corporate.log</string>
+  <key>StandardErrorPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/corporate.log</string>
+</dict>
+</plist>
