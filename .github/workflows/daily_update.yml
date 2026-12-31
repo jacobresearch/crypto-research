@@ -52,6 +52,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.sec_financials
 
+      # Revenue for brokers, exchanges and fintech apps, on the Fintech dashboard.
+      - name: Ingest fintech revenue
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.convergence_financials
+
+      - name: Calculate fintech revenue growth
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.signals.convergence
+
       - name: Calculate rates signals
         if: ${{ !cancelled() }}
         run: python -m app.run app.signals.rates

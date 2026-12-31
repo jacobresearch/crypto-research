@@ -382,6 +382,13 @@ export default async function AiValueChainPage() {
                       <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
                     )}
                   </ChartNotes>
+
+                  <p className="text-xs text-ink-3 mt-5">
+                    Source:{" "}
+                    <a className="underline" href="https://www.sec.gov/edgar/search/">
+                      Company 10-Q and 10-K filings, SEC EDGAR
+                    </a>
+                  </p>
                 </div>
               );
             })}

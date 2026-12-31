@@ -446,6 +446,14 @@ export default async function DashboardsPage() {
                     <p className="text-xs text-ink-4">Not enough history to chart yet.</p>
                   )}
                 </ChartNotes>
+
+                <p className="text-xs text-ink-3 mt-5">
+                  Source:{" "}
+                  <a className="underline" href="https://fred.stlouisfed.org/">
+                    Federal Reserve Bank of St. Louis, FRED
+                  </a>
+                  ; calculations by Jacob Joseph
+                </p>
               </div>
             );
           })}

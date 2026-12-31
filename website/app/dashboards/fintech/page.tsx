@@ -1,10 +1,13 @@
 import Link from "next/link";
 import ChartNotes from "@/components/ChartNotes";
+import MonthlyLinesCard, { type MonthSeries } from "@/components/MonthlyLinesCard";
 import SignalChart from "@/components/SignalChart";
+import { fetchSignalHistory } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 import { protocolResearch } from "../../reports/data";
 
 export const metadata = { title: "Fintech — Market Intelligence — Jacob Joseph" };
+export const revalidate = 3600;
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
 // Robinhood November 2026 monthly metrics, average daily volumes.
@@ -75,12 +78,78 @@ const charts = [
   },
 ];
 
+const ROBINHOOD_SOURCE = "https://investors.robinhood.com/static-files/eb171bb8-73fe-4b57-8747-e927f7577d75";
+
 const [research] = protocolResearch.filter((r) => r.slug === "race-for-the-financial-super-app");
 
-export default function FintechPage() {
+// Companies with quarterly revenue in the SEC's company facts, from app.signals.convergence.
+const REVENUE_COMPANIES = [
+  { ticker: "HOOD", name: "Robinhood", color: "var(--chart-1)" },
+  { ticker: "COIN", name: "Coinbase", color: "var(--chart-2)" },
+  { ticker: "SCHW", name: "Charles Schwab", color: "var(--chart-3)" },
+  { ticker: "IBKR", name: "Interactive Brokers", color: "var(--chart-4)" },
+];
+const REVENUE_SINCE = "2023-01-01";
+
+/** "2026-09-30" to "2026-07", the first month of its quarter. */
+const quarterStart = (date: string) =>
+  `${date.slice(0, 4)}-${String(Math.floor((Number(date.slice(5, 7)) - 1) / 3) * 3 + 1).padStart(2, "0")}`;
+const quarterName = (month: string) => `Q${Math.floor((Number(month.slice(5)) - 1) / 3) + 1} ${month.slice(0, 4)}`;
+const moved = (v: number) => `${v < 0 ? "fell" : "grew"} ${Math.abs(v).toFixed(0)}%`;
+
+async function RevenueGrowth() {
+  const histories = await Promise.all(
+    REVENUE_COMPANIES.map((c) => fetchSignalHistory(`revenue_growth_yoy_${c.ticker.toLowerCase()}`, REVENUE_SINCE)),
+  );
+  const series: MonthSeries[] = REVENUE_COMPANIES.map((c, i) => ({
+    name: c.name,
+    color: c.color,
+    data: Object.fromEntries(histories[i].map((p) => [quarterStart(p.date), p.value])),
+  })).filter((s) => Object.keys(s.data).length >= 4);
+  if (series.length < 3) {
+    return <p className="card p-6 text-sm text-ink-3">Unable to load revenue growth right now. Please check back shortly.</p>;
+  }
+  const latest = series.map((s) => Object.keys(s.data).sort().pop() as string).sort().pop() as string;
+  const current = series.filter((s) => s.data[latest] !== undefined).sort((a, b) => b.data[latest] - a.data[latest]);
+  const [top, bottom] = [current[0], current[current.length - 1]];
+
+  return (
+    <MonthlyLinesCard
+      title="Revenue growth: brokers and crypto exchanges"
+      what={`In ${quarterName(latest)}, ${top.name}'s revenue ${moved(top.data[latest])} on a year earlier and ${bottom.name}'s ${moved(
+        bottom.data[latest],
+      )}.`}
+      unitLabel="Revenue, change on the same quarter a year earlier, %"
+      unit="percent"
+      period="quarter"
+      series={series}
+      notes={chartNotes(
+        [
+          "Retail trading platforms and crypto exchanges earn most of their revenue from trading, so their growth swings with crypto prices and market activity far more than traditional brokers'.",
+          "Traditional brokers earn more from interest on customer cash, which makes their revenue steadier but tied to interest rates.",
+          "The companies are converging: brokers are adding crypto and prediction markets while crypto exchanges add stocks and derivatives.",
+        ],
+        [
+          "Watch the gap between crypto-heavy platforms and traditional brokers: it widens in crypto booms and narrows in downturns.",
+          "Watch for revenue from newer products, such as prediction markets and tokenized stocks, which would make growth less tied to crypto.",
+          "The super-app narrative weakens if diversified platforms grow no faster than single-product ones.",
+        ],
+        [
+          "Revenue from each company's quarterly filings, in the SEC's company facts, compared with the same quarter a year earlier.",
+          "Companies that report only once a year (Bullish, eToro, Webull and Nu) are left out; Bullish's and eToro's reported revenue may include gross trading volume.",
+        ],
+      )}
+      source={{ label: "Company 10-Q and 10-K filings, SEC EDGAR", href: "https://www.sec.gov/edgar/search/" }}
+    />
+  );
+}
+
+export default async function FintechPage() {
   return <section>
     <h1 className="text-4xl mb-2" style={serif}>Fintech</h1>
-    <p className="text-sm text-ink-3 mb-10">Payments, brokerages and the convergence of financial apps.</p>
+    <p className="text-sm text-ink-3 mb-10">Brokerages, trading apps and the convergence of financial apps.</p>
+    <h2 className="text-2xl mb-4" style={serif}>Revenue Growth</h2>
+    <div className="grid items-start gap-6 lg:grid-cols-2 mb-12"><RevenueGrowth /></div>
     <p className="text-xs uppercase tracking-widest text-ink-3">Retail Risk · Robinhood · November 2025 – November 2026</p>
     <h2 className="text-3xl my-4" style={serif}>Event trading doubled while crypto slowed</h2>
     <p className="text-ink-2">Compare changes in average daily volume across products. Contract counts and dollar volumes measure different things, so the charts compare growth rates. They cannot tell us whether the same traders switched products.</p>
@@ -90,8 +159,9 @@ export default function FintechPage() {
       <ChartNotes notes={chart.notes}>
         <SignalChart series={chart.lines} unit="%" altUnit="%" primaryModeLabel="Since Nov 2025" altModeLabel="Monthly change" altChartType="bar" enableBrush />
       </ChartNotes>
+      <p className="text-xs text-ink-3 mt-5">Source: <a className="underline" href={ROBINHOOD_SOURCE}>Robinhood monthly operating data, investor relations</a></p>
     </article>)}
-    <footer className="mt-8 text-xs text-ink-3">Monthly snapshot from <a className="underline" href="https://investors.robinhood.com/static-files/eb171bb8-73fe-4b57-8747-e927f7577d75">Robinhood investor relations</a>. Changes use rounded daily averages.</footer>
+    <footer className="mt-8 text-xs text-ink-3">Changes use Robinhood&apos;s rounded daily averages.</footer>
     {research && <div className="mt-12">
       <h2 className="text-2xl mb-4" style={serif}>Latest research</h2>
       <article className="border-t border-line py-4">
