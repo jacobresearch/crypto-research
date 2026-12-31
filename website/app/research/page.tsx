@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { articles } from "./data";
+import { allArticles } from "@/lib/published";
 
 export const metadata: Metadata = {
   title: "Research — Jacob Joseph",
@@ -15,11 +15,11 @@ export default function ResearchPage() {
         Research
       </h1>
       <p className="text-sm text-ink-3 mb-12">
-        Personal analysis, thought pieces, and market commentary.
+        Original research, newsletters and market commentary.
       </p>
 
       <div className="space-y-8">
-        {articles.map((a) => (
+        {allArticles().map((a) => (
           <Link
             key={a.slug}
             href={`/research/${a.slug}`}

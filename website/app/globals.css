@@ -254,3 +254,18 @@ body {
     transform: none;
   }
 }
+
+/* Published research pieces (content/research/*.json). */
+.article-body { color: var(--ink-2); line-height: 1.75; font-size: 1.0625rem; }
+.article-body h2 { font-family: var(--font-dm-serif), Georgia, serif; color: var(--ink); font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+.article-body h3 { color: var(--ink); font-weight: 600; margin: 2rem 0 0.75rem; }
+.article-body p, .article-body ul, .article-body ol, .article-body table { margin: 0 0 1.25rem; }
+.article-body ul { list-style: disc; padding-left: 1.4rem; }
+.article-body ol { list-style: decimal; padding-left: 1.4rem; }
+.article-body li { margin-bottom: 0.4rem; }
+.article-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.article-body strong { color: var(--ink); }
+.article-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.article-body th, .article-body td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+.article-body th { color: var(--ink); font-weight: 600; }
+.article-body blockquote { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--ink-3); }
