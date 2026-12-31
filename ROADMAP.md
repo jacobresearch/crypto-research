@@ -12,8 +12,8 @@ Last updated: 31 December 2026 (at commit `d1c64eb`).
 | Part | State | Notes |
 |---|---|---|
 | Website (`website/`) | Next.js, live at jacobjoseph.net | Market Intelligence, Research, Reports, Media, About. Pages read the terminal API through `MARKET_TERMINAL_API_URL` and refresh hourly. A failed refresh keeps the last good page. |
-| Live dashboards | Macro, AI, Robotics, Tokenization, Fintech, Cybersecurity | Tokenization went live in `d1c64eb` (CoinGecko). |
-| Placeholder categories | Crypto, Stablecoins, Quantum Computing, Space Economy, Biotech, Energy | Listed in `website/lib/categories.ts` with `live: false`. |
+| Live dashboards | Macro, AI, Robotics, Tokenization, Stablecoins, Fintech, Cybersecurity | Tokenization went live in `d1c64eb` (CoinGecko). |
+| Placeholder categories | Crypto, Quantum Computing, Space Economy, Biotech, Energy | Listed in `website/lib/categories.ts` with `live: false`. |
 | Payments | Not a category yet | Covered loosely under Fintech. |
 | Market terminal (`market-terminal/`) | FastAPI + PostgreSQL | API has 4 routes: `/health` and three `/signals` routes. Hosted through a `Procfile`; the database is remote (`DATABASE_URL`). |
 | Importers | 33 modules in `app/ingestion/` | FRED, SEC, equities, Epoch AI, Hugging Face, Models.dev, Eurostat, Comtrade, JARA, ERC-8004, x402, MCP Registry, stablecoins, tokenization, bank incidents, investor decks and PDFs, and others. |
@@ -177,7 +177,7 @@ Each item lists what "done" means. Work top to bottom.
 
 | # | Item | Done when |
 |---|---|---|
-| 2.1 | Stablecoins dashboard (reuses `stablecoin_supply`) | Live with supply by currency, issuer share and chain distribution. Methodology note on every chart. |
+| 2.1 | Stablecoins dashboard (reuses `stablecoin_supply`) | Live with supply by currency, issuer share and chain distribution. Methodology note on every chart. **Built 31 December 2026:** `app/ingestion/stablecoins.py` (DefiLlama, daily) and `website/app/dashboards/stablecoins/`. Charts: supply, issuer share by quarter, largest coins, backing, chains. |
 | 2.2 | Crypto dashboard | Live with exchange volumes and institutional flows. Uses the exchange disclosures already in `data/disclosures`. |
 | 2.3 | Payments as its own category | Category in `categories.ts`. Payment volumes and take rates for at least 8 listed companies. |
 | 2.4 | Chart standard | Every chart shows what the data shows, why it matters, what to watch next, and the source. Checked across all live dashboards. |
