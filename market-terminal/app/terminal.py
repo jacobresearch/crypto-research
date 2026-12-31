@@ -29,7 +29,7 @@ from app.run import supersedes, unrecorded_runs
 app = FastAPI(title="Research terminal", docs_url=None, redoc_url=None, openapi_url=None)
 FORM_TOKEN = secrets.token_urlsafe(24)
 
-KIND_NAMES = {"article": "Article", "newsletter": "Newsletter", "chart_idea": "Chart idea",
+KIND_NAMES = {"article": "Article", "briefing": "Daily briefing", "newsletter": "Newsletter", "chart_idea": "Chart idea",
               "substack_post": "Substack article", "x_thread": "X thread",
               "report": "Monthly report", "podcast_script": "Podcast script", "video_script": "Video script"}
 
@@ -116,7 +116,12 @@ def briefing():
             row = cur.fetchone()
         cur.execute("SELECT count(*) FROM drafts WHERE status = 'draft';")
         waiting = cur.fetchone()[0]
+        cur.execute("SELECT id, status FROM drafts WHERE kind = 'briefing' ORDER BY metadata->>'briefing_date' DESC LIMIT 1;")
+        public = cur.fetchone()
     queue = f'<p class="card"><a href="/queue">{waiting} draft{"s" if waiting != 1 else ""} waiting for review</a></p>' if waiting else ""
+    if public:
+        queue += (f'<p class="card"><span class="pill {public[1]}">{public[1]}</span>'
+                  f'<a href="/draft/{public[0]}">Website version of the latest briefing</a></p>')
     if not row:
         return page("Briefing", queue + "<p>No briefing yet.</p>")
     return page("Briefing", f'{queue}<div class="body">{md(row[1])}</div>')
@@ -168,9 +173,9 @@ def show_draft(draft_id: int):
           {"<button name='decision' value='published' class='secondary'>Mark as posted</button>" if status != "draft" and kind in ("substack_post", "x_thread") else ""}
         </form>"""
     publish_form = ""
-    if status == "approved" and kind in ("article", "newsletter", "report"):
+    if status == "approved" and kind in ("article", "newsletter", "report", "briefing"):
         publish_form = f"""<form method="post" action="/draft/{draft_id}/publish" class="card">{hidden_token()}
-          <b>Publish to website</b><p class="meta">Commits this piece to the website's Research section and pushes it; Vercel deploys it in a few minutes.</p>
+          <b>Publish to website</b><p class="meta">Commits this piece to the website's {"Daily briefing" if kind == "briefing" else "Research"} section and pushes it; Vercel deploys it in a few minutes.</p>
           <label><input type="checkbox" name="confirm" value="yes" required> I have read it and want it published</label><br>
           <button>Publish to website</button></form>"""
     if status == "published" and meta.get("url"):

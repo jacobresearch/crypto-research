@@ -11,7 +11,9 @@ const links = [
   { href: "/about", label: "About" },
 ];
 
-export default function Nav() {
+const briefingLink = { href: "/briefing", label: "Daily Briefing" };
+
+export default function Nav({ showBriefing }: { showBriefing: boolean }) {
   const pathname = usePathname();
   return (
     <nav className="px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
@@ -22,7 +24,7 @@ export default function Nav() {
         Jacob Joseph
       </Link>
       <div className="flex items-center gap-x-6 sm:gap-x-8 gap-y-2 flex-wrap text-sm">
-        {links.map(({ href, label }) => {
+        {(showBriefing ? [briefingLink, ...links] : links).map(({ href, label }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link

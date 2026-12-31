@@ -764,6 +764,13 @@ def main(argv: Optional[list] = None) -> None:
             print(json.dumps({k: v for k, v in stats.items() if k != "feed_failures"}, indent=2), file=sys.stderr)
             return
         store(conn, today, markdown, answer, result, baseline_of(series), stats)
+        if result.provider == "claude":
+            try:
+                from app.public_briefing import draft_for_website
+                draft_for_website(conn, today, markdown, answer["headline"], f"{result.provider} ({result.model})")
+            except Exception as exc:  # noqa: BLE001 - the private briefing must still be saved
+                conn.rollback()
+                print(f"Warning: no website draft of the briefing: {exc}", file=sys.stderr)
     finally:
         conn.close()
 

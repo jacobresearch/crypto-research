@@ -15,7 +15,7 @@ import json
 import re
 from typing import Optional
 
-KINDS = ("article", "newsletter", "report", "chart_idea", "substack_post", "x_thread", "podcast_script", "video_script")
+KINDS = ("article", "briefing", "newsletter", "report", "chart_idea", "substack_post", "x_thread", "podcast_script", "video_script")
 STATUSES = ("draft", "approved", "rejected", "scheduled", "published")
 _KIND_LIST = ", ".join(f"'{k}'" for k in KINDS)
 

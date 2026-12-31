@@ -14,6 +14,7 @@ import {
   fetchSignalHistory,
   formatShortDate,
 } from "@/lib/market";
+import { briefings, longDate } from "@/lib/briefings";
 import Sparkline from "@/components/Sparkline";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
@@ -150,6 +151,7 @@ async function getSignalCards(): Promise<{ cards: SignalCard[]; signalCount: num
 
 export default async function Home() {
   const latest = getLatestItems(6);
+  const [briefing] = briefings();
   const { cards, signalCount } = await getSignalCards();
   const reportCount = allReports().length + protocolResearch.length;
   const firstYear = Math.min(...allReports().map((r) => r.year));
@@ -243,6 +245,23 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* DAILY BRIEFING */}
+      {briefing && (
+        <section className="max-w-5xl mx-auto px-6 pt-16">
+          <Reveal>
+            <Link href="/briefing" className="card card-hover group block p-6">
+              <p className="text-xs font-medium uppercase tracking-wide text-accent mb-3">
+                Daily Briefing · {longDate(briefing.slug)}
+              </p>
+              <p className="text-xl leading-snug mb-3 group-hover:text-accent transition-colors" style={serif}>
+                {briefing.standfirst || briefing.title}
+              </p>
+              <p className="text-sm text-accent">Read the briefing →</p>
+            </Link>
+          </Reveal>
+        </section>
+      )}
 
       {/* LIVE SIGNALS */}
       {cards.length > 0 && (

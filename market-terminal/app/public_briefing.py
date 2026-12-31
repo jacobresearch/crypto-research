@@ -1,0 +1,107 @@
+"""The website version of the daily briefing, as a draft for the user to review.
+
+    python -m app.public_briefing     # draft the latest stored briefing
+
+app.briefing calls this after saving each morning's briefing. Code cuts the public
+version from the finished briefing, with no model involved: only the sections in
+PUBLIC_SECTIONS are carried over, so anything private (research ideas, system
+health, or a section added later) stays in the terminal. The draft goes nowhere
+until the user approves it and clicks "Publish to website".
+
+Only briefings written by Claude are offered, and entries summarised by the local
+model are left out: local model output is never published.
+"""
+import hashlib
+import re
+import sys
+from datetime import date
+from typing import Optional
+
+from app import drafts
+
+KIND = "briefing"
+# Private heading -> heading on the website, in the order the briefing has them.
+PUBLIC_SECTIONS = {
+    "Needs your attention": "What matters today",
+    "News": "News",
+    "From podcasts": "From podcasts",
+    "From newsletters": "From newsletters",
+    "New reports": "New reports",
+    "Moves in your data": "Moves in the data",
+}
+NOTHING_NEW = ("No new data points", "Nothing significant in the feeds")
+PROVISIONAL = "*(summary by the local model"
+
+
+def title_for(day: date) -> str:
+    return f"Daily briefing: {day:%A} {day.day} {day:%B %Y}"
+
+
+def without_provisional(text: str) -> str:
+    """Drops each top-level bullet marked as summarised by the local model, with its sub-points."""
+    entries = re.split(r"\n(?=- |\n)", text)
+    return "\n".join(e for e in entries if PROVISIONAL not in e)
+
+
+def public_version(markdown: str, headline: str) -> str:
+    """The briefing's public sections, opening with the headline as an italic standfirst."""
+    out = [f"*{headline.replace('*', '').strip()}*"] if headline.strip() else []
+    for section in re.split(r"^## ", markdown, flags=re.M)[1:]:
+        heading, _, text = section.partition("\n")
+        name = PUBLIC_SECTIONS.get(heading.strip())
+        text = without_provisional(text.strip("\n"))
+        if not name or not text.strip() or text.strip().startswith(NOTHING_NEW):
+            continue
+        text = re.sub(r"^  - ", "    - ", text, flags=re.M)  # Markdown nests a list at four spaces
+        text = re.sub(r"\]\((?!https?://)[^)]*\)", "]", text)  # links come from feeds: web addresses only
+        out.append(f"## {name}\n\n{text}")
+    return "\n\n".join(out) + "\n"
+
+
+def fingerprint(body: str) -> str:
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def draft_for_website(conn, day: date, markdown: str, headline: str, written_by: str) -> Optional[int]:
+    """Creates or refreshes the day's draft. Returns its id, or None if the user has already worked on it."""
+    body = public_version(markdown, headline)
+    drafts.ensure_schema(conn)
+    with conn.cursor() as cur:
+        cur.execute("SELECT id, status, body, metadata->>'generated' FROM drafts "
+                    "WHERE kind = %s AND metadata->>'briefing_date' = %s ORDER BY id DESC LIMIT 1;", (KIND, day.isoformat()))
+        row = cur.fetchone()
+        if row:
+            draft_id, status, current, generated = row
+            if status != "draft" or fingerprint(current) != generated:
+                return None  # approved, rejected, published or edited by the user: leave it alone
+            cur.execute("UPDATE drafts SET body = %s, written_by = %s, updated_at = NOW(), "
+                        "metadata = metadata || jsonb_build_object('generated', %s::text) WHERE id = %s;",
+                        (body, written_by, fingerprint(body), draft_id))
+            conn.commit()
+            return draft_id
+    return drafts.create(conn, KIND, title_for(day), body, [], written_by,
+                         metadata={"briefing_date": day.isoformat(), "generated": fingerprint(body)})
+
+
+def main() -> None:
+    from app.ingestion.agentic import connect
+
+    conn = connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT briefing_date, markdown, content->>'headline', provider, model "
+                        "FROM briefings ORDER BY briefing_date DESC LIMIT 1;")
+            row = cur.fetchone()
+        if not row:
+            sys.exit("No briefing stored yet.")
+        day, markdown, headline, provider, model = row
+        if provider != "claude":
+            sys.exit(f"The {day} briefing was written by the local model, so it is not offered for the website.")
+        draft_id = draft_for_website(conn, day, markdown, headline or "", f"{provider} ({model})")
+    finally:
+        conn.close()
+    print(f"Draft {draft_id} is ready for review." if draft_id else "The day's draft has already been reviewed or edited; left alone.")
+
+
+if __name__ == "__main__":
+    main()

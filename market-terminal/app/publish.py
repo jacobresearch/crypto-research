@@ -1,4 +1,4 @@
-"""Publishes an approved article or newsletter to the website's Research section (roadmap item 5.4).
+"""Publishes an approved piece to the website: its Research section, or Daily briefing (roadmap item 5.4).
 
 Called from the terminal's "Publish to website" button on an approved draft;
 the user's click is the approval. Never called by a scheduled job.
@@ -7,7 +7,7 @@ the user's click is the approval. Never called by a scheduled job.
 
 Steps:
 1. Renders the draft's Markdown to HTML with raw HTML escaped (as the terminal does).
-2. Writes website/content/research/<slug>.json, which the website reads at build time.
+2. Writes website/content/research/<slug>.json (content/briefings/<date>.json for a briefing), which the website reads at build time.
 3. Commits that one file and pushes to main, so Vercel deploys it.
 4. Marks the draft published, with its address.
 
@@ -30,8 +30,9 @@ from app import drafts
 
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "website/content/research"
+BRIEFINGS = REPO / "website/content/briefings"
 SITE = "https://www.jacobjoseph.net"
-PUBLISHABLE = ("article", "newsletter", "report")
+PUBLISHABLE = ("article", "newsletter", "report", "briefing")
 
 
 def slugify(title: str) -> str:
@@ -55,6 +56,18 @@ def render(body: str) -> str:
 
 def build(draft: dict, today: date) -> dict:
     standfirst, rest = split_standfirst(draft["body"])
+    if draft["kind"] == "briefing":
+        day = date.fromisoformat(draft["metadata"]["briefing_date"])
+        return {
+            "slug": day.isoformat(),
+            "kind": "briefing",
+            "title": draft["title"],
+            "published": day.isoformat(),
+            "standfirst": standfirst,
+            "url": f"{SITE}/briefing/{day.isoformat()}",
+            "html": render(rest),
+            "draft_id": draft["id"],
+        }
     slug = draft["metadata"].get("slug") or slugify(draft["title"])
     return {
         "slug": slug,
@@ -97,9 +110,12 @@ def publish(conn, draft_id: int, dry_run: bool = False) -> str:
     if draft["status"] != "approved" and not dry_run:
         raise ValueError("only an approved draft can be published")
     piece = build(draft, date.today())
-    folder = Path(tempfile.mkdtemp(prefix="publish-")) if dry_run else CONTENT
+    folder = Path(tempfile.mkdtemp(prefix="publish-")) if dry_run else BRIEFINGS if draft["kind"] == "briefing" else CONTENT
+    folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{piece['slug']}.json"
     if path.exists() and json.loads(path.read_text()).get("draft_id") != draft_id:
+        if draft["kind"] == "briefing":
+            raise ValueError("a briefing for this day is already on the website")
         piece["slug"] = f"{piece['slug']}-{draft_id}"
         piece["url"] = f"{SITE}/research/{piece['slug']}"
         path = folder / f"{piece['slug']}.json"
