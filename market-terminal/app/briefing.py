@@ -299,6 +299,8 @@ MEDIA = {
                         "checked": "summaries and quotes checked against the transcripts"},
     "newsletter_post": {"prefix": "w", "field": "newsletters", "heading": "From newsletters", "noun": "NEWSLETTER POSTS",
                         "checked": "summaries and quotes checked against the posts"},
+    "report": {"prefix": "r", "field": "reports", "heading": "New reports", "noun": "RESEARCH REPORTS",
+               "checked": "findings and statistics checked against the PDF, with page numbers"},
 }
 
 
@@ -319,8 +321,8 @@ def load_podcasts(conn, since: datetime, kind: str = "podcast_episode") -> list:
         for episode in episodes:
             cur.execute("""
                 SELECT kind, text, quote, location FROM items
-                WHERE document_id = %s AND kind IN ('insight', 'prediction', 'data', 'contrarian')
-                ORDER BY kind IN ('prediction', 'contrarian') DESC, id;
+                WHERE document_id = %s AND kind IN ('insight', 'prediction', 'data', 'contrarian', 'statistic', 'finding')
+                ORDER BY kind IN ('prediction', 'contrarian', 'statistic') DESC, id;
             """, (episode["doc_id"],))
             episode["insights"] = [dict(zip(("kind", "text", "quote", "seconds"), row)) for row in cur.fetchall()]
     return episodes
@@ -374,7 +376,7 @@ Write in British English: concise, specific and analytical. No hype, no filler,
 no investment advice. Present any implication as a hypothesis.
 
 Rules:
-- Use only the news items, podcast episodes, newsletter posts and data moves provided. Cite them by their IDs.
+- Use only the news items, podcast episodes, newsletter posts, reports and data moves provided. Cite them by their IDs.
 - Do not state any number that does not appear in the items you cite.
 - Prefer primary sources and stories with real consequences for industry economics,
   regulation or competitive position. Skip opinion, listicles and price chatter.
@@ -383,7 +385,7 @@ Rules:
 RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["headline", "priority", "news", "podcasts", "newsletters", "moves", "research_ideas", "chart_idea"],
+    "required": ["headline", "priority", "news", "podcasts", "newsletters", "reports", "moves", "research_ideas", "chart_idea"],
     "properties": {
         "headline": {"type": "string", "description": "One sentence: what matters most today."},
         "priority": {
@@ -412,6 +414,13 @@ RESPONSE_SCHEMA = {
             "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
                       "properties": {"id": {"type": "string"},
                                      "takeaway": {"type": "string", "description": "One or two sentences: the argument and why it matters."}}},
+        },
+        "reports": {
+            "type": "array", "maxItems": 3,
+            "description": "The new research reports most worth reading, best first.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
+                      "properties": {"id": {"type": "string"},
+                                     "takeaway": {"type": "string", "description": "One or two sentences: the finding and why it matters."}}},
         },
         "moves": {
             "type": "array",
@@ -598,7 +607,13 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
             out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']}){note}  ")
             out.append(f"  {md(entry['takeaway'])}")
             for insight in episode["insights"][:PODCAST_INSIGHTS_SHOWN]:
-                at = f" (at {timestamp(float(insight['seconds']))})" if insight["seconds"] else ""
+                where = insight["seconds"] or ""
+                if where.startswith("p. "):
+                    at = f" ({where})"
+                elif where:
+                    at = f" (at {timestamp(float(where))})"
+                else:
+                    at = ""
                 out.append(f"  - {md(insight['text'])}{at}")
         others = [e for i, e in group.items() if i not in {c["id"] for c in chosen}]
         if others:
@@ -725,6 +740,7 @@ def main(argv: Optional[list] = None) -> None:
             "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),
             "podcasts": sum(1 for e in podcasts if e["kind"] == "podcast_episode"),
             "newsletters": sum(1 for e in podcasts if e["kind"] == "newsletter_post"),
+            "reports": sum(1 for e in podcasts if e["kind"] == "report"),
             "dropped": dropped, "cost_usd_equivalent": result.cost_usd_equivalent,
         }
 

@@ -1,0 +1,26 @@
+# Report publishers for the report pipeline (app.reports).
+#
+# Each: name, feed (RSS listing new publications), categories, and optionally
+# enabled: false. The PDF is taken from the feed entry, or from the first PDF
+# link on its public landing page. Only freely published reports are fetched.
+#
+# Checked 31 December 2026. Not included because they block automated readers
+# or offer no feed: IMF, World Economic Forum, Epoch AI, Stanford HAI, and most
+# consultancies. NBER pages do not link PDFs directly.
+
+publishers:
+  - name: BIS working papers
+    feed: https://www.bis.org/doclist/wppubls.rss
+    categories: [macro, fintech]
+  - name: BIS Papers
+    feed: https://www.bis.org/doclist/bispapers.rss
+    categories: [macro, fintech, stablecoins]
+  - name: Federal Reserve FEDS working papers
+    feed: https://www.federalreserve.gov/feeds/feds.xml
+    categories: [macro]
+  - name: ECB working papers
+    feed: https://www.ecb.europa.eu/rss/wppub.html
+    categories: [macro, payments]
+  - name: Financial Stability Board
+    feed: https://www.fsb.org/feed/
+    categories: [fintech, stablecoins, crypto]
