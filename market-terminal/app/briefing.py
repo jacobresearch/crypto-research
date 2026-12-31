@@ -261,11 +261,13 @@ def load_podcasts(conn, since: datetime) -> list:
         if not cur.fetchone()[0]:
             return []
         cur.execute("""
-            SELECT id, source, title, url, published_at, summary FROM documents
+            SELECT id, source, title, url, published_at, summary,
+                COALESCE((metadata->'summary'->>'provisional')::boolean, false) FROM documents
             WHERE kind = 'podcast_episode' AND status = 'summarised' AND updated_at > %s
             ORDER BY published_at DESC;
         """, (since,))
-        episodes = [dict(zip(("doc_id", "source", "title", "link", "published", "summary"), row)) for row in cur.fetchall()]
+        episodes = [dict(zip(("doc_id", "source", "title", "link", "published", "summary", "provisional"), row))
+                    for row in cur.fetchall()]
         for episode in episodes:
             cur.execute("""
                 SELECT kind, text, quote, location FROM items
@@ -530,7 +532,8 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
         if answer.get("podcasts"):
             for entry in answer["podcasts"]:
                 episode = episodes[entry["id"]]
-                out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']})  ")
+                note = " *(summary by the local model; Claude will redo it)*" if episode.get("provisional") else ""
+                out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']}){note}  ")
                 out.append(f"  {md(entry['takeaway'])}")
                 for insight in episode["insights"][:PODCAST_INSIGHTS_SHOWN]:
                     at = f" (at {timestamp(float(insight['seconds']))})" if insight["seconds"] else ""

@@ -1,7 +1,9 @@
 import unittest
+from unittest import mock
 from datetime import datetime, timezone
 
 from app import documents, podcasts
+from app.llm import LLMResult
 
 SEGMENTS = [
     {"start": 0.0, "end": 5.0, "text": "Welcome to the show."},
@@ -69,6 +71,38 @@ class Quotes(unittest.TestCase):
         self.assertIn("[0:00] Welcome", text)
         self.assertIn("[1:05] I think", text)
         self.assertNotIn("[1:10]", text)
+
+
+DOC = {"id": 1, "source": "Show", "title": "Ep", "text": "t", "published_at": datetime(2026, 12, 31, tzinfo=timezone.utc),
+       "metadata": {"publisher": "P", "description": ""}}
+
+
+class Fallback(unittest.TestCase):
+    def run_summarise(self, claude_fails, **kwargs):
+        claude = mock.Mock(side_effect=RuntimeError("usage limit") if claude_fails else None,
+                           return_value=LLMResult("x", "claude", "sonnet", data={}))
+        ollama = mock.Mock(return_value=LLMResult("y", "ollama", "qwen3:8b", data={}))
+        with mock.patch("app.llm.call_claude", claude), mock.patch("app.llm.call_ollama", ollama):
+            return podcasts.summarise(DOC, SEGMENTS, **kwargs), claude, ollama
+
+    def test_claude_first(self):
+        (result, error), _, ollama = self.run_summarise(False)
+        self.assertEqual((result.provider, error), ("claude", None))
+        ollama.assert_not_called()
+
+    def test_out_of_usage_falls_back_at_once(self):
+        (result, error), _, _ = self.run_summarise(True)
+        self.assertEqual(result.provider, "ollama")
+        self.assertIn("usage limit", error)
+
+    def test_rest_of_run_skips_claude(self):
+        (result, _), claude, _ = self.run_summarise(False, claude=False)
+        self.assertEqual(result.provider, "ollama")
+        claude.assert_not_called()
+
+    def test_redo_never_uses_local_model(self):
+        with self.assertRaises(podcasts.ClaudeUnavailable):
+            self.run_summarise(True, allow_fallback=False)
 
 
 if __name__ == "__main__":

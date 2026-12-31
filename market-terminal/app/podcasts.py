@@ -16,9 +16,10 @@ Each run:
    insight whose quote isn't found or which states a number its quote lacks is
    dropped.
 
-Summaries use Claude Code. If it is unavailable the transcript waits for the
-next run; after FALLBACK_AFTER_HOURS the local Ollama model summarises instead
-and the document records that it did.
+Summaries use Claude Code. If it is unavailable (for example out of usage), the
+local Ollama model summarises straight away and the summary is marked
+provisional. Later runs redo provisional summaries with Claude Code once it is
+available again, up to REDO_PER_RUN at a time.
 
 Transcripts stay private: in the documents table and pipeline/transcripts/.
 Audio is deleted once transcribed.
@@ -54,7 +55,7 @@ SAME_EPISODE_DAYS = 3
 RUN_BUDGET_MINUTES = 50
 MAX_AUDIO_BYTES = 600 * 1024 * 1024
 TRANSCRIBE_TIMEOUT_SECONDS = 3600
-FALLBACK_AFTER_HOURS = 24
+REDO_PER_RUN = 5
 MIN_QUOTE_WORDS = 6
 OLLAMA_CONTEXT = 32768
 
@@ -321,7 +322,15 @@ def check_summary(answer: dict, segments: list) -> tuple:
     return dict(answer, insights=kept, categories=categories), dropped
 
 
-def summarise(doc: dict, segments: list, allow_fallback: bool):
+class ClaudeUnavailable(RuntimeError):
+    """Claude Code gave no answer, and the caller didn't allow the local model."""
+
+
+def summarise(doc: dict, segments: list, claude: bool = True, allow_fallback: bool = True):
+    """Claude Code first (unless claude is False), then Ollama if allowed.
+
+    Returns (result, claude_error or None).
+    """
     from app.llm import call_claude, call_ollama, untrusted
 
     prompt = "\n".join([
@@ -337,14 +346,17 @@ def summarise(doc: dict, segments: list, allow_fallback: bool):
         "",
         "Return the summary as JSON in the required format.",
     ])
-    try:
-        return call_claude(prompt, SYSTEM, schema=SUMMARY_SCHEMA)
-    except Exception as exc:  # noqa: BLE001
-        if not allow_fallback:
-            raise RuntimeError(f"Claude Code unavailable, waiting for the next run: {exc}")
-        result = call_ollama(prompt, SYSTEM, schema=SUMMARY_SCHEMA, num_ctx=OLLAMA_CONTEXT)
-        result.fallback_reason = str(exc)
-        return result
+    reason = "Claude Code failed earlier in this run"
+    if claude:
+        try:
+            return call_claude(prompt, SYSTEM, schema=SUMMARY_SCHEMA), None
+        except Exception as exc:  # noqa: BLE001
+            reason = str(exc)
+    if not allow_fallback:
+        raise ClaudeUnavailable(reason)
+    result = call_ollama(prompt, SYSTEM, schema=SUMMARY_SCHEMA, num_ctx=OLLAMA_CONTEXT)
+    result.fallback_reason = reason
+    return result, reason
 
 
 def store_summary(conn, doc: dict, answer: dict, result, dropped: list) -> None:
@@ -364,6 +376,7 @@ def store_summary(conn, doc: dict, answer: dict, result, dropped: list) -> None:
             cur.execute("INSERT INTO items (document_id, kind, text, categories) VALUES (%s, 'research_idea', %s, %s);",
                         (doc["id"], idea, categories))
         summary_meta = {"provider": result.provider, "model": result.model, "fallback_reason": result.fallback_reason,
+                        "provisional": result.provider != "claude",
                         "speakers": answer.get("speakers", []), "dropped": dropped,
                         "cost_usd_equivalent": result.cost_usd_equivalent}
         cur.execute("""
@@ -406,10 +419,35 @@ def still_waiting(conn, doc_id: int) -> bool:
     return bool(found and found[0])
 
 
-def process(conn, doc: dict) -> str:
-    """Moves one episode as far as it can go. Returns what happened."""
+def provisional(conn, limit: int) -> list:
+    """Episodes summarised by the local model, newest first, to redo with Claude Code."""
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT id, source, title, media_url, published_at, categories, status, text, metadata, updated_at
+            FROM documents
+            WHERE kind = %s AND status = 'summarised' AND (metadata->'summary'->>'provisional')::boolean
+            ORDER BY published_at DESC LIMIT %s;
+        """, (KIND, limit))
+        names = [c.name for c in cur.description]
+        return [dict(zip(names, row)) for row in cur.fetchall()]
+
+
+def summarise_and_store(conn, doc: dict, claude: bool = True, allow_fallback: bool = True) -> tuple:
+    """Returns (what happened, Claude Code's error or None)."""
+    segments = load_segments(doc["id"])
+    result, claude_error = summarise(doc, segments, claude=claude, allow_fallback=allow_fallback)
+    answer, dropped = check_summary(result.data or {}, segments)
+    if not answer.get("summary"):
+        raise RuntimeError(f"{result.provider} returned no summary")
+    store_summary(conn, doc, answer, result, dropped)
+    label = "claude" if result.provider == "claude" else f"{result.model} (provisional)"
+    return f"summarised by {label}: {len(answer['insights'])} insights kept, {len(dropped)} dropped", claude_error
+
+
+def process(conn, doc: dict, claude: bool = True) -> tuple:
+    """Moves one episode as far as it can go. Returns (what happened, Claude Code's error or None)."""
     if not still_waiting(conn, doc["id"]):
-        return "skipped: no longer waiting"
+        return "skipped: no longer waiting", None
     if doc["status"] == "new":
         transcript = transcribe(doc)
         with conn.cursor() as cur:
@@ -421,15 +459,7 @@ def process(conn, doc: dict) -> str:
         conn.commit()
         doc = dict(doc, status="transcribed", text=transcript["text"],
                    metadata=dict(doc["metadata"], transcribed_at=datetime.now(timezone.utc).isoformat()))
-    segments = load_segments(doc["id"])
-    transcribed_at = datetime.fromisoformat(doc["metadata"].get("transcribed_at") or doc["updated_at"].isoformat())
-    allow_fallback = datetime.now(timezone.utc) - transcribed_at > timedelta(hours=FALLBACK_AFTER_HOURS)
-    result = summarise(doc, segments, allow_fallback)
-    answer, dropped = check_summary(result.data or {}, segments)
-    if not answer.get("summary"):
-        raise RuntimeError("the model returned no summary")
-    store_summary(conn, doc, answer, result, dropped)
-    return f"summarised by {result.provider}: {len(answer['insights'])} insights kept, {len(dropped)} dropped"
+    return summarise_and_store(conn, doc, claude=claude)
 
 
 def main(argv: Optional[list] = None) -> None:
@@ -451,24 +481,43 @@ def main(argv: Optional[list] = None) -> None:
         if args.discover_only:
             return
         processed = failed = 0
+        claude_ok = True  # once Claude Code fails, the rest of the run goes straight to the local model
+        out_of_time = False
         for doc in waiting(conn, args.limit):
             if time.monotonic() - started > RUN_BUDGET_MINUTES * 60:
                 print("Time budget used; the rest wait for the next run.")
+                out_of_time = True
                 break
             try:
-                outcome = process(conn, doc)
+                outcome, claude_error = process(conn, doc, claude=claude_ok)
+                if claude_error and claude_ok:
+                    claude_ok = False
+                    print(f"Warning: Claude Code unavailable ({claude_error}); using the local model for this run.",
+                          file=sys.stderr)
                 processed += 1
                 print(f"{doc['source']}: {doc['title'][:70]} — {outcome}")
             except Exception as exc:  # noqa: BLE001 - one bad episode must not stop the rest
                 conn.rollback()
-                waiting_for_claude = "waiting for the next run" in str(exc)
-                record_failure(conn, doc["id"], str(exc), count_attempt=not waiting_for_claude)
-                if waiting_for_claude:
-                    print(f"{doc['source']}: {doc['title'][:70]} — {exc}")
-                    break  # Claude Code is out; later episodes would fail the same way
+                record_failure(conn, doc["id"], str(exc))
                 failed += 1
                 print(f"Warning: {doc['source']}: {doc['title'][:70]} failed: {exc}", file=sys.stderr)
-        print(f"Done: {processed} processed, {failed} failed.")
+
+        # With Claude Code working and time left, redo summaries the local model wrote.
+        redone = 0
+        if claude_ok and not out_of_time:
+            for doc in provisional(conn, REDO_PER_RUN):
+                if time.monotonic() - started > RUN_BUDGET_MINUTES * 60:
+                    break
+                try:
+                    outcome, _ = summarise_and_store(conn, doc, allow_fallback=False)
+                    redone += 1
+                    print(f"{doc['source']}: {doc['title'][:70]} — redone, {outcome}")
+                except ClaudeUnavailable:
+                    break  # still out of usage; try again next run
+                except Exception as exc:  # noqa: BLE001
+                    conn.rollback()
+                    print(f"Warning: redoing {doc['title'][:70]} failed: {exc}", file=sys.stderr)
+        print(f"Done: {processed} processed, {failed} failed, {redone} provisional summaries redone.")
         if failed and not processed:
             sys.exit(1)
     finally:
