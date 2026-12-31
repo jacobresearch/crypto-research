@@ -120,14 +120,14 @@ def call_claude(prompt: str, system: str, model: str = CLAUDE_MODEL, timeout: in
 
 
 def call_ollama(prompt: str, system: str, model: str = OLLAMA_MODEL, timeout: int = OLLAMA_TIMEOUT_SECONDS,
-                schema: Optional[dict] = None) -> LLMResult:
+                schema: Optional[dict] = None, num_ctx: int = 16384) -> LLMResult:
     body = {
         "model": model,
         "system": _system_prompt(system),
         "prompt": prompt,
         "stream": False,
         "think": False,
-        "options": {"temperature": 0.3, "num_ctx": 16384},
+        "options": {"temperature": 0.3, "num_ctx": num_ctx},
     }
     if schema is not None:
         body["format"] = schema

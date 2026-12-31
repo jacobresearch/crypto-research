@@ -1,0 +1,279 @@
+# Podcasts for the podcast pipeline (app.podcasts), from the user's list of
+# 31 December 2026. Feeds found through Apple's podcast directory.
+#
+# Each show: name, feed, categories, and optionally
+#   enabled: false   to stop processing a show without deleting it.
+# Categories: macro, ai, robotics, crypto, stablecoins, tokenization, fintech,
+#             payments, cybersecurity, technology
+# Transcripts and summaries are kept privately for research. They are never
+# published; any public use is a short, attributed quote.
+
+podcasts:
+  - name: "0xResearch"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/0xresearch
+    categories: [crypto]
+    # last episode in directory: 2026-11-04
+  - name: "1000x"
+    publisher: "1KX Media"
+    feed: https://anchor.fm/s/112316ec0/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-23
+  - name: "a16z Frontier Show"
+    publisher: "a16z crypto, Robert Hackett, Sonal Chokshi"
+    feed: https://feeds.simplecast.com/XPOpH7r4
+    categories: [crypto]
+    # last episode in directory: 2026-12-16
+  - name: "The a16z Show"
+    publisher: "Andreessen Horowitz"
+    feed: https://feeds.simplecast.com/JGE3yC0V
+    categories: [ai, technology]
+    # last episode in directory: 2026-12-30
+  - name: "Acquired"
+    publisher: "Ben Gilbert and David Rosenthal"
+    feed: https://feeds.transistor.fm/acquired
+    categories: [technology]
+    # last episode in directory: 2026-12-07
+  - name: "AI + a16z"
+    publisher: "a16z"
+    feed: https://feeds.simplecast.com/Hb_IuXOo
+    categories: [ai]
+    # last episode in directory: 2026-08-06
+  - name: "All-In"
+    publisher: "All-In Podcast, LLC"
+    feed: https://rss.libsyn.com/shows/254861/destinations/1928300.xml
+    categories: [macro, technology, ai]
+    # last episode in directory: 2026-12-30
+  - name: "Bankless"
+    publisher: "Bankless"
+    feed: https://feeds.flightcast.com/p83fuj0y0u58o82l41xei7zo.xml
+    categories: [crypto]
+    # last episode in directory: 2026-12-28
+  - name: "Bell Curve"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/bellcurve
+    categories: [crypto]
+    # last episode in directory: 2026-07-14
+  - name: "The Ben & Marc Show"
+    publisher: "Marc Andreessen, Ben Horowitz"
+    feed: https://feeds.simplecast.com/mAT9rqvu
+    categories: [technology, ai]
+    # last episode in directory: 2026-01-15
+  - name: "The blocmates Podcast"
+    publisher: "blocmates"
+    feed: https://rss.buzzsprout.com/2373070.rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-07
+  - name: "Bloomberg Crypto"
+    publisher: "Bloomberg and iHeartPodcasts"
+    feed: https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/ddc39a43-d1ea-42f6-b3a9-ae9000ef8bc2/a471dc14-734b-4b9e-b13c-ae9000f044fb/podcast.rss
+    categories: [crypto]
+    # last episode in directory: 2026-03-01
+  - name: "CoinDesk Podcast Network"
+    publisher: "CoinDesk"
+    feed: https://feeds.megaphone.fm/CDI1034178673
+    categories: [crypto]
+    # last episode in directory: 2026-12-31
+  - name: "The Crypto Beat"
+    publisher: "The Block"
+    feed: https://feeds.transistor.fm/the-crypto-beat
+    categories: [crypto]
+    # last episode in directory: 2026-04-27
+  - name: "The DCo Podcast"
+    publisher: "Saurabh Deshpande"
+    feed: https://api.substack.com/feed/podcast/796552.rss
+    categories: [crypto]
+    # last episode in directory: 2026-05-29
+  - name: "Escape Velocity"
+    publisher: "Escape Velocity Podcast"
+    feed: https://anchor.fm/s/105cdd768/podcast/rss
+    categories: [ai, technology]
+    # last episode in directory: 2025-08-29
+  - name: "Exchanges by Goldman Sachs"
+    publisher: "Goldman Sachs"
+    feed: https://feeds.megaphone.fm/GLD9218176758
+    categories: [macro]
+    # last episode in directory: 2026-12-22
+  - name: "Expansion by Blockworks"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/expansion
+    categories: [crypto]
+    # last episode in directory: 2025-07-25
+  - name: "Forward Guidance"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/forwardguidance
+    categories: [macro]
+    # last episode in directory: 2026-12-04
+  - name: "Frictionless with Logan Jastremski"
+    publisher: "Logan Jastremski"
+    feed: https://anchor.fm/s/550b8434/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-10-08
+  - name: "Galaxy Brains"
+    publisher: "Galaxy Digital Research"
+    feed: https://feeds.megaphone.fm/galaxybrains
+    categories: [crypto]
+    # last episode in directory: 2026-12-10
+  - name: "Infinite Jungle"
+    publisher: "Galaxy Research"
+    feed: https://feeds.megaphone.fm/GD7049209475
+    categories: [crypto]
+    # last episode in directory: 2025-04-02
+  - name: "Inflection Point"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/inflectionpoint
+    categories: [crypto]
+    # last episode in directory: 2026-07-09
+  - name: "Let Freedom: AI & Business News"
+    publisher: "Let Freedom"
+    feed: https://media.rss.com/let-freedom/feed.xml
+    categories: [ai]
+    # last episode in directory: 2026-12-31
+  - name: "Lightspeed"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/lightspeed
+    categories: [crypto]
+    # last episode in directory: 2026-07-07
+  - name: "Living on Blockchain"
+    publisher: "Tarusha Mittal"
+    feed: https://feed.podbean.com/tarusham/feed.xml
+    categories: [crypto]
+    # last episode in directory: 2026-08-27
+  - name: "Market Bubble"
+    publisher: "Market Bubble with Banks and Ansem"
+    feed: https://anchor.fm/s/10e5d9d8c/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-11
+  - name: "Market Depth"
+    publisher: "Blockworks"
+    feed: https://feeds.megaphone.fm/boiler-room
+    categories: [crypto]
+    # last episode in directory: 2023-08-25
+  - name: "Markets Outlook"
+    publisher: "CoinDesk"
+    feed: https://feeds.megaphone.fm/CDI2326188157
+    categories: [crypto]
+    # last episode in directory: 2026-12-28
+  - name: "MEV Spaces"
+    publisher: "Everything you want to know about MEV and beyond."
+    feed: https://api.substack.com/feed/podcast/760666/s/203834.rss
+    categories: [crypto]
+    # last episode in directory: 2025-10-30
+  - name: "Milk Road Crypto"
+    publisher: "Milk Road"
+    feed: https://anchor.fm/s/83d264f4/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-31
+  - name: "Money Reimagined"
+    publisher: "CoinDesk"
+    feed: https://feeds.megaphone.fm/CDI5080916373
+    categories: [crypto, payments]
+    # last episode in directory: 2024-06-14
+  - name: "Money Talks from The Economist"
+    publisher: "The Economist"
+    feed: https://access.acast.com/rss/39fc4a99-8861-437d-81e2-684d13e48f92
+    categories: [macro]
+    # last episode in directory: 2026-12-24
+  - name: "Next in AI"
+    publisher: "Next in AI"
+    feed: https://anchor.fm/s/109004a10/podcast/rss
+    categories: [ai]
+    # last episode in directory: 2026-12-31
+  - name: "Odd Lots"
+    publisher: "Bloomberg"
+    feed: https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss
+    categories: [macro]
+    # last episode in directory: 2026-12-31
+  - name: "Odds on Open"
+    publisher: "Ethan Kho"
+    feed: https://anchor.fm/s/101506278/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-10
+  - name: "Proof of Coverage"
+    publisher: "Proof of Coverage"
+    feed: https://anchor.fm/s/bc53426c/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-03-02
+  - name: "The Rollup"
+    publisher: "Where digital assets and finance converge. Hosted by Andy and Robbie."
+    feed: https://anchor.fm/s/f3eccd24/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-25
+  - name: "Scenius Studio"
+    publisher: "Scenius Capital"
+    feed: https://anchor.fm/s/d72cd530/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-09
+  - name: "Smac Talk"
+    publisher: "Smac"
+    feed: https://anchor.fm/s/1009ad264/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-06-07
+  - name: "Stableminded"
+    publisher: "Stable Studios"
+    feed: https://feeds.transistor.fm/stableminded-a-stablecoin-show
+    categories: [stablecoins]
+    # last episode in directory: 2025-04-16
+  - name: "Steady Lads"
+    publisher: "Steady Lads"
+    feed: https://anchor.fm/s/e6dc2bc0/podcast/rss
+    categories: [crypto]
+    # last episode in directory: 2026-09-11
+  - name: "Talks at GS"
+    publisher: "Goldman Sachs"
+    feed: https://feeds.megaphone.fm/GLD3069230077
+    categories: [macro]
+    # last episode in directory: 2026-12-21
+  - name: "The TED AI Show"
+    publisher: "TED"
+    feed: https://feeds.acast.com/public/shows/6758564a102e6d4448d19589
+    categories: [ai]
+    # last episode in directory: 2026-11-03
+  - name: "Threadguy Live"
+    publisher: "Counterparty"
+    feed: https://rss.buzzsprout.com/2535072.rss
+    categories: [crypto]
+    # last episode in directory: 2026-12-22
+  - name: "Tokenized by Brainfood"
+    publisher: "Brainfood"
+    feed: https://feeds.simplecast.com/aP3WKDn4
+    categories: [tokenization]
+    # last episode in directory: 2026-12-28
+  - name: "Tokenized Assets Today"
+    publisher: "Aer Plain"
+    feed: https://anchor.fm/s/ffb7eae4/podcast/rss
+    categories: [tokenization]
+    # last episode in directory: 2025-02-14
+  - name: "The Twenty Minute VC"
+    publisher: "Harry Stebbings"
+    feed: https://rss.libsyn.com/shows/61840/destinations/240976.xml
+    categories: [technology, ai]
+    # last episode in directory: 2026-12-22
+  - name: "Unchained"
+    publisher: "Laura Shin"
+    feed: https://feeds.megaphone.fm/LSHML4761942757
+    categories: [crypto]
+    # last episode in directory: 2026-12-29
+  - name: "WuBlockchain Podcast"
+    publisher: "WuBlockchain Podcast"
+    feed: https://feed.xyzfm.space/tteqjy7jnfyr
+    categories: [crypto]
+    # last episode in directory: 2026-12-05
+  - name: "Y Combinator Startup Podcast"
+    publisher: "Y Combinator"
+    feed: https://anchor.fm/s/8c1524bc/podcast/rss
+    categories: [technology, ai]
+    # last episode in directory: 2026-12-04
+
+# Not yet matched to a feed. Send a link (Apple, Spotify, YouTube or RSS) to add one.
+# The Protocol and CoinDesk Reports may already come through the CoinDesk
+# Podcast Network feed above.
+not_found:
+  - "CoinDesk Reports"
+  - "The Protocol (CoinDesk)"
+  - "Fundamentals"
+  - "in the trenches by fomo"
+  - "Mapping Out ETH 2.0"
+  - "Trench Talk"
+  - "UpOnly"
+  - "Unlayered"  # Two candidates; the closest crypto one (Sal Qadir and Dave Apsimon) stopped in 2024.

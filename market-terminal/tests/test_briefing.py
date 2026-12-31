@@ -87,6 +87,23 @@ class SourceCheck(unittest.TestCase):
         self.assertTrue(any("9.7" in d for d in dropped))
         self.assertTrue(any("n9" in d for d in dropped))
 
+    def test_podcast_takeaways_checked_and_rendered(self):
+        episode = {"id": "p1", "doc_id": 9, "source": "Milk Road", "title": "Bitcoin bottom?", "link": "https://ep",
+                   "published": datetime(2026, 12, 31), "summary": "A guest says supply in profit is 40.8%.",
+                   "insights": [{"kind": "prediction", "text": "He expects consensus by Q1.", "quote": "q", "seconds": "1976.7"}]}
+        answer = {"headline": "", "priority": [], "news": [], "moves": [], "research_ideas": [], "chart_idea": None,
+                  "podcasts": [{"id": "p1", "takeaway": "Supply in profit is at 40.8%."},
+                               {"id": "p1", "takeaway": "duplicate"},
+                               {"id": "p2", "takeaway": "unknown"}]}
+        clean, dropped = briefing.check_answer(answer, self.news, self.moves, [episode])
+        self.assertEqual(len(clean["podcasts"]), 1)
+        self.assertEqual(len(dropped), 1)
+        health = {"failed_runs": [], "stopped_signals": [], "current_signals": 3}
+        text = briefing.render(date(2026, 12, 31), clean, self.news, self.moves, health, [], "w", [], [episode])
+        self.assertIn("## From podcasts", text)
+        self.assertIn("[Bitcoin bottom?](https://ep)", text)
+        self.assertIn("(at 32:56)", text)
+
     def test_render_links_and_escapes(self):
         clean, _ = briefing.check_answer({"headline": "Quiet [day]", "priority": [], "news": [
             {"id": "n1", "why_it_matters": "Matters <b>a lot</b>."}], "moves": [], "research_ideas": [],

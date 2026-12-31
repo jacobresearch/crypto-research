@@ -23,7 +23,7 @@ Last updated: 31 December 2026 (at commit `d1c64eb`).
 | Scheduling | GitHub Actions | Daily at 06:00 UTC, plus weekly country, Epoch AI and robotics jobs. |
 | Reliability | Partial | Every daily step runs even if one fails. A freshness report goes on the run's summary page. GitHub emails a failed run to the account owner. |
 | Document archive | On the Mac, ignored by git | `market-terminal/data/`: disclosures (99 MB), investor decks (88 MB), investor PDFs (84 MB). |
-| Podcast pipeline (`pipeline/`) | Folders only, not in git | `audio/`, `transcripts/` and `scripts/` are empty; there is a `config/.env`. |
+| Podcast pipeline | Running since 31 December 2026 | `app/podcasts.py` plus `pipeline/scripts/transcribe.py`. About 8 episodes (5.8 hours of audio) a day across 51 shows. |
 
 ### What is missing
 
@@ -170,7 +170,7 @@ Each item lists what "done" means. Work top to bottom.
 | 1.3 | Email alerts | A failed import or a signal stale for more than 2 expected intervals sends an email within 15 minutes. Mac mini jobs send through Gmail SMTP with an app password kept in `pipeline/config/.env`. GitHub Actions jobs keep GitHub's failed-run email. Tested by forcing a failure. **Paused at the user's request (31 December 2026).** |
 | 1.3a | Local model setup | Install the `claude` CLI, Whisper, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. **Done:** `app/llm.py`. It calls Claude Code with its own short system prompt, no tools and no MCP servers, which cuts each call's overhead from about 31,000 to about 870 tokens. Supports JSON schemas for both models. |
 | 1.4 | Mac mini scheduler | One launchd job that runs a Python entry point, logs to `pipeline/logs/` and writes `agent_runs`. Survives a reboot. **Done:** `pipeline/scripts/run_briefing.sh`, installed as `~/Library/LaunchAgents/net.jacobjoseph.briefing.plist` (a copy is kept in `pipeline/scripts/`). |
-| 1.5 | Source registry format and `documents` / `items` tables (migration 009) | One schema reviewed and documented. Content-hash de-duplication tested. **Partly done:** the news registry is `app/config/sources/news.yaml` (30 feeds). The `documents` and `items` tables come with the podcast pipeline. |
+| 1.5 | Source registry format and `documents` / `items` tables (migration 009) | One schema reviewed and documented. Content-hash de-duplication tested. **Done:** `app/documents.py`; registries in `app/config/sources/` (news and podcasts). |
 | 1.6 | **Daily Briefing v0** (section 3) | The acceptance criteria in section 3. **Built and running since 31 December 2026:** `app/briefing.py`, daily at 07:30 UK time. Saved to the `briefings` table and `pipeline/briefings/<date>.md`; no email while alerts are paused. The 7-day unattended check is still to come. |
 
 ### Phase 2: core dashboards
@@ -188,7 +188,8 @@ Each item lists what "done" means. Work top to bottom.
 | # | Item | Done when |
 |---|---|---|
 | 3.1 | News agent (extends the briefing's RSS step) | Runs every 2 hours. Removes duplicates across outlets, scores items, sends critical items as alerts and passes the rest to the briefing. |
-| 3.2 | Podcast pipeline | A registry of the shows the user supplies. New episodes are found, transcribed by Whisper on the Mac mini, summarised with timestamps and tagged by category. A one-hour episode is processed in under 30 minutes. |
+| 3.2 | Podcast pipeline | A registry of the shows the user supplies. New episodes are found, transcribed by Whisper on the Mac mini, summarised with timestamps and tagged by category. A one-hour episode is processed in under 30 minutes. **Built 31 December 2026:** `app/podcasts.py`, every 3 hours (`net.jacobjoseph.podcasts`). 51 shows. A 67-minute episode transcribes in about 3.5 minutes. Every insight must quote the transcript word for word; code finds the timestamp and drops anything it can't find, or that states a number not in its quote. Summaries appear under "From podcasts" in the briefing. |
+| 3.2a | Podcast registry gaps | Feeds found or confirmed for: CoinDesk Reports, The Protocol, Fundamentals, in the trenches by fomo, Mapping Out ETH 2.0, Trench Talk, UpOnly and Unlayered (not found in Apple's directory; possibly YouTube or X only). WuBlockchain's feed is empty and The Economist's lists few episodes. |
 | 3.3 | Newsletter and Substack monitoring | RSS for public posts only. A summary and the main argument are stored. Paid text is never stored or published. |
 | 3.4 | Industry report ingestion | PDFs from a publisher registry are found, archived, text and tables extracted, and key statistics stored as items with page references. |
 
@@ -238,7 +239,9 @@ The budget is **zero beyond the existing Claude subscription**. That means:
 | News scoring and de-duplication | Rules and the local Ollama model; no cloud calls. |
 | GitHub Actions | Current usage. Heavy work moves off it to the Mac mini. |
 | PostgreSQL and API hosting | Current plan, unchanged. |
-| Mac mini disk | About 300 MB today; audio is deleted once transcribed. |
+| Mac mini disk | About 300 MB today; audio is deleted once transcribed. Transcripts with timestamps are about 100 KB an episode (about 300 MB a year). |
+| Database storage | Transcript text is about 60 KB an episode, about 175 MB a year in the hosted database. Check the plan's limit. |
+| Claude usage for podcasts | About $0.10 of API-equivalent usage an episode, so about $0.80 a day at 8 episodes. |
 
 Limits to plan around:
 

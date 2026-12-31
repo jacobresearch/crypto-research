@@ -248,6 +248,42 @@ def baseline_of(series: dict) -> dict:
     return {name: [points[-1][0].isoformat(), points[-1][1]] for name, points in series.items() if points}
 
 
+# --- Podcasts ----------------------------------------------------------------
+
+PODCAST_INSIGHTS_FOR_MODEL = 5
+PODCAST_INSIGHTS_SHOWN = 2
+
+
+def load_podcasts(conn, since: datetime) -> list:
+    """Episodes summarised since the last briefing, with their checked insights."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('documents');")
+        if not cur.fetchone()[0]:
+            return []
+        cur.execute("""
+            SELECT id, source, title, url, published_at, summary FROM documents
+            WHERE kind = 'podcast_episode' AND status = 'summarised' AND updated_at > %s
+            ORDER BY published_at DESC;
+        """, (since,))
+        episodes = [dict(zip(("doc_id", "source", "title", "link", "published", "summary"), row)) for row in cur.fetchall()]
+        for episode in episodes:
+            cur.execute("""
+                SELECT kind, text, quote, location FROM items
+                WHERE document_id = %s AND kind IN ('insight', 'prediction', 'data', 'contrarian')
+                ORDER BY kind IN ('prediction', 'contrarian') DESC, id;
+            """, (episode["doc_id"],))
+            episode["insights"] = [dict(zip(("kind", "text", "quote", "seconds"), row)) for row in cur.fetchall()]
+    return episodes
+
+
+def podcast_text(episode: dict) -> str:
+    """Everything the model may draw numbers from for this episode."""
+    parts = [episode["title"], episode["summary"] or ""]
+    for insight in episode["insights"][:PODCAST_INSIGHTS_FOR_MODEL]:
+        parts += [insight["text"], insight["quote"] or ""]
+    return " ".join(parts)
+
+
 # --- Health ------------------------------------------------------------------
 
 def load_health(conn) -> dict:
@@ -288,7 +324,7 @@ Write in British English: concise, specific and analytical. No hype, no filler,
 no investment advice. Present any implication as a hypothesis.
 
 Rules:
-- Use only the news items and data moves provided. Cite them by their IDs.
+- Use only the news items, podcast episodes and data moves provided. Cite them by their IDs.
 - Do not state any number that does not appear in the items you cite.
 - Prefer primary sources and stories with real consequences for industry economics,
   regulation or competitive position. Skip opinion, listicles and price chatter.
@@ -297,7 +333,7 @@ Rules:
 RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["headline", "priority", "news", "moves", "research_ideas", "chart_idea"],
+    "required": ["headline", "priority", "news", "podcasts", "moves", "research_ideas", "chart_idea"],
     "properties": {
         "headline": {"type": "string", "description": "One sentence: what matters most today."},
         "priority": {
@@ -312,6 +348,13 @@ RESPONSE_SCHEMA = {
             "description": "The most significant news items, most important first.",
             "items": {"type": "object", "additionalProperties": False, "required": ["id", "why_it_matters"],
                       "properties": {"id": {"type": "string"}, "why_it_matters": {"type": "string"}}},
+        },
+        "podcasts": {
+            "type": "array", "maxItems": 5,
+            "description": "The podcast episodes most worth the analyst's time, best first.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
+                      "properties": {"id": {"type": "string"},
+                                     "takeaway": {"type": "string", "description": "One or two sentences: why listen."}}},
         },
         "moves": {
             "type": "array",
@@ -333,7 +376,7 @@ RESPONSE_SCHEMA = {
 }
 
 
-def build_prompt(news: list, moves: list, today: date) -> str:
+def build_prompt(news: list, moves: list, today: date, podcasts: Optional[list] = None) -> str:
     from app.llm import untrusted
 
     lines = [f"Briefing for {today:%A %-d %B %Y}.", "", "DATA MOVES (calculated from the analyst's own database):"]
@@ -344,6 +387,14 @@ def build_prompt(news: list, moves: list, today: date) -> str:
         body = f"{item['title']}\n{item['summary']}".strip()
         lines.append(f"[{item['id']}] {item['source']} ({item['category']}), {item['published'][:16]}.{others}")
         lines.append(untrusted(item["id"], body))
+    lines += ["", "PODCAST EPISODES (summaries and quotes checked against the transcripts):"]
+    if not podcasts:
+        lines.append("None since the last briefing.")
+    for episode in podcasts or []:
+        body = [episode["title"], f"Summary: {episode['summary']}"]
+        body += [f"- ({i['kind']}) {i['text']} Quote: \"{i['quote']}\"" for i in episode["insights"][:PODCAST_INSIGHTS_FOR_MODEL]]
+        lines.append(f"[{episode['id']}] {episode['source']}, published {episode['published']:%d %B}.")
+        lines.append(untrusted(episode["id"], "\n".join(body)))
     lines += ["", "Return the briefing as JSON in the required format."]
     return "\n".join(lines)
 
@@ -375,13 +426,14 @@ def unsupported_numbers(text: str, sources: list) -> set:
     return missing
 
 
-def check_answer(answer: dict, news: list, moves: list) -> tuple:
+def check_answer(answer: dict, news: list, moves: list, podcasts: Optional[list] = None) -> tuple:
     """Drops entries that cite unknown IDs or state numbers their sources lack.
 
     Returns (clean answer, list of reasons for each dropped entry).
     """
     texts = {item["id"]: f"{item['title']} {item['summary']}" for item in news}
     texts.update({move["id"]: move["text"] for move in moves})
+    texts.update({episode["id"]: podcast_text(episode) for episode in podcasts or []})
     dropped = []
 
     def keep(entry, section, ids, text):
@@ -410,6 +462,14 @@ def check_answer(answer: dict, news: list, moves: list) -> tuple:
         if keep(entry, "news", [entry.get("id")], entry.get("why_it_matters", "")):
             seen_news.add(entry["id"])
             clean["news"].append(entry)
+    seen_podcasts = set()
+    clean["podcasts"] = []
+    for entry in answer.get("podcasts", []):
+        if entry.get("id") in seen_podcasts or not entry.get("id", "").startswith("p"):
+            continue
+        if keep(entry, "podcast", [entry.get("id")], entry.get("takeaway", "")):
+            seen_podcasts.add(entry["id"])
+            clean["podcasts"].append(entry)
     clean["moves"] = [m for m in answer.get("moves", [])
                       if m.get("id", "").startswith("d") and keep(m, "moves", [m.get("id")], m.get("comment", ""))]
     clean["research_ideas"] = [r for r in answer.get("research_ideas", [])
@@ -427,8 +487,11 @@ def md(text: str) -> str:
 
 
 def render(today: date, answer: dict, news: list, moves: list, health: dict, failures: list,
-           written_by: str, dropped: list) -> str:
+           written_by: str, dropped: list, podcasts: Optional[list] = None) -> str:
+    from app.podcasts import timestamp
+
     items = {item["id"]: item for item in news}
+    episodes = {episode["id"]: episode for episode in podcasts or []}
     move_text = {move["id"]: move["text"] for move in moves}
 
     def cite(ids):
@@ -438,6 +501,8 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
                 links.append(f"[{md(items[i]['source'])}]({items[i]['link']})")
             elif i in move_text:
                 links.append(f"data: {md(move_text[i].split(':')[0])}")
+            elif i in episodes:
+                links.append(f"[{md(episodes[i]['source'])}]({episodes[i]['link']})")
         return "; ".join(links)
 
     out = [f"# Daily briefing — {today:%A %-d %B %Y}", "", f"*{written_by}*", ""]
@@ -459,6 +524,21 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
     else:
         out.append("Nothing significant in the feeds since the last briefing.")
     out.append("")
+
+    if episodes:
+        out += ["## From podcasts", ""]
+        if answer.get("podcasts"):
+            for entry in answer["podcasts"]:
+                episode = episodes[entry["id"]]
+                out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']})  ")
+                out.append(f"  {md(entry['takeaway'])}")
+                for insight in episode["insights"][:PODCAST_INSIGHTS_SHOWN]:
+                    at = f" (at {timestamp(float(insight['seconds']))})" if insight["seconds"] else ""
+                    out.append(f"  - {md(insight['text'])}{at}")
+        others = [e for i, e in episodes.items() if i not in {p["id"] for p in answer.get("podcasts", [])}]
+        if others:
+            out.append(f"\nAlso summarised: " + "; ".join(f"[{md(e['source'])}: {md(e['title'])}]({e['link']})" for e in others))
+        out.append("")
 
     out += ["## Moves in your data", ""]
     comments = {m["id"]: m["comment"] for m in answer["moves"]}
@@ -555,18 +635,22 @@ def main(argv: Optional[list] = None) -> None:
         news = merge_duplicates(raw)[:MAX_ITEMS_FOR_MODEL]
         for n, item in enumerate(news, 1):
             item["id"] = f"n{n}"
+        podcasts = load_podcasts(conn, since)
+        for n, episode in enumerate(podcasts, 1):
+            episode["id"] = f"p{n}"
 
-        result = generate(build_prompt(news, moves, today), system=SYSTEM, task="daily briefing", schema=RESPONSE_SCHEMA)
-        answer, dropped = check_answer(result.data or {}, news, moves)
+        result = generate(build_prompt(news, moves, today, podcasts), system=SYSTEM, task="daily briefing",
+                          schema=RESPONSE_SCHEMA)
+        answer, dropped = check_answer(result.data or {}, news, moves, podcasts)
         if result.provider == "claude":
             written_by = f"Written by Claude ({result.model})."
         else:
             written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
                           f"({result.fallback_reason}). Expect weaker judgement than usual.")
-        markdown = render(today, answer, news, moves, health, failures, written_by, dropped)
+        markdown = render(today, answer, news, moves, health, failures, written_by, dropped, podcasts)
         stats = {
             "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
-            "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),
+            "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves), "podcasts": len(podcasts),
             "dropped": dropped, "cost_usd_equivalent": result.cost_usd_equivalent,
         }
 

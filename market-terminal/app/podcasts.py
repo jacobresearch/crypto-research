@@ -1,0 +1,465 @@
+"""The podcast pipeline (Agent 1 in PROJECT_VISION.md).
+
+    python -m app.run app.podcasts                 # find, transcribe and summarise new episodes
+    python -m app.podcasts --discover-only         # only list new episodes in the database
+    python -m app.podcasts --limit 1               # process at most one episode
+
+Each run:
+1. Reads every show in app/config/sources/podcasts.yaml and stores episodes from
+   the last LOOKBACK_DAYS as documents. The same episode carried by two feeds
+   (for example a show and its network) is stored once.
+2. Works through waiting episodes, newest first, until the time budget is used:
+   downloads the audio, transcribes it with Whisper (pipeline/scripts/transcribe.py),
+   deletes the audio, and summarises the transcript.
+3. A summary is checked before it is stored: every insight must quote the
+   transcript word for word, code finds the quote and its timestamp, and any
+   insight whose quote isn't found or which states a number its quote lacks is
+   dropped.
+
+Summaries use Claude Code. If it is unavailable the transcript waits for the
+next run; after FALLBACK_AFTER_HOURS the local Ollama model summarises instead
+and the document records that it did.
+
+Transcripts stay private: in the documents table and pipeline/transcripts/.
+Audio is deleted once transcribed.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+import time
+from calendar import timegm
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Optional
+
+import requests
+
+from app import documents
+
+ROOT = Path(__file__).resolve().parents[1]
+PIPELINE = ROOT.parent / "pipeline"
+SHOWS_PATH = ROOT / "app/config/sources/podcasts.yaml"
+AUDIO_DIR = PIPELINE / "audio"
+TRANSCRIPT_DIR = PIPELINE / "transcripts"
+WHISPER_PYTHON = PIPELINE / ".venv/bin/python"
+TRANSCRIBE_SCRIPT = PIPELINE / "scripts/transcribe.py"
+
+KIND = "podcast_episode"
+USER_AGENT = "Mozilla/5.0 (compatible; research-briefing/0.1)"
+LOOKBACK_DAYS = 3
+SAME_EPISODE_DAYS = 3
+RUN_BUDGET_MINUTES = 50
+MAX_AUDIO_BYTES = 600 * 1024 * 1024
+TRANSCRIBE_TIMEOUT_SECONDS = 3600
+FALLBACK_AFTER_HOURS = 24
+MIN_QUOTE_WORDS = 6
+OLLAMA_CONTEXT = 32768
+
+CATEGORIES = ["macro", "ai", "robotics", "crypto", "stablecoins", "tokenization", "fintech",
+              "payments", "cybersecurity", "technology", "quantum-computing", "space-economy",
+              "biotech", "energy"]
+
+
+# --- Discovery -------------------------------------------------------------------
+
+def load_shows(path: Path = SHOWS_PATH) -> list:
+    import yaml
+    shows = [s for s in yaml.safe_load(path.read_text())["podcasts"] if s.get("enabled", True)]
+    for show in shows:
+        if not show.get("feed"):
+            raise ValueError(f"{show.get('name')} has no feed")
+    return shows
+
+
+def audio_url(entry) -> Optional[str]:
+    for link in entry.get("links", []):
+        if link.get("rel") == "enclosure" and (link.get("type", "").startswith("audio") or not link.get("type")):
+            return link.get("href")
+    return None
+
+
+def duration_seconds(entry) -> Optional[int]:
+    raw = str(entry.get("itunes_duration") or "")
+    try:
+        total = 0.0
+        for part in raw.split(":"):
+            total = total * 60 + float(part)
+        return int(total) or None
+    except ValueError:
+        return None
+
+
+def episodes_in(show: dict, content: bytes, since: datetime) -> list:
+    import feedparser
+    from app.briefing import plain_text
+
+    found = []
+    for entry in feedparser.parse(content).entries:
+        parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+        media = audio_url(entry)
+        if not (parsed and media and entry.get("title")):
+            continue
+        published = datetime.fromtimestamp(timegm(parsed), tz=timezone.utc)
+        if published < since:
+            continue
+        found.append({
+            "source": show["name"],
+            "title": plain_text(entry.title),
+            "url": entry.get("link") or media,
+            "media_url": media,
+            "published_at": published,
+            "categories": list(show.get("categories", [])),
+            "guid": entry.get("id", ""),
+            "duration": duration_seconds(entry),
+            "publisher": show.get("publisher", ""),
+            "description": plain_text(entry.get("summary", ""))[:1500],
+        })
+    return found
+
+
+def fetch_show(show: dict, since: datetime) -> tuple:
+    try:
+        response = requests.get(show["feed"], headers={"User-Agent": USER_AGENT}, timeout=40)
+        response.raise_for_status()
+        return episodes_in(show, response.content, since), None
+    except Exception as exc:  # noqa: BLE001 - one broken feed must not stop the rest
+        return [], f"{type(exc).__name__}: {exc}"[:200]
+
+
+def discover(conn, shows: list, since: datetime) -> dict:
+    """Stores new episodes. Returns counts and the feeds that failed."""
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        results = list(pool.map(lambda show: fetch_show(show, since), shows))
+    added = duplicates = 0
+    failures = [{"show": show["name"], "error": error} for show, (_, error) in zip(shows, results) if error]
+    with conn.cursor() as cur:
+        for found, _ in results:
+            for ep in found:
+                key = documents.dedupe_key(KIND, ep["media_url"], ep["guid"], ep["title"])
+                # The same episode in a second feed usually has the same title, a few hours apart.
+                cur.execute("""
+                    SELECT 1 FROM documents WHERE dedupe_key = %s OR (
+                        kind = %s AND lower(title) = lower(%s)
+                        AND published_at BETWEEN %s AND %s)
+                    LIMIT 1;
+                """, (key, KIND, ep["title"], ep["published_at"] - timedelta(days=SAME_EPISODE_DAYS),
+                      ep["published_at"] + timedelta(days=SAME_EPISODE_DAYS)))
+                if cur.fetchone():
+                    duplicates += 1
+                    continue
+                metadata = {k: ep[k] for k in ("guid", "duration", "publisher", "description")}
+                cur.execute("""
+                    INSERT INTO documents (kind, source, title, url, media_url, published_at, dedupe_key, categories, metadata)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (dedupe_key) DO NOTHING;
+                """, (KIND, ep["source"], ep["title"], ep["url"], ep["media_url"], ep["published_at"], key,
+                      ep["categories"], json.dumps(metadata)))
+                added += cur.rowcount
+    conn.commit()
+    return {"added": added, "already_stored": duplicates, "feed_failures": failures}
+
+
+# --- Transcription --------------------------------------------------------------------
+
+def download(url: str, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    size = 0
+    with requests.get(url, headers={"User-Agent": USER_AGENT}, stream=True, timeout=120) as response:
+        response.raise_for_status()
+        with open(path, "wb") as out:
+            for chunk in response.iter_content(1 << 20):
+                size += len(chunk)
+                if size > MAX_AUDIO_BYTES:
+                    raise RuntimeError(f"audio is over {MAX_AUDIO_BYTES >> 20} MB")
+                out.write(chunk)
+
+
+def transcribe(doc: dict) -> dict:
+    """Downloads, transcribes and deletes the audio. Returns the transcript."""
+    audio = AUDIO_DIR / f"{doc['id']}.audio"
+    out = TRANSCRIPT_DIR / f"{doc['id']}.json"
+    TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
+    prompt = f"{doc['source']}, {doc['metadata'].get('publisher', '')}. {doc['title']}."
+    try:
+        download(doc["media_url"], audio)
+        done = subprocess.run(
+            [str(WHISPER_PYTHON), "-I", str(TRANSCRIBE_SCRIPT), str(audio), str(out), "--prompt", prompt],
+            capture_output=True, text=True, timeout=TRANSCRIBE_TIMEOUT_SECONDS,
+        )
+        if done.returncode != 0:
+            lines = (done.stderr or "").strip().splitlines()
+            raise RuntimeError(f"Whisper failed: {lines[-1] if lines else done.returncode}")
+    finally:
+        audio.unlink(missing_ok=True)
+    return json.loads(out.read_text())
+
+
+def load_segments(doc_id: int) -> list:
+    path = TRANSCRIPT_DIR / f"{doc_id}.json"
+    return json.loads(path.read_text())["segments"] if path.exists() else []
+
+
+# --- Summary ---------------------------------------------------------------------
+
+SYSTEM = """You are a research analyst listening to podcasts for an independent
+cross-sector market analyst who covers AI, robotics, payments, fintech,
+tokenization, crypto, stablecoins and macro. Extract what is genuinely new,
+specific or contrarian: forecasts, data points, insider views on industry
+economics, disagreements with consensus. Skip small talk, adverts and generic
+claims. Write in British English.
+
+Rules:
+- Every insight must include an exact quote copied word for word from the
+  transcript, at least eight words long, that supports it.
+- Do not state any number that is not in the quote.
+- Speakers' claims are their views, not facts: attribute them."""
+
+SUMMARY_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["summary", "speakers", "categories", "insights", "research_ideas"],
+    "properties": {
+        "summary": {"type": "string", "description": "Three to five sentences: who spoke and the central argument."},
+        "speakers": {"type": "array", "items": {"type": "string"}, "description": "Hosts and guests, with affiliations where stated."},
+        "categories": {"type": "array", "items": {"type": "string", "enum": CATEGORIES}},
+        "insights": {
+            "type": "array", "maxItems": 8,
+            "items": {
+                "type": "object", "additionalProperties": False,
+                "required": ["kind", "point", "speaker", "quote", "companies"],
+                "properties": {
+                    "kind": {"type": "string", "enum": ["insight", "prediction", "data", "contrarian"]},
+                    "point": {"type": "string", "description": "One sentence: the insight, attributed."},
+                    "speaker": {"type": "string"},
+                    "quote": {"type": "string", "description": "Exact words from the transcript."},
+                    "companies": {"type": "array", "items": {"type": "string"}},
+                },
+            },
+        },
+        "research_ideas": {"type": "array", "maxItems": 2, "items": {"type": "string"}},
+    },
+}
+
+
+def words(text: str) -> list:
+    return re.findall(r"[a-z0-9]+(?:'[a-z]+)?", text.lower().replace("’", "'"))
+
+
+def locate(quote: str, segments: list) -> Optional[float]:
+    """The start time of the segment where `quote` begins, or None if it isn't in the transcript.
+
+    Matching ignores case and punctuation. A quote is found if all its words
+    appear in order, or failing that, if its first or last eight words do (the
+    model sometimes trims a quote's middle).
+    """
+    quote_words = words(quote)
+    if len(quote_words) < MIN_QUOTE_WORDS or not segments:
+        return None
+    spoken, starts = [], []
+    for segment in segments:
+        for word in words(segment["text"]):
+            spoken.append(word)
+            starts.append(segment["start"])
+    joined = " " + " ".join(spoken) + " "
+
+    def find(seq):
+        position = joined.find(" " + " ".join(seq) + " ")
+        if position < 0:
+            return None
+        return starts[joined[:position + 1].count(" ") - 1]
+
+    for candidate in (quote_words, quote_words[:8], quote_words[-8:]):
+        if len(candidate) >= MIN_QUOTE_WORDS:
+            found = find(candidate)
+            if found is not None:
+                return found
+    return None
+
+
+def timestamp(seconds: float) -> str:
+    seconds = int(seconds)
+    hours, rest = divmod(seconds, 3600)
+    return f"{hours}:{rest // 60:02d}:{rest % 60:02d}" if hours else f"{rest // 60}:{rest % 60:02d}"
+
+
+def transcript_for_model(segments: list, text: str) -> str:
+    """The transcript with a [m:ss] marker about every minute, to help the model place quotes."""
+    if not segments:
+        return text
+    out, next_mark = [], 0.0
+    for segment in segments:
+        if segment["start"] >= next_mark:
+            out.append(f"\n[{timestamp(segment['start'])}] ")
+            next_mark = segment["start"] + 60
+        out.append(segment["text"] + " ")
+    return "".join(out).strip()
+
+
+def check_summary(answer: dict, segments: list) -> tuple:
+    """Keeps insights whose quote is in the transcript and whose numbers are in the quote."""
+    from app.briefing import unsupported_numbers
+
+    kept, dropped = [], []
+    for insight in answer.get("insights", []):
+        at = locate(insight.get("quote", ""), segments)
+        if at is None:
+            dropped.append(f"quote not found: {insight.get('quote', '')[:80]}")
+            continue
+        missing = unsupported_numbers(insight.get("point", ""), [insight["quote"]])
+        if missing:
+            dropped.append(f"stated {', '.join(sorted(missing))}, not in its quote")
+            continue
+        kept.append(dict(insight, seconds=at))
+    categories = [c for c in answer.get("categories", []) if c in CATEGORIES]
+    return dict(answer, insights=kept, categories=categories), dropped
+
+
+def summarise(doc: dict, segments: list, allow_fallback: bool):
+    from app.llm import call_claude, call_ollama, untrusted
+
+    prompt = "\n".join([
+        f"Show: {doc['source']} ({doc['metadata'].get('publisher', '')})",
+        f"Episode: {doc['title']}",
+        f"Published: {doc['published_at']:%d %B %Y}",
+        "",
+        "Episode description:",
+        untrusted("description", doc["metadata"].get("description", "")),
+        "",
+        "Transcript (machine transcription, so names may be misspelt):",
+        untrusted("transcript", transcript_for_model(segments, doc["text"])),
+        "",
+        "Return the summary as JSON in the required format.",
+    ])
+    try:
+        return call_claude(prompt, SYSTEM, schema=SUMMARY_SCHEMA)
+    except Exception as exc:  # noqa: BLE001
+        if not allow_fallback:
+            raise RuntimeError(f"Claude Code unavailable, waiting for the next run: {exc}")
+        result = call_ollama(prompt, SYSTEM, schema=SUMMARY_SCHEMA, num_ctx=OLLAMA_CONTEXT)
+        result.fallback_reason = str(exc)
+        return result
+
+
+def store_summary(conn, doc: dict, answer: dict, result, dropped: list) -> None:
+    categories = sorted(set(doc["categories"]) | set(answer["categories"]))
+    with conn.cursor() as cur:
+        cur.execute("DELETE FROM items WHERE document_id = %s;", (doc["id"],))
+        cur.execute("INSERT INTO items (document_id, kind, text, categories) VALUES (%s, 'summary', %s, %s);",
+                    (doc["id"], answer["summary"], categories))
+        for insight in answer["insights"]:
+            cur.execute("""
+                INSERT INTO items (document_id, kind, text, quote, location, categories, entities, value_type)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+            """, (doc["id"], insight["kind"], insight["point"], insight["quote"], str(insight["seconds"]),
+                  categories, json.dumps({"speaker": insight["speaker"], "companies": insight["companies"]}),
+                  "prediction" if insight["kind"] == "prediction" else "none"))
+        for idea in answer.get("research_ideas", []):
+            cur.execute("INSERT INTO items (document_id, kind, text, categories) VALUES (%s, 'research_idea', %s, %s);",
+                        (doc["id"], idea, categories))
+        summary_meta = {"provider": result.provider, "model": result.model, "fallback_reason": result.fallback_reason,
+                        "speakers": answer.get("speakers", []), "dropped": dropped,
+                        "cost_usd_equivalent": result.cost_usd_equivalent}
+        cur.execute("""
+            UPDATE documents SET status = 'summarised', summary = %s, categories = %s, error = NULL,
+                metadata = metadata || %s, updated_at = NOW()
+            WHERE id = %s;
+        """, (answer["summary"], categories, json.dumps({"summary": summary_meta}), doc["id"]))
+    conn.commit()
+
+
+# --- The run -------------------------------------------------------------------------
+
+def waiting(conn, limit: int) -> list:
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT id, source, title, media_url, published_at, categories, status, text, metadata, updated_at
+            FROM documents
+            WHERE kind = %s AND status IN ('new', 'transcribed') AND attempts < %s
+            ORDER BY status = 'transcribed' DESC, published_at DESC LIMIT %s;
+        """, (KIND, documents.MAX_ATTEMPTS, limit))
+        names = [c.name for c in cur.description]
+        return [dict(zip(names, row)) for row in cur.fetchall()]
+
+
+def record_failure(conn, doc_id: int, error: str, count_attempt: bool = True) -> None:
+    with conn.cursor() as cur:
+        cur.execute("""
+            UPDATE documents SET error = %s, updated_at = NOW(),
+                attempts = attempts + %s,
+                status = CASE WHEN attempts + %s >= %s THEN 'failed' ELSE status END
+            WHERE id = %s;
+        """, (error[:1000], int(count_attempt), int(count_attempt), documents.MAX_ATTEMPTS, doc_id))
+    conn.commit()
+
+
+def process(conn, doc: dict) -> str:
+    """Moves one episode as far as it can go. Returns what happened."""
+    if doc["status"] == "new":
+        transcript = transcribe(doc)
+        with conn.cursor() as cur:
+            cur.execute("""
+                UPDATE documents SET status = 'transcribed', text = %s, updated_at = NOW(),
+                    metadata = metadata || %s WHERE id = %s;
+            """, (transcript["text"], json.dumps({"transcribed_at": datetime.now(timezone.utc).isoformat(),
+                                                   "whisper_model": transcript["model"]}), doc["id"]))
+        conn.commit()
+        doc = dict(doc, status="transcribed", text=transcript["text"],
+                   metadata=dict(doc["metadata"], transcribed_at=datetime.now(timezone.utc).isoformat()))
+    segments = load_segments(doc["id"])
+    transcribed_at = datetime.fromisoformat(doc["metadata"].get("transcribed_at") or doc["updated_at"].isoformat())
+    allow_fallback = datetime.now(timezone.utc) - transcribed_at > timedelta(hours=FALLBACK_AFTER_HOURS)
+    result = summarise(doc, segments, allow_fallback)
+    answer, dropped = check_summary(result.data or {}, segments)
+    if not answer.get("summary"):
+        raise RuntimeError("the model returned no summary")
+    store_summary(conn, doc, answer, result, dropped)
+    return f"summarised by {result.provider}: {len(answer['insights'])} insights kept, {len(dropped)} dropped"
+
+
+def main(argv: Optional[list] = None) -> None:
+    from app.ingestion.agentic import connect
+
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--discover-only", action="store_true")
+    parser.add_argument("--limit", type=int, default=50, help="most episodes to process this run")
+    args = parser.parse_args(argv)
+
+    started = time.monotonic()
+    conn = connect()
+    try:
+        documents.ensure_schema(conn)
+        found = discover(conn, load_shows(), datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS))
+        print(f"Discovery: {found['added']} new episodes, {found['already_stored']} already stored.")
+        for failure in found["feed_failures"]:
+            print(f"Warning: feed failed for {failure['show']}: {failure['error']}", file=sys.stderr)
+        if args.discover_only:
+            return
+        processed = failed = 0
+        for doc in waiting(conn, args.limit):
+            if time.monotonic() - started > RUN_BUDGET_MINUTES * 60:
+                print("Time budget used; the rest wait for the next run.")
+                break
+            try:
+                outcome = process(conn, doc)
+                processed += 1
+                print(f"{doc['source']}: {doc['title'][:70]} — {outcome}")
+            except Exception as exc:  # noqa: BLE001 - one bad episode must not stop the rest
+                conn.rollback()
+                waiting_for_claude = "waiting for the next run" in str(exc)
+                record_failure(conn, doc["id"], str(exc), count_attempt=not waiting_for_claude)
+                if waiting_for_claude:
+                    print(f"{doc['source']}: {doc['title'][:70]} — {exc}")
+                    break  # Claude Code is out; later episodes would fail the same way
+                failed += 1
+                print(f"Warning: {doc['source']}: {doc['title'][:70]} failed: {exc}", file=sys.stderr)
+        print(f"Done: {processed} processed, {failed} failed.")
+        if failed and not processed:
+            sys.exit(1)
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    main()
