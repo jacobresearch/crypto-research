@@ -3,6 +3,7 @@ import os
 import psycopg2
 from dotenv import load_dotenv
 
+from app.companies import for_dataset
 from app.ingestion.sec_common import (
     ENV_PATH,
     build_rows,
@@ -11,22 +12,10 @@ from app.ingestion.sec_common import (
     upsert_rows,
 )
 
-# CIKs looked up once via https://www.sec.gov/files/company_tickers.json —
-# these are static identifiers, no need to re-resolve them on every run.
-# BLSH, ETOR, and BULL IPO'd in 2025 — expect very little history for them,
-# not a bug.
-COMPANIES = [
-    {"ticker": "IBKR", "cik": "0001381197"},
-    {"ticker": "SCHW", "cik": "0000316709"},
-    {"ticker": "HOOD", "cik": "0001783879"},
-    {"ticker": "COIN", "cik": "0001679788"},
-    {"ticker": "BLSH", "cik": "0001872195"},
-    {"ticker": "ETOR", "cik": "0001493318"},
-    {"ticker": "BULL", "cik": "0001866364"},
-    {"ticker": "PYPL", "cik": "0001633917"},
-    {"ticker": "NU", "cik": "0001691493"},
-    {"ticker": "GEMI", "cik": "0002055592"},
-]
+# Companies and CIKs come from the company registry (app/config/companies.yaml):
+# those with "convergence_financials" in their datasets. BLSH, ETOR and BULL
+# listed in 2025, so expect little history for them; that is not a bug.
+COMPANIES = for_dataset("convergence_financials")
 
 # Only revenue is relevant for this group (brokers/exchanges/fintechs, not
 # capex-heavy infrastructure plays) — same alias resolution as sec_financials.py.

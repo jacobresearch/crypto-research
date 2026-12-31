@@ -1,0 +1,423 @@
+# The company registry: one record per company, shared by every importer.
+#
+#   ticker:          primary US listing; companies without one use a short id
+#   cik:             SEC identifier (10 digits); empty if the company does not file with the SEC
+#   listing:         where it trades
+#   fiscal_year_end: MMDD, from the SEC
+#   categories:      every sector narrative the company contributes to
+#   datasets:        importers that cover it (app.ingestion.<name>); add a dataset
+#                    here to bring a company into that import
+#   ir_url:          investor relations page, once confirmed
+#
+# Built 31 December 2026 from the importers' own lists and the disclosures
+# index; CIKs agreed across every source.
+
+companies:
+  - ticker: MSFT
+    name: Microsoft
+    cik: "0000789019"
+    listing: Nasdaq
+    fiscal_year_end: "0630"
+    categories: [ai]
+    datasets: [sec_financials, investor_decks]
+    ir_url: ""
+  - ticker: GOOGL
+    name: Alphabet
+    cik: "0001652044"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: [sec_financials, investor_decks]
+    ir_url: ""
+  - ticker: AMZN
+    name: Amazon
+    cik: "0001018724"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [ai, robotics, payments]
+    datasets: [sec_financials, investor_decks]
+    ir_url: ""
+  - ticker: META
+    name: Meta Platforms
+    cik: "0001326801"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: [sec_financials, investor_decks]
+    ir_url: ""
+  - ticker: ORCL
+    name: Oracle
+    cik: "0001341439"
+    listing: NYSE
+    fiscal_year_end: "0531"
+    categories: [ai]
+    datasets: [sec_financials, investor_decks]
+    ir_url: ""
+  - ticker: NVDA
+    name: Nvidia
+    cik: "0001045810"
+    listing: Nasdaq
+    fiscal_year_end: "0131"
+    categories: [ai, robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: AMD
+    name: AMD
+    cik: "0000002488"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: AVGO
+    name: Broadcom
+    cik: "0001730168"
+    listing: Nasdaq
+    fiscal_year_end: "1101"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: TSM
+    name: TSMC
+    cik: "0001046179"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: []
+    ir_url: ""
+  - ticker: ISRG
+    name: Intuitive Surgical
+    cik: "0001035267"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: SYM
+    name: Symbotic
+    cik: "0001837240"
+    listing: Nasdaq
+    fiscal_year_end: "0926"
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: TER
+    name: Teradyne
+    cik: "0000097210"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: ROK
+    name: Rockwell Automation
+    cik: "0001024478"
+    listing: NYSE
+    fiscal_year_end: "0930"
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: CGNX
+    name: Cognex
+    cik: "0000851205"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: TSLA
+    name: Tesla
+    cik: "0001318605"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [robotics, ai]
+    datasets: []
+    ir_url: ""
+  - ticker: V
+    name: Visa
+    cik: "0001403161"
+    listing: NYSE
+    fiscal_year_end: "0930"
+    categories: [payments, stablecoins]
+    datasets: []
+    ir_url: ""
+  - ticker: MA
+    name: Mastercard
+    cik: "0001141391"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [payments, stablecoins]
+    datasets: []
+    ir_url: ""
+  - ticker: PYPL
+    name: PayPal
+    cik: "0001633917"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [payments, fintech, stablecoins]
+    datasets: [convergence_financials, investor_decks, payments]
+    ir_url: ""
+  - ticker: FISV
+    name: Fiserv
+    cik: "0000798354"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [payments]
+    datasets: []
+    ir_url: ""
+  - ticker: XYZ
+    name: Block
+    cik: "0001512673"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [payments, fintech, crypto]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: AFRM
+    name: Affirm
+    cik: "0001820953"
+    listing: Nasdaq
+    fiscal_year_end: "0630"
+    categories: [payments, fintech]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: TOST
+    name: Toast
+    cik: "0001650164"
+    listing: NYSE
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: MQ
+    name: Marqeta
+    cik: "0001522540"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: FLYW
+    name: Flywire
+    cik: "0001580560"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: PAYO
+    name: Payoneer
+    cik: "0001845815"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: RELY
+    name: Remitly
+    cik: "0001782170"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: [payments]
+    ir_url: ""
+  - ticker: COIN
+    name: Coinbase
+    cik: "0001679788"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [crypto, stablecoins, tokenization, fintech]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: CRCL
+    name: Circle
+    cik: "0001876042"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [stablecoins, payments, tokenization]
+    datasets: []
+    ir_url: ""
+  - ticker: BLSH
+    name: Bullish
+    cik: "0001872195"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [crypto, tokenization]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: GEMI
+    name: Gemini
+    cik: "0002055592"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [crypto]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: SECZ
+    name: Securitize
+    cik: "0002094496"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [tokenization]
+    datasets: []
+    ir_url: ""
+  - ticker: BLK
+    name: BlackRock
+    cik: "0002012383"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [tokenization, macro]
+    datasets: []
+    ir_url: ""
+  - ticker: BEN
+    name: Franklin Templeton
+    cik: "0000038777"
+    listing: NYSE
+    fiscal_year_end: "0930"
+    categories: [tokenization]
+    datasets: []
+    ir_url: ""
+  - ticker: BR
+    name: Broadridge
+    cik: "0001383312"
+    listing: NYSE
+    fiscal_year_end: "0630"
+    categories: [tokenization, fintech]
+    datasets: []
+    ir_url: ""
+  - ticker: WT
+    name: WisdomTree
+    cik: "0000880631"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [tokenization]
+    datasets: []
+    ir_url: ""
+  - ticker: HOOD
+    name: Robinhood
+    cik: "0001783879"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [fintech, crypto]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: SCHW
+    name: Charles Schwab
+    cik: "0000316709"
+    listing: NYSE
+    fiscal_year_end: ""
+    categories: [fintech]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: IBKR
+    name: Interactive Brokers
+    cik: "0001381197"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [fintech]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: ETOR
+    name: eToro
+    cik: "0001493318"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [fintech, crypto]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: BULL
+    name: Webull
+    cik: "0001866364"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [fintech]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: NU
+    name: Nu Holdings
+    cik: "0001691493"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [fintech]
+    datasets: [convergence_financials, investor_decks]
+    ir_url: ""
+  - ticker: SOFI
+    name: SoFi
+    cik: "0001818874"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [fintech]
+    datasets: []
+    ir_url: ""
+  - ticker: CHYM
+    name: Chime
+    cik: "0001795586"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [fintech]
+    datasets: []
+    ir_url: ""
+  - ticker: KLAR
+    name: Klarna
+    cik: "0002003292"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [fintech, payments]
+    datasets: []
+    ir_url: ""
+  - ticker: fanuc
+    name: Fanuc
+    cik: ""
+    listing: Tokyo Stock Exchange (6954)
+    fiscal_year_end: ""
+    categories: [robotics]
+    datasets: []
+    ir_url: ""
+  - ticker: yaskawa
+    name: Yaskawa Electric
+    cik: ""
+    listing: Tokyo Stock Exchange (6506)
+    fiscal_year_end: ""
+    categories: [robotics]
+    datasets: []
+    ir_url: ""
+  - ticker: autostore
+    name: AutoStore
+    cik: ""
+    listing: Oslo Børs (AUTO)
+    fiscal_year_end: ""
+    categories: [robotics]
+    datasets: []
+    ir_url: ""
+  - ticker: adyen
+    name: Adyen
+    cik: ""
+    listing: Euronext Amsterdam (ADYEN)
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: []
+    ir_url: ""
+  - ticker: wise
+    name: Wise
+    cik: ""
+    listing: London Stock Exchange (WISE)
+    fiscal_year_end: ""
+    categories: [payments]
+    datasets: []
+    ir_url: ""
+  - ticker: stripe
+    name: Stripe
+    cik: ""
+    listing: Private
+    fiscal_year_end: ""
+    categories: [payments, stablecoins]
+    datasets: []
+    ir_url: ""
+  - ticker: revolut
+    name: Revolut
+    cik: ""
+    listing: Private
+    fiscal_year_end: ""
+    categories: [fintech]
+    datasets: []
+    ir_url: ""

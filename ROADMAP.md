@@ -198,7 +198,7 @@ Each item lists what "done" means. Work top to bottom.
 
 | # | Item | Done when |
 |---|---|---|
-| 4.1 | Company registry | One record per company, tagged with several categories, holding tickers, CIK and investor relations URL. Existing SEC and investor deck importers use it. |
+| 4.1 | Company registry | One record per company, tagged with several categories, holding tickers, CIK and investor relations URL. Existing SEC and investor deck importers use it. **Built 31 December 2026:** `app/config/companies.yaml` holds 51 companies (44 SEC filers, plus 7 that are private or listed abroad), each tagged with every category it feeds. `app/companies.py` syncs it to a `companies` table each day, checking every ticker against its CIK on EDGAR. SEC financials, fintech revenue, investor decks and payments now take their companies and CIKs from it. |
 | 4.2 | Filings and investor deck archive | Stored by company and quarter in a fixed layout, with a document row for each. |
 | 4.3 | Guidance database | Guidance extracted from earnings materials with the quote and the period it covers. Each figure is compared with the actual result once reported. |
 | 4.4 | Combined datasets | For example hyperscaler capex guidance compared with actual results, each with a methodology document. |

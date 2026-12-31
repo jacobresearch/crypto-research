@@ -3,6 +3,7 @@ import os
 import psycopg2
 from dotenv import load_dotenv
 
+from app.companies import for_dataset
 from app.ingestion.sec_common import (
     ENV_PATH,
     build_rows,
@@ -11,25 +12,9 @@ from app.ingestion.sec_common import (
     upsert_rows,
 )
 
-# CIKs looked up once via https://www.sec.gov/files/company_tickers.json —
-# these are static identifiers, no need to re-resolve them on every run.
-COMPANIES = [
-    {"ticker": "MSFT", "cik": "0000789019"},
-    {"ticker": "AMZN", "cik": "0001018724"},
-    {"ticker": "GOOGL", "cik": "0001652044"},
-    {"ticker": "META", "cik": "0001326801"},
-    {"ticker": "ORCL", "cik": "0001341439"},
-    # Chip makers, for margins across the AI value chain.
-    {"ticker": "NVDA", "cik": "0001045810"},
-    {"ticker": "AMD", "cik": "0000002488"},
-    {"ticker": "AVGO", "cik": "0001730168"},
-    # US-listed robotics and automation companies, for the Robotics dashboard.
-    {"ticker": "ISRG", "cik": "0001035267"},  # Intuitive Surgical: surgical robots
-    {"ticker": "SYM", "cik": "0001837240"},  # Symbotic: warehouse automation
-    {"ticker": "TER", "cik": "0000097210"},  # Teradyne: Universal Robots and MiR, with chip testing
-    {"ticker": "ROK", "cik": "0001024478"},  # Rockwell Automation: factory control systems
-    {"ticker": "CGNX", "cik": "0000851205"},  # Cognex: machine vision
-]
+# Companies and CIKs come from the company registry (app/config/companies.yaml):
+# those with "sec_financials" in their datasets.
+COMPANIES = for_dataset("sec_financials")
 
 # The us-gaap tag used for a given metric has changed over the years (e.g.
 # ASC 606 adoption moved revenue off "Revenues" onto the newer tag around

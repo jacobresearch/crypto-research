@@ -48,6 +48,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.models_dev
 
+      # The company registry, checked against EDGAR, before the imports that use it.
+      - name: Sync company registry
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.companies
+
       - name: Ingest SEC financials
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.sec_financials

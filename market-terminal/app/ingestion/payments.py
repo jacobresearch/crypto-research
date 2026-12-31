@@ -33,6 +33,7 @@ from typing import Optional
 
 import requests
 
+from app.companies import cik_of
 from app.ingestion.agentic import run
 from app.ingestion.sec_common import SEC_USER_AGENT, fetch_company_facts
 
@@ -56,27 +57,31 @@ NOT_QUARTERLY = re.compile(r"annual|full[- ]year|trailing|per active|per custome
 WINDOW = 220
 
 COMPANIES = [
-    {"ticker": "PYPL", "cik": "1633917", "name": "PayPal", "metric": "Total payment volume",
+    {"ticker": "PYPL", "name": "PayPal", "metric": "Total payment volume",
      "kind": "Digital wallet and checkout", "keywords": [r"Total payment volume", r"\bTPV\b"]},
-    {"ticker": "XYZ", "cik": "1512673", "name": "Block (Square)", "metric": "Square gross payment volume",
+    {"ticker": "XYZ", "name": "Block (Square)", "metric": "Square gross payment volume",
      "kind": "Merchant acquiring", "keywords": [r"Square GPV", r"Square gross payment volume"]},
-    {"ticker": "AFRM", "cik": "1820953", "name": "Affirm", "metric": "Gross merchandise volume",
+    {"ticker": "AFRM", "name": "Affirm", "metric": "Gross merchandise volume",
      "kind": "Buy now, pay later", "keywords": [r"Gross Merchandise Volume", r"\bGMV\b"]},
-    {"ticker": "TOST", "cik": "1650164", "name": "Toast", "metric": "Gross payment volume",
+    {"ticker": "TOST", "name": "Toast", "metric": "Gross payment volume",
      "kind": "Restaurant payments and software", "keywords": [r"Gross Payment Volume", r"\bGPV\b"]},
-    {"ticker": "MQ", "cik": "1522540", "name": "Marqeta", "metric": "Total processing volume",
+    {"ticker": "MQ", "name": "Marqeta", "metric": "Total processing volume",
      "kind": "Card issuing platform", "keywords": [r"Total processing volume", r"\bTPV\b"]},
-    {"ticker": "FLYW", "cik": "1580560", "name": "Flywire", "metric": "Total payment volume",
+    {"ticker": "FLYW", "name": "Flywire", "metric": "Total payment volume",
      "kind": "Cross-border education and travel payments", "keywords": [r"Total Payment Volume"],
      # Education payments peak with the autumn term, so the third quarter is far above the rest.
      "seasonal": True},
-    {"ticker": "PAYO", "cik": "1845815", "name": "Payoneer", "metric": "Volume",
+    {"ticker": "PAYO", "name": "Payoneer", "metric": "Volume",
      "kind": "Cross-border business payments", "keywords": [],
      # A table of five quarters, latest last, then year-on-year growth.
      "table": r"Volume \(\$bn\)((?:\s*\$\s*\d+(?:\.\d+)?){2,8})\s*(\d+(?:\.\d+)?)%"},
-    {"ticker": "RELY", "cik": "1782170", "name": "Remitly", "metric": "Send volume",
+    {"ticker": "RELY", "name": "Remitly", "metric": "Send volume",
      "kind": "Remittances", "keywords": [r"Send volume increased", r"send volume"]},
 ]
+
+# CIKs come from the company registry (app/config/companies.yaml).
+for _company in COMPANIES:
+    _company["cik"] = cik_of(_company["ticker"])
 
 REVENUE_CONCEPTS = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
                     "RevenueFromContractWithCustomerIncludingAssessedTax"]

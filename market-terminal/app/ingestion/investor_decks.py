@@ -8,6 +8,7 @@ import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
+from app.companies import for_dataset
 from app.ingestion.sec_common import SEC_USER_AGENT
 
 ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
@@ -26,23 +27,9 @@ REQUEST_DELAY_SECONDS = 0.2
 
 # 5 hyperscalers (from sec_financials.py) + 10 convergence-tracker companies
 # (from convergence_financials.py) — useful for both trackers.
-COMPANIES = [
-    {"ticker": "MSFT", "cik": "0000789019"},
-    {"ticker": "AMZN", "cik": "0001018724"},
-    {"ticker": "GOOGL", "cik": "0001652044"},
-    {"ticker": "META", "cik": "0001326801"},
-    {"ticker": "ORCL", "cik": "0001341439"},
-    {"ticker": "IBKR", "cik": "0001381197"},
-    {"ticker": "SCHW", "cik": "0000316709"},
-    {"ticker": "HOOD", "cik": "0001783879"},
-    {"ticker": "COIN", "cik": "0001679788"},
-    {"ticker": "BLSH", "cik": "0001872195"},
-    {"ticker": "ETOR", "cik": "0001493318"},
-    {"ticker": "BULL", "cik": "0001866364"},
-    {"ticker": "PYPL", "cik": "0001633917"},
-    {"ticker": "NU", "cik": "0001691493"},
-    {"ticker": "GEMI", "cik": "0002055592"},
-]
+# Companies and CIKs come from the company registry (app/config/companies.yaml):
+# those with "investor_decks" in their datasets.
+COMPANIES = for_dataset("investor_decks")
 
 
 def sec_get(url: str):
