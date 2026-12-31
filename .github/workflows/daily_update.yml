@@ -70,3 +70,12 @@ jobs:
       - name: Update MCP Registry servers
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.mcp_registry
+
+      # Deglobalisation and the dollar, on the Macro dashboard.
+      - name: Record stablecoin supply by currency
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.stablecoin_supply
+
+      - name: Ingest US manufacturing construction spending
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.manufacturing_construction

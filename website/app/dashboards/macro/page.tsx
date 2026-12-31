@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AgeingPopulation from "./AgeingPopulation";
+import Deglobalisation from "./Deglobalisation";
 import HealthSpending from "./HealthSpending";
 import PensionSpending from "./PensionSpending";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
@@ -355,7 +356,8 @@ export default async function DashboardsPage() {
         Macro
       </h1>
       <p className="text-sm text-ink-3 mb-10">
-        Aging populations and what they cost, and what is driving US Treasury yields.
+        Aging populations and what they cost, whether trade is fragmenting as the dollar spreads,
+        and what is driving US Treasury yields.
       </p>
 
       <h2 id="aging-population" className="text-2xl mb-4 scroll-mt-32" style={serif}>
@@ -365,6 +367,18 @@ export default async function DashboardsPage() {
         <AgeingPopulation />
         <HealthSpending />
         <PensionSpending />
+      </div>
+
+      <h2 id="deglobalisation" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Deglobalisation, Industrial Policy and the Dollar
+      </h2>
+      <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
+        Is the physical economy becoming more fragmented while the digital economy extends the
+        dollar&apos;s reach? These charts follow trade, the factories being built in the United
+        States, the currencies central banks hold and the dollar stablecoins used online.
+      </p>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <Deglobalisation />
       </div>
 
       <h2 id="yields" className="text-2xl mb-4 scroll-mt-32" style={serif}>

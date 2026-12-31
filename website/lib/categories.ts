@@ -16,10 +16,11 @@ export const categories: Category[] = [
   {
     slug: "macro",
     name: "Macro",
-    summary: "Aging populations and what they cost, and what is driving US Treasury yields.",
+    summary: "Aging populations, deglobalisation and the dollar, and what is driving US Treasury yields.",
     live: true,
     sections: [
       { id: "aging-population", name: "Aging Population" },
+      { id: "deglobalisation", name: "Deglobalisation & Dollar" },
       { id: "yields", name: "Yields" },
     ],
   },

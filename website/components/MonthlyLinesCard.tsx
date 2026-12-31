@@ -13,19 +13,28 @@ export type MonthSeries = {
   data: Record<string, number>;
 };
 
-type Unit = "percent" | "count";
-type Period = "month" | "quarter";
+type Unit = "percent" | "count" | "usdBillions";
+type Period = "month" | "quarter" | "year";
 type Row = { time: number; month: string } & Record<string, number | string>;
 
 const toTime = (month: string) => Date.parse(`${month}-01T00:00:00Z`);
-/** "Q3 2026" for a quarter keyed by its first month, else "Jul 2026". */
+/** "Q3 2026" for a quarter keyed by its first month, "2026" for a year, else "Jul 2026". */
 const periodLabel = (month: string, period: Period) =>
   period === "quarter"
     ? `Q${Math.floor((Number(month.slice(5)) - 1) / 3) + 1} ${month.slice(0, 4)}`
-    : formatMonth(`${month}-01`);
-const format = (v: number, unit: Unit) => (unit === "percent" ? `${v.toFixed(1)}%` : formatCount(v));
+    : period === "year"
+      ? month.slice(0, 4)
+      : formatMonth(`${month}-01`);
+const format = (v: number, unit: Unit) =>
+  unit === "percent" ? `${v.toFixed(1)}%` : unit === "usdBillions" ? `$${v.toFixed(1)}B` : formatCount(v);
 const axis = (v: number, unit: Unit) =>
-  unit === "percent" ? `${v}%` : v >= 1000 ? `${Number((v / 1000).toPrecision(3))}k` : String(v);
+  unit === "percent"
+    ? `${v}%`
+    : unit === "usdBillions"
+      ? `$${v}B`
+      : v >= 1000
+        ? `${Number((v / 1000).toPrecision(3))}k`
+        : String(v);
 
 function MonthTooltip({
   active,
@@ -80,7 +89,7 @@ export default function MonthlyLinesCard({
 }: CardText & {
   series: MonthSeries[];
   unit: Unit;
-  /** "quarter" when each key is the first month of a quarter. */
+  /** "quarter" when each key is the first month of a quarter, "year" when each is a year's January. */
   period?: Period;
   /** Month (YYYY-MM) to notes shown in the tooltip and marked on the chart. */
   monthNotes?: Record<string, string[]>;
@@ -95,10 +104,15 @@ export default function MonthlyLinesCard({
   const ticks = niceTicks(Math.max(...series.flatMap((s) => Object.values(s.data))));
   const [first, last] = [rows[0].time, rows[rows.length - 1].time];
   const years = [...new Set(months.map((m) => m.slice(0, 4)))];
-  // Year ticks, or every month's quarter start when the series is shorter than two years.
+  // Year ticks, thinned to every 5 or 10 years over long spans, or every month's quarter
+  // start when the series is shorter than two years.
+  const yearStep = years.length > 40 ? 10 : years.length > 12 ? 5 : 1;
   const xTicks =
     years.length > 2
-      ? years.map((y) => toTime(`${y}-01`)).filter((t) => t >= first)
+      ? years
+          .filter((y) => Number(y) % yearStep === 0)
+          .map((y) => toTime(`${y}-01`))
+          .filter((t) => t >= first)
       : months.filter((m) => ["01", "04", "07", "10"].includes(m.slice(5))).map(toTime);
   const xLabel = (t: number) =>
     years.length > 2

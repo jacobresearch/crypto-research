@@ -33,3 +33,11 @@ jobs:
       - name: Ingest Eurostat enterprise AI adoption
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.eurostat_ai
+
+      - name: Ingest world trade as a share of GDP
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.world_trade
+
+      - name: Ingest IMF reserve currency composition
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.fx_reserves
