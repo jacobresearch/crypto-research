@@ -3,6 +3,8 @@
 #
 # Each show: name, feed, categories, and optionally
 #   enabled: false   to stop processing a show without deleting it.
+#   skip_titles:     patterns (regular expressions, case ignored); episodes
+#                    whose titles match are never processed.
 # Categories: macro, ai, robotics, crypto, stablecoins, tokenization, fintech,
 #             payments, cybersecurity, technology
 # Transcripts and summaries are kept privately for research. They are never
@@ -28,6 +30,7 @@ podcasts:
     publisher: "Andreessen Horowitz"
     feed: https://feeds.simplecast.com/JGE3yC0V
     categories: [ai, technology]
+    skip_titles: ["^REPLAY"]  # reposted old interviews
     # last episode in directory: 2026-12-30
   - name: "Acquired"
     publisher: "Ben Gilbert and David Rosenthal"

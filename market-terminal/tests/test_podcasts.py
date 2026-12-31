@@ -25,6 +25,12 @@ class Discovery(unittest.TestCase):
         self.assertEqual([e["title"] for e in eps], ["New episode"])
         self.assertEqual(eps[0]["duration"], 3723)
 
+    def test_skip_titles(self):
+        show = {"name": "Show", "feed": "f", "skip_titles": ["^replay"]}
+        self.assertTrue(podcasts.skipped(show, "REPLAY: An old interview [2019]"))
+        self.assertFalse(podcasts.skipped(show, "Why we replay old ideas"))
+        self.assertEqual(podcasts.episodes_in(dict(show, skip_titles=["^New"]), RSS, datetime(2026, 12, 28, tzinfo=timezone.utc)), [])
+
     def test_dedupe_key_ignores_query_string(self):
         self.assertEqual(documents.dedupe_key("p", "https://cdn/ep1.mp3?x=1"), documents.dedupe_key("p", "https://cdn/ep1.mp3?y=2"))
         self.assertNotEqual(documents.dedupe_key("p", "https://cdn/ep1.mp3"), documents.dedupe_key("p", "https://cdn/ep2.mp3"))

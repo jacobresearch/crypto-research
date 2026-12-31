@@ -92,6 +92,11 @@ def duration_seconds(entry) -> Optional[int]:
         return None
 
 
+def skipped(show: dict, title: str) -> bool:
+    """True if the title matches one of the show's skip_titles patterns (case ignored)."""
+    return any(re.search(pattern, title, re.IGNORECASE) for pattern in show.get("skip_titles", []))
+
+
 def episodes_in(show: dict, content: bytes, since: datetime) -> list:
     import feedparser
     from app.briefing import plain_text
@@ -103,7 +108,7 @@ def episodes_in(show: dict, content: bytes, since: datetime) -> list:
         if not (parsed and media and entry.get("title")):
             continue
         published = datetime.fromtimestamp(timegm(parsed), tz=timezone.utc)
-        if published < since:
+        if published < since or skipped(show, plain_text(entry.title)):
             continue
         found.append({
             "source": show["name"],
@@ -394,8 +399,17 @@ def record_failure(conn, doc_id: int, error: str, count_attempt: bool = True) ->
     conn.commit()
 
 
+def still_waiting(conn, doc_id: int) -> bool:
+    with conn.cursor() as cur:
+        cur.execute("SELECT status IN ('new', 'transcribed') FROM documents WHERE id = %s;", (doc_id,))
+        found = cur.fetchone()
+    return bool(found and found[0])
+
+
 def process(conn, doc: dict) -> str:
     """Moves one episode as far as it can go. Returns what happened."""
+    if not still_waiting(conn, doc["id"]):
+        return "skipped: no longer waiting"
     if doc["status"] == "new":
         transcript = transcribe(doc)
         with conn.cursor() as cur:
