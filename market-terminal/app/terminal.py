@@ -11,6 +11,7 @@ Every form carries a token made when the server starts, so another website
 cannot submit actions to it.
 """
 import html
+import json
 import secrets
 from contextlib import contextmanager
 from datetime import date, timedelta
@@ -145,6 +146,16 @@ def show_draft(draft_id: int):
           <button name="decision" value="rejected" class="reject">Reject</button>
           {"<button name='decision' value='published' class='secondary'>Mark as published</button>" if status != "draft" else ""}
         </form>"""
+    publish_form = ""
+    if status == "approved" and kind in ("article", "newsletter"):
+        publish_form = f"""<form method="post" action="/draft/{draft_id}/publish" class="card">{hidden_token()}
+          <b>Publish to website</b><p class="meta">Commits this piece to the website's Research section and pushes it; Vercel deploys it in a few minutes.</p>
+          <label><input type="checkbox" name="confirm" value="yes" required> I have read it and want it published</label><br>
+          <button>Publish to website</button></form>"""
+    if status == "published" and meta.get("url"):
+        publish_form = f'<p class="card">Published: <a href="{html.escape(meta["url"])}">{html.escape(meta["url"])}</a></p>'
+    if meta.get("publish_error"):
+        publish_form += f"<p class='card' style='border-color:#9b2c2c'>Last publish attempt failed: {html.escape(meta['publish_error'])}</p>"
     editor = f"""<h2>Edit</h2><form method="post" action="/draft/{draft_id}/edit">{hidden_token()}
         <input type="text" name="title" value="{html.escape(title)}"><textarea name="body">{html.escape(body)}</textarea>
         <button class="secondary">Save changes</button></form>""" if status in ("draft", "approved") else ""
@@ -152,7 +163,7 @@ def show_draft(draft_id: int):
       <span class="pill {status}">{status}</span><span class="pill">{KIND_NAMES[kind]}</span>
       <h1>{html.escape(title)}</h1>
       <p class="meta">Written by {html.escape(written_by or "unknown")}, {created:%d %B %Y %H:%M}{f" · {html.escape(channel)}" if channel else ""}{" · edited by you" if meta.get("edited_by_user") else ""}</p>
-      {checks}{actions}<div class="card body">{md(body)}</div>
+      {checks}{actions}{publish_form}<div class="card body">{md(body)}</div>
       {f"<h2>Sources</h2><ol>{source_list}</ol>" if source_list else ""}
       {f"<h2>Posts from this draft</h2><ul>{child_list}</ul>" if child_list else ""}{editor}""")
 
@@ -167,6 +178,24 @@ def decide(draft_id: int, decision: str = Form(...), token: str = Form(""), note
         # Social posts for an approved article or newsletter are drafted by app.distribution
         # on its next run, so approving never waits on a model.
         drafts.set_status(conn, draft_id, decision, note or None, scheduled if decision == "approved" else None)
+    return RedirectResponse(f"/draft/{draft_id}", status_code=303)
+
+
+@app.post("/draft/{draft_id}/publish")
+def publish_draft(draft_id: int, token: str = Form(""), confirm: str = Form("")):
+    check_token(token)
+    if confirm != "yes":
+        raise HTTPException(400, "Tick the box to confirm.")
+    from app.publish import publish
+    with db() as conn:
+        try:
+            publish(conn, draft_id)
+        except Exception as exc:  # noqa: BLE001 - shown on the draft, so the user can try again
+            conn.rollback()
+            with conn.cursor() as cur:
+                cur.execute("UPDATE drafts SET metadata = metadata || %s WHERE id = %s;",
+                            (json.dumps({"publish_error": str(exc)[:300]}), draft_id))
+            conn.commit()
     return RedirectResponse(f"/draft/{draft_id}", status_code=303)
 
 
