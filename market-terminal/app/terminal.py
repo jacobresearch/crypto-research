@@ -66,7 +66,8 @@ def db():
 
 def page(title: str, content: str) -> HTMLResponse:
     nav = "".join(f'<a href="{href}">{name}</a>' for href, name in (
-        ("/", "Briefing"), ("/queue", "Queue"), ("/calendar", "Calendar"), ("/alerts", "Alerts"), ("/health", "Health")))
+        ("/", "Briefing"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"), ("/alerts", "Alerts"),
+        ("/health", "Health")))
     return HTMLResponse(f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · Terminal</title>
 <style>{STYLE}</style></head><body><header><b>Research terminal</b>{nav}</header>
@@ -256,6 +257,63 @@ def edit(draft_id: int, title: str = Form(...), body: str = Form(...), token: st
     with db() as conn:
         drafts.update_body(conn, draft_id, title.strip(), body.replace("\r\n", "\n"))
     return RedirectResponse(f"/draft/{draft_id}", status_code=303)
+
+
+@app.get("/research", response_class=HTMLResponse)
+def research():
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('research_memos'), to_regclass('hypotheses');")
+        if not all(cur.fetchone()):
+            return page("Research", "<h1>Research</h1><p>No research memo yet. The Chief Research Agent writes one each Sunday.</p>")
+        cur.execute("SELECT memo_date, markdown, written_by FROM research_memos ORDER BY memo_date DESC LIMIT 1;")
+        memo = cur.fetchone()
+        cur.execute("""SELECT id, statement, status, suggested_status, confidence, priority, jsonb_array_length(evidence)
+                       FROM hypotheses ORDER BY status <> 'open', priority, id;""")
+        rows = cur.fetchall()
+    items = "".join(f"""<div class="card"><span class="pill {'approved' if st == 'supported' else 'rejected' if st == 'refuted' else 'draft' if st == 'open' else ''}">{st}</span>
+        <span class="pill">priority {pr}</span><span class="pill">confidence {cf}</span>{f'<span class="pill draft">suggested: {sg}</span>' if sg else ''}
+        <a href="/hypothesis/{i}"><b>{html.escape(t)}</b></a><div class="meta">{n} evidence entries</div></div>""" for i, t, st, sg, cf, pr, n in rows)
+    memo_html = f'<div class="card body">{md(memo[1])}</div><p class="meta">Written by {html.escape(memo[2])}</p>' if memo else ""
+    return page("Research", f"<h1>Research</h1><h2>Hypotheses</h2><p class='meta'>The agent proposes and gathers evidence; you decide.</p>"
+                f"{items or '<p>None yet.</p>'}<h2>Latest memo</h2>{memo_html}")
+
+
+@app.get("/hypothesis/{hypothesis_id}", response_class=HTMLResponse)
+def hypothesis(hypothesis_id: int):
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT statement, status, suggested_status, confidence, priority, test, data_needed, evidence, created_at
+                       FROM hypotheses WHERE id = %s;""", (hypothesis_id,))
+        row = cur.fetchone()
+    if not row:
+        raise HTTPException(404)
+    statement, status, suggested, confidence, priority, test, data_needed, evidence, created = row
+
+    def entry(e: dict) -> str:
+        links = "; ".join(f'<a href="{html.escape(s["url"])}">{html.escape(s["title"])}</a>' if s.get("url") else html.escape(s["title"])
+                          for s in e.get("sources", []))
+        return f"<li><b>{e['direction']}</b> ({e['date']}): {html.escape(e['text'])} <span class='meta'>{links}</span></li>"
+
+    log = "".join(entry(e) for e in reversed(evidence))
+    buttons = "".join(f"<button name='status' value='{v}' class='{'reject' if v == 'refuted' else 'secondary' if v in ('open', 'retired') else ''}'>{label}</button>"
+                      for v, label in (("supported", "Mark supported"), ("refuted", "Mark refuted"), ("retired", "Retire"), ("open", "Keep open")) if v != status)
+    return page("Hypothesis", f"""<p class="meta"><a href="/research">← Research</a></p>
+      <span class="pill">{status}</span><span class="pill">confidence {confidence}</span><span class="pill">priority {priority}</span>
+      {f'<span class="pill draft">agent suggests: {suggested}</span>' if suggested else ''}
+      <h1>{html.escape(statement)}</h1><p class="meta">Opened {created:%d %B %Y}</p>
+      <div class="card"><b>Test:</b> {html.escape(test or '')}<br><b>Data needed:</b> {html.escape(data_needed or '')}</div>
+      <form method="post" action="/hypothesis/{hypothesis_id}/decide">{hidden_token()}{buttons}</form>
+      <h2>Evidence</h2><ol>{log}</ol>""")
+
+
+@app.post("/hypothesis/{hypothesis_id}/decide")
+def decide_hypothesis(hypothesis_id: int, status: str = Form(...), token: str = Form("")):
+    check_token(token)
+    if status not in ("open", "supported", "refuted", "retired"):
+        raise HTTPException(400)
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("UPDATE hypotheses SET status = %s, suggested_status = NULL, decided_at = NOW() WHERE id = %s;", (status, hypothesis_id))
+        conn.commit()
+    return RedirectResponse(f"/hypothesis/{hypothesis_id}", status_code=303)
 
 
 @app.get("/calendar", response_class=HTMLResponse)

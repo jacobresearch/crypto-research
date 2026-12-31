@@ -110,6 +110,20 @@ def research_ideas(conn, days: int = 14) -> list:
     return ideas
 
 
+def research_agenda(conn) -> list:
+    """The latest research memo's agenda, highest priority first, as sentences."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('research_memos');")
+        if not cur.fetchone()[0]:
+            return []
+        cur.execute("SELECT content FROM research_memos ORDER BY memo_date DESC LIMIT 1;")
+        row = cur.fetchone()
+    if not row:
+        return []
+    return [f"{a['question']} ({a['why']}; suggested output: {a['output']})"
+            for a in sorted(row[0].get("agenda", []), key=lambda a: a["priority"])]
+
+
 # --- Writing ------------------------------------------------------------------------------
 
 def numbered(sources: list) -> str:
@@ -170,10 +184,13 @@ def draft_article(conn) -> int:
     if len(candidates) < 5:
         raise RuntimeError("too few checked sources to write from")
     ideas = research_ideas(conn)
+    agenda = research_agenda(conn)
     menu = "\n".join(f"[{n}] {s['kind']}: {s['title']}" for n, s in enumerate(candidates, 1))
     pick = call_claude("\n".join([
         "Choose the single most interesting topic for an original, data-led article this week, and the sources to write it from.",
-        "Prefer a question the sources can answer with evidence, ideally one that connects several sources or sectors.", "",
+        "Prefer the research agenda's priorities where the sources can answer them with evidence; otherwise a question that"
+        " connects several sources or sectors.", "",
+        "Research agenda (from the weekly research memo, highest priority first):", *([f"- {a}" for a in agenda] or ["- none yet"]), "",
         "Research ideas noted recently:", *[f"- {i}" for i in ideas[:30]], "", "Sources available:", menu]),
         "You are the editor of an independent research publication. British English.", schema=TOPIC_SCHEMA).data or {}
     chosen = [candidates[n - 1] for n in pick.get("source_numbers", []) if 1 <= n <= len(candidates)]

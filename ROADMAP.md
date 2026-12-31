@@ -216,9 +216,15 @@ Each item lists what "done" means. Work top to bottom.
 | 5.7 | Monthly report | **Built 31 December 2026:** a 2,000 to 3,000 word monthly review on the first Monday, with a section per sector where something material happened, connections across sectors, and an outlook. Approved reports can be published to the website from the terminal, like articles. |
 | 5.8 | Chart and dataset ideas | **Built 31 December 2026:** up to four proposals every Wednesday, each with the question it answers, the chart, the data (marked already collected or to verify), the dashboard and why now. Approving one adds it to the build backlog; nothing is built automatically. |
 
-### Phase 6: coordination
+### Phase 6: research coordination
 
-The Chief Research Agent, once enough collected items exist to connect.
+| # | Item | Done when |
+|---|---|---|
+| 6.1 | Chief Research Agent | **Built 31 December 2026:** `app/research.py`, Sundays at 08:00 (`net.jacobjoseph.research`). It reads two weeks of checked material, every company guidance revision (worked out by code from the guidance database) and the hypotheses already tracked. It writes a private memo: narratives (emerging, strengthening, fading), contradictions between sources, evidence for and against tracked hypotheses, new testable hypotheses, and a ranked agenda with a suggested output for each. Entries citing unknown sources are removed, and numbers not in the sources are flagged. First memo: 6 narratives, 4 contradictions, 4 hypotheses, a 5-item agenda, nothing removed or flagged. |
+| 6.2 | Hypothesis tracking | **Built 31 December 2026:** a `hypotheses` table with a running evidence log. The agent may change its confidence, but can only *suggest* supported or refuted; the user decides on the terminal's Research page. |
+| 6.3 | Connecting research to production | **Built 31 December 2026:** the drafting agent takes article topics from the memo's agenda first. |
+| 6.4 | Feedback from audience | Engagement data informing priorities. Needs the user's Substack and X statistics (no API is connected, by design); could be entered by hand in the terminal. Not started. |
+| 6.5 | Expand industry coverage | Quantum computing, space, biotech and energy dashboards and sources. Not started. |
 
 ## 5. Risks, resources and costs
 
