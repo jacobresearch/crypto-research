@@ -1,0 +1,245 @@
+# Roadmap
+
+The working plan for [PROJECT_VISION.md](PROJECT_VISION.md). It records what exists,
+what to build next and how we will know each piece works. Update it as work lands.
+
+Last updated: 31 December 2026 (at commit `d1c64eb`).
+
+## 1. Where things stand
+
+### What exists
+
+| Part | State | Notes |
+|---|---|---|
+| Website (`website/`) | Next.js, live at jacobjoseph.net | Market Intelligence, Research, Reports, Media, About. Pages read the terminal API through `MARKET_TERMINAL_API_URL` and refresh hourly. A failed refresh keeps the last good page. |
+| Live dashboards | Macro, AI, Robotics, Tokenization, Fintech, Cybersecurity | Tokenization went live in `d1c64eb` (CoinGecko). |
+| Placeholder categories | Crypto, Stablecoins, Quantum Computing, Space Economy, Biotech, Energy | Listed in `website/lib/categories.ts` with `live: false`. |
+| Payments | Not a category yet | Covered loosely under Fintech. |
+| Market terminal (`market-terminal/`) | FastAPI + PostgreSQL | API has 4 routes: `/health` and three `/signals` routes. Hosted through a `Procfile`; the database is remote (`DATABASE_URL`). |
+| Importers | 33 modules in `app/ingestion/` | FRED, SEC, equities, Epoch AI, Hugging Face, Models.dev, Eurostat, Comtrade, JARA, ERC-8004, x402, MCP Registry, stablecoins, tokenization, bank incidents, investor decks and PDFs, and others. |
+| Signal calculators | 6 in `app/signals/` | rates, hyperscaler, margins, convergence, cross_asset, regime. |
+| Schema | 7 migrations | Raw tables for SEC financials, investor decks and PDFs, model prices, MCP servers. |
+| Tests | 17 test files | Unit tests for most recent importers. |
+| Scheduling | GitHub Actions | Daily at 06:00 UTC, plus weekly country, Epoch AI and robotics jobs. |
+| Reliability | Partial | Every daily step runs even if one fails. A freshness report goes on the run's summary page. GitHub emails a failed run to the account owner. |
+| Document archive | On the Mac, ignored by git | `market-terminal/data/`: disclosures (99 MB), investor decks (88 MB), investor PDFs (84 MB). |
+| Podcast pipeline (`pipeline/`) | Folders only, not in git | `audio/`, `transcripts/` and `scripts/` are empty; there is a `config/.env`. |
+
+### What is missing
+
+- News, podcast, newsletter and industry report collection (Agents 1–3 and 6).
+- A company registry. Company data lives inside individual importers.
+- An earnings guidance database (Agent 5).
+- A document store with text extraction that can be searched.
+- The daily intelligence briefing.
+- Every output agent (7–13), and any approval queue.
+- Alerts beyond GitHub's failed-run email, such as push or chat alerts and alerts for stale data.
+- Cost and run monitoring for the agents.
+
+### Facts that change the plan
+
+1. **The scheduled jobs run on GitHub, not on the Mac mini.** Imports run on GitHub's
+   Ubuntu runners against a remote PostgreSQL database. Nothing in the repo is scheduled
+   on the Mac mini today. Whisper and Ollama, and the large document archive, need the
+   Mac mini. The plan below therefore uses both: **GitHub Actions for light API imports,
+   and the Mac mini (launchd) for heavy local work** (transcription, PDF extraction,
+   local models, the briefing). Both write to the same database.
+2. **There is no shared data layer.** `app/database/models.py` and `connection.py` are
+   empty. Each importer opens its own `psycopg2` connection and writes its own tables.
+   New agents need one shared connection helper, a run log and common schemas before we
+   add more of them.
+3. **`pipeline/.gitignore` uses the wrong paths.** Its rules start with `pipeline/`, but
+   a `.gitignore` inside `pipeline/` matches paths relative to itself. The root
+   `.gitignore` keeps `config/.env` out of git, but audio and transcripts would be
+   committed if someone ran `git add pipeline`. Fix this before `pipeline/` goes into git.
+4. **The root `README.md` still says "Personal crypto research lab".** It is out of date
+   with the cross-sector positioning.
+5. **The `site-updates` branch on GitHub** holds only a temporary tokenization preview
+   workflow. Everything else on it is already in `main`. It can be deleted once
+   confirmed.
+
+## 2. Proposed architecture
+
+```
+ Sources (APIs, RSS, filings, podcasts, PDFs)
+        │
+        ▼
+ ┌──────────────────────────────┐   ┌──────────────────────────────┐
+ │ GitHub Actions (daily/weekly)│   │ Mac mini (launchd)           │
+ │ light API importers          │   │ Whisper, PDF extraction,     │
+ │ (existing 33)                │   │ Ollama, news and podcast     │
+ └──────────────┬───────────────┘   │ agents, briefing             │
+                │                   └──────────────┬───────────────┘
+                ▼                                  ▼
+ ┌─────────────────────────────────────────────────────────────────┐
+ │ PostgreSQL (existing)                                            │
+ │ signals · raw_* tables · NEW: sources, documents, items,         │
+ │ companies, company_categories, agent_runs, briefings, approvals  │
+ └──────────────┬──────────────────────────────────────────────────┘
+                │                          Mac mini local disk:
+                │                          audio, PDFs, transcripts
+                ▼
+ ┌──────────────────────────────┐
+ │ FastAPI market terminal      │──► private terminal views (later)
+ └──────────────┬───────────────┘
+                ▼
+ Website (only approved, validated outputs)
+```
+
+### Common pieces every agent uses (built in Phase 1)
+
+- **`agent_runs` table:** agent, started, finished, status, items in and out, error,
+  API cost. Every importer and agent writes one row per run.
+- **`sources` registry:** a YAML file per agent in `market-terminal/app/config/sources/`
+  listing feeds, podcasts, publishers and newsletters, with category tags and access
+  terms (public, subscribed, do not republish).
+- **`documents` and `items` tables:** a document is a source file (episode, PDF, article),
+  identified by a content hash so it is never imported twice. An item is something
+  extracted from it (summary, statistic, quote with timestamp, prediction), with a link
+  back to the document and a type of `actual`, `guidance`, `estimate` or `our_forecast`.
+- **Shared helpers:** one database connection, retries with backoff, a run logger and
+  an alert sender.
+- **Safety rule for LLM steps:** text from outside sources is treated as data and never
+  as instructions. Every number an LLM extracts must quote the passage it came from.
+  Anything without a quote is rejected.
+
+## 3. Smallest useful end-to-end workflow: Daily Briefing v0
+
+This is the first thing to build. It goes from collection through analysis to a
+finished output, uses data the system already holds, and gives the user something to
+read every morning.
+
+**What it does (runs on the Mac mini at 07:00 UK time, after the 06:00 UTC import):**
+
+1. Reads `agent_runs` and the freshness check. Lists failed imports and stale signals.
+2. Reads the signals table. Lists significant moves since yesterday (for example over
+   2 standard deviations, or a new high or low), with one line on why each matters.
+3. Reads 20–40 RSS feeds for the priority sectors (AI, Robotics, Payments, Fintech,
+   Tokenization, Crypto, Stablecoins, Macro). Removes duplicates and keeps the top 10.
+4. Sends the material to Claude through Claude Code in headless mode (`claude -p`),
+   which uses the user's Claude subscription rather than paid API credits. If Claude
+   Code is out of usage or fails, it falls back to a local Ollama model, and the
+   briefing says which model wrote it. Claude writes a short briefing in British
+   English: priority items, moves, news, two or three research ideas and one chart idea.
+5. Saves the briefing to the `briefings` table and a Markdown file, and emails it to
+   the user.
+
+**Done when:**
+
+- It runs unattended for 7 days in a row, and any failed run sends an alert.
+- Each briefing takes under 5 minutes to read, and every claim links to a source or a
+  signal.
+- No story appears twice in one briefing.
+- It costs nothing beyond the existing Claude subscription (see section 5).
+
+After this, the podcast pipeline (Phase 3) feeds a "From podcasts" section into the
+same briefing, and so on for each new agent. Every agent has a visible output from the
+day it ships.
+
+## 4. Prioritised backlog
+
+Each item lists what "done" means. Work top to bottom.
+
+### Phase 1: infrastructure and reliability
+
+| # | Item | Done when |
+|---|---|---|
+| 1.1 | Housekeeping: fix `pipeline/.gitignore`, update `README.md`, delete `site-updates` once confirmed | `git status` shows no audio or transcripts. README describes the cross-sector platform. |
+| 1.2 | Shared database helper and `agent_runs` table (migration 008) | All 33 importers and 6 signals write a run row. Existing tests pass. |
+| 1.3 | Email alerts | A failed import or a signal stale for more than 2 expected intervals sends an email within 15 minutes. Mac mini jobs send through Gmail SMTP with an app password kept in `pipeline/config/.env`. GitHub Actions jobs keep GitHub's failed-run email. Tested by forcing a failure. |
+| 1.3a | Local model setup | Install the `claude` CLI, `whisper-cpp`, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. |
+| 1.4 | Mac mini scheduler | One launchd job that runs a Python entry point, logs to `pipeline/logs/` and writes `agent_runs`. Survives a reboot. |
+| 1.5 | Source registry format and `documents` / `items` tables (migration 009) | One schema reviewed and documented. Content-hash de-duplication tested. |
+| 1.6 | **Daily Briefing v0** (section 3) | The acceptance criteria in section 3. |
+
+### Phase 2: core dashboards
+
+| # | Item | Done when |
+|---|---|---|
+| 2.1 | Stablecoins dashboard (reuses `stablecoin_supply`) | Live with supply by currency, issuer share and chain distribution. Methodology note on every chart. |
+| 2.2 | Crypto dashboard | Live with exchange volumes and institutional flows. Uses the exchange disclosures already in `data/disclosures`. |
+| 2.3 | Payments as its own category | Category in `categories.ts`. Payment volumes and take rates for at least 8 listed companies. |
+| 2.4 | Chart standard | Every chart shows what the data shows, why it matters, what to watch next, and the source. Checked across all live dashboards. |
+| 2.5 | Fix known data-loading issues | A list of failing or empty charts, with each one fixed or removed. |
+
+### Phase 3: intelligence collection
+
+| # | Item | Done when |
+|---|---|---|
+| 3.1 | News agent (extends the briefing's RSS step) | Runs every 2 hours. Removes duplicates across outlets, scores items, sends critical items as alerts and passes the rest to the briefing. |
+| 3.2 | Podcast pipeline | A registry of the shows the user supplies. New episodes are found, transcribed by Whisper on the Mac mini, summarised with timestamps and tagged by category. A one-hour episode is processed in under 30 minutes. |
+| 3.3 | Newsletter and Substack monitoring | RSS for public posts only. A summary and the main argument are stored. Paid text is never stored or published. |
+| 3.4 | Industry report ingestion | PDFs from a publisher registry are found, archived, text and tables extracted, and key statistics stored as items with page references. |
+
+### Phase 4: corporate intelligence
+
+| # | Item | Done when |
+|---|---|---|
+| 4.1 | Company registry | One record per company, tagged with several categories, holding tickers, CIK and investor relations URL. Existing SEC and investor deck importers use it. |
+| 4.2 | Filings and investor deck archive | Stored by company and quarter in a fixed layout, with a document row for each. |
+| 4.3 | Guidance database | Guidance extracted from earnings materials with the quote and the period it covers. Each figure is compared with the actual result once reported. |
+| 4.4 | Combined datasets | For example hyperscaler capex guidance compared with actual results, each with a methodology document. |
+
+### Phases 5 and 6: output and coordination
+
+Plan these in detail once Phases 1–3 work. The order:
+
+1. A dataset agent and an approval queue in the terminal. Nothing reaches the website
+   without approval.
+2. A drafting agent for articles and newsletters. It drafts; the user edits and
+   approves.
+3. A distribution agent that drafts LinkedIn and X posts and keeps a calendar.
+   Nothing is posted automatically at first.
+4. Podcast and video production.
+5. The Chief Research Agent, once enough collected items exist to connect.
+
+## 5. Risks, resources and costs
+
+### Risks
+
+| Risk | Mitigation |
+|---|---|
+| Wrong numbers reach the site | Typed items (actual, guidance, estimate, forecast), required source quotes, an approval queue and last-good fallbacks. |
+| Copyright and paid content | Access terms in the registry. Only summaries and short attributed quotes are published. Paid text is never stored for publishing. |
+| Prompt injection from outside documents | Documents are passed to models as data, tool access is limited in extraction steps, and outputs are checked against a schema. |
+| The Mac mini goes down | launchd restarts jobs, a heartbeat alert fires if no run lands, and the light imports stay on GitHub Actions. |
+| Two places running jobs (GitHub and Mac) | Both write `agent_runs`, so one view shows everything. |
+| Building too much at once | Each phase ends with an output in use before the next one starts. |
+
+### Running costs
+
+The budget is **zero beyond the existing Claude subscription**. That means:
+
+| Item | How it stays free |
+|---|---|
+| LLM work (briefing, summaries, extraction) | Claude Code in headless mode on the Mac mini, using the subscription. Ollama runs locally as a fallback when usage runs out. |
+| Transcription | `whisper-cpp` runs locally on the M4. |
+| News scoring and de-duplication | Rules and the local Ollama model; no cloud calls. |
+| GitHub Actions | Current usage. Heavy work moves off it to the Mac mini. |
+| PostgreSQL and API hosting | Current plan, unchanged. |
+| Mac mini disk | About 300 MB today; audio is deleted once transcribed. |
+
+Limits to plan around:
+
+- Headless Claude Code draws on the same usage limits as interactive sessions. Agent
+  jobs run at quiet hours (early morning) and are kept small, so they don't use up
+  the usage needed for development work.
+- An 8B local model on 16 GB writes noticeably weaker analysis than Claude. When it
+  writes the briefing, the briefing is labelled as such. Ollama output is never
+  published to the website.
+
+## 6. Decisions
+
+Decided on 31 December 2026:
+
+1. **Alerts and the briefing go by email.**
+2. **Heavy work runs on the Mac mini.** Light API imports stay on GitHub Actions.
+3. **The budget is zero.** LLM work runs through Claude Code on the existing
+   subscription, with Ollama as the fallback when usage runs out.
+4. **The user supplies the podcast list.** A starter list of news feeds will be drafted
+   for review.
+
+Still open:
+
+- The Gmail account to send from, and an app password for it, stored only in
+  `pipeline/config/.env`.
