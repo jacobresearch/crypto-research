@@ -6,6 +6,7 @@ import AlgorithmicProgress from "./AlgorithmicProgress";
 import TokensPerParameter from "./TokensPerParameter";
 import ReasoningEffort from "./ReasoningEffort";
 import CapexIntensity from "./CapexIntensity";
+import CapexGuidance from "./CapexGuidance";
 import ValueChainMargins from "./ValueChainMargins";
 import EuAdoption from "./EuAdoption";
 import AgenticEconomy from "./AgenticEconomy";
@@ -319,6 +320,11 @@ export default async function AiValueChainPage() {
           <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
             <CapexIntensity />
             <ValueChainMargins />
+          </div>
+
+          {/* GUIDANCE AGAINST SPENDING */}
+          <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+            <CapexGuidance />
           </div>
 
           {/* PER-COMPANY CARDS */}
