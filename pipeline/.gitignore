@@ -1,0 +1,10 @@
+# Paths here are relative to pipeline/.
+# Secrets, media and generated text stay on the Mac mini, never in git.
+config/.env
+config/*.env
+audio/*
+!audio/.gitkeep
+transcripts/*
+!transcripts/.gitkeep
+logs/*
+!logs/.gitkeep

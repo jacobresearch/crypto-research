@@ -27,29 +27,29 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Ingest Epoch AI models
-        run: python -m app.ingestion.epoch_models
+        run: python -m app.run app.ingestion.epoch_models
 
       # Each import runs even if an earlier one failed.
       - name: Ingest Epoch AI chips
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.epoch_chips
+        run: python -m app.run app.ingestion.epoch_chips
 
       - name: Ingest Epoch AI chip sales
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.epoch_chip_sales
+        run: python -m app.run app.ingestion.epoch_chip_sales
 
       - name: Ingest Epoch AI data centres
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.epoch_data_centers
+        run: python -m app.run app.ingestion.epoch_data_centers
 
       - name: Ingest Epoch AI benchmark results
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.epoch_benchmarks
+        run: python -m app.run app.ingestion.epoch_benchmarks
 
       - name: Ingest Epoch AI reasoning effort results
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.epoch_reasoning_effort
+        run: python -m app.run app.ingestion.epoch_reasoning_effort
 
       - name: Ingest Anthropic Economic Index
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.anthropic_economic_index
+        run: python -m app.run app.ingestion.anthropic_economic_index

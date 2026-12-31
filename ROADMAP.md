@@ -45,9 +45,9 @@ Last updated: 31 December 2026 (at commit `d1c64eb`).
    and the Mac mini (launchd) for heavy local work** (transcription, PDF extraction,
    local models, the briefing). Both write to the same database.
 2. **There is no shared data layer.** `app/database/models.py` and `connection.py` are
-   empty. Each importer opens its own `psycopg2` connection and writes its own tables.
-   New agents need one shared connection helper, a run log and common schemas before we
-   add more of them.
+   empty. Each importer opens its own `psycopg2` connection and writes its own tables
+   (most reuse `connect()` from `app/ingestion/agentic.py`). New agents need a run log and
+   common schemas before we add more of them. The run log now exists (item 1.2).
 3. **`pipeline/.gitignore` uses the wrong paths.** Its rules start with `pipeline/`, but
    a `.gitignore` inside `pipeline/` matches paths relative to itself. The root
    `.gitignore` keeps `config/.env` out of git, but audio and transcripts would be
@@ -144,8 +144,9 @@ Each item lists what "done" means. Work top to bottom.
 
 | # | Item | Done when |
 |---|---|---|
-| 1.1 | Housekeeping: fix `pipeline/.gitignore`, update `README.md`, delete `site-updates` once confirmed | `git status` shows no audio or transcripts. README describes the cross-sector platform. |
-| 1.2 | Shared database helper and `agent_runs` table (migration 008) | All 33 importers and 6 signals write a run row. Existing tests pass. |
+| 1.1 | Housekeeping: fix `pipeline/.gitignore`, update `README.md`, delete `site-updates` once confirmed | `git status` shows no audio or transcripts. README describes the cross-sector platform. **Done, except deleting `site-updates`.** |
+| 1.2 | `agent_runs` table (migration 008) and run logger | All 33 importers and 6 signals write a run row. Existing tests pass. **Done:** `python -m app.run <module>` wraps any module without changing it, and every scheduled step uses it. Item counts and cost columns exist but stay empty until agents fill them. |
+| 1.2a | Schedule or retire the convergence signal | The 10 `revenue_growth_yoy_*` signals (Fintech) haven't been rewritten in over 45 days because `app.signals.convergence` isn't in any workflow. It is either scheduled or its charts are retired. |
 | 1.3 | Email alerts | A failed import or a signal stale for more than 2 expected intervals sends an email within 15 minutes. Mac mini jobs send through Gmail SMTP with an app password kept in `pipeline/config/.env`. GitHub Actions jobs keep GitHub's failed-run email. Tested by forcing a failure. |
 | 1.3a | Local model setup | Install the `claude` CLI, `whisper-cpp`, `ffmpeg`, and an 8B Ollama model sized for the 16 GB M4. One shared `llm.generate()` helper tries Claude Code first, then Ollama, and records which one answered and why. |
 | 1.4 | Mac mini scheduler | One launchd job that runs a Python entry point, logs to `pipeline/logs/` and writes `agent_runs`. Survives a reboot. |

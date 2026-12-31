@@ -29,10 +29,10 @@ jobs:
       # JARA publishes quarterly and UN Comtrade as countries report, so a
       # weekly run picks each up within days.
       - name: Ingest JARA robot statistics
-        run: python -m app.ingestion.jara_robots
+        run: python -m app.run app.ingestion.jara_robots
 
       # Runs even if the JARA import failed.
 
       - name: Ingest UN Comtrade robot trade
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.comtrade_robots
+        run: python -m app.run app.ingestion.comtrade_robots

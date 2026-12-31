@@ -27,17 +27,17 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Ingest World Bank and OECD indicators
-        run: python -m app.ingestion.country_indicators
+        run: python -m app.run app.ingestion.country_indicators
 
       # Runs even if the World Bank and OECD import failed.
       - name: Ingest Eurostat enterprise AI adoption
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.eurostat_ai
+        run: python -m app.run app.ingestion.eurostat_ai
 
       - name: Ingest world trade as a share of GDP
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.world_trade
+        run: python -m app.run app.ingestion.world_trade
 
       - name: Ingest IMF reserve currency composition
         if: ${{ !cancelled() }}
-        run: python -m app.ingestion.fx_reserves
+        run: python -m app.run app.ingestion.fx_reserves
