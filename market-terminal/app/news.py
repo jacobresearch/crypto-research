@@ -3,15 +3,15 @@
     python -m app.run app.news            # fetch, store, score and alert
     python -m app.news --no-score         # fetch and store only
 
-Every two hours on the Mac mini:
+Twice a day on the Mac mini, at 03:00 and 15:00:
 1. Reads the feeds in app/config/sources/news.yaml (as the briefing does).
 2. Merges stories that share a link or most of their headline words, including
    with stories stored in the last MERGE_HOURS, and stores each new story once
    as a document (kind news_article). Outlets that carried the same story are
    kept in also_reported_by.
 3. Scores each new story 1 to 5 for research significance with the local
-   Ollama model, with a category and a one-line reason. This triage runs
-   twelve times a day, so it stays local and costs no Claude usage; Claude
+   Ollama model, with a category and a one-line reason. This triage covers
+   every story, so it stays local and costs no Claude usage; Claude
    makes the final choice in the morning briefing.
 4. Alerts on stories that are critical: the local model nominates stories it
    scores 5, and Claude Code confirms which are truly critical from their

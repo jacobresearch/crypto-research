@@ -197,11 +197,17 @@ def news_agent_recent(conn) -> bool:
 
 
 def load_stored_news(conn, since: datetime) -> list:
-    """Stories the news agent stored since `since`, highest triage score first, as news items."""
+    """Stories the news agent stored since `since`, highest triage score first, as news items.
+
+    Goes by when a story was stored, not published: the agent runs twice a day, so a
+    story can be published before one briefing and only collected after it. Stories the
+    last briefing already linked to are left out.
+    """
     with conn.cursor() as cur:
         cur.execute("""
             SELECT source, title, url, published_at, categories, summary, metadata FROM documents
-            WHERE kind = 'news_article' AND published_at > %s
+            WHERE kind = 'news_article' AND created_at > %s
+              AND COALESCE(strpos((SELECT markdown FROM briefings ORDER BY briefing_date DESC LIMIT 1), url), 0) = 0
             ORDER BY COALESCE((metadata->>'score')::int, 3) DESC,
                      jsonb_array_length(COALESCE(metadata->'also_reported_by', '[]')) DESC, published_at DESC;
         """, (since,))
