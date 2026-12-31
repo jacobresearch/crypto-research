@@ -61,8 +61,13 @@ export const categories: Category[] = [
   {
     slug: "stablecoins",
     name: "Stablecoins",
-    summary: "Stablecoin supply, issuers, reserves and their use in payments.",
-    live: false,
+    summary: "Stablecoin supply, issuers, backing and the chains they run on.",
+    live: true,
+    sections: [
+      { id: "supply", name: "Supply" },
+      { id: "issuers", name: "Issuers & Backing" },
+      { id: "chains", name: "Chains" },
+    ],
   },
   {
     slug: "tokenization",

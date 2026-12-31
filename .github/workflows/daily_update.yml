@@ -90,6 +90,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.manufacturing_construction
 
+      # Stablecoin issuers, backing and chains, on the Stablecoins dashboard.
+      - name: Record stablecoin issuers and chains
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.stablecoins
+
       # Cyber incidents at banks, on the Cybersecurity dashboard.
       - name: Record bank cyber incidents
         if: ${{ !cancelled() }}
