@@ -5,6 +5,10 @@ on:
     - cron: '0 6 * * *'
   workflow_dispatch: {}
 
+# Every step runs even if an earlier one failed, so one broken source cannot
+# stop the rest. Any failure still fails the run, and GitHub emails a failed
+# scheduled run to the account that set the schedule.
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -31,9 +35,11 @@ jobs:
         run: python -m app.ingestion.fred
 
       - name: Ingest equities
+        if: ${{ !cancelled() }}
         run: python -m app.ingestion.equities
 
       - name: Ingest Hugging Face model snapshot
+        if: ${{ !cancelled() }}
         run: python -m app.ingestion.huggingface
 
       # Prices are only kept from the first day recorded, so this runs even if
@@ -43,15 +49,19 @@ jobs:
         run: python -m app.ingestion.models_dev
 
       - name: Ingest SEC financials
+        if: ${{ !cancelled() }}
         run: python -m app.ingestion.sec_financials
 
       - name: Calculate rates signals
+        if: ${{ !cancelled() }}
         run: python -m app.signals.rates
 
       - name: Calculate hyperscaler signals
+        if: ${{ !cancelled() }}
         run: python -m app.signals.hyperscaler
 
       - name: Calculate capex share and margin signals
+        if: ${{ !cancelled() }}
         run: python -m app.signals.margins
 
       # The agentic economy imports run last so that a failure in one cannot stop
@@ -84,3 +94,13 @@ jobs:
       - name: Record bank cyber incidents
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.bank_incidents
+
+      # Tokenized real-world assets, on the Tokenization dashboard.
+      - name: Record tokenized assets
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.tokenization
+
+      # Lists signals that have stopped updating on the run's summary page.
+      - name: Report data freshness
+        if: ${{ !cancelled() }}
+        run: python -m app.checks.freshness

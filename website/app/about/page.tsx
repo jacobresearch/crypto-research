@@ -59,20 +59,17 @@ export default function AboutPage() {
       <section className="mb-16">
         <div className="space-y-4 text-ink-2 leading-relaxed max-w-2xl">
           <p>
-            Jacob Joseph is a Senior Research Analyst at CoinDesk, specialising
-            in digital asset markets with nearly five years of experience in the
-            space. He leads CoinDesk's monthly market reports covering
-            centralized exchange dynamics, stablecoin markets, and on-chain
-            data — tracking the narratives that move prices before they reach
-            the mainstream.
+            Jacob Joseph is a Senior Research Analyst at CoinDesk, with nearly
+            five years of institutional research on digital asset markets. He
+            leads CoinDesk&rsquo;s monthly market reports covering centralized
+            exchanges, stablecoin markets and on-chain data.
           </p>
           <p>
-            His current research focus spans tokenized assets, DeFi
-            applications, and Layer-1 network dynamics, while keeping a close
-            eye on the macro forces shaping crypto cycles. Beyond digital
-            assets, he follows emerging sectors at the frontier of finance and
-            technology — including AI, energy, FinTech, and quantum computing —
-            and the ways they are converging with decentralized systems.
+            On this site he applies the same approach across markets: tracking
+            the narratives behind macro, AI, robotics, fintech and tokenization,
+            and the data that shows whether they are playing out. The dashboards
+            run on a data pipeline he built himself, and every chart sets out
+            what the data shows, why it matters and what to watch next.
           </p>
           <p>
             Before CoinDesk, Jacob founded and led the Blockchain Society at

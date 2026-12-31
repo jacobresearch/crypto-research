@@ -5,6 +5,7 @@ import HealthSpending from "./HealthSpending";
 import PensionSpending from "./PensionSpending";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartSeries } from "@/components/SignalChart";
+import { keepLastGoodPage } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 
 export const revalidate = 3600;
@@ -76,6 +77,8 @@ function formatBps(value: number): string {
 
 async function fetchJson(path: string): Promise<SignalPoint[]> {
   const res = await fetch(`${API_URL}${path}`, { next: { revalidate: 3600 } });
+  // A signal the API does not have is empty, not an error.
+  if (res.status === 404) return [];
   if (!res.ok) {
     throw new Error(`Request to ${path} failed with status ${res.status}`);
   }
@@ -347,6 +350,8 @@ export default async function DashboardsPage() {
     });
     decompositionDeltaHistory = decompositionDelta;
   } catch (err) {
+    // Outside a build, keep serving the last good page instead of this message.
+    keepLastGoodPage(err);
     fetchError = err instanceof Error ? err.message : "Unknown error fetching live signals.";
   }
 

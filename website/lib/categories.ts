@@ -68,7 +68,11 @@ export const categories: Category[] = [
     slug: "tokenization",
     name: "Tokenization",
     summary: "Tokenized funds, treasuries and other real-world assets moving on-chain.",
-    live: false,
+    live: true,
+    sections: [
+      { id: "market-size", name: "Market Size" },
+      { id: "assets", name: "Assets & Issuers" },
+    ],
   },
   {
     slug: "fintech",

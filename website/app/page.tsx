@@ -186,7 +186,7 @@ export default async function Home() {
               className="text-xs uppercase tracking-[0.18em] mb-5"
               style={{ color: "var(--hero-ink-2)" }}
             >
-              Research Analyst · Digital Assets &amp; Macro
+              Research Analyst · Markets &amp; Emerging Technology
             </p>
             <h1 className="text-5xl sm:text-6xl mb-5 leading-[1.05]" style={serif}>
               Tracking Narratives.
@@ -195,8 +195,8 @@ export default async function Home() {
               className="text-base sm:text-lg max-w-xl leading-relaxed mb-10"
               style={{ color: "var(--hero-ink-2)" }}
             >
-              Monthly research on exchanges, stablecoins and institutional flows, alongside live
-              signals on rates and the AI capex cycle.
+              Data-driven research on the technologies, companies and economic forces reshaping
+              markets, built on years of institutional research in digital assets.
             </p>
           </Reveal>
 
