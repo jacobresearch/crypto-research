@@ -101,7 +101,7 @@ Specialised output agents turn validated intelligence into datasets, dashboards,
 
 ### Layer 5 — Distribution and Feedback
 
-Outputs are distributed through my website, private market terminal, newsletters, LinkedIn, X, YouTube and podcast platforms. Engagement and performance data should inform future research priorities.
+Outputs are distributed through my website, private market terminal, newsletters, Substack, X, YouTube and podcast platforms. Engagement and performance data should inform future research priorities.
 
 ## 5. Intelligence Collection Agents
 
@@ -441,7 +441,7 @@ Transform research outputs into audience-building content.
 
 Produce and prepare:
 
-- LinkedIn posts and articles
+- Substack articles
 - X posts and threads
 - Newsletters
 - Shareable charts
@@ -452,6 +452,8 @@ Produce and prepare:
 Maintain a publishing calendar and track performance across distribution channels.
 
 Public content should be attributable to my research brand while retaining appropriate source and publisher attribution.
+
+**Nothing is ever posted or published automatically.** Every public output (website, Substack, X or elsewhere) requires my explicit manual approval, and I post to Substack and X myself.
 
 ## 9. Research-to-Content Workflow
 
@@ -467,7 +469,7 @@ For example, a research project on whether AI revenues justify hyperscaler infra
 6. A podcast episode.
 7. Five original, shareable charts.
 8. A newsletter feature.
-9. LinkedIn and X content.
+9. Substack and X content.
 
 Each output should be adapted to its intended audience and format.
 

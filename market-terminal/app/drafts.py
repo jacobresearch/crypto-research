@@ -1,7 +1,9 @@
 """Drafts: everything the output agents write, waiting for the user's decision.
 
-Nothing an agent writes reaches the website or social media until the user
-approves it in the private terminal (app.terminal). A draft moves:
+Nothing an agent writes is posted or published anywhere until the user
+approves it by hand in the private terminal (app.terminal). Nothing in this
+system posts to Substack or X: the user copies approved drafts and posts them
+themselves. A draft moves:
 
     draft -> approved -> scheduled -> published      (or rejected at review)
 
@@ -12,14 +14,15 @@ posts the draft they were derived from (parent_id).
 import json
 from typing import Optional
 
-KINDS = ("article", "newsletter", "chart_idea", "linkedin_post", "x_thread")
+KINDS = ("article", "newsletter", "chart_idea", "substack_post", "x_thread")
 STATUSES = ("draft", "approved", "rejected", "scheduled", "published")
+_KIND_LIST = ", ".join(f"'{k}'" for k in KINDS)
 
 SCHEMA_STATEMENTS = [
     f"""
     CREATE TABLE IF NOT EXISTS drafts (
         id BIGSERIAL PRIMARY KEY,
-        kind TEXT NOT NULL CHECK (kind IN ({", ".join(f"'{k}'" for k in KINDS)})),
+        kind TEXT NOT NULL CHECK (kind IN ({_KIND_LIST})),
         title TEXT NOT NULL,
         body TEXT NOT NULL,
         sources JSONB NOT NULL DEFAULT '[]',
@@ -36,6 +39,9 @@ SCHEMA_STATEMENTS = [
     );
     """,
     "CREATE INDEX IF NOT EXISTS drafts_status ON drafts (status, created_at DESC);",
+    # Keep the allowed kinds in step with KINDS on tables made earlier (LinkedIn posts were replaced by Substack articles).
+    "ALTER TABLE drafts DROP CONSTRAINT IF EXISTS drafts_kind_check;",
+    f"ALTER TABLE drafts ADD CONSTRAINT drafts_kind_check CHECK (kind IN ({_KIND_LIST}));",
 ]
 
 

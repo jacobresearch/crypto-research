@@ -27,7 +27,7 @@ app = FastAPI(title="Research terminal", docs_url=None, redoc_url=None, openapi_
 FORM_TOKEN = secrets.token_urlsafe(24)
 
 KIND_NAMES = {"article": "Article", "newsletter": "Newsletter", "chart_idea": "Chart idea",
-              "linkedin_post": "LinkedIn post", "x_thread": "X thread"}
+              "substack_post": "Substack article", "x_thread": "X thread"}
 
 STYLE = """
 :root { --navy:#14213d; --cream:#f7f3ea; --ink:#1d1d1d; --ink3:#6b6b6b; --line:#ddd5c4; --accent:#9b2c2c; --ok:#2f6b3a; }
@@ -68,7 +68,11 @@ def page(title: str, content: str) -> HTMLResponse:
         ("/", "Briefing"), ("/queue", "Queue"), ("/calendar", "Calendar"), ("/alerts", "Alerts"), ("/health", "Health")))
     return HTMLResponse(f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · Terminal</title>
-<style>{STYLE}</style></head><body><header><b>Research terminal</b>{nav}</header><main>{content}</main></body></html>""")
+<style>{STYLE}</style></head><body><header><b>Research terminal</b>{nav}</header>
+<p style="margin:0;padding:6px 20px;background:#efe7d6;font-size:13px">Nothing is posted automatically. Drafts go nowhere until you approve them, and you post approved Substack articles and X threads yourself.</p>
+<main>{content}</main>
+<script>function selectBox(id){{var r=document.createRange();r.selectNodeContents(document.getElementById(id));var s=window.getSelection();s.removeAllRanges();s.addRange(r);}}</script>
+</body></html>""")
 
 
 def md(text: str) -> str:
@@ -144,7 +148,7 @@ def show_draft(draft_id: int):
           <label class="meta">Publish on</label><input type="date" name="day" value="{default_day}">
           <button name="decision" value="approved">Approve</button>
           <button name="decision" value="rejected" class="reject">Reject</button>
-          {"<button name='decision' value='published' class='secondary'>Mark as published</button>" if status != "draft" else ""}
+          {"<button name='decision' value='published' class='secondary'>Mark as posted</button>" if status != "draft" and kind in ("substack_post", "x_thread") else ""}
         </form>"""
     publish_form = ""
     if status == "approved" and kind in ("article", "newsletter"):
@@ -154,6 +158,19 @@ def show_draft(draft_id: int):
           <button>Publish to website</button></form>"""
     if status == "published" and meta.get("url"):
         publish_form = f'<p class="card">Published: <a href="{html.escape(meta["url"])}">{html.escape(meta["url"])}</a></p>'
+    if kind == "substack_post" and status in ("approved", "scheduled"):
+        publish_form += f"""<div class="card"><b>Copy for Substack</b>
+          <p class="meta">Approved. Select the article below, copy it and paste it into a new Substack post. Then click Mark as posted.</p>
+          <button type="button" class="secondary" onclick="selectBox('copy-{draft_id}')">Select article</button>
+          <div id="copy-{draft_id}" class="body" style="border:1px dashed var(--line);padding:12px;margin-top:10px">
+            <h1>{html.escape(title)}</h1>{md(body)}</div></div>"""
+    if kind == "x_thread" and status in ("approved", "scheduled"):
+        posts = meta.get("posts") or [body]
+        boxes = "".join(f"""<div style="margin:10px 0"><span class="meta">Post {n} of {len(posts)} ({len(p)} characters)</span>
+            <button type="button" class="secondary" onclick="selectBox('x-{draft_id}-{n}')">Select</button>
+            <div id="x-{draft_id}-{n}" style="border:1px dashed var(--line);padding:8px;white-space:pre-wrap">{html.escape(p)}</div></div>"""
+                        for n, p in enumerate(posts, 1))
+        publish_form += f"""<div class="card"><b>Copy for X</b><p class="meta">Approved. Post these yourself, in order, then click Mark as posted.</p>{boxes}</div>"""
     if meta.get("publish_error"):
         publish_form += f"<p class='card' style='border-color:#9b2c2c'>Last publish attempt failed: {html.escape(meta['publish_error'])}</p>"
     editor = f"""<h2>Edit</h2><form method="post" action="/draft/{draft_id}/edit">{hidden_token()}
