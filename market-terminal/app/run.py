@@ -10,12 +10,19 @@ logging can never be the reason a run fails.
 Each run gets one row: the module, where it ran (GitHub Actions or this machine),
 when it started and finished, its status (running, succeeded, failed) and, for a
 failure, the end of the traceback. Later agents add counts and cost to the same row.
+
+On the Mac, a run whose result cannot be written to the database is written to
+LOCAL_LOG instead, one JSON object a line. The terminal's Health page and the
+briefing read both, so a database outage cannot hide a failed run.
 """
+import json
 import os
 import runpy
 import socket
 import sys
 import traceback
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
 SCHEMA_STATEMENTS = [
@@ -42,6 +49,7 @@ SCHEMA_STATEMENTS = [
 ]
 
 ERROR_CHARS = 4000
+LOCAL_LOG = Path(__file__).resolve().parents[2] / "pipeline/logs/unrecorded_runs.jsonl"
 
 
 def host() -> str:
@@ -86,11 +94,39 @@ def execute(module: str, args: list) -> tuple:
         sys.argv = saved_argv
 
 
+def unrecorded_runs(path: Optional[Path] = None) -> dict:
+    """The latest run of each agent that could not be written to the database, by agent."""
+    latest = {}
+    try:
+        lines = (path or LOCAL_LOG).read_text().splitlines()
+    except OSError:
+        return latest
+    for line in lines:
+        try:
+            run = json.loads(line)
+            run["started_at"] = datetime.fromisoformat(run["started_at"])
+            run["finished_at"] = datetime.fromisoformat(run["finished_at"])
+            agent = run["agent"]
+        except (ValueError, KeyError, TypeError):
+            continue  # a line cut short by a crash must not hide the rest
+        if agent not in latest or run["started_at"] > latest[agent]["started_at"]:
+            latest[agent] = run
+    return latest
+
+
+def supersedes(run: dict, row_id: Optional[int], row_started: Optional[datetime]) -> bool:
+    """Whether an unrecorded run is the same run as, or later than, an agent's latest database row."""
+    return row_started is None or run["run_id"] == row_id or run["started_at"] > row_started
+
+
 class RunLog:
     """Writes the agent_runs row. Every method swallows database errors with a warning."""
 
-    def __init__(self, connect=None):
+    def __init__(self, connect=None, local_path: Path = LOCAL_LOG):
         self.connect = connect
+        self.local_path = local_path
+        self.agent = None
+        self.started_at = None
         self.conn = None
         self.run_id = None
 
@@ -99,7 +135,21 @@ class RunLog:
         prefix = "::warning title=Run not recorded::" if os.environ.get("GITHUB_ACTIONS") == "true" else "Warning: "
         print(prefix + message, file=sys.stderr)
 
+    def save_locally(self, exit_code: int, error: Optional[str]) -> None:
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            return  # the runner's disk is discarded; GitHub reports its own failures
+        run = {"agent": self.agent, "host": host(), "run_id": self.run_id,
+               "started_at": self.started_at.isoformat(), "finished_at": datetime.now(timezone.utc).isoformat(),
+               "status": "succeeded" if exit_code == 0 else "failed", "exit_code": exit_code, "error": error}
+        try:
+            self.local_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.local_path, "a") as f:
+                f.write(json.dumps(run) + "\n")
+        except OSError as exc:
+            print(f"Warning: Could not record the run locally: {exc}", file=sys.stderr)
+
     def start(self, agent: str) -> None:
+        self.agent, self.started_at = agent, datetime.now(timezone.utc)
         try:
             if self.connect is None:
                 from app.ingestion.agentic import connect
@@ -120,6 +170,7 @@ class RunLog:
 
     def finish(self, exit_code: int, error: Optional[str]) -> None:
         if self.run_id is None:
+            self.save_locally(exit_code, error)
             return
         try:
             with self.conn.cursor() as cur:
@@ -133,6 +184,7 @@ class RunLog:
                 )
         except Exception as exc:  # noqa: BLE001
             self._warn("record the end of the run", exc)
+            self.save_locally(exit_code, error)
         finally:
             self.close()
 
@@ -162,6 +214,7 @@ def main(argv: list, log: Optional[RunLog] = None) -> int:
             log.conn.autocommit = True
         except Exception as exc:  # noqa: BLE001
             log._warn("record the end of the run", exc)
+            log.save_locally(code, error)
             return code
     log.finish(code, error)
     return code

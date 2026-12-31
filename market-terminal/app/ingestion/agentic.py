@@ -7,6 +7,7 @@ rows build one.
 import argparse
 import json
 import os
+import sys
 import time
 from datetime import date
 from pathlib import Path
@@ -16,6 +17,10 @@ import requests
 
 ATTEMPTS = 4
 TIMEOUT_SECONDS = 90
+# Seconds to wait before each further try at the database. The Mac's network can drop
+# for a moment; GitHub's rarely does, and its jobs have time limits.
+DB_WAITS = (5,) if os.environ.get("GITHUB_ACTIONS") == "true" else (5, 15, 30, 60)
+DB_TIMEOUT_SECONDS = 15
 ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 
 UPSERT_SQL = """
@@ -41,12 +46,19 @@ def get_json(url: str, params: Optional[dict] = None, attempts: int = ATTEMPTS, 
             time.sleep(wait * attempt)
 
 
-def connect():
+def connect(waits: tuple = DB_WAITS):
+    """A database connection, trying again after each of `waits` seconds if it cannot be reached."""
     import psycopg2
     from dotenv import load_dotenv
 
     load_dotenv(ENV_PATH)
-    return psycopg2.connect(os.environ["DATABASE_URL"])
+    for wait in waits:
+        try:
+            return psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=DB_TIMEOUT_SECONDS)
+        except psycopg2.OperationalError as exc:
+            print(f"Warning: database not reachable, trying again in {wait}s: {' '.join(str(exc).split())}", file=sys.stderr)
+            time.sleep(wait)
+    return psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=DB_TIMEOUT_SECONDS)
 
 
 def latest_metadata(conn, signal_name: str) -> Optional[dict]:

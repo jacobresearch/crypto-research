@@ -17,11 +17,13 @@ from contextlib import contextmanager
 from datetime import date, timedelta
 
 import markdown
+import psycopg2
 from fastapi import FastAPI, Form, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app import drafts
 from app.ingestion.agentic import connect
+from app.run import supersedes, unrecorded_runs
 
 app = FastAPI(title="Research terminal", docs_url=None, redoc_url=None, openapi_url=None)
 FORM_TOKEN = secrets.token_urlsafe(24)
@@ -56,7 +58,7 @@ a { color:var(--navy); }
 
 @contextmanager
 def db():
-    conn = connect()
+    conn = connect(waits=())  # a page should fail at once, not wait through retries
     try:
         drafts.ensure_schema(conn)
         yield conn
@@ -345,12 +347,22 @@ def alerts():
 
 @app.get("/health", response_class=HTMLResponse)
 def health():
-    with db() as conn, conn.cursor() as cur:
-        cur.execute("""SELECT DISTINCT ON (agent) agent, host, started_at, finished_at, status, error
-                       FROM agent_runs ORDER BY agent, started_at DESC;""")
-        rows = sorted(cur.fetchall(), key=lambda r: (r[4] != "failed", r[0]))
+    latest, down = {}, ""
+    try:
+        with db() as conn, conn.cursor() as cur:
+            cur.execute("""SELECT DISTINCT ON (agent) agent, id, host, started_at, status, error
+                           FROM agent_runs ORDER BY agent, started_at DESC;""")
+            latest = {agent: rest for agent, *rest in cur.fetchall()}
+    except psycopg2.OperationalError as exc:
+        down = (f"<div class='card'><span class='pill failed'>failed</span>The database cannot be reached, so only runs "
+                f"kept on this Mac are shown.<p class='meta'>{html.escape(str(exc).strip()[:300])}</p></div>")
+    for agent, run in unrecorded_runs().items():
+        row_id, _, row_started = latest[agent][:3] if agent in latest else (None, None, None)
+        if supersedes(run, row_id, row_started):
+            latest[agent] = [run["run_id"], run["host"], run["started_at"], run["status"], run["error"]]
+    rows = sorted(((agent, *rest[1:]) for agent, rest in latest.items()), key=lambda r: (r[3] != "failed", r[0]))
     body = "".join(f"<tr><td>{html.escape(a)}</td><td><span class='pill {s}'>{s}</span></td><td>{st:%d %b %H:%M}</td>"
                    f"<td>{html.escape(h)}</td><td class='meta'>{html.escape((e or '').strip().splitlines()[-1][:160] if e else '')}</td></tr>"
-                   for a, h, st, fin, s, e in rows)
-    return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>"
+                   for a, h, st, s, e in rows)
+    return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>{down}"
                 f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>")

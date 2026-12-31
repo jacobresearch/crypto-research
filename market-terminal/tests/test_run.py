@@ -1,8 +1,15 @@
 import contextlib
 import io
+import tempfile
 import unittest
+from datetime import timedelta
+from pathlib import Path
+from unittest import mock
+
+import psycopg2
 
 from app import run
+from app.ingestion import agentic
 
 
 class FakeCursor:
@@ -35,8 +42,9 @@ class FakeConn:
         pass
 
 
-def go(args, fail_on=None, connect_fails=False):
+def go(args, fail_on=None, connect_fails=False, local_path=None):
     calls = []
+    local_path = local_path or Path(tempfile.mkdtemp()) / "runs.jsonl"
 
     def connect():
         if connect_fails:
@@ -45,7 +53,7 @@ def go(args, fail_on=None, connect_fails=False):
 
     err = io.StringIO()
     with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-        code = run.main(["tests.fixtures.run_target"] + args, log=run.RunLog(connect))
+        code = run.main(["tests.fixtures.run_target"] + args, log=run.RunLog(connect, local_path))
     updates = [p for s, p in calls if s.startswith("UPDATE agent_runs")]
     return code, updates, err.getvalue()
 
@@ -88,6 +96,75 @@ class Run(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(run.exit_code_of(SystemExit("bad input")), 1)
         self.assertEqual(run.exit_code_of(SystemExit(None)), 0)
+
+
+class LocalLog(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "logs/runs.jsonl"
+        patcher = mock.patch.dict("os.environ")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        run.os.environ.pop("GITHUB_ACTIONS", None)
+
+    def only(self):
+        return run.unrecorded_runs(self.path)["tests.fixtures.run_target"]
+
+    def test_recorded_runs_are_not_kept_locally(self):
+        go(["raise"], local_path=self.path)
+        self.assertEqual(run.unrecorded_runs(self.path), {})
+
+    def test_failure_with_database_down_is_kept(self):
+        go(["raise"], connect_fails=True, local_path=self.path)
+        self.assertEqual((self.only()["status"], self.only()["run_id"]), ("failed", None))
+        self.assertIn("source returned nothing", self.only()["error"])
+
+    def test_failed_finish_write_is_kept_with_its_row(self):
+        go(["raise"], fail_on="UPDATE", local_path=self.path)
+        self.assertEqual((self.only()["status"], self.only()["run_id"]), ("failed", 42))
+
+    def test_latest_wins_and_broken_lines_are_skipped(self):
+        go(["raise"], connect_fails=True, local_path=self.path)
+        with open(self.path, "a") as f:
+            f.write('{"agent": "cut sho\n')
+        go(["ok"], connect_fails=True, local_path=self.path)
+        self.assertEqual(self.only()["status"], "succeeded")
+
+    def test_github_keeps_nothing(self):
+        run.os.environ["GITHUB_ACTIONS"] = "true"
+        go(["raise"], connect_fails=True, local_path=self.path)
+        self.assertFalse(self.path.exists())
+
+    def test_supersedes(self):
+        go(["raise"], connect_fails=True, local_path=self.path)
+        entry = self.only()
+        started = entry["started_at"]
+        self.assertTrue(run.supersedes(entry, None, None))
+        self.assertTrue(run.supersedes(entry, 7, started - timedelta(hours=1)))
+        self.assertFalse(run.supersedes(entry, 7, started + timedelta(hours=1)))
+        self.assertTrue(run.supersedes({**entry, "run_id": 7}, 7, started + timedelta(seconds=1)))
+
+
+class ConnectRetries(unittest.TestCase):
+    def attempt(self, results, waits=(5, 15)):
+        with mock.patch.dict("os.environ", {"DATABASE_URL": "postgresql://test"}), \
+                mock.patch("psycopg2.connect", side_effect=results) as connect, \
+                mock.patch.object(agentic.time, "sleep") as sleep, contextlib.redirect_stderr(io.StringIO()):
+            try:
+                result = agentic.connect(waits=waits)
+            except psycopg2.OperationalError:
+                result = "failed"
+        return result, connect.call_count, [c.args[0] for c in sleep.call_args_list]
+
+    def test_recovers_after_a_drop(self):
+        self.assertEqual(self.attempt([psycopg2.OperationalError("down"), "conn"]), ("conn", 2, [5]))
+
+    def test_gives_up_after_the_last_wait(self):
+        self.assertEqual(self.attempt([psycopg2.OperationalError("down")] * 3), ("failed", 3, [5, 15]))
+
+    def test_no_waits_tries_once(self):
+        self.assertEqual(self.attempt([psycopg2.OperationalError("down")], waits=()), ("failed", 1, []))
 
 
 if __name__ == "__main__":

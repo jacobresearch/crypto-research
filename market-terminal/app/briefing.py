@@ -346,21 +346,30 @@ def podcast_text(episode: dict) -> str:
 
 def load_health(conn) -> dict:
     from app.checks import freshness
+    from app.run import supersedes, unrecorded_runs
 
     failed = []
+    local = unrecorded_runs()
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=26)
     with conn.cursor() as cur:
         cur.execute("SELECT to_regclass('agent_runs');")
         if cur.fetchone()[0]:
-            # The latest run of each agent in the last 26 hours, if it failed.
+            # The latest run of each agent in the last 26 hours, if it failed, counting
+            # runs kept on this Mac because the database could not be reached.
             cur.execute("""
-                SELECT agent, started_at, error, run_url FROM (
-                    SELECT DISTINCT ON (agent) agent, started_at, status, error, run_url
-                    FROM agent_runs
-                    WHERE started_at > NOW() - INTERVAL '26 hours' AND status <> 'running'
-                    ORDER BY agent, started_at DESC
-                ) latest WHERE status = 'failed' ORDER BY agent;
+                SELECT DISTINCT ON (agent) agent, id, started_at, status, error, run_url
+                FROM agent_runs
+                WHERE started_at > NOW() - INTERVAL '26 hours' AND status <> 'running'
+                ORDER BY agent, started_at DESC;
             """)
-            for agent, started, error, url in cur.fetchall():
+            latest = {agent: rest for agent, *rest in cur.fetchall()}
+            for agent, run in local.items():
+                row_id, row_started = latest[agent][:2] if agent in latest else (None, None)
+                if run["started_at"] > cutoff and supersedes(run, row_id, row_started):
+                    latest[agent] = [run["run_id"], run["started_at"], run["status"], run["error"], None]
+            for agent, (_, started, status, error, url) in sorted(latest.items()):
+                if status != "failed":
+                    continue
                 last_line = (error or "").strip().splitlines()[-1:] or ["no error recorded"]
                 failed.append({"agent": agent, "started": started.isoformat(), "error": last_line[0][:200], "url": url})
         cur.execute("SELECT NOW()::timestamp;")
