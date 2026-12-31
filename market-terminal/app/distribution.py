@@ -63,7 +63,7 @@ def waiting(conn) -> list:
     with conn.cursor() as cur:
         cur.execute("""
             SELECT d.id, d.kind, d.title, d.body, d.scheduled_for, d.metadata->>'slug' FROM drafts d
-            WHERE d.kind IN ('article', 'newsletter') AND d.status IN ('approved', 'scheduled')
+            WHERE d.kind IN ('article', 'newsletter', 'report') AND d.status IN ('approved', 'scheduled')
               AND NOT EXISTS (SELECT 1 FROM drafts c WHERE c.parent_id = d.id)
             ORDER BY d.reviewed_at;
         """)
@@ -103,7 +103,11 @@ def draft_social(conn, draft_id: int, kind: str, title: str, body: str, schedule
     with conn.cursor() as cur:
         cur.execute("UPDATE drafts SET scheduled_for = %s WHERE id = ANY(%s);", (day, [substack_id, x_id]))
     conn.commit()
-    return [substack_id, x_id]
+    made = [substack_id, x_id]
+    if kind == "article":
+        from app.production import draft_video
+        made.append(draft_video(conn, draft_id))  # a script for review; nothing is filmed or posted
+    return made
 
 
 def main() -> None:

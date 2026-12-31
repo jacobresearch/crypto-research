@@ -31,7 +31,7 @@ from app import drafts
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "website/content/research"
 SITE = "https://www.jacobjoseph.net"
-PUBLISHABLE = ("article", "newsletter")
+PUBLISHABLE = ("article", "newsletter", "report")
 
 
 def slugify(title: str) -> str:
@@ -58,7 +58,7 @@ def build(draft: dict, today: date) -> dict:
     slug = draft["metadata"].get("slug") or slugify(draft["title"])
     return {
         "slug": slug,
-        "kind": draft["kind"],
+        "kind": "article" if draft["kind"] == "report" else draft["kind"],
         "title": draft["title"],
         "date": f"{today.day} {today:%b %Y}",
         "published": today.isoformat(),

@@ -17,3 +17,6 @@ briefings/
 
 # Priority news alerts: kept on this Mac only
 alerts/
+
+# Narrated podcast audio: kept on this Mac only
+audio_out/

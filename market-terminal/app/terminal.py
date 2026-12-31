@@ -27,7 +27,8 @@ app = FastAPI(title="Research terminal", docs_url=None, redoc_url=None, openapi_
 FORM_TOKEN = secrets.token_urlsafe(24)
 
 KIND_NAMES = {"article": "Article", "newsletter": "Newsletter", "chart_idea": "Chart idea",
-              "substack_post": "Substack article", "x_thread": "X thread"}
+              "substack_post": "Substack article", "x_thread": "X thread",
+              "report": "Monthly report", "podcast_script": "Podcast script", "video_script": "Video script"}
 
 STYLE = """
 :root { --navy:#14213d; --cream:#f7f3ea; --ink:#1d1d1d; --ink3:#6b6b6b; --line:#ddd5c4; --accent:#9b2c2c; --ok:#2f6b3a; }
@@ -151,7 +152,7 @@ def show_draft(draft_id: int):
           {"<button name='decision' value='published' class='secondary'>Mark as posted</button>" if status != "draft" and kind in ("substack_post", "x_thread") else ""}
         </form>"""
     publish_form = ""
-    if status == "approved" and kind in ("article", "newsletter"):
+    if status == "approved" and kind in ("article", "newsletter", "report"):
         publish_form = f"""<form method="post" action="/draft/{draft_id}/publish" class="card">{hidden_token()}
           <b>Publish to website</b><p class="meta">Commits this piece to the website's Research section and pushes it; Vercel deploys it in a few minutes.</p>
           <label><input type="checkbox" name="confirm" value="yes" required> I have read it and want it published</label><br>
@@ -171,6 +172,13 @@ def show_draft(draft_id: int):
             <div id="x-{draft_id}-{n}" style="border:1px dashed var(--line);padding:8px;white-space:pre-wrap">{html.escape(p)}</div></div>"""
                         for n, p in enumerate(posts, 1))
         publish_form += f"""<div class="card"><b>Copy for X</b><p class="meta">Approved. Post these yourself, in order, then click Mark as posted.</p>{boxes}</div>"""
+    if kind == "podcast_script" and status in ("approved", "scheduled", "published"):
+        if meta.get("audio_file"):
+            publish_form += f"""<div class="card"><b>Audio</b> (narrated on this Mac; not published anywhere)<br>
+              <audio controls preload="none" src="/audio/{draft_id}" style="width:100%;margin-top:8px"></audio></div>"""
+        publish_form += f"""<form method="post" action="/draft/{draft_id}/render" class="card">{hidden_token()}
+          <b>Render audio</b><p class="meta">Narrates the approved script with the Mac's British English voice. The file stays on the Mac. Takes about a minute.</p>
+          <button>{"Render again" if meta.get("audio_file") else "Render audio"}</button></form>"""
     if meta.get("publish_error"):
         publish_form += f"<p class='card' style='border-color:#9b2c2c'>Last publish attempt failed: {html.escape(meta['publish_error'])}</p>"
     editor = f"""<h2>Edit</h2><form method="post" action="/draft/{draft_id}/edit">{hidden_token()}
@@ -214,6 +222,32 @@ def publish_draft(draft_id: int, token: str = Form(""), confirm: str = Form(""))
                             (json.dumps({"publish_error": str(exc)[:300]}), draft_id))
             conn.commit()
     return RedirectResponse(f"/draft/{draft_id}", status_code=303)
+
+
+@app.post("/draft/{draft_id}/render")
+def render(draft_id: int, token: str = Form("")):
+    check_token(token)
+    from app.production import render_audio
+    with db() as conn:
+        try:
+            render_audio(conn, draft_id)
+        except Exception as exc:  # noqa: BLE001 - shown on the draft
+            conn.rollback()
+            with conn.cursor() as cur:
+                cur.execute("UPDATE drafts SET metadata = metadata || %s WHERE id = %s;",
+                            (json.dumps({"publish_error": f"audio: {str(exc)[:250]}"}), draft_id))
+            conn.commit()
+    return RedirectResponse(f"/draft/{draft_id}", status_code=303)
+
+
+@app.get("/audio/{draft_id}")
+def audio(draft_id: int):
+    from fastapi.responses import FileResponse
+    from app.production import AUDIO_DIR
+    path = AUDIO_DIR / f"{draft_id}.mp3"
+    if not path.exists():
+        raise HTTPException(404)
+    return FileResponse(path, media_type="audio/mpeg")
 
 
 @app.post("/draft/{draft_id}/edit")

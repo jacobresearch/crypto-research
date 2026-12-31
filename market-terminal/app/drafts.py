@@ -14,7 +14,7 @@ posts the draft they were derived from (parent_id).
 import json
 from typing import Optional
 
-KINDS = ("article", "newsletter", "chart_idea", "substack_post", "x_thread")
+KINDS = ("article", "newsletter", "report", "chart_idea", "substack_post", "x_thread", "podcast_script", "video_script")
 STATUSES = ("draft", "approved", "rejected", "scheduled", "published")
 _KIND_LIST = ", ".join(f"'{k}'" for k in KINDS)
 
