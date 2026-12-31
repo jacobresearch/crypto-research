@@ -95,6 +95,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.stablecoins
 
+      # Market size, exchanges, derivatives and company holdings, on the Crypto
+      # dashboard. CoinGecko's free API allows a few calls a minute, so this step
+      # takes about five minutes.
+      - name: Record crypto market, exchanges and company holdings
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.crypto_market
+
       # Cyber incidents at banks, on the Cybersecurity dashboard.
       - name: Record bank cyber incidents
         if: ${{ !cancelled() }}

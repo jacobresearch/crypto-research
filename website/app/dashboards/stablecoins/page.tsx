@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import MonthlyLinesCard from "@/components/MonthlyLinesCard";
 import RankedBarsCard, { type RankedRow } from "@/components/RankedBarsCard";
 import StackedShareCard from "@/components/StackedShareCard";
@@ -7,6 +8,7 @@ import { formatMonth, OTHER } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 import type { StablecoinMarketData } from "@/lib/stablecoins";
+import { allReports, makeSlug, seriesMeta } from "../../reports/data";
 
 export const revalidate = 3600;
 
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const pct = (v: number) => `${v >= 10 ? Math.round(v) : v.toFixed(1)}%`;
 const signed = (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
@@ -276,11 +279,25 @@ function Chains({ data }: { data: StablecoinMarketData }) {
   );
 }
 
+function latestStablecoinsReport() {
+  const [latest] = allReports()
+    .filter((r) => r.series === "stablecoins-report")
+    .sort((a, b) => b.year - a.year || MONTHS.indexOf(b.month) - MONTHS.indexOf(a.month));
+  return latest
+    ? {
+        href: `/reports/${makeSlug("stablecoins-report", latest.month, latest.year)}`,
+        title: seriesMeta["stablecoins-report"].label,
+        date: `${latest.month} ${latest.year}`,
+      }
+    : null;
+}
+
 export default async function StablecoinsPage() {
   const [market, supply] = await Promise.all([
     fetchSignalMetadata<StablecoinMarketData>("stablecoin_market"),
     fetchSignalMetadata<StablecoinSupplyData>("stablecoin_supply"),
   ]);
+  const report = latestStablecoinsReport();
 
   return (
     <section>
@@ -315,6 +332,20 @@ export default async function StablecoinsPage() {
         Chains
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">{market ? <Chains data={market} /> : <Unavailable />}</div>
+
+      {report && (
+        <div className="mt-12">
+          <h2 className="text-2xl mb-4" style={serif}>
+            Latest research
+          </h2>
+          <article className="border-t border-line py-4">
+            <p className="text-sm text-ink-3">{report.date}</p>
+            <Link href={report.href} className="hover:text-accent underline underline-offset-4">
+              {report.title}
+            </Link>
+          </article>
+        </div>
+      )}
     </section>
   );
 }

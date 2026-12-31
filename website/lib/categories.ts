@@ -55,8 +55,14 @@ export const categories: Category[] = [
   {
     slug: "crypto",
     name: "Crypto",
-    summary: "Exchange volumes and institutional flows across digital assets.",
-    live: false,
+    summary: "Market size, where crypto trades, leverage and the companies holding it.",
+    live: true,
+    sections: [
+      { id: "market", name: "Market" },
+      { id: "trading", name: "Spot Trading" },
+      { id: "derivatives", name: "Derivatives" },
+      { id: "institutions", name: "Company Holders" },
+    ],
   },
   {
     slug: "stablecoins",
