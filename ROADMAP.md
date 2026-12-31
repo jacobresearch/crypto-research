@@ -203,18 +203,19 @@ Each item lists what "done" means. Work top to bottom.
 | 4.3 | Guidance database | Guidance extracted from earnings materials with the quote and the period it covers. Each figure is compared with the actual result once reported. **Built 31 December 2026:** `app/guidance.py`, after the filings archive each morning. Code cuts each earnings release to its outlook passages (usually 1,000–9,000 characters), and Claude extracts each guided figure (metric, period, range, unit, GAAP or adjusted). Every figure must be quoted in the release, with its numbers in the quote. Revenue and GAAP EPS guidance are compared with SEC company facts once the quarter is reported. Companies that guide only on calls, such as Microsoft, have none. |
 | 4.4 | Combined datasets | For example hyperscaler capex guidance compared with actual results, each with a methodology document. **First dataset built 31 December 2026:** `app/signals/capex_guidance.py` puts every full-year capex guidance figure from Alphabet, Amazon, Meta and Oracle beside actual capex from their 10-Ks (Meta including finance-lease principal, as it defines capex). It runs in the daily GitHub job. Charts for the AI dashboard are awaiting approval. |
 
-### Phases 5 and 6: output and coordination
+### Phase 5: output production
 
-Plan these in detail once Phases 1–3 work. The order:
+| # | Item | Done when |
+|---|---|---|
+| 5.1 | Private terminal and approval queue | **Built 31 December 2026:** `app/terminal.py`, served by launchd (`net.jacobjoseph.terminal`) on the Mac's Tailscale address only (http://100.121.215.44:8787), so it's reachable from the user's devices but not the local network or the internet. Pages: briefing, queue (read, edit, approve, reject, set a date), calendar, alerts, health. Forms carry a token made at start-up. Drafts live in a `drafts` table: draft → approved → scheduled → published. Nothing is published without approval. |
+| 5.2 | Drafting agent | **Built 31 December 2026:** `app/drafting.py` writes a newsletter on Mondays and an article on Tuesdays and Thursdays at 06:00 (`net.jacobjoseph.drafting`). It writes only from checked material (top news, podcast, newsletter and report summaries with quotes, and the capex guidance dataset). Claims cite numbered sources, and the source list is appended by code. Numbers not in the sources are flagged on the draft, not removed. |
+| 5.3 | Distribution agent | **Built 31 December 2026:** `app/distribution.py`, after each two-hourly news run. For each approved article or newsletter it drafts a LinkedIn post and an X thread from the approved text only. X posts are checked against 280 characters, and new numbers are flagged. Each is proposed for the next Tuesday or Thursday, needs approval, and is never posted automatically. |
+| 5.4 | Publishing approved pieces | Approved articles appear on the website's Research section. The website's research list is in `website/app/research/data.ts`, so publishing means a commit, which the user approves. Not built yet. |
+| 5.5 | Podcast and video production | Scripts and show notes from approved pieces; narration later. Not started. |
 
-1. A dataset agent and an approval queue in the terminal. Nothing reaches the website
-   without approval.
-2. A drafting agent for articles and newsletters. It drafts; the user edits and
-   approves.
-3. A distribution agent that drafts LinkedIn and X posts and keeps a calendar.
-   Nothing is posted automatically at first.
-4. Podcast and video production.
-5. The Chief Research Agent, once enough collected items exist to connect.
+### Phase 6: coordination
+
+The Chief Research Agent, once enough collected items exist to connect.
 
 ## 5. Risks, resources and costs
 

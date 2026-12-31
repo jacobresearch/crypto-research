@@ -10,5 +10,8 @@ news=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') newsletters ==="
 ./venv/bin/python -m app.run app.newsletters
 letters=$?
-# Fail if either failed, so launchd's record shows it.
-[ $news -eq 0 ] && [ $letters -eq 0 ]
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') social drafts for approved pieces ==="
+./venv/bin/python -m app.run app.distribution
+social=$?
+# Fail if any failed, so launchd's record shows it.
+[ $news -eq 0 ] && [ $letters -eq 0 ] && [ $social -eq 0 ]

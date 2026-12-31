@@ -1,0 +1,218 @@
+"""The private research terminal: briefing, approval queue, calendar and system health.
+
+    ./venv/bin/uvicorn app.terminal:app --host <tailscale ip> --port 8787
+
+Runs only on the Mac mini, started by launchd (net.jacobjoseph.terminal) and
+bound to the Mac's Tailscale address, so it is reachable from the user's own
+devices on the tailnet (such as the Galaxy Tab) and not from the local network
+or the internet. It is not part of the public API on Railway.
+
+Every form carries a token made when the server starts, so another website
+cannot submit actions to it.
+"""
+import html
+import secrets
+from contextlib import contextmanager
+from datetime import date, timedelta
+
+import markdown
+from fastapi import FastAPI, Form, HTTPException
+from fastapi.responses import HTMLResponse, RedirectResponse
+
+from app import drafts
+from app.ingestion.agentic import connect
+
+app = FastAPI(title="Research terminal", docs_url=None, redoc_url=None, openapi_url=None)
+FORM_TOKEN = secrets.token_urlsafe(24)
+
+KIND_NAMES = {"article": "Article", "newsletter": "Newsletter", "chart_idea": "Chart idea",
+              "linkedin_post": "LinkedIn post", "x_thread": "X thread"}
+
+STYLE = """
+:root { --navy:#14213d; --cream:#f7f3ea; --ink:#1d1d1d; --ink3:#6b6b6b; --line:#ddd5c4; --accent:#9b2c2c; --ok:#2f6b3a; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 -apple-system, "Inter", system-ui, sans-serif; background:var(--cream); color:var(--ink); }
+header { background:var(--navy); color:var(--cream); padding:14px 20px; display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+header b { font-family: Georgia, serif; font-size:19px; font-weight:normal; margin-right:10px; }
+header a { color:var(--cream); text-decoration:none; opacity:.85; } header a:hover { opacity:1; }
+main { max-width:900px; margin:0 auto; padding:24px 20px 80px; }
+h1, h2 { font-family: Georgia, serif; font-weight:normal; } h1 { font-size:28px; } h2 { font-size:21px; margin-top:32px; }
+.card { background:#fff; border:1px solid var(--line); padding:16px 18px; margin:12px 0; }
+.meta { color:var(--ink3); font-size:13px; }
+.pill { display:inline-block; font-size:12px; padding:1px 8px; border:1px solid var(--line); border-radius:10px; margin-right:6px; }
+.pill.draft { border-color:#c9a227; } .pill.approved, .pill.scheduled { border-color:var(--ok); color:var(--ok); }
+.pill.rejected { border-color:var(--accent); color:var(--accent); } .pill.failed { border-color:var(--accent); color:var(--accent); }
+textarea, input[type=text], input[type=date] { width:100%; font:15px/1.5 ui-monospace, Menlo, monospace; padding:10px; border:1px solid var(--line); background:#fff; }
+textarea { min-height:420px; }
+button { font:15px inherit; padding:9px 16px; margin:8px 8px 0 0; border:1px solid var(--navy); background:var(--navy); color:var(--cream); cursor:pointer; }
+button.secondary { background:#fff; color:var(--navy); } button.reject { background:#fff; color:var(--accent); border-color:var(--accent); }
+table { width:100%; border-collapse:collapse; font-size:14px; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+a { color:var(--navy); }
+.body h1 { font-size:22px; } .body h2 { font-size:18px; }
+"""
+
+
+@contextmanager
+def db():
+    conn = connect()
+    try:
+        drafts.ensure_schema(conn)
+        yield conn
+    finally:
+        conn.close()
+
+
+def page(title: str, content: str) -> HTMLResponse:
+    nav = "".join(f'<a href="{href}">{name}</a>' for href, name in (
+        ("/", "Briefing"), ("/queue", "Queue"), ("/calendar", "Calendar"), ("/alerts", "Alerts"), ("/health", "Health")))
+    return HTMLResponse(f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · Terminal</title>
+<style>{STYLE}</style></head><body><header><b>Research terminal</b>{nav}</header><main>{content}</main></body></html>""")
+
+
+def md(text: str) -> str:
+    # Agents' text is rendered as Markdown with raw HTML escaped first.
+    return markdown.markdown(html.escape(text or ""), extensions=["tables", "sane_lists"])
+
+
+def check_token(token: str) -> None:
+    if not secrets.compare_digest(token or "", FORM_TOKEN):
+        raise HTTPException(status_code=403, detail="Form expired; reload the page.")
+
+
+def hidden_token() -> str:
+    return f'<input type="hidden" name="token" value="{FORM_TOKEN}">'
+
+
+@app.get("/", response_class=HTMLResponse)
+def briefing():
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('briefings');")
+        row = None
+        if cur.fetchone()[0]:
+            cur.execute("SELECT briefing_date, markdown, provider, model FROM briefings ORDER BY briefing_date DESC LIMIT 1;")
+            row = cur.fetchone()
+        cur.execute("SELECT count(*) FROM drafts WHERE status = 'draft';")
+        waiting = cur.fetchone()[0]
+    queue = f'<p class="card"><a href="/queue">{waiting} draft{"s" if waiting != 1 else ""} waiting for review</a></p>' if waiting else ""
+    if not row:
+        return page("Briefing", queue + "<p>No briefing yet.</p>")
+    return page("Briefing", f'{queue}<div class="body">{md(row[1])}</div>')
+
+
+@app.get("/queue", response_class=HTMLResponse)
+def queue(show: str = "draft"):
+    status = show if show in drafts.STATUSES else "draft"
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT id, kind, title, status, written_by, created_at, scheduled_for, channel, parent_id
+                       FROM drafts WHERE status = %s ORDER BY created_at DESC LIMIT 100;""", (status,))
+        rows = cur.fetchall()
+    tabs = " · ".join(f'<a href="/queue?show={s}">{s}</a>' if s != status else f"<b>{s}</b>" for s in drafts.STATUSES)
+    items = "".join(f"""<div class="card"><span class="pill {s}">{s}</span><span class="pill">{KIND_NAMES[k]}</span>
+        <a href="/draft/{i}"><b>{html.escape(t)}</b></a>
+        <div class="meta">Written by {html.escape(w or "unknown")}, {c:%d %b %H:%M}{f" · {html.escape(ch)}" if ch else ""}{f" · for {sf:%a %d %b}" if sf else ""}{f" · from draft {p}" if p else ""}</div></div>"""
+                    for i, k, t, s, w, c, sf, ch, p in rows)
+    return page("Queue", f"<h1>Queue</h1><p class='meta'>{tabs}</p>{items or '<p>Nothing here.</p>'}")
+
+
+@app.get("/draft/{draft_id}", response_class=HTMLResponse)
+def show_draft(draft_id: int):
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT kind, title, body, sources, status, written_by, review_note, channel, scheduled_for, created_at, metadata
+                       FROM drafts WHERE id = %s;""", (draft_id,))
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(404)
+        cur.execute("SELECT id, kind, status FROM drafts WHERE parent_id = %s ORDER BY id;", (draft_id,))
+        children = cur.fetchall()
+    kind, title, body, sources, status, written_by, note, channel, scheduled, created, meta = row
+    def source_item(s: dict) -> str:
+        link = f' — <a href="{html.escape(s["url"])}">link</a>' if s.get("url") else ""
+        return f'<li>{html.escape(s.get("title") or s.get("id", ""))}{link}</li>'
+
+    source_list = "".join(source_item(s) for s in sources)
+    child_list = "".join(f'<li><a href="/draft/{c}">{KIND_NAMES[k]}</a> <span class="pill {s}">{s}</span></li>' for c, k, s in children)
+    flagged = meta.get("flagged") or []
+    checks = ("<div class='card' style='border-color:#c9a227'><b>Check these numbers:</b> none of the sources contains them."
+              f"<ul>{''.join(f'<li>{html.escape(f)}</li>' for f in flagged)}</ul></div>") if flagged else ""
+    actions = ""
+    if status in ("draft", "approved", "scheduled"):
+        default_day = scheduled or date.today() + timedelta(days=1)
+        actions = f"""<form method="post" action="/draft/{draft_id}/decide">{hidden_token()}
+          <label class="meta">Note (optional)</label><input type="text" name="note" value="{html.escape(note or '')}">
+          <label class="meta">Publish on</label><input type="date" name="day" value="{default_day}">
+          <button name="decision" value="approved">Approve</button>
+          <button name="decision" value="rejected" class="reject">Reject</button>
+          {"<button name='decision' value='published' class='secondary'>Mark as published</button>" if status != "draft" else ""}
+        </form>"""
+    editor = f"""<h2>Edit</h2><form method="post" action="/draft/{draft_id}/edit">{hidden_token()}
+        <input type="text" name="title" value="{html.escape(title)}"><textarea name="body">{html.escape(body)}</textarea>
+        <button class="secondary">Save changes</button></form>""" if status in ("draft", "approved") else ""
+    return page(title, f"""<p class="meta"><a href="/queue">← Queue</a></p>
+      <span class="pill {status}">{status}</span><span class="pill">{KIND_NAMES[kind]}</span>
+      <h1>{html.escape(title)}</h1>
+      <p class="meta">Written by {html.escape(written_by or "unknown")}, {created:%d %B %Y %H:%M}{f" · {html.escape(channel)}" if channel else ""}{" · edited by you" if meta.get("edited_by_user") else ""}</p>
+      {checks}{actions}<div class="card body">{md(body)}</div>
+      {f"<h2>Sources</h2><ol>{source_list}</ol>" if source_list else ""}
+      {f"<h2>Posts from this draft</h2><ul>{child_list}</ul>" if child_list else ""}{editor}""")
+
+
+@app.post("/draft/{draft_id}/decide")
+def decide(draft_id: int, decision: str = Form(...), token: str = Form(""), note: str = Form(""), day: str = Form("")):
+    check_token(token)
+    if decision not in ("approved", "rejected", "published"):
+        raise HTTPException(400)
+    scheduled = date.fromisoformat(day) if day else None
+    with db() as conn:
+        # Social posts for an approved article or newsletter are drafted by app.distribution
+        # on its next run, so approving never waits on a model.
+        drafts.set_status(conn, draft_id, decision, note or None, scheduled if decision == "approved" else None)
+    return RedirectResponse(f"/draft/{draft_id}", status_code=303)
+
+
+@app.post("/draft/{draft_id}/edit")
+def edit(draft_id: int, title: str = Form(...), body: str = Form(...), token: str = Form("")):
+    check_token(token)
+    with db() as conn:
+        drafts.update_body(conn, draft_id, title.strip(), body.replace("\r\n", "\n"))
+    return RedirectResponse(f"/draft/{draft_id}", status_code=303)
+
+
+@app.get("/calendar", response_class=HTMLResponse)
+def calendar():
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT id, kind, title, status, channel, scheduled_for FROM drafts
+                       WHERE status IN ('approved', 'scheduled', 'published') AND scheduled_for >= CURRENT_DATE - 7
+                       ORDER BY scheduled_for, id;""")
+        rows = cur.fetchall()
+    body = "".join(f"<tr><td>{sf:%a %d %b}</td><td>{KIND_NAMES[k]}</td><td>{html.escape(ch or '')}</td>"
+                   f"<td><a href='/draft/{i}'>{html.escape(t)}</a></td><td><span class='pill {s}'>{s}</span></td></tr>"
+                   for i, k, t, s, ch, sf in rows if sf)
+    return page("Calendar", f"<h1>Publishing calendar</h1><table><tr><th>Date</th><th>Kind</th><th>Channel</th><th>Title</th><th>Status</th></tr>{body}</table>"
+                if body else "<h1>Publishing calendar</h1><p>Nothing scheduled. Approved drafts appear here on their publishing date.</p>")
+
+
+@app.get("/alerts", response_class=HTMLResponse)
+def alerts():
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT published_at, source, title, url, metadata->>'why', metadata ? 'alerted_at'
+                       FROM documents WHERE kind = 'news_article' AND (metadata->>'alert_confirmed')::boolean
+                       ORDER BY published_at DESC LIMIT 50;""")
+        rows = cur.fetchall()
+    items = "".join(f"<div class='card'><a href='{html.escape(u)}'><b>{html.escape(t)}</b></a>"
+                    f"<div class='meta'>{html.escape(s)}, {p:%d %b %H:%M}{' · notified' if n else ''}</div><p>{html.escape(w or '')}</p></div>"
+                    for p, s, t, u, w, n in rows)
+    return page("Alerts", f"<h1>Priority alerts</h1>{items or '<p>None yet.</p>'}")
+
+
+@app.get("/health", response_class=HTMLResponse)
+def health():
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT DISTINCT ON (agent) agent, host, started_at, finished_at, status, error
+                       FROM agent_runs ORDER BY agent, started_at DESC;""")
+        rows = sorted(cur.fetchall(), key=lambda r: (r[4] != "failed", r[0]))
+    body = "".join(f"<tr><td>{html.escape(a)}</td><td><span class='pill {s}'>{s}</span></td><td>{st:%d %b %H:%M}</td>"
+                   f"<td>{html.escape(h)}</td><td class='meta'>{html.escape((e or '').strip().splitlines()[-1][:160] if e else '')}</td></tr>"
+                   for a, h, st, fin, s, e in rows)
+    return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>"
+                f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>")
