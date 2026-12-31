@@ -48,6 +48,11 @@ LONG_SERIES_POINTS = 250
 UNUSUAL_MOVE_Z = 2.5
 
 PRIORITY_SECTORS = "AI, Robotics, Payments, Fintech, Tokenization, Crypto, Stablecoins and Macro"
+CATEGORIES_FOR_NEWS = ["macro", "ai", "robotics", "crypto", "stablecoins", "tokenization", "fintech", "payments",
+                       "regulation", "cybersecurity", "technology", "quantum-computing", "space-economy", "biotech",
+                       "energy", "other"]
+# The briefing reads stories the news agent stored if it succeeded this recently; otherwise it fetches the feeds.
+NEWS_AGENT_FRESH_HOURS = 6
 
 SCHEMA_STATEMENTS = [
     """
@@ -177,6 +182,40 @@ def merge_duplicates(items: list) -> list:
         del kept["_words"]
     merged.sort(key=lambda item: (len(item["also_reported_by"]), item["published"]), reverse=True)
     return merged
+
+
+def news_agent_recent(conn) -> bool:
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('agent_runs');")
+        if not cur.fetchone()[0]:
+            return False
+        cur.execute("""
+            SELECT 1 FROM agent_runs WHERE agent = 'app.news' AND status = 'succeeded'
+            AND finished_at > NOW() - make_interval(hours => %s) LIMIT 1;
+        """, (NEWS_AGENT_FRESH_HOURS,))
+        return cur.fetchone() is not None
+
+
+def load_stored_news(conn, since: datetime) -> list:
+    """Stories the news agent stored since `since`, highest triage score first, as news items."""
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT source, title, url, published_at, categories, summary, metadata FROM documents
+            WHERE kind = 'news_article' AND published_at > %s
+            ORDER BY COALESCE((metadata->>'score')::int, 3) DESC,
+                     jsonb_array_length(COALESCE(metadata->'also_reported_by', '[]')) DESC, published_at DESC;
+        """, (since,))
+        items = []
+        for source, title, url, published, categories, summary, meta in cur.fetchall():
+            if (meta.get("score") or 3) <= 1:
+                continue  # triaged as noise
+            items.append({
+                "title": title, "link": url, "source": source,
+                "category": meta.get("score_category") or (categories or ["other"])[0],
+                "published": published.isoformat(), "summary": summary or "",
+                "also_reported_by": list(meta.get("also_reported_by") or []), "score": meta.get("score"),
+            })
+    return items
 
 
 # --- Data moves --------------------------------------------------------------
@@ -387,7 +426,8 @@ def build_prompt(news: list, moves: list, today: date, podcasts: Optional[list] 
     for item in news:
         others = f" Also reported by: {', '.join(item['also_reported_by'])}." if item["also_reported_by"] else ""
         body = f"{item['title']}\n{item['summary']}".strip()
-        lines.append(f"[{item['id']}] {item['source']} ({item['category']}), {item['published'][:16]}.{others}")
+        triage = f" Triage score {item['score']}/5." if item.get("score") else ""
+        lines.append(f"[{item['id']}] {item['source']} ({item['category']}), {item['published'][:16]}.{others}{triage}")
         lines.append(untrusted(item["id"], body))
     lines += ["", "PODCAST EPISODES (summaries and quotes checked against the transcripts):"]
     if not podcasts:
@@ -634,8 +674,12 @@ def main(argv: Optional[list] = None) -> None:
             move["id"] = f"d{n}"
         health = load_health(conn)
 
-        raw, failures = fetch_news(load_feeds(), since, now)
-        news = merge_duplicates(raw)[:MAX_ITEMS_FOR_MODEL]
+        if news_agent_recent(conn):
+            raw, failures = load_stored_news(conn, since), []
+            news = raw[:MAX_ITEMS_FOR_MODEL]
+        else:
+            raw, failures = fetch_news(load_feeds(), since, now)
+            news = merge_duplicates(raw)[:MAX_ITEMS_FOR_MODEL]
         for n, item in enumerate(news, 1):
             item["id"] = f"n{n}"
         podcasts = load_podcasts(conn, since)

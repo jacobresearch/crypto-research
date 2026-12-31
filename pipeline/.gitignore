@@ -14,3 +14,6 @@ logs/*
 
 # Daily briefings: kept in the database and on this Mac only
 briefings/
+
+# Priority news alerts: kept on this Mac only
+alerts/
