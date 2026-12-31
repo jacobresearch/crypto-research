@@ -79,3 +79,8 @@ jobs:
       - name: Ingest US manufacturing construction spending
         if: ${{ !cancelled() }}
         run: python -m app.ingestion.manufacturing_construction
+
+      # Cyber incidents at banks, on the Cybersecurity dashboard.
+      - name: Record bank cyber incidents
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.bank_incidents

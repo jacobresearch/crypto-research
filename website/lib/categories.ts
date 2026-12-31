@@ -87,7 +87,8 @@ export const categories: Category[] = [
     slug: "cybersecurity",
     name: "Cybersecurity",
     summary: "Threats, breaches and the spending and companies that defend against them.",
-    live: false,
+    live: true,
+    sections: [{ id: "banks", name: "Banks" }],
   },
   {
     slug: "space-economy",
