@@ -12,9 +12,9 @@ Last updated: 31 December 2026 (at commit `d1c64eb`).
 | Part | State | Notes |
 |---|---|---|
 | Website (`website/`) | Next.js, live at jacobjoseph.net | Market Intelligence, Research, Reports, Media, About. Pages read the terminal API through `MARKET_TERMINAL_API_URL` and refresh hourly. A failed refresh keeps the last good page. |
-| Live dashboards | Macro, AI, Robotics, Crypto, Tokenization, Stablecoins, Fintech, Cybersecurity | Tokenization went live in `d1c64eb` (CoinGecko). |
+| Live dashboards | Macro, AI, Robotics, Crypto, Tokenization, Stablecoins, Fintech, Payments, Cybersecurity | Tokenization went live in `d1c64eb` (CoinGecko). |
 | Placeholder categories | Quantum Computing, Space Economy, Biotech, Energy | Listed in `website/lib/categories.ts` with `live: false`. |
-| Payments | Not a category yet | Covered loosely under Fintech. |
+| Payments | Live since 31 December 2026 | Volume and take rates for 8 companies from earnings releases. |
 | Market terminal (`market-terminal/`) | FastAPI + PostgreSQL | API has 4 routes: `/health` and three `/signals` routes. Hosted through a `Procfile`; the database is remote (`DATABASE_URL`). |
 | Importers | 33 modules in `app/ingestion/` | FRED, SEC, equities, Epoch AI, Hugging Face, Models.dev, Eurostat, Comtrade, JARA, ERC-8004, x402, MCP Registry, stablecoins, tokenization, bank incidents, investor decks and PDFs, and others. |
 | Signal calculators | 6 in `app/signals/` | rates, hyperscaler, margins, convergence, cross_asset, regime. |
@@ -180,7 +180,7 @@ Each item lists what "done" means. Work top to bottom.
 | 2.1 | Stablecoins dashboard (reuses `stablecoin_supply`) | Live with supply by currency, issuer share and chain distribution. Methodology note on every chart. **Built 31 December 2026:** `app/ingestion/stablecoins.py` (DefiLlama, daily) and `website/app/dashboards/stablecoins/`. Charts: supply, issuer share by quarter, largest coins, backing, chains. |
 | 2.1a | Tokenization data source | Checked 31 December 2026: DefiLlama's free API has no values for tokenized funds (BlackRock BUIDL and Franklin Templeton show none, Tether Gold only a market cap, and RWA-category protocols total about $2.3B against about $53B on CoinGecko). Its RWA asset data needs the paid Pro API. Tokenization stays on CoinGecko unless a paid source is approved. |
 | 2.2 | Crypto dashboard | Live with exchange volumes and institutional flows. **Built 31 December 2026:** `app/ingestion/crypto_market.py` (CoinGecko and DefiLlama, daily, about 5 minutes because of CoinGecko's rate limit) and `website/app/dashboards/crypto/`. Charts: Bitcoin and the market, spot volume on trusted exchanges against on-chain exchanges, largest exchanges, largest on-chain venues, derivatives open interest, and companies holding Bitcoin and Ether. Spot ETF flows need a paid source and are not included. The exchange disclosures in `data/disclosures` are still pending review, so they aren't used on the public page. |
-| 2.3 | Payments as its own category | Category in `categories.ts`. Payment volumes and take rates for at least 8 listed companies. |
+| 2.3 | Payments as its own category | Category in `categories.ts`. Payment volumes and take rates for at least 8 listed companies. **Built 31 December 2026:** `app/ingestion/payments.py` reads each quarter's earnings release on SEC EDGAR for PayPal, Block (Square), Affirm, Toast, Marqeta, Flywire, Payoneer and Remitly, and keeps the passage each figure came from. It checks each volume against the growth the release states, allowing for rounding, and leaves out quarters that disagree (two Payoneer quarters so far). Take rate is SEC revenue divided by volume; Block is left out of take rates. A review file goes to `market-terminal/data/review/payments_volume_review.csv`. Visa and Mastercard give only growth rates in their releases and are not included. |
 | 2.4 | Chart standard | Every chart shows what the data shows, why it matters, what to watch next, and the source. Checked across all live dashboards. |
 | 2.5 | Fix known data-loading issues | A list of failing or empty charts, with each one fixed or removed. |
 

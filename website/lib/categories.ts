@@ -88,9 +88,20 @@ export const categories: Category[] = [
   {
     slug: "fintech",
     name: "Fintech",
-    summary: "Payments, brokerages and the convergence of financial apps.",
+    summary: "Brokerages, trading apps and the convergence of financial apps.",
     live: true,
     liveLabel: "Monthly data",
+  },
+  {
+    slug: "payments",
+    name: "Payments",
+    summary: "Payment volume and take rates across wallets, merchant acquiring, lending at checkout and cross-border payments.",
+    live: true,
+    liveLabel: "Quarterly data",
+    sections: [
+      { id: "volume", name: "Volume" },
+      { id: "take-rates", name: "Take Rates" },
+    ],
   },
   {
     slug: "quantum-computing",
