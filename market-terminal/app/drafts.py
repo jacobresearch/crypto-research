@@ -12,6 +12,7 @@ Each draft keeps the sources it was written from (sources: [{"id", "title",
 posts the draft they were derived from (parent_id).
 """
 import json
+import re
 from typing import Optional
 
 KINDS = ("article", "newsletter", "report", "chart_idea", "substack_post", "x_thread", "podcast_script", "video_script")
@@ -39,16 +40,34 @@ SCHEMA_STATEMENTS = [
     );
     """,
     "CREATE INDEX IF NOT EXISTS drafts_status ON drafts (status, created_at DESC);",
-    # Keep the allowed kinds in step with KINDS on tables made earlier (LinkedIn posts were replaced by Substack articles).
+]
+
+# Bring the allowed kinds in step with KINDS on tables made earlier (LinkedIn posts were
+# replaced by Substack articles). These lock the table, so they run only when it is out of date.
+KIND_RULE_QUERY = """
+    SELECT pg_get_constraintdef(oid) FROM pg_constraint
+    WHERE conrelid = 'drafts'::regclass AND conname = 'drafts_kind_check';
+"""
+KIND_RULE_STATEMENTS = [
     "ALTER TABLE drafts DROP CONSTRAINT IF EXISTS drafts_kind_check;",
     f"ALTER TABLE drafts ADD CONSTRAINT drafts_kind_check CHECK (kind IN ({_KIND_LIST}));",
 ]
+
+
+def kind_rule_current(definition: Optional[str]) -> bool:
+    """Whether the table's rule, as PostgreSQL prints it, allows exactly KINDS."""
+    return set(re.findall(r"'([^']*)'", definition or "")) == set(KINDS)
 
 
 def ensure_schema(conn) -> None:
     with conn.cursor() as cur:
         for statement in SCHEMA_STATEMENTS:
             cur.execute(statement)
+        cur.execute(KIND_RULE_QUERY)
+        row = cur.fetchone()
+        if not kind_rule_current(row[0] if row else None):
+            for statement in KIND_RULE_STATEMENTS:
+                cur.execute(statement)
     conn.commit()
 
 

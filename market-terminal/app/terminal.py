@@ -13,6 +13,7 @@ cannot submit actions to it.
 import html
 import json
 import secrets
+import threading
 from contextlib import contextmanager
 from datetime import date, timedelta
 
@@ -55,12 +56,24 @@ a { color:var(--navy); }
 .body h1 { font-size:22px; } .body h2 { font-size:18px; }
 """
 
+_schema_lock = threading.Lock()
+_schema_ready = False
+
+
+def ensure_schema_once(conn) -> None:
+    """Sets the drafts table up on the first page load only; pages can load at the same time."""
+    global _schema_ready
+    with _schema_lock:
+        if not _schema_ready:
+            drafts.ensure_schema(conn)
+            _schema_ready = True
+
 
 @contextmanager
 def db():
     conn = connect(waits=())  # a page should fail at once, not wait through retries
     try:
-        drafts.ensure_schema(conn)
+        ensure_schema_once(conn)
         yield conn
     finally:
         conn.close()
