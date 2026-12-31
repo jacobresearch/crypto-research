@@ -178,6 +178,7 @@ Each item lists what "done" means. Work top to bottom.
 | # | Item | Done when |
 |---|---|---|
 | 2.1 | Stablecoins dashboard (reuses `stablecoin_supply`) | Live with supply by currency, issuer share and chain distribution. Methodology note on every chart. **Built 31 December 2026:** `app/ingestion/stablecoins.py` (DefiLlama, daily) and `website/app/dashboards/stablecoins/`. Charts: supply, issuer share by quarter, largest coins, backing, chains. |
+| 2.1a | Tokenization data source | Checked 31 December 2026: DefiLlama's free API has no values for tokenized funds (BlackRock BUIDL and Franklin Templeton show none, Tether Gold only a market cap, and RWA-category protocols total about $2.3B against about $53B on CoinGecko). Its RWA asset data needs the paid Pro API. Tokenization stays on CoinGecko unless a paid source is approved. |
 | 2.2 | Crypto dashboard | Live with exchange volumes and institutional flows. Uses the exchange disclosures already in `data/disclosures`. |
 | 2.3 | Payments as its own category | Category in `categories.ts`. Payment volumes and take rates for at least 8 listed companies. |
 | 2.4 | Chart standard | Every chart shows what the data shows, why it matters, what to watch next, and the source. Checked across all live dashboards. |
