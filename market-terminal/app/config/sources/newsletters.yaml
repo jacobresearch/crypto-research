@@ -1,0 +1,56 @@
+# Newsletters and Substacks for the newsletter pipeline (app.newsletters).
+#
+# A STARTER LIST drafted on 31 December 2026 from the sectors covered; replace
+# or extend it with the newsletters you read. Each: name, feed, categories,
+# and optionally enabled: false.
+#
+# Only text the feed itself carries is used; websites are never fetched, so
+# paid posts are summarised from their public preview at most. Summaries are
+# private research notes and are never republished.
+# Checked 31 December 2026: all active, most with full posts in the feed.
+
+newsletters:
+  - name: Import AI
+    feed: https://importai.substack.com/feed
+    categories: [ai]
+  - name: Interconnects
+    feed: https://www.interconnects.ai/feed
+    categories: [ai]
+  - name: Latent Space
+    feed: https://www.latent.space/feed
+    categories: [ai]
+  - name: One Useful Thing
+    feed: https://www.oneusefulthing.org/feed
+    categories: [ai]
+  - name: Ben's Bites
+    feed: https://www.bensbites.com/feed
+    categories: [ai]
+  - name: Fintech Brainfood
+    feed: https://www.fintechbrainfood.com/feed
+    categories: [fintech, payments, stablecoins]
+  - name: Fintech Business Weekly
+    feed: https://fintechbusinessweekly.substack.com/feed
+    categories: [fintech, payments]
+  - name: Fintech Takes
+    feed: https://fintechtakes.com/feed/
+    categories: [fintech, payments]
+  - name: Net Interest
+    feed: https://www.netinterest.co/feed
+    categories: [fintech, macro]
+  - name: Stablecoin Insider
+    feed: https://stablecoininsider.org/feed
+    categories: [stablecoins, crypto]
+    # Mostly personal-finance SEO articles rather than stablecoin analysis.
+    enabled: false
+  - name: Not Boring
+    feed: https://www.notboring.co/feed
+    categories: [technology]
+  - name: Apricitas Economics
+    feed: https://www.apricitas.io/feed
+    categories: [macro]
+  - name: Noahpinion
+    feed: https://www.noahpinion.blog/feed
+    categories: [macro, technology]
+  - name: Kyla Scanlon
+    feed: https://kyla.substack.com/feed
+    categories: [macro]

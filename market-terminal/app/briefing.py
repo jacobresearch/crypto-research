@@ -293,8 +293,17 @@ PODCAST_INSIGHTS_FOR_MODEL = 5
 PODCAST_INSIGHTS_SHOWN = 2
 
 
-def load_podcasts(conn, since: datetime) -> list:
-    """Episodes summarised since the last briefing, with their checked insights."""
+# Summarised sources the briefing draws on: podcasts and newsletters, by ID prefix.
+MEDIA = {
+    "podcast_episode": {"prefix": "p", "field": "podcasts", "heading": "From podcasts", "noun": "PODCAST EPISODES",
+                        "checked": "summaries and quotes checked against the transcripts"},
+    "newsletter_post": {"prefix": "w", "field": "newsletters", "heading": "From newsletters", "noun": "NEWSLETTER POSTS",
+                        "checked": "summaries and quotes checked against the posts"},
+}
+
+
+def load_podcasts(conn, since: datetime, kind: str = "podcast_episode") -> list:
+    """Episodes (or posts, for another kind) summarised since the last briefing, with their checked insights."""
     with conn.cursor() as cur:
         cur.execute("SELECT to_regclass('documents');")
         if not cur.fetchone()[0]:
@@ -302,10 +311,10 @@ def load_podcasts(conn, since: datetime) -> list:
         cur.execute("""
             SELECT id, source, title, url, published_at, summary,
                 COALESCE((metadata->'summary'->>'provisional')::boolean, false) FROM documents
-            WHERE kind = 'podcast_episode' AND status = 'summarised' AND updated_at > %s
+            WHERE kind = %s AND status = 'summarised' AND updated_at > %s
             ORDER BY published_at DESC;
-        """, (since,))
-        episodes = [dict(zip(("doc_id", "source", "title", "link", "published", "summary", "provisional"), row))
+        """, (kind, since))
+        episodes = [dict(zip(("doc_id", "source", "title", "link", "published", "summary", "provisional"), row), kind=kind)
                     for row in cur.fetchall()]
         for episode in episodes:
             cur.execute("""
@@ -365,7 +374,7 @@ Write in British English: concise, specific and analytical. No hype, no filler,
 no investment advice. Present any implication as a hypothesis.
 
 Rules:
-- Use only the news items, podcast episodes and data moves provided. Cite them by their IDs.
+- Use only the news items, podcast episodes, newsletter posts and data moves provided. Cite them by their IDs.
 - Do not state any number that does not appear in the items you cite.
 - Prefer primary sources and stories with real consequences for industry economics,
   regulation or competitive position. Skip opinion, listicles and price chatter.
@@ -374,7 +383,7 @@ Rules:
 RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["headline", "priority", "news", "podcasts", "moves", "research_ideas", "chart_idea"],
+    "required": ["headline", "priority", "news", "podcasts", "newsletters", "moves", "research_ideas", "chart_idea"],
     "properties": {
         "headline": {"type": "string", "description": "One sentence: what matters most today."},
         "priority": {
@@ -396,6 +405,13 @@ RESPONSE_SCHEMA = {
             "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
                       "properties": {"id": {"type": "string"},
                                      "takeaway": {"type": "string", "description": "One or two sentences: why listen."}}},
+        },
+        "newsletters": {
+            "type": "array", "maxItems": 5,
+            "description": "The newsletter posts most worth the analyst's time, best first.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
+                      "properties": {"id": {"type": "string"},
+                                     "takeaway": {"type": "string", "description": "One or two sentences: the argument and why it matters."}}},
         },
         "moves": {
             "type": "array",
@@ -429,14 +445,16 @@ def build_prompt(news: list, moves: list, today: date, podcasts: Optional[list] 
         triage = f" Triage score {item['score']}/5." if item.get("score") else ""
         lines.append(f"[{item['id']}] {item['source']} ({item['category']}), {item['published'][:16]}.{others}{triage}")
         lines.append(untrusted(item["id"], body))
-    lines += ["", "PODCAST EPISODES (summaries and quotes checked against the transcripts):"]
-    if not podcasts:
-        lines.append("None since the last briefing.")
-    for episode in podcasts or []:
-        body = [episode["title"], f"Summary: {episode['summary']}"]
-        body += [f"- ({i['kind']}) {i['text']} Quote: \"{i['quote']}\"" for i in episode["insights"][:PODCAST_INSIGHTS_FOR_MODEL]]
-        lines.append(f"[{episode['id']}] {episode['source']}, published {episode['published']:%d %B}.")
-        lines.append(untrusted(episode["id"], "\n".join(body)))
+    for kind, medium in MEDIA.items():
+        group = [e for e in podcasts or [] if e.get("kind", "podcast_episode") == kind]
+        lines += ["", f"{medium['noun']} ({medium['checked']}):"]
+        if not group:
+            lines.append("None since the last briefing.")
+        for episode in group:
+            body = [episode["title"], f"Summary: {episode['summary']}"]
+            body += [f"- ({i['kind']}) {i['text']} Quote: \"{i['quote']}\"" for i in episode["insights"][:PODCAST_INSIGHTS_FOR_MODEL]]
+            lines.append(f"[{episode['id']}] {episode['source']}, published {episode['published']:%d %B}.")
+            lines.append(untrusted(episode["id"], "\n".join(body)))
     lines += ["", "Return the briefing as JSON in the required format."]
     return "\n".join(lines)
 
@@ -504,14 +522,15 @@ def check_answer(answer: dict, news: list, moves: list, podcasts: Optional[list]
         if keep(entry, "news", [entry.get("id")], entry.get("why_it_matters", "")):
             seen_news.add(entry["id"])
             clean["news"].append(entry)
-    seen_podcasts = set()
-    clean["podcasts"] = []
-    for entry in answer.get("podcasts", []):
-        if entry.get("id") in seen_podcasts or not entry.get("id", "").startswith("p"):
-            continue
-        if keep(entry, "podcast", [entry.get("id")], entry.get("takeaway", "")):
-            seen_podcasts.add(entry["id"])
-            clean["podcasts"].append(entry)
+    for medium in MEDIA.values():
+        seen = set()
+        clean[medium["field"]] = []
+        for entry in answer.get(medium["field"], []):
+            if entry.get("id") in seen or not entry.get("id", "").startswith(medium["prefix"]):
+                continue
+            if keep(entry, medium["field"], [entry.get("id")], entry.get("takeaway", "")):
+                seen.add(entry["id"])
+                clean[medium["field"]].append(entry)
     clean["moves"] = [m for m in answer.get("moves", [])
                       if m.get("id", "").startswith("d") and keep(m, "moves", [m.get("id")], m.get("comment", ""))]
     clean["research_ideas"] = [r for r in answer.get("research_ideas", [])
@@ -567,18 +586,21 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
         out.append("Nothing significant in the feeds since the last briefing.")
     out.append("")
 
-    if episodes:
-        out += ["## From podcasts", ""]
-        if answer.get("podcasts"):
-            for entry in answer["podcasts"]:
-                episode = episodes[entry["id"]]
-                note = " *(summary by the local model; Claude will redo it)*" if episode.get("provisional") else ""
-                out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']}){note}  ")
-                out.append(f"  {md(entry['takeaway'])}")
-                for insight in episode["insights"][:PODCAST_INSIGHTS_SHOWN]:
-                    at = f" (at {timestamp(float(insight['seconds']))})" if insight["seconds"] else ""
-                    out.append(f"  - {md(insight['text'])}{at}")
-        others = [e for i, e in episodes.items() if i not in {p["id"] for p in answer.get("podcasts", [])}]
+    for kind, medium in MEDIA.items():
+        group = {i: e for i, e in episodes.items() if e.get("kind", "podcast_episode") == kind}
+        if not group:
+            continue
+        out += [f"## {medium['heading']}", ""]
+        chosen = [entry for entry in answer.get(medium["field"], []) if entry["id"] in group]
+        for entry in chosen:
+            episode = group[entry["id"]]
+            note = " *(summary by the local model; Claude will redo it)*" if episode.get("provisional") else ""
+            out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']}){note}  ")
+            out.append(f"  {md(entry['takeaway'])}")
+            for insight in episode["insights"][:PODCAST_INSIGHTS_SHOWN]:
+                at = f" (at {timestamp(float(insight['seconds']))})" if insight["seconds"] else ""
+                out.append(f"  - {md(insight['text'])}{at}")
+        others = [e for i, e in group.items() if i not in {c["id"] for c in chosen}]
         if others:
             out.append(f"\nAlso summarised: " + "; ".join(f"[{md(e['source'])}: {md(e['title'])}]({e['link']})" for e in others))
         out.append("")
@@ -682,9 +704,12 @@ def main(argv: Optional[list] = None) -> None:
             news = merge_duplicates(raw)[:MAX_ITEMS_FOR_MODEL]
         for n, item in enumerate(news, 1):
             item["id"] = f"n{n}"
-        podcasts = load_podcasts(conn, since)
-        for n, episode in enumerate(podcasts, 1):
-            episode["id"] = f"p{n}"
+        podcasts = []
+        for kind, medium in MEDIA.items():
+            group = load_podcasts(conn, since, kind)
+            for n, episode in enumerate(group, 1):
+                episode["id"] = f"{medium['prefix']}{n}"
+            podcasts += group
 
         result = generate(build_prompt(news, moves, today, podcasts), system=SYSTEM, task="daily briefing",
                           schema=RESPONSE_SCHEMA)
@@ -697,7 +722,9 @@ def main(argv: Optional[list] = None) -> None:
         markdown = render(today, answer, news, moves, health, failures, written_by, dropped, podcasts)
         stats = {
             "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
-            "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves), "podcasts": len(podcasts),
+            "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),
+            "podcasts": sum(1 for e in podcasts if e["kind"] == "podcast_episode"),
+            "newsletters": sum(1 for e in podcasts if e["kind"] == "newsletter_post"),
             "dropped": dropped, "cost_usd_equivalent": result.cost_usd_equivalent,
         }
 

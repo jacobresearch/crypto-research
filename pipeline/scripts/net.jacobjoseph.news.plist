@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Installed as ~/Library/LaunchAgents/net.jacobjoseph.news.plist.
-     Every two hours at forty past, clear of the podcast job at ten past;
+     News then newsletters, every two hours at forty past, clear of the podcast job at ten past;
      the 06:40 run feeds the 07:30 briefing. -->
 <plist version="1.0">
 <dict>
