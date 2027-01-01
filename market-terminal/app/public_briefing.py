@@ -31,8 +31,9 @@ PUBLIC_SECTIONS = {
     "From newsletters": "From newsletters",
     "New reports": "New reports",
     "What changed in the dashboards": "What changed in the data",
-    "Moves in your data": "Other moves in the data",
 }
+# "Moves in your data" stays private: it lists raw signal names and refers to other
+# items by internal numbers (n2, w4), which mean nothing to a reader of the website.
 NOTHING_NEW = ("No new data points", "Nothing significant in the feeds", "No dashboard figures changed")
 PROVISIONAL = "*(summary by the local model"
 
@@ -47,6 +48,15 @@ def without_provisional(text: str) -> str:
     return "\n".join(e for e in entries if PROVISIONAL not in e)
 
 
+def without_data_references(text: str) -> str:
+    """Drops "data: <signal>" citations, which point at the terminal, keeping any web sources beside them."""
+    def keep_links(match: re.Match) -> str:
+        parts = [p.strip() for p in match.group(1).split(";")]
+        kept = [p for p in parts if p and not p.startswith("data:")]
+        return f" ({'; '.join(kept)})" if kept else ""
+    return re.sub(r" ?\(((?:[^()]|\([^()]*\))*?data:[^()]*?(?:\([^()]*\)[^()]*?)*)\)", keep_links, text)
+
+
 def public_version(markdown: str, headline: str) -> str:
     """The briefing's public sections, opening with the headline as an italic standfirst."""
     out = [f"*{headline.replace('*', '').strip()}*"] if headline.strip() else []
@@ -58,6 +68,7 @@ def public_version(markdown: str, headline: str) -> str:
             continue
         text = re.sub(r"^  - ", "    - ", text, flags=re.M)  # Markdown nests a list at four spaces
         text = re.sub(r"\]\((?!https?://)[^)]*\)", "]", text)  # links come from feeds: web addresses only
+        text = without_data_references(text)
         out.append(f"## {name}\n\n{text}")
     return "\n\n".join(out) + "\n"
 

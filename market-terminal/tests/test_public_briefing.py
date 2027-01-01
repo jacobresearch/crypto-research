@@ -95,3 +95,16 @@ def test_briefing_is_published_automatically(monkeypatch):
     assert calls == [(7, "approved"), (7, "published")]
     monkeypatch.setattr(pb, "draft_for_website", lambda *a: None)
     assert "left alone" in pb.publish_automatically(None, date(2027, 1, 2), "md", "h", "claude")
+
+
+def test_data_references_are_dropped_keeping_web_sources():
+    from app.public_briefing import without_data_references
+    text = "Rose. ([BleepingComputer](https://x.com/a); data: bank_incidents; [FB](https://y.com/b)) Fell. (data: a; data: b)"
+    assert without_data_references(text) == "Rose. ([BleepingComputer](https://x.com/a); [FB](https://y.com/b)) Fell."
+
+
+def test_moves_section_stays_private():
+    from app.public_briefing import public_version
+    md = "## News\n\n1. Item\n\n## Moves in your data\n\n- bank_incidents: new data\n"
+    out = public_version(md, "Head")
+    assert "bank_incidents" not in out and "## News" in out
