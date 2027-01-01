@@ -118,3 +118,21 @@ class SourceCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_dashboard_changes_render_by_sector_with_chart_links():
+    from datetime import date
+    from app.briefing import render
+    moves = [{"id": "d1", "signal": "AI", "kind": "dashboard", "notable": ["turned negative"],
+              "href": "https://www.jacobjoseph.net/dashboards/ai/financials#hyperscaler-free-cash-flow",
+              "text": "Hyperscaler free cash flow: −$31.8B for Q3 2026; turned negative."},
+             {"id": "d2", "signal": "capex", "text": "capex: new data for 2026-09-30: 55.00, against 40.00."}]
+    answer = {"headline": "", "priority": [], "news": [], "podcasts": [], "newsletters": [], "reports": [],
+              "moves": [{"id": "d1", "comment": "Spending now exceeds operating cash."}],
+              "research_ideas": [], "chart_idea": None}
+    health = {"failed_runs": [], "stopped_signals": [], "current_signals": 1}
+    out = render(date(2027, 1, 2), answer, [], moves, health, [], "Written by Claude.", [])
+    dash = out.split("## What changed in the dashboards")[1].split("## ")[0]
+    assert "**AI**" in dash and "**Notable:** Hyperscaler free cash flow" in dash
+    assert "Spending now exceeds operating cash. [Chart](https://www.jacobjoseph.net/dashboards/ai/financials" in dash
+    assert "capex: new data" in out.split("## Moves in your data")[1]

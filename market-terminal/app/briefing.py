@@ -8,7 +8,9 @@ Runs on the Mac mini each morning after the 06:00 UTC import. It gathers:
 1. System health: failed runs in agent_runs and signals that stopped updating.
    Written by code, never by the model.
 2. Moves in tracked data since the last briefing: new data points, revisions and
-   unusually large daily moves. Every number is calculated and written by code.
+   unusually large daily moves, and what changed in the website's dashboards
+   (app.dataset_changes): new periods, big moves and records. Every number is
+   calculated and written by code.
 3. News from the feeds in app/config/sources/news.yaml, with duplicates merged.
 
 The model (Claude Code, or Ollama as a fallback) only chooses and explains: it
@@ -46,6 +48,8 @@ SUMMARY_CHARS = 400
 DUPLICATE_SIMILARITY = 0.5
 LONG_SERIES_POINTS = 250
 UNUSUAL_MOVE_Z = 2.5
+# Where the briefing's stored baseline keeps the dashboard figures (app.dataset_changes).
+DATASETS_KEY = "__datasets__"
 
 PRIORITY_SECTORS = "AI, Robotics, Payments, Fintech, Tokenization, Crypto, Stablecoins and Macro"
 CATEGORIES_FOR_NEWS = ["macro", "ai", "robotics", "crypto", "stablecoins", "tokenization", "fintech", "payments",
@@ -395,6 +399,9 @@ Rules:
 - Do not state any number that does not appear in the items you cite.
 - Prefer primary sources and stories with real consequences for industry economics,
   regulation or competitive position. Skip opinion, listicles and price chatter.
+- For data moves, say what the change means for the narrative its chart tracks, and connect it to
+  news or other moves where they bear on each other. Put a notable dashboard move in "priority"
+  when it matters more than the day's news.
 - If little matters today, say so and return fewer entries."""
 
 RESPONSE_SCHEMA = {
@@ -439,7 +446,7 @@ RESPONSE_SCHEMA = {
         },
         "moves": {
             "type": "array",
-            "description": "A short comment on each data move worth noting.",
+            "description": "A short comment on each data move worth noting: what it means and what it connects to.",
             "items": {"type": "object", "additionalProperties": False, "required": ["id", "comment"],
                       "properties": {"id": {"type": "string"}, "comment": {"type": "string"}}},
         },
@@ -460,8 +467,12 @@ RESPONSE_SCHEMA = {
 def build_prompt(news: list, moves: list, today: date, podcasts: Optional[list] = None) -> str:
     from app.llm import untrusted
 
-    lines = [f"Briefing for {today:%A %-d %B %Y}.", "", "DATA MOVES (calculated from the analyst's own database):"]
-    lines += [f"[{move['id']}] {move['text']}" for move in moves] or ["None since the last briefing."]
+    lines = [f"Briefing for {today:%A %-d %B %Y}.", "",
+             "DATA MOVES (calculated from the analyst's own database; DASHBOARD entries are the figures behind the "
+             "website's charts, NOTABLE ones set a record, change sign or are the largest move in a while):"]
+    lines += [f"[{move['id']}] {'DASHBOARD' if move.get('kind') == 'dashboard' else 'SIGNAL'}"
+              f"{' NOTABLE' if move.get('notable') else ''} ({move['signal']}) {move['text']}" for move in moves] \
+        or ["None since the last briefing."]
     lines += ["", "NEWS ITEMS (from outside feeds):"]
     for item in news:
         others = f" Also reported by: {', '.join(item['also_reported_by'])}." if item["also_reported_by"] else ""
@@ -635,10 +646,26 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
             out.append(f"\nAlso summarised: " + "; ".join(f"[{md(e['source'])}: {md(e['title'])}]({e['link']})" for e in others))
         out.append("")
 
-    out += ["## Moves in your data", ""]
     comments = {m["id"]: m["comment"] for m in answer["moves"]}
-    if moves:
-        for move in moves:
+    dashboard = [m for m in moves if m.get("kind") == "dashboard"]
+    other = [m for m in moves if m.get("kind") != "dashboard"]
+
+    out += ["## What changed in the dashboards", ""]
+    if dashboard:
+        for sector in dict.fromkeys(m["signal"] for m in dashboard):
+            out.append(f"**{md(sector)}**")
+            out.append("")
+            for move in (m for m in dashboard if m["signal"] == sector):
+                comment = f" {md(comments[move['id']])}" if move["id"] in comments else ""
+                flag = "**Notable:** " if move.get("notable") else ""
+                out.append(f"- {flag}{md(move['text'])}{comment} [Chart]({move['href']})")
+            out.append("")
+    else:
+        out += ["No dashboard figures changed enough to report since the last briefing.", ""]
+
+    out += ["## Moves in your data", ""]
+    if other:
+        for move in other:
             comment = f" {md(comments[move['id']])}" if move["id"] in comments else ""
             out.append(f"- {md(move['text'])}{comment}")
     else:
@@ -720,8 +747,14 @@ def main(argv: Optional[list] = None) -> None:
         else:
             since, baseline = now - timedelta(hours=DEFAULT_WINDOW_HOURS), {}
 
+        from app import dataset_changes
         series = load_series(conn)
         moves = find_moves(series, baseline)
+        facts, unreadable = dataset_changes.snapshot(conn)
+        for change in dataset_changes.changes((baseline or {}).get(DATASETS_KEY, {}), facts):
+            moves.append({"signal": change["sector"], "kind": "dashboard", **change})
+        # Dashboard changes first, notable ones at the top, so the model sees them first.
+        moves.sort(key=lambda m: (m.get("kind") != "dashboard", not m.get("notable")))
         for n, move in enumerate(moves, 1):
             move["id"] = f"d{n}"
         health = load_health(conn)
@@ -753,6 +786,8 @@ def main(argv: Optional[list] = None) -> None:
         stats = {
             "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
             "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),
+            "dashboard_changes": sum(1 for m in moves if m.get("kind") == "dashboard"),
+            "datasets_unreadable": unreadable,
             "podcasts": sum(1 for e in podcasts if e["kind"] == "podcast_episode"),
             "newsletters": sum(1 for e in podcasts if e["kind"] == "newsletter_post"),
             "reports": sum(1 for e in podcasts if e["kind"] == "report"),
@@ -763,7 +798,9 @@ def main(argv: Optional[list] = None) -> None:
             print(markdown)
             print(json.dumps({k: v for k, v in stats.items() if k != "feed_failures"}, indent=2), file=sys.stderr)
             return
-        store(conn, today, markdown, answer, result, baseline_of(series), stats)
+        new_baseline = baseline_of(series)
+        new_baseline[DATASETS_KEY] = {k: dataset_changes.stored(f) for k, f in facts.items()}
+        store(conn, today, markdown, answer, result, new_baseline, stats)
         if result.provider == "claude":
             try:
                 from app.public_briefing import draft_for_website
