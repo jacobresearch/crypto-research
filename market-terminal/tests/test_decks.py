@@ -78,3 +78,37 @@ def test_quarters_written_in_words():
     assert decks.quarter_of("SECOND QUARTER 2020", "calendar") == "2020-Q2"
     assert decks.quarter_of("Q2 Fiscal 2027", "fy_minus_1") == "2026-Q2"
     assert decks.quarter_of("Second Quarter of Fiscal 2027", "fy_sept") == "2027-Q1"
+
+
+def test_restatements_are_kept_and_fields_recorded():
+    company = {"name": "X", "note": "", "periods": "calendar", "metrics": {"revenue": "", "guide_revenue": "", "assets_on_platform": ""}}
+    def deck(file, quarter, value):
+        return {"file": file, "sha256": file, "quarter": quarter, "kept": 1, "dropped": [], "period_label": "Q3 2026",
+                "period_end": "September 30, 2026",
+                "figures": [{"metric": "revenue", "quarter": "2025-Q3", "period": "Q3'25", "value": value, "unit": "usd_bn", "page": 2, "quote": str(value)}]}
+    meta = {"companies": {}}
+    decks.merge(meta, "X", company, deck("X/a.pdf", "2025-Q4", 10.0))
+    decks.merge(meta, "X", company, deck("X/b.pdf", "2026-Q3", 10.4))
+    fig = meta["companies"]["X"]["quarters"]["2025-Q3"]["revenue"]
+    assert fig["value"] == 10.4 and fig["history"][0]["value"] == 10.0 and fig["history"][0]["file"] == "X/a.pdf"
+    assert (fig["kind"], fig["basis"], fig["currency"], fig["validation"], fig["period"]) == ("reported", "quarter", "USD", "quote-checked", "Q3'25")
+    assert meta["companies"]["X"]["periods"]["2026-Q3"] == {"label": "Q3 2026", "ends": "September 30, 2026", "file": "X/b.pdf"}
+    assert decks.basis_of("capex_ttm") == "ttm" and decks.basis_of("assets_on_platform") == "balance" and decks.kind_of("guide_revenue") == "outlook"
+
+
+def test_sample_reads_the_newest_documents_and_filings(tmp_path):
+    import json
+    folder = tmp_path / "decks" / "X"
+    folder.mkdir(parents=True)
+    names = {"q1.pdf": "First Quarter 2026", "q4.pdf": "Fourth Quarter 2025", "q3.pdf": "Third Quarter 2026", "old.pdf": "Second Quarter 2023"}
+    for i, (n, period) in enumerate(names.items()):
+        (folder / n).write_bytes(b"%PDF " + n.encode())
+    (folder / ".sources.json").write_text(json.dumps({n: {"period": p} for n, p in names.items()}))
+    filings = tmp_path / "filings" / "X" / "2026-Q2"
+    filings.mkdir(parents=True)
+    (filings / "8-K_1_q22026exhibit991.htm").write_text("<p>Revenue was $1.0 billion.</p>")
+    (filings / "8-K_1_606report.htm").write_text("<p>routing</p>")
+    company = {"enabled": "sample", "filings": "exhibit99"}
+    got = [p.name for p in decks.decks_for("X", tmp_path / "decks", company, tmp_path / "filings")]
+    assert sorted(got) == ["8-K_1_q22026exhibit991.htm", "q1.pdf", "q3.pdf"]
+    assert decks.page_texts(filings / "8-K_1_q22026exhibit991.htm") == ["Revenue was $1.0 billion."]

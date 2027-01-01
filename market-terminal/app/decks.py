@@ -20,6 +20,18 @@ Decks also show comparison columns (the year-earlier quarter, the quarter before
 those figures fill quarters no deck of their own covers, but a deck's own quarter
 always wins. Outlook figures are stored under the quarter they forecast.
 
+Each stored figure carries what the validation checklist asks for: the file, page and
+quote; the period as the document writes it and its calendar quarter; unit and
+currency; whether it is reported or an outlook; its basis (quarter, trailing twelve
+months or a balance at period end); and its validation status (quote-checked by this
+agent; spot-checked once a person has compared it with the page). When a later
+document restates a figure, the earlier value is kept in the figure's history.
+
+Companies marked enabled: sample have only their three newest documents read, so a
+few quarters can be checked by hand before the full history is extracted. Where a
+company publishes no deck, `filings` (a file-name pattern) points at its earnings
+releases in the SEC filings archive (data/filings/<TICKER>/<quarter>/).
+
 The result is one signal, company_deck_metrics, with every company's quarters and,
 for each figure, the file, page and quote it came from. Each deck is also a
 document (kind investor_deck), so it is read once.
@@ -37,6 +49,9 @@ from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 DECKS_DIR = ROOT / "data" / "investor_pdfs"
+FILINGS_DIR = ROOT / "data" / "filings"
+SAMPLE_SIZE = 3
+RESTATED = 0.005  # a later value more than 0.5% away from the stored one is a restatement
 CONFIG_PATH = ROOT / "app" / "config" / "deck_metrics.yaml"
 SIGNAL = "company_deck_metrics"
 KIND = "investor_deck"
@@ -51,9 +66,28 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
 
 # --- Reading a deck ------------------------------------------------------------------
 
+def html_texts(path: Path, size: int = 4000) -> list:
+    """An HTML earnings release as text, cut into pages of about `size` characters at sentence ends."""
+    import html as html_lib
+    raw = path.read_text(errors="replace")
+    raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+    text = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
+    pages, start = [], 0
+    while start < len(text):
+        end = min(len(text), start + size)
+        if end < len(text):
+            cut = text.rfind(". ", start + size // 2, end)
+            end = cut + 1 if cut > 0 else end
+        pages.append(text[start:end].strip())
+        start = end
+    return pages
+
+
 def page_texts(path: Path) -> list:
     if path.suffix.lower() == ".pptx":
         return slide_texts(path)
+    if path.suffix.lower() in (".htm", ".html"):
+        return html_texts(path)
     import pdfplumber
     with pdfplumber.open(path) as pdf:
         return [re.sub(r"\s+", " ", page.extract_text() or "").strip() for page in pdf.pages]
@@ -201,6 +235,7 @@ def schema(company: dict) -> dict:
         "type": "object", "additionalProperties": False, "required": ["deck_period", "figures"],
         "properties": {
             "deck_period": {"type": "string", "description": "The quarter the deck reports, as the deck names it."},
+            "deck_period_end": {"type": "string", "description": "The date the reported quarter ended, as the document writes it (for example 'September 30, 2026'), if it says."},
             "figures": {"type": "array", "items": {
                 "type": "object", "additionalProperties": False,
                 "required": ["metric", "period", "value", "unit", "page", "quote"],
@@ -241,12 +276,28 @@ def ask_model(ticker: str, company: dict, pages: list) -> dict:
 
 # --- Combining decks --------------------------------------------------------------------
 
+def kind_of(metric: str) -> str:
+    """reported, or outlook for a company's guidance. Nothing extracted is ever calculated."""
+    return "outlook" if metric.startswith("guide_") else "reported"
+
+
+def basis_of(metric: str) -> str:
+    """quarter, ttm (trailing twelve months) or balance (a stock at period end)."""
+    if metric.endswith("_ttm"):
+        return "ttm"
+    if any(w in metric for w in ("rpo", "assets", "balance", "outstanding")):
+        return "balance"
+    return "quarter"
+
+
 def to_stored(figure: dict) -> dict:
     """A figure in US$ billions or percent, with where it came from."""
     def scale(v):
         return None if v is None else (float(v) / 1000 if figure["unit"] == "usd_m" else float(v))
     out = {"value": scale(figure["value"]), "unit": "pct" if figure["unit"] == "pct" else "usd_bn",
-           "page": figure["page"], "quote": figure["quote"], "file": figure["file"], "own": figure["own"]}
+           "page": figure["page"], "quote": figure["quote"], "file": figure["file"], "own": figure["own"],
+           "period": figure.get("period"), "currency": "USD", "kind": kind_of(figure["metric"]),
+           "basis": basis_of(figure["metric"]), "validation": "quote-checked"}
     for k in ("low", "high"):
         if figure.get(k) is not None:
             out[k] = scale(figure[k])
@@ -266,9 +317,27 @@ def merge(metadata: dict, ticker: str, company: dict, deck: dict) -> dict:
         slot = entry["quarters"].setdefault(figure["quarter"], {})
         current = slot.get(figure["metric"])
         if current is None or (own and not current.get("own")) or (own == current.get("own") and deck["quarter"] >= current.get("from_quarter", "")):
-            slot[figure["metric"]] = dict(stored, from_quarter=deck["quarter"])
+            new = dict(stored, from_quarter=deck["quarter"])
+            if current is not None:
+                if current.get("validation") == "spot-checked" and current.get("value") == new["value"]:
+                    new["validation"] = "spot-checked"
+                history = list(current.get("history", []))
+                if _restated(current.get("value"), new["value"]) and current.get("file") != new["file"]:
+                    history.append({k: current.get(k) for k in ("value", "file", "page", "from_quarter")})
+                if history:
+                    new["history"] = history
+            slot[figure["metric"]] = new
+    if deck.get("period_end") or deck.get("period_label"):
+        entry.setdefault("periods", {})[deck["quarter"]] = {
+            "label": deck.get("period_label"), "ends": deck.get("period_end"), "file": deck["file"]}
     entry["quarters"] = dict(sorted(entry["quarters"].items()))
     return metadata
+
+
+def _restated(old, new) -> bool:
+    if old is None or new is None:
+        return False
+    return abs(new - old) > RESTATED * max(abs(old), 1e-9)
 
 
 def process_deck(path: Path, ticker: str, company: dict, answer: dict) -> dict:
@@ -278,14 +347,45 @@ def process_deck(path: Path, ticker: str, company: dict, answer: dict) -> dict:
     if not quarter:
         raise ValueError(f"{path.name}: deck period {answer.get('deck_period')!r} not understood")
     return {"file": f"{ticker}/{path.name}", "sha256": sha256_of(path), "quarter": quarter,
-            "figures": kept, "kept": len(kept), "dropped": dropped, "chars": sum(len(p) for p in pages)}
+            "figures": kept, "kept": len(kept), "dropped": dropped, "chars": sum(len(p) for p in pages),
+            "period_label": str(answer.get("deck_period") or "") or None, "period_end": answer.get("deck_period_end") or None}
 
 
-def decks_for(ticker: str, root: Path = DECKS_DIR) -> list:
-    """The company's PDFs and PowerPoint files, one per distinct file content."""
-    seen, out = set(), []
+WORD_QUARTER = {"FIRST": 1, "SECOND": 2, "THIRD": 3, "FOURTH": 4}
+
+
+def recency(path: Path, folder: Path) -> tuple:
+    """(year, quarter) a document reports, from its filings-archive folder or the collector's
+    record of the period it was listed under; (0, 0) when unknown."""
+    m = re.fullmatch(r"(\d{4})-Q([1-4])", path.parent.name)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    try:
+        period = json.loads((folder / ".sources.json").read_text()).get(path.name, {}).get("period", "")
+    except (OSError, ValueError):
+        period = ""
+    year = re.search(r"(20\d{2})", period)
+    q = re.search(r"Q([1-4])", period.upper()) or re.search(r"(FIRST|SECOND|THIRD|FOURTH)", period.upper())
+    if not year:
+        return (0, 0)
+    quarter = int(q.group(1)) if q and q.group(1).isdigit() else WORD_QUARTER.get(q.group(1), 0) if q else 0
+    return int(year.group(1)), quarter
+
+
+def decks_for(ticker: str, root: Path = DECKS_DIR, company: Optional[dict] = None, filings: Path = FILINGS_DIR) -> list:
+    """The company's documents, one per distinct file content: PDFs and PowerPoint files in its
+    folder, plus earnings releases in the filings archive matching its `filings` pattern.
+    With enabled: sample, only the newest SAMPLE_SIZE (by modification time)."""
+    company = company or {}
     folder = root / ticker
-    for path in sorted([*folder.glob("*.pdf"), *folder.glob("*.pptx")]):
+    paths = [*folder.glob("*.pdf"), *folder.glob("*.pptx")]
+    if company.get("filings"):
+        pattern = re.compile(company["filings"], re.I)
+        paths += [p for p in (filings / ticker).glob("*/*.htm") if pattern.search(p.name)]
+    if company.get("enabled") == "sample":
+        paths = sorted(paths, key=lambda p: recency(p, folder), reverse=True)[:SAMPLE_SIZE]
+    seen, out = set(), []
+    for path in sorted(paths):
         digest = sha256_of(path)
         if digest not in seen:
             seen.add(digest)
@@ -366,7 +466,7 @@ def main(argv: Optional[list] = None) -> None:
     for ticker, company in config.items():
         if (args.ticker and ticker != args.ticker) or company.get("enabled") is False:
             continue
-        for path in decks_for(ticker, args.root):
+        for path in decks_for(ticker, args.root, company):
             digest = sha256_of(path)
             if digest in done:
                 continue

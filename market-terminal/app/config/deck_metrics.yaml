@@ -13,7 +13,9 @@
 #     TSMC's "3Q26" is read as calendar Q3 2026.
 #   note: shown with the data
 #   categories: website sectors the company's documents belong to (default ai)
-#   enabled: false keeps the definitions without extracting anything yet
+#   enabled: false keeps the definitions without extracting anything yet; sample reads only
+#            the three newest documents, for checking by hand before the full history
+#   filings: a file-name pattern for earnings releases in data/filings/<TICKER>/, read too
 #   metrics: key -> definition given to the model. Units: usd_bn, usd_m or pct.
 #   A metric starting guide_ is the company's outlook for a later quarter.
 
@@ -58,11 +60,11 @@ companies:
       guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
       guide_gross_margin_non_gaap: Non-GAAP gross margin outlook for the next quarter.
 
-  # --- Batch 1: hyperscalers. Definitions ready, extraction not switched on. -----------
+  # --- Batch 1: hyperscalers. Sampling: the three newest documents each, for checking by hand. ---
   MSFT:
     name: Microsoft
     periods: fy_june
-    enabled: false
+    enabled: sample
     categories: [ai]
     note: >-
       Microsoft's fiscal year ends in June: fiscal Q1 FY27 (July to September 2026) is shown as
@@ -87,7 +89,7 @@ companies:
   GOOGL:
     name: Alphabet
     periods: calendar
-    enabled: false
+    enabled: sample
     categories: [ai]
     note: Alphabet reports calendar quarters. Quarters without earnings slides are read from the earnings release.
     metrics:
@@ -105,7 +107,7 @@ companies:
   AMZN:
     name: Amazon
     periods: calendar
-    enabled: false
+    enabled: sample
     categories: [ai]
     note: >-
       Amazon reports calendar quarters. Its slides give free cash flow and capital spending for
@@ -126,7 +128,7 @@ companies:
   META:
     name: Meta
     periods: calendar
-    enabled: false
+    enabled: sample
     categories: [ai]
     note: Meta reports calendar quarters.
     metrics:
@@ -211,6 +213,8 @@ companies:
     name: Robinhood
     periods: calendar
     enabled: false
+    # Robinhood's investor site refuses the collector; its earnings releases come from the SEC filings archive.
+    filings: robinhoodexhibit991
     categories: [fintech]
     note: Robinhood reports calendar quarters.
     metrics:

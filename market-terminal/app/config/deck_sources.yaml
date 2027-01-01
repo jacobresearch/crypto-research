@@ -57,6 +57,7 @@ companies:
     page_template: https://investor.tsmc.com/english/quarterly-results/{year}/q{quarter}
   HOOD:
     ir: https://investors.robinhood.com
+    enabled: false  # refuses automated requests (403); earnings releases come from the SEC filings archive
   IBKR:
     ir: https://investors.interactivebrokers.com
     enabled: false

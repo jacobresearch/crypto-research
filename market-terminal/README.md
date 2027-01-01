@@ -15,12 +15,19 @@ morning in `pipeline/scripts/run_corporate.sh`:
    only figures whose quote is on the page, into the `company_deck_metrics` signal.
 
 A company's definitions can sit in `deck_metrics.yaml` with `enabled: false` while its
-documents are collected; nothing is extracted until it is switched on.
+documents are collected; nothing is extracted until it is switched on. `enabled: sample`
+reads only its three newest documents, to check by hand before the full history.
+
+Every stored figure records its file, page and quote, the period as written and its
+calendar quarter, unit and currency, reported or outlook, basis (quarter, trailing
+twelve months or balance), validation status (`quote-checked` by the agent,
+`spot-checked` after a person compares it with the page) and, when a later document
+restates it, the earlier values in `history`. Documents before 2023 are kept.
 
 **Rule:** a company is onboarded only if it improves an existing dashboard or enables a
 new comparison. Progress is measured in companies with checked history, not PDFs.
 
-**Order:** done: NVIDIA, AMD. Batch 1: Microsoft, Alphabet, Amazon, Meta (AI financials).
+**Order:** done: NVIDIA, AMD. Batch 1 (sampling): Microsoft, Alphabet, Amazon, Meta (AI financials).
 Batch 2: TSMC, Micron (chip supply chain). Batch 3: Coinbase, Robinhood (fintech).
 
 **Before switching a batch on, check:**
