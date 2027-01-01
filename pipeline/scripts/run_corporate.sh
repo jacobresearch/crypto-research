@@ -21,4 +21,7 @@ decked=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') SEC financials and cross-check ==="
 ./venv/bin/python -m app.run app.sec_facts
 checked=$?
-[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ]
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') knowledge base ==="
+./venv/bin/python -m app.run app.knowledge_base
+known=$?
+[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $known -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ]

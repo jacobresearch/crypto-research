@@ -21,3 +21,6 @@ data/investor_decks/
 # (raw_investor_pdfs), not in git.
 data/investor_pdfs/*/*.pdf
 data/investor_pdfs/*/.sources.json
+
+# The private knowledge base: reports dropped by sector, read by app.knowledge_base. Often copyrighted.
+data/knowledge_base/
