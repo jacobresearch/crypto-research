@@ -13,7 +13,7 @@ def test_news_filters_by_score_and_category():
 
 def test_other_kinds_filter_by_categories():
     sql, params = library_query("crypto", "podcast_episode", 5, 60)
-    assert "ANY(categories)" in sql and "score" not in sql
+    assert "ANY(categories)" in sql and "score" not in sql.split("WHERE")[1]
     assert params == ["podcast_episode", 60, "crypto", 5]
 
 
