@@ -132,26 +132,6 @@ export default function AboutPage() {
 
       <hr className="border-line mb-16" />
 
-      {/* RESUME */}
-      <section className="mb-16">
-        <h2
-          className="text-2xl mb-6"
-          style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-        >
-          Resume
-        </h2>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-sm font-medium hover:bg-ink hover:text-bg transition-colors"
-        >
-          Download Resume (PDF)
-        </a>
-      </section>
-
-      <hr className="border-line mb-16" />
-
       {/* CONTACT */}
       <section id="contact" className="scroll-mt-32">
         <h2
