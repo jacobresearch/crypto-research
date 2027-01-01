@@ -138,6 +138,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.tokenization
 
+      # Tokens served by crypto AI inference providers, on the Crypto dashboard.
+      - name: Record crypto AI inference tokens
+        if: ${{ !cancelled() }}
+        run: python -m app.ingestion.crypto_inference
+
       # Lists signals that have stopped updating on the run's summary page.
       - name: Report data freshness
         if: ${{ !cancelled() }}
