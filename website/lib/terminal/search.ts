@@ -21,8 +21,22 @@ import {
 import chartIndex from "./chart-index.json";
 import { allReports, makeSlug, protocolResearch, seriesMeta } from "@/app/reports/data";
 
-export type Hit = { kind: "chart" | "dashboard" | "company" | "research"; title: string; href: string; context: string };
+export type Hit = { kind: "chart" | "dashboard" | "company" | "research"; title: string; href: string; context: string;
+  /** YYYYMMDD for dated pieces (day 0 when only the month is known), for newest-first order. */
+  date?: number };
 type Entry = Hit & { text: string };
+
+const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+/** "2026-12-03…", "3 Apr 2023", "Jun 2025" or month + year as a sortable YYYYMMDD number. */
+function dateKey(date: string): number | undefined {
+  const iso = date.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return Number(`${iso[1]}${iso[2]}${iso[3]}`);
+  const parts = date.trim().split(/\s+/).reverse();
+  const year = Number(parts[0]);
+  const month = MONTHS.indexOf((parts[1] ?? "").slice(0, 3).toLowerCase());
+  if (!year || month < 0) return undefined;
+  return year * 10000 + (month + 1) * 100 + (Number(parts[2]) || 0);
+}
 
 const sectorName = (slug: string) => categories.find((c) => c.slug === slug)?.name ?? slug;
 const norm = (s: string) =>
@@ -94,14 +108,16 @@ function entries(): Entry[] {
   }
   for (const a of allArticles()) {
     const about = "standfirst" in a ? a.standfirst : (a.description ?? a.topics);
-    add({ kind: "research", title: a.title, href: `/research/${a.slug}`, context: `${a.date} · ${about}` });
+    add({ kind: "research", title: a.title, href: `/research/${a.slug}`, context: `${a.date} · ${about}`,
+      date: dateKey("published" in a ? a.published : a.date) });
   }
   for (const r of allReports()) {
     add({ kind: "research", title: `${seriesMeta[r.series].label}, ${r.month} ${r.year}`, href: `/reports/${makeSlug(r.series, r.month, r.year)}`,
-      context: `Report · ${r.insight}` });
+      context: `Report · ${r.month} ${r.year} · ${r.insight}`, date: dateKey(`${r.month} ${r.year}`) });
   }
   for (const r of protocolResearch) {
-    add({ kind: "research", title: r.title, href: `/reports/${r.slug}`, context: `Report · ${r.date} · ${r.description[0] ?? ""}` });
+    add({ kind: "research", title: r.title, href: `/reports/${r.slug}`, context: `Report · ${r.date} · ${r.description[0] ?? ""}`,
+      date: dateKey(r.date) });
   }
   cached = out;
   return out;
@@ -120,10 +136,11 @@ export function searchSite(words: string[], perKind = 8): Record<Hit["kind"], Hi
     .filter((s) => s.found > 0);
   const all = scored.filter((s) => s.found === words.length);
   const pool = all.length ? all : words.length > 1 ? scored.filter((s) => s.found >= Math.ceil(words.length / 2)) : [];
-  pool.sort((a, b) => b.score - a.score);
+  // Dated pieces newest first; undated pages (charts, dashboards, companies) by how well they match.
+  pool.sort((a, b) => (b.e.date ?? 0) - (a.e.date ?? 0) || b.score - a.score);
   const by: Record<Hit["kind"], Hit[]> = { chart: [], dashboard: [], company: [], research: [] };
   for (const { e } of pool) {
-    if (by[e.kind].length < perKind) by[e.kind].push({ kind: e.kind, title: e.title, href: e.href, context: e.context });
+    if (by[e.kind].length < perKind) by[e.kind].push({ kind: e.kind, title: e.title, href: e.href, context: e.context, date: e.date });
   }
   return by;
 }
