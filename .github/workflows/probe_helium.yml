@@ -1,0 +1,30 @@
+name: probe helium
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: market-terminal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt "pyiceberg[pyarrow]==0.12.0"
+      - name: GEODNET page
+        run: |
+          python -m app.ingestion.geodnet_network --preview /tmp/g.json || true
+          python -c "import json;m=json.load(open('/tmp/g.json'))[0]['metadata'];print(m['latest'],m['missing_today'])" || true
+      - name: Helium tables
+        run: |
+          time python -m app.ingestion.helium_network --preview /tmp/h.json || true
+          python - <<'PY' || true
+          import json
+          r=json.load(open('/tmp/h.json'))[0]; m=r['metadata']
+          print('value',r.get('value')); print('failures',m['failures'])
+          print('months',m['monthly'][-8:]); print('active',m['active_hotspots'])
+          d=sorted(m['daily']); print('days',len(d),d[:1],d[-3:]); print(m['daily'][d[-2]] if len(d)>1 else None)
+          print('365',m['last_365d'])
+          PY
