@@ -119,14 +119,14 @@ def store(conn, sector: str, path: Path, digest: str, pages: list, answer: Optio
 
 def read_one(path: Path, sector: str) -> tuple:
     """(pages, checked answer, dropped, provider); raises if nothing can be read."""
-    from app.llm import call_claude, untrusted
+    from app.llm import call_trusted, untrusted
     pages = reports.page_texts(path)
     if not any(pages):
         raise ValueError("no text could be extracted (possibly a scanned PDF)")
     prompt = "\n".join([f"Sector folder: {sector}", f"File: {path.name}", "",
                         "Report text, with page markers:", untrusted("report", reports.text_for_model(pages)), "",
                         "Return the summary as JSON in the required format."])
-    result = call_claude(prompt, SYSTEM, schema=SCHEMA)
+    result = call_trusted(prompt, SYSTEM, schema=SCHEMA)
     answer, dropped = reports.check(result.data or {}, pages)
     for key in ("publisher", "published", "datasets", "dashboard_ideas"):
         answer[key] = (result.data or {}).get(key) or ([] if key in ("datasets", "dashboard_ideas") else None)

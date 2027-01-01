@@ -2,10 +2,15 @@ import contextlib
 import io
 import json
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from app import llm
+
+# Codex counts its calls in a file: keep the tests' count out of the real one.
+llm.CODEX_USAGE_FILE = Path(tempfile.mkdtemp()) / "codex_usage.json"
 
 
 def completed(stdout, code=0, stderr=""):
@@ -92,6 +97,85 @@ class Schema(unittest.TestCase):
              contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(llm.LLMUnavailable):
                 llm.generate("p", system="s", schema=self.SCHEMA)
+
+
+def codex_run(answer, items=("agent_message",), code=0, failure=None):
+    """A fake `codex exec`: writes the final message where -o says and prints JSON events."""
+    def run(command, **kwargs):
+        Path(command[command.index("-o") + 1]).write_text(answer)
+        events = [{"type": "item.completed", "item": {"type": t}} for t in items]
+        if failure:
+            events.append({"type": "turn.failed", "error": {"message": failure}})
+        return completed("\n".join(json.dumps(e) for e in events), code=code)
+    return run
+
+
+CLAUDE_LIMIT = completed(json.dumps({"result": "You've hit your usage limit", "is_error": True}), code=1)
+
+
+@mock.patch.object(llm.Path, "exists", return_value=True)
+class Codex(unittest.TestCase):
+    def setUp(self):
+        llm.CODEX_USAGE_FILE.unlink(missing_ok=True)
+
+    def generate(self, runs, ollama=None, **kwargs):
+        queue = iter(runs)
+
+        def step(*args, **kw):
+            nxt = next(queue)
+            return nxt(*args, **kw) if callable(nxt) else nxt
+        with mock.patch.object(llm.subprocess, "run", side_effect=step) as run, \
+             mock.patch.object(llm.requests, "post", side_effect=ollama) as post, \
+             contextlib.redirect_stderr(io.StringIO()):
+            try:
+                return llm.generate("prompt", system="Be brief.", **kwargs), run, post
+            except llm.LLMUnavailable as exc:
+                return exc, run, post
+
+    def test_codex_answers_when_claude_is_out_of_usage(self, _):
+        result, run, post = self.generate([CLAUDE_LIMIT, codex_run("Codex answer.")])
+        self.assertEqual((result.text, result.provider), ("Codex answer.", "codex"))
+        self.assertTrue(llm.trusted(result))
+        self.assertIn("usage limit", result.fallback_reason)
+        post.assert_not_called()
+        command = run.call_args_list[1].args[0]
+        for flag in ("exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check"):
+            self.assertIn(flag, command)
+        self.assertEqual(command[command.index("--sandbox") + 1], "read-only")
+        self.assertIn("features.shell_tool=false", command)
+        self.assertEqual(command[-1], "-")
+        self.assertIn(llm.UNTRUSTED_RULE, run.call_args_list[1].kwargs["input"])
+
+    def test_an_answer_after_a_tool_is_discarded(self, _):
+        runs = [CLAUDE_LIMIT, codex_run("I read your files.", items=("command_execution", "agent_message"))]
+        result, _, _ = self.generate(runs, [FakeResponse({"response": "Local."})])
+        self.assertEqual(result.provider, "ollama")
+        self.assertFalse(llm.trusted(result))
+        self.assertIn("used a tool", result.fallback_reason)
+
+    def test_codex_limit_and_daily_cap(self, _):
+        result, _, _ = self.generate([CLAUDE_LIMIT, codex_run("", code=1, failure="usage limit reached")],
+                                     [FakeResponse({"response": "Local."})])
+        self.assertIn("usage limit reached", result.fallback_reason)
+        llm._codex_calls_today(add=llm.CODEX_DAILY_CALL_CAP)
+        result, run, _ = self.generate([CLAUDE_LIMIT], [FakeResponse({"response": "Local."})])
+        self.assertEqual(run.call_count, 1)
+        self.assertIn("daily cap", result.fallback_reason)
+
+    def test_backfill_waits_instead_of_using_the_local_model(self, _):
+        result, _, post = self.generate([CLAUDE_LIMIT, codex_run("", code=1)], allow_local=False)
+        self.assertIsInstance(result, llm.LLMUnavailable)
+        post.assert_not_called()
+
+    def test_codex_json_is_parsed_and_checked(self, _):
+        schema = {"type": "object", "required": ["pick"], "properties": {"pick": {"type": "string"}}}
+        result, run, _ = self.generate([CLAUDE_LIMIT, codex_run('```json\n{"pick": "n3"}\n```')], schema=schema)
+        self.assertEqual(result.data, {"pick": "n3"})
+        self.assertIn('"required": ["pick"]', run.call_args_list[1].kwargs["input"])
+        result, _, _ = self.generate([CLAUDE_LIMIT, codex_run('{"other": 1}')], [FakeResponse({"response": '{"pick": "x"}'})],
+                                     schema=schema)
+        self.assertEqual(result.provider, "ollama")
+        self.assertIn("missing pick", result.fallback_reason)
 
 
 class Untrusted(unittest.TestCase):

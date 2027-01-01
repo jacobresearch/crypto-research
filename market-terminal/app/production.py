@@ -53,12 +53,12 @@ PODCAST_SCHEMA = {
 
 
 def draft_podcast(conn) -> int:
-    from app.llm import call_claude
+    from app.llm import call_trusted
 
     sources = gather(conn, days=7)[:30]
     if len(sources) < 5:
         raise RuntimeError("too few checked sources this week for a podcast")
-    result = call_claude("\n".join([
+    result = call_trusted("\n".join([
         f"Write the script for this week's audio briefing (week to {date.today():%-d %B %Y}), about eight to ten minutes read aloud.",
         "It is narrated by one voice, so write for the ear: short sentences, signposting ('First...', 'The second story...'),"
         " numbers said simply ('about 220 billion dollars'), no tables, no lists, no URLs. Credit sources by name when speaking"
@@ -124,14 +124,14 @@ VIDEO_SYSTEM = VOICE.replace("Cite them inline as [1], [2].", "Use only the appr
 
 
 def draft_video(conn, article_id: int) -> int:
-    from app.llm import call_claude, untrusted
+    from app.llm import call_trusted, untrusted
 
     with conn.cursor() as cur:
         cur.execute("SELECT kind, status, title, body FROM drafts WHERE id = %s;", (article_id,))
         kind, status, title, body = cur.fetchone()
     if kind != "article" or status not in ("approved", "scheduled", "published"):
         raise ValueError("video scripts are made from approved articles")
-    result = call_claude("\n".join([
+    result = call_trusted("\n".join([
         f"Turn this approved article into a 3 to 5 minute explainer video script: {title}",
         "Each scene pairs narration with a visual built from data (the dashboards' charts, a table, simple motion graphics).",
         "", untrusted("article", body)]), VIDEO_SYSTEM, schema=VIDEO_SCHEMA)
@@ -162,13 +162,13 @@ REPORT_SCHEMA = {
 
 
 def draft_report(conn) -> int:
-    from app.llm import call_claude
+    from app.llm import call_trusted
 
     sources = gather(conn, days=31)[:60]
     if len(sources) < 10:
         raise RuntimeError("too few checked sources this month for a report")
     month = f"{date.today().replace(day=1):%B %Y}"
-    result = call_claude("\n".join([
+    result = call_trusted("\n".join([
         f"Write the monthly research review for the month before {month}: a deep dive for institutional readers.",
         "Structure: headline; one-sentence standfirst; 'Summary' (five bullet points); one section per sector where the month"
         " brought real developments (AI, robotics, payments and fintech, tokenization, crypto and stablecoins, macro), each with"
@@ -203,11 +203,11 @@ def existing_signals(conn) -> list:
 
 
 def draft_ideas(conn) -> list:
-    from app.llm import call_claude
+    from app.llm import call_trusted
 
     sources = gather(conn, days=14)[:40]
     ideas = research_ideas(conn, days=14)
-    result = call_claude("\n".join([
+    result = call_trusted("\n".join([
         "Propose up to four new charts or datasets for the research website's dashboards that would answer a question the"
         " recent material raises and the dashboards do not yet answer. Favour proprietary combinations of data over"
         " replicating standard databases. For data sources, say 'already collected' only if it is in the list of existing"

@@ -356,7 +356,7 @@ def has_figures(text: str) -> bool:
 def extract(ticker: str, project: dict, metadata: dict, budget: int, root: Path = ARCHIVE,
             subject: str = "a DePIN project") -> tuple:
     """Reads this project's unread posts, newest first. Returns (posts read, figures kept)."""
-    from app.llm import generate
+    from app.llm import generate, trusted
     folder = root / ticker
     manifest = read_manifest(folder)
     todo = sorted((k for k, m in manifest.items() if not m.get("skipped") and not m.get("extracted")),
@@ -372,8 +372,8 @@ def extract(ticker: str, project: dict, metadata: dict, budget: int, root: Path 
             break
         result = generate(prompt(project, text), system=SYSTEM.format(subject=subject),
                           task=f"{ticker} disclosure extraction", schema=schema(project))
-        if result.provider != "claude":
-            raise RuntimeError(f"Claude Code unavailable ({result.fallback_reason}); disclosure figures are only taken from Claude")
+        if not trusted(result):
+            raise RuntimeError(f"Claude Code and Codex unavailable ({result.fallback_reason}); disclosure figures are only taken from Claude or Codex")
         kept, dropped = check(result.data or {}, text, project)
         merge(metadata, ticker, project, {**entry, "url": entry["url"]}, kept, dropped)
         entry["extracted"] = date.today().isoformat()

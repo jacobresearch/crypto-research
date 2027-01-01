@@ -33,6 +33,7 @@ from typing import Optional
 import requests
 
 from app import documents
+from app.llm import trusted
 from app.podcasts import CATEGORIES, locate
 
 KIND = "newsletter_post"
@@ -243,7 +244,7 @@ def check(answer: dict, text: str) -> tuple:
 
 def summarise(doc: dict, claude: bool = True, allow_fallback: bool = True):
     """Returns (result, Claude Code's error or None). Raises ClaudeUnavailable if no fallback is allowed."""
-    from app.llm import call_claude, call_ollama, untrusted
+    from app.llm import call_claude, call_codex, call_ollama, untrusted
     from app.podcasts import ClaudeUnavailable
 
     note = " (public preview only; the full post is for subscribers)" if doc["metadata"].get("preview_only") else ""
@@ -257,6 +258,13 @@ def summarise(doc: dict, claude: bool = True, allow_fallback: bool = True):
             return call_claude(prompt, SYSTEM, schema=SCHEMA), None
         except Exception as exc:  # noqa: BLE001
             reason = str(exc)
+    # Codex (the ChatGPT subscription) next: as trusted as Claude, never provisional.
+    try:
+        result = call_codex(prompt, SYSTEM, schema=SCHEMA)
+        result.fallback_reason = reason
+        return result, reason
+    except Exception as exc:  # noqa: BLE001
+        reason = f"{reason}; Codex failed ({exc})"
     if not allow_fallback:
         raise ClaudeUnavailable(reason)
     result = call_ollama(prompt, SYSTEM, schema=SCHEMA, num_ctx=32768)
@@ -281,7 +289,7 @@ def store(conn, doc: dict, answer: dict, result, dropped: list) -> None:
             cur.execute("INSERT INTO items (document_id, kind, text, categories) VALUES (%s, 'research_idea', %s, %s);",
                         (doc["id"], idea, categories))
         meta = {"summary": {"provider": result.provider, "model": result.model, "fallback_reason": result.fallback_reason,
-                            "provisional": result.provider != "claude", "thesis": answer["thesis"],
+                            "provisional": not trusted(result), "thesis": answer["thesis"],
                             "companies": answer.get("companies", []), "dropped": dropped,
                             "cost_usd_equivalent": result.cost_usd_equivalent}}
         cur.execute("""
@@ -297,7 +305,7 @@ def summarise_and_store(conn, doc: dict, claude: bool = True, allow_fallback: bo
     if not answer.get("thesis") or not answer.get("summary"):
         raise RuntimeError(f"{result.provider} returned no thesis or summary")
     store(conn, doc, answer, result, dropped)
-    label = "claude" if result.provider == "claude" else f"{result.model} (provisional)"
+    label = result.provider if trusted(result) else f"{result.model} (provisional)"
     kept = len(answer["evidence"]) + len(answer["predictions"])
     return f"summarised by {label}: {kept} points kept, {len(dropped)} dropped", claude_error
 

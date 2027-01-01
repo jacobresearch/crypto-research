@@ -323,7 +323,7 @@ def render(c: dict) -> str:
 
 def main(argv: Optional[list] = None) -> None:
     from app.ingestion.agentic import connect
-    from app.llm import call_claude
+    from app.llm import call_trusted
 
     conn = connect()
     try:
@@ -336,7 +336,7 @@ def main(argv: Optional[list] = None) -> None:
             raise SystemExit("Too little checked material for a research memo; nothing written.")
         revisions = guidance_revisions(conn)
         tracked = open_hypotheses(conn)
-        result = call_claude(build_prompt(sources, revisions, tracked), SYSTEM, schema=SCHEMA)
+        result = call_trusted(build_prompt(sources, revisions, tracked), SYSTEM, schema=SCHEMA)
         answer, dropped, flagged = check(result.data or {}, sources, revisions, {h["id"] for h in tracked})
         new_ids, _ = store(conn, answer, sources, result, dropped, flagged)
     finally:

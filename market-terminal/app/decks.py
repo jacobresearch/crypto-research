@@ -290,11 +290,11 @@ def prompt(ticker: str, company: dict, pages: list) -> str:
 
 
 def ask_model(ticker: str, company: dict, pages: list) -> dict:
-    from app.llm import generate
+    from app.llm import generate, trusted
     result = generate(prompt(ticker, company, pages), system=SYSTEM, task=f"{ticker} deck extraction",
                       schema=schema(company))
-    if result.provider != "claude":
-        raise RuntimeError(f"Claude Code unavailable ({result.fallback_reason}); deck figures are only taken from Claude")
+    if not trusted(result):
+        raise RuntimeError(f"Claude Code and Codex unavailable ({result.fallback_reason}); deck figures are only taken from Claude or Codex")
     return result.data or {}
 
 

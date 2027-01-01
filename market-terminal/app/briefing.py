@@ -777,7 +777,7 @@ def store(conn, today: date, markdown: str, answer: dict, result, baseline: dict
 
 def main(argv: Optional[list] = None) -> None:
     from app.ingestion.agentic import connect
-    from app.llm import generate
+    from app.llm import generate, trusted
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="print the briefing; store and save nothing")
@@ -831,6 +831,8 @@ def main(argv: Optional[list] = None) -> None:
         answer, dropped = check_answer(result.data or {}, news, moves, podcasts)
         if result.provider == "claude":
             written_by = f"Written by Claude ({result.model})."
+        elif result.provider == "codex":
+            written_by = f"Written by Codex ({result.model}) because Claude Code was unavailable ({result.fallback_reason})."
         else:
             written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
                           f"({result.fallback_reason}). Expect weaker judgement than usual.")
@@ -853,7 +855,7 @@ def main(argv: Optional[list] = None) -> None:
         new_baseline = baseline_of(series)
         new_baseline[DATASETS_KEY] = {k: dataset_changes.stored(f) for k, f in facts.items()}
         store(conn, today, markdown, answer, result, new_baseline, stats)
-        if result.provider == "claude":
+        if trusted(result):
             try:
                 from app.public_briefing import publish_automatically
                 print(publish_automatically(conn, today, markdown, answer["headline"], f"{result.provider} ({result.model})"))

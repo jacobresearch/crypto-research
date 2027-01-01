@@ -21,6 +21,7 @@ from datetime import date
 from typing import Optional
 
 from app import drafts
+from app.llm import TRUSTED_PROVIDERS
 
 KIND = "briefing"
 # Private heading -> heading on the website, in the order the briefing has them.
@@ -123,7 +124,7 @@ def main() -> None:
         if not row:
             sys.exit("No briefing stored yet.")
         day, markdown, headline, provider, model = row
-        if provider != "claude":
+        if provider not in TRUSTED_PROVIDERS:
             sys.exit(f"The {day} briefing was written by the local model, so it is not offered for the website.")
         draft_id = draft_for_website(conn, day, markdown, headline or "", f"{provider} ({model})")
     finally:

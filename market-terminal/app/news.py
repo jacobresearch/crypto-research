@@ -225,7 +225,7 @@ def nominees(conn, doc_ids: list) -> list:
 
 def confirm(conn, candidates: list) -> list:
     """The ids Claude Code confirms as critical; without Claude, those carried by enough outlets."""
-    from app.llm import call_claude, untrusted
+    from app.llm import call_trusted, untrusted
 
     if not candidates:
         return []
@@ -234,7 +234,7 @@ def confirm(conn, candidates: list) -> list:
         prompt.append(f"[c{n}] {c['source']}" + (f", also {', '.join(c['also'])}" if c["also"] else ""))
         prompt.append(untrusted(f"c{n}", c["title"]))
     try:
-        answer = call_claude("\n".join(prompt), CONFIRM_SYSTEM, schema=CONFIRM_SCHEMA).data or {}
+        answer = call_trusted("\n".join(prompt), CONFIRM_SYSTEM, schema=CONFIRM_SCHEMA).data or {}
         chosen = {f"c{n}": c["id"] for n, c in enumerate(candidates, 1)}
         confirmed = [chosen[i] for i in answer.get("critical", []) if i in chosen]
         how = "claude"

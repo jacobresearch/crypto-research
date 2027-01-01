@@ -202,7 +202,7 @@ def is_source_match(kind: str, source: str, category: str, categories: list, sco
 MAX_CATEGORIES_FOR_OTHERS = 2
 
 
-SHAREABLE_SQL = """(metadata->'summary'->>'provider') = 'claude'
+SHAREABLE_SQL = """(metadata->'summary'->>'provider') IN ('claude', 'codex')
                AND COALESCE((metadata->>'preview_only')::boolean, false) = false"""
 MAX_SEARCH_WORDS = 8
 

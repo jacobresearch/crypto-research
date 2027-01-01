@@ -135,7 +135,7 @@ def releases(conn, ticker: Optional[str], limit: int) -> list:
 
 
 def extract(conn, doc: dict) -> str:
-    from app.llm import call_claude, untrusted
+    from app.llm import call_trusted, untrusted
 
     passages = outlook_passages(doc["text"])
     found, dropped, result = [], [], None
@@ -144,7 +144,7 @@ def extract(conn, doc: dict) -> str:
                             f"Release reporting period: {doc['metadata'].get('period')}", "",
                             "Passages from the earnings release that mention the outlook:",
                             untrusted("release", passages), "", "Return the guidance as JSON in the required format."])
-        result = call_claude(prompt, SYSTEM, schema=SCHEMA)
+        result = call_trusted(prompt, SYSTEM, schema=SCHEMA)
         found, dropped = check(result.data or {}, doc["text"])
     with conn.cursor() as cur:
         cur.execute("DELETE FROM items WHERE document_id = %s AND kind = %s;", (doc["id"], KIND))

@@ -87,12 +87,12 @@ def check(answer: dict, piece: str) -> tuple:
 
 def draft_social(conn, draft_id: int, kind: str, title: str, body: str, scheduled: Optional[date],
                  slug: Optional[str] = None) -> list:
-    from app.llm import call_claude, untrusted
+    from app.llm import call_trusted, untrusted
 
     day = scheduled or next_slot(date.today() + timedelta(days=1))
     substack_id = drafts.create(conn, "substack_post", title, substack_version(title, body, slug), [], "code (approved text, unchanged)",
                                 parent_id=draft_id, channel="Substack", metadata={"flagged": [], "verbatim_of": draft_id})
-    result = call_claude(f"Approved {kind}: {title}\n\n{untrusted('piece', body)}\n\nReturn the thread as JSON.", SYSTEM, schema=SCHEMA)
+    result = call_trusted(f"Approved {kind}: {title}\n\n{untrusted('piece', body)}\n\nReturn the thread as JSON.", SYSTEM, schema=SCHEMA)
     posts, problems = check(result.data or {}, body)
     if not posts:
         raise RuntimeError("the model returned no posts")

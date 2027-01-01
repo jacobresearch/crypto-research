@@ -5,7 +5,8 @@
     result.text, result.provider  # "claude" or "ollama"
 
 Claude Code runs first, in headless mode on the claude.ai subscription, so there
-is no API bill. It is called with its own system prompt, no tools and no MCP
+is no API bill. If it is out of usage, Codex (the ChatGPT subscription's CLI) answers
+next, locked down the same way; only then the local model. It is called with its own system prompt, no tools and no MCP
 servers, from an empty folder, which keeps each call to a few hundred tokens of
 overhead instead of Claude Code's usual ~30,000. If Claude Code is missing, out
 of usage, times out or errors, the local Ollama model answers instead, and the
@@ -18,6 +19,7 @@ Only runs on the Mac mini: GitHub Actions has neither Claude Code nor Ollama.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,6 +32,23 @@ import requests
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", str(Path.home() / ".local/bin/claude"))
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "sonnet")
 CLAUDE_TIMEOUT_SECONDS = 600
+
+CODEX_BIN = os.environ.get("CODEX_BIN") or shutil.which("codex") or "/opt/homebrew/bin/codex"
+CODEX_MODEL = os.environ.get("CODEX_MODEL", "")  # empty: Codex's default model
+CODEX_TIMEOUT_SECONDS = 600
+# Codex draws on the same allowance as Jacob's own ChatGPT and Codex use, so the agents
+# may make at most this many Codex calls a day. Counted in CODEX_USAGE_FILE.
+CODEX_DAILY_CALL_CAP = int(os.environ.get("CODEX_DAILY_CALL_CAP", "150"))
+CODEX_USAGE_FILE = Path(os.environ.get("CODEX_USAGE_FILE", str(Path.home() / ".market-terminal" / "codex_usage.json")))
+# Codex is a coding agent: every tool is switched off, and an answer produced after any
+# tool use (a command, a search, a file change) is thrown away.
+CODEX_SAFE_ITEMS = {"agent_message", "reasoning", "error"}
+CODEX_LOCKDOWN = [
+    "features.shell_tool=false", "features.unified_exec=false", "features.apps=false",
+    "features.multi_agent=false", "features.memories=false", 'web_search="disabled"',
+    "shell_environment_policy.include_only=[]",
+]
+TRUSTED_PROVIDERS = ("claude", "codex")
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")
@@ -44,7 +63,7 @@ UNTRUSTED_RULE = (
 @dataclass
 class LLMResult:
     text: str
-    provider: str  # "claude" or "ollama"
+    provider: str  # "claude", "codex" or "ollama"
     model: str
     fallback_reason: Optional[str] = None
     # What the call would cost at API prices. Claude Code reports it; on the
@@ -55,7 +74,13 @@ class LLMResult:
 
 
 class LLMUnavailable(RuntimeError):
-    """Neither Claude Code nor Ollama produced an answer."""
+    """No allowed model produced an answer."""
+
+
+def trusted(result: "LLMResult") -> bool:
+    """Written by Claude or Codex: good enough to publish and to take figures from. The local
+    model's output is provisional and never published."""
+    return result.provider in TRUSTED_PROVIDERS
 
 
 def untrusted(label: str, text: str) -> str:
@@ -119,6 +144,101 @@ def call_claude(prompt: str, system: str, model: str = CLAUDE_MODEL, timeout: in
     )
 
 
+def _codex_calls_today(add: int = 0) -> int:
+    from datetime import date
+    today = date.today().isoformat()
+    try:
+        usage = json.loads(CODEX_USAGE_FILE.read_text())
+    except (OSError, ValueError):
+        usage = {}
+    count = int(usage.get(today, 0)) + add
+    if add:
+        CODEX_USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        CODEX_USAGE_FILE.write_text(json.dumps({today: count}))
+    return count
+
+
+def _json_from(text: str) -> Any:
+    """The JSON object in a reply, allowing for a code fence or words around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object in the reply")
+    return json.loads(text[start:end + 1])
+
+
+def call_codex(prompt: str, system: str, model: str = CODEX_MODEL, timeout: int = CODEX_TIMEOUT_SECONDS,
+               schema: Optional[dict] = None) -> LLMResult:
+    """Codex on the ChatGPT subscription, with every tool off. Raises RuntimeError with a short reason."""
+    if not Path(CODEX_BIN).exists():
+        raise RuntimeError(f"Codex not found at {CODEX_BIN}")
+    if _codex_calls_today() >= CODEX_DAILY_CALL_CAP:
+        raise RuntimeError(f"Codex daily cap of {CODEX_DAILY_CALL_CAP} calls reached")
+    # Codex takes no separate system prompt, so the instructions lead the message.
+    full_prompt = f"{_system_prompt(system)}\n\nAnswer in one message. Do not run commands or use tools.\n\n{prompt}"
+    if schema is not None:
+        full_prompt += "\n\nReply with a single JSON object that follows this JSON Schema:\n" + json.dumps(schema)
+    with tempfile.TemporaryDirectory(prefix="llm-") as empty:
+        last = Path(empty) / "last.txt"
+        command = [CODEX_BIN, "exec", "--ephemeral", "--json", "--skip-git-repo-check", "--ignore-user-config",
+                   "--ignore-rules", "--sandbox", "read-only", "--color", "never", "-C", empty, "-o", str(last)]
+        for setting in CODEX_LOCKDOWN:
+            command += ["-c", setting]
+        if model:
+            command += ["-m", model]
+        command.append("-")
+        try:
+            done = subprocess.run(command, input=full_prompt, capture_output=True, text=True, timeout=timeout, cwd=empty)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f"Codex timed out after {timeout}s")
+        _codex_calls_today(add=1)
+        try:
+            text = last.read_text().strip()
+        except OSError:
+            text = ""
+    used, failure, writer = set(), "", model or "codex"
+    for line in done.stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        item = event.get("item") or {}
+        if item.get("type"):
+            used.add(item["type"])
+        if event.get("type") in ("turn.failed", "error"):
+            failure = str((event.get("error") or {}).get("message") or event.get("message") or "turn failed")
+        writer = event.get("model") or writer
+    if failure or done.returncode != 0 or not text:
+        detail = failure or (done.stderr or "").strip().splitlines()[-1:] or ["no answer"]
+        raise RuntimeError(f"Codex error: {detail if isinstance(detail, str) else detail[0]}"[:300])
+    if used - CODEX_SAFE_ITEMS:
+        raise RuntimeError(f"Codex used a tool ({', '.join(sorted(used - CODEX_SAFE_ITEMS))}); answer discarded")
+    data = None
+    if schema is not None:
+        try:
+            data = _json_from(text)
+        except ValueError as exc:
+            raise RuntimeError(f"Codex returned invalid JSON ({exc})")
+        missing = [k for k in schema.get("required", []) if k not in data]
+        if missing:
+            raise RuntimeError(f"Codex JSON is missing {', '.join(missing)}")
+    return LLMResult(text=text, provider="codex", model=writer, data=data)
+
+
+def call_trusted(prompt: str, system: str, schema: Optional[dict] = None, model: str = CLAUDE_MODEL) -> LLMResult:
+    """Claude Code, then Codex: for work that must never come from the local model. Raises
+    RuntimeError naming both failures."""
+    try:
+        return call_claude(prompt, system, model=model, schema=schema)
+    except Exception as exc:  # noqa: BLE001
+        reason = str(exc)
+    try:
+        result = call_codex(prompt, system, schema=schema)
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"Claude Code failed ({reason}); Codex failed ({exc})")
+    result.fallback_reason = reason
+    return result
+
+
 def call_ollama(prompt: str, system: str, model: str = OLLAMA_MODEL, timeout: int = OLLAMA_TIMEOUT_SECONDS,
                 schema: Optional[dict] = None, num_ctx: int = 16384) -> LLMResult:
     body = {
@@ -146,8 +266,9 @@ def call_ollama(prompt: str, system: str, model: str = OLLAMA_MODEL, timeout: in
 
 
 def generate(prompt: str, system: str, task: str = "", claude_model: str = CLAUDE_MODEL,
-             schema: Optional[dict] = None) -> LLMResult:
-    """Claude Code first, then Ollama. Raises LLMUnavailable if both fail.
+             schema: Optional[dict] = None, allow_local: bool = True) -> LLMResult:
+    """Claude Code first, then Codex, then Ollama (unless allow_local is False, as for
+    backfill, which waits for a trusted model instead). Raises LLMUnavailable if none answers.
 
     With a JSON schema, result.data holds the parsed answer. Callers must still
     check the content (for example that cited IDs exist): a schema fixes the
@@ -157,10 +278,19 @@ def generate(prompt: str, system: str, task: str = "", claude_model: str = CLAUD
         return call_claude(prompt, system, model=claude_model, schema=schema)
     except Exception as exc:  # noqa: BLE001 - any failure moves on to the fallback
         reason = str(exc)
+    print(f"Warning: {task or 'LLM call'} falling back to Codex: {reason}", file=sys.stderr)
+    try:
+        result = call_codex(prompt, system, schema=schema)
+        result.fallback_reason = reason
+        return result
+    except Exception as exc:  # noqa: BLE001
+        reason = f"Claude Code failed ({reason}); Codex failed ({exc})"
+    if not allow_local:
+        raise LLMUnavailable(reason)
     print(f"Warning: {task or 'LLM call'} falling back to Ollama: {reason}", file=sys.stderr)
     try:
         result = call_ollama(prompt, system, schema=schema)
     except Exception as exc:  # noqa: BLE001
-        raise LLMUnavailable(f"Claude Code failed ({reason}); Ollama failed ({exc})")
+        raise LLMUnavailable(f"{reason}; Ollama failed ({exc})")
     result.fallback_reason = reason
     return result

@@ -178,7 +178,7 @@ def save(conn, kind: str, answer: dict, sources: list, result, extra: Optional[d
 
 
 def draft_article(conn) -> int:
-    from app.llm import call_claude
+    from app.llm import call_trusted
 
     candidates = gather(conn, days=14)
     if len(candidates) < 5:
@@ -186,7 +186,7 @@ def draft_article(conn) -> int:
     ideas = research_ideas(conn)
     agenda = research_agenda(conn)
     menu = "\n".join(f"[{n}] {s['kind']}: {s['title']}" for n, s in enumerate(candidates, 1))
-    pick = call_claude("\n".join([
+    pick = call_trusted("\n".join([
         "Choose the single most interesting topic for an original, data-led article this week, and the sources to write it from.",
         "Prefer the research agenda's priorities where the sources can answer them with evidence; otherwise a question that"
         " connects several sources or sectors.", "",
@@ -196,7 +196,7 @@ def draft_article(conn) -> int:
     chosen = [candidates[n - 1] for n in pick.get("source_numbers", []) if 1 <= n <= len(candidates)]
     if len(chosen) < 3:
         raise RuntimeError("the editor chose fewer than three usable sources")
-    result = call_claude("\n".join([
+    result = call_trusted("\n".join([
         f"Write an article on: {pick['topic']}", f"The question it answers: {pick['angle']}", "",
         "Structure: a headline, a one-sentence standfirst, then sections with ## headings. Open with the finding,"
         " not background. End with what to watch next and what would change the conclusion.", "",
@@ -205,13 +205,13 @@ def draft_article(conn) -> int:
 
 
 def draft_newsletter(conn) -> int:
-    from app.llm import call_claude
+    from app.llm import call_trusted
 
     sources = gather(conn, days=LOOKBACK_DAYS)[:40]
     if len(sources) < 5:
         raise RuntimeError("too few checked sources this week to write a newsletter")
     week = f"week to {date.today():%-d %B %Y}"
-    result = call_claude("\n".join([
+    result = call_trusted("\n".join([
         f"Write this {week}'s newsletter.",
         "Structure: a headline; a one-sentence standfirst; 'The week in one paragraph'; then three to five short"
         " sections, each a development or theme that matters, with what it means and what to watch; then"

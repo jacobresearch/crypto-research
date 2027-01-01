@@ -78,12 +78,24 @@ DOC = {"id": 1, "source": "Show", "title": "Ep", "text": "t", "published_at": da
 
 
 class Fallback(unittest.TestCase):
-    def run_summarise(self, claude_fails, **kwargs):
+    def run_summarise(self, claude_fails, codex_works=False, **kwargs):
         claude = mock.Mock(side_effect=RuntimeError("usage limit") if claude_fails else None,
                            return_value=LLMResult("x", "claude", "sonnet", data={}))
+        codex = mock.Mock(side_effect=None if codex_works else RuntimeError("Codex not found"),
+                          return_value=LLMResult("z", "codex", "gpt", data={}))
         ollama = mock.Mock(return_value=LLMResult("y", "ollama", "qwen3:8b", data={}))
-        with mock.patch("app.llm.call_claude", claude), mock.patch("app.llm.call_ollama", ollama):
+        with mock.patch("app.llm.call_claude", claude), mock.patch("app.llm.call_codex", codex), \
+             mock.patch("app.llm.call_ollama", ollama):
             return podcasts.summarise(DOC, SEGMENTS, **kwargs), claude, ollama
+
+    def test_codex_before_the_local_model(self):
+        (result, error), _, ollama = self.run_summarise(True, codex_works=True)
+        self.assertEqual(result.provider, "codex")
+        self.assertIn("usage limit", error)
+        ollama.assert_not_called()
+        (result, _), claude, _ = self.run_summarise(False, codex_works=True, claude=False, allow_fallback=False)
+        self.assertEqual(result.provider, "codex")
+        claude.assert_not_called()
 
     def test_claude_first(self):
         (result, error), _, ollama = self.run_summarise(False)

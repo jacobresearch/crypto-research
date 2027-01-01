@@ -279,7 +279,7 @@ def check(answer: dict, pages: list) -> tuple:
 
 
 def process(conn, doc: dict) -> str:
-    from app.llm import call_claude, untrusted
+    from app.llm import call_trusted, untrusted
 
     pdf_url = find_pdf(doc)
     if not pdf_url:
@@ -300,7 +300,7 @@ def process(conn, doc: dict) -> str:
     prompt = "\n".join([f"Publisher: {doc['source']}", f"Report: {doc['title']}", "",
                         "Report text, with page markers:", untrusted("report", text_for_model(pages)), "",
                         "Return the summary as JSON in the required format."])
-    result = call_claude(prompt, SYSTEM, schema=SCHEMA)  # no local fallback: report statistics need care
+    result = call_trusted(prompt, SYSTEM, schema=SCHEMA)  # no local fallback: report statistics need care
     answer, dropped = check(result.data or {}, pages)
     if not answer.get("summary"):
         raise RuntimeError("the model returned no summary")
