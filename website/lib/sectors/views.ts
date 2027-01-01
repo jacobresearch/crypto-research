@@ -37,10 +37,17 @@ const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   fintech: SINGLE,
   payments: SINGLE,
   cybersecurity: SINGLE,
+  energy: SINGLE,
 };
 
 /** The sections of single-page sectors' dashboards, shown as a row of links under Dashboards. */
 export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
+  energy: [
+    { id: "generation", name: "Turbines" },
+    { id: "grid", name: "Grid equipment" },
+    { id: "storage", name: "Battery storage" },
+    { id: "sources", name: "Sources" },
+  ],
   macro: [
     { id: "aging-population", name: "Aging Population" },
     { id: "deglobalisation", name: "Deglobalisation & the Dollar" },

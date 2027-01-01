@@ -856,7 +856,7 @@ export const sectorContent: SectorContent[] = [
           { name: "Constellation Energy", ticker: "CEG", note: "Largest US nuclear fleet" },
           { name: "Vistra", ticker: "VST", note: "Gas and nuclear power" },
         ],
-        charts: [c("ai", "Energy needed for AI")],
+        charts: [c("energy", "Turbine orders and sales"), c("ai", "Energy needed for AI")],
       },
       {
         layer: "Fuels",
@@ -870,6 +870,7 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Grid equipment",
         text: "Turbines, transformers and electrical gear.",
+        charts: [c("energy", "Grid equipment demand")],
         companies: [
           { name: "GE Vernova", ticker: "GEV", note: "Gas turbines, wind and grid equipment" },
           { name: "Siemens Energy", ticker: "ENR.DE", note: "Turbines and grid technology" },
@@ -879,7 +880,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Storage and new nuclear",
         text: "Batteries and small reactors.",
+        charts: [c("energy", "Battery storage deployments"), c("energy", "Megapack factory capacity")],
         companies: [
+          { name: "Tesla", ticker: "TSLA", note: "Megapack for utility storage and Powerwall for homes" },
           { name: "Fluence", ticker: "FLNC", note: "Grid battery storage" },
           { name: "CATL", ticker: "300750.SZ", note: "The largest battery maker" },
           { name: "Oklo", ticker: "OKLO", note: "Small nuclear reactors in development" },

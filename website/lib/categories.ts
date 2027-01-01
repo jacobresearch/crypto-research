@@ -133,7 +133,8 @@ export const categories: Category[] = [
   {
     slug: "energy",
     name: "Energy",
-    summary: "Power generation, fuels, grids and the shift to low-carbon supply.",
-    live: false,
+    summary: "Power generation, grid equipment and battery storage, tracked through company disclosures.",
+    live: true,
+    liveLabel: "Quarterly data",
   },
 ];

@@ -66,7 +66,7 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
         </Link>
       </div>
       {onDashboard && single && (
-        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] pt-4 lg:flex-wrap lg:overflow-visible">
+        <div className={`flex gap-2 pt-4 ${slug === "energy" ? "flex-wrap" : "overflow-x-auto [scrollbar-width:none] lg:flex-wrap lg:overflow-visible"}`}>
           <Link href={`${base}/${single.id}`} onClick={() => setHash("")} className={pillClass(!sections.some((x) => x.id === hash))}>
             {DIRECTORY_VIEW.name}
           </Link>

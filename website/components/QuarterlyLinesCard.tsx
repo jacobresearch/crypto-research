@@ -14,7 +14,7 @@ export type QuarterSeries = {
   strong?: boolean;
   /** Drawn dashed, to tell it from a line of similar colour. */
   dashed?: boolean;
-  /** Calendar quarter ends (YYYY-MM-DD) and percentages. */
+  /** Calendar quarter ends (YYYY-MM-DD) and values in the selected unit. */
   data: { quarter: string; value: number }[];
 };
 
@@ -27,17 +27,21 @@ export type QuarterView = {
   series: QuarterSeries[];
   /** A dashed level across the chart, such as 100% of revenue. */
   reference?: { y: number; label: string };
-  /** What the values are: percent (the default) or US$ in millions or billions. */
+  /** What the values are: percent (the default), US dollars, power or energy. */
   unit?: Unit;
   /** Label short histories by quarter and preserve gaps between observations. */
   quarterlyDetail?: boolean;
+  /** Preserve the selected view and its reporting unit in CSV exports. */
+  exportUnit?: string;
 };
 
-type Unit = "percent" | "usdBillions" | "usdMillions";
+type Unit = "percent" | "usdBillions" | "usdMillions" | "GW" | "GWh";
 const formatValue = (v: number, unit: Unit = "percent") =>
+  unit === "GW" || unit === "GWh" ? `${Number(v.toFixed(3))} ${unit}` :
   unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
   unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(1)}B` : `${v.toFixed(1)}%`;
 const formatAxis = (v: number, unit: Unit = "percent") =>
+  unit === "GW" || unit === "GWh" ? `${Number(v.toFixed(3))} ${unit}` :
   unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
   unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v)}B` : `${v}%`;
 
@@ -67,6 +71,8 @@ function QuarterTooltip({
   unit?: Unit;
   /** Label short histories by quarter and preserve gaps between observations. */
   quarterlyDetail?: boolean;
+  /** Preserve the selected view and its reporting unit in CSV exports. */
+  exportUnit?: string;
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
@@ -157,7 +163,10 @@ export default function QuarterlyLinesCard({
   const quarterTicks = rows.filter((_, i) => i % tickStep === 0 || i === rows.length - 1).map(r => r.time);
   return (
     <CardFrame
-      table={rows}
+      table={view.exportUnit ? rows.map(row => ({
+        quarter: row.quarter, measure: view.metric, group: view.group, unit: view.exportUnit,
+        ...Object.fromEntries(view.series.map(s => [s.name, row[s.name]])),
+      })) : rows}
       {...text}
       unitLabel={view.unitLabel}
       legend={
@@ -188,7 +197,7 @@ export default function QuarterlyLinesCard({
               type="number"
               domain={[allTicks[0], allTicks[allTicks.length - 1]]}
               ticks={allTicks}
-              width={view.unit === "usdMillions" ? 64 : view.unit === "usdBillions" ? 52 : 40}
+              width={view.unit === "usdMillions" || view.unit === "GW" || view.unit === "GWh" ? 64 : view.unit === "usdBillions" ? 52 : 40}
               tickFormatter={(v: number) => formatAxis(v, view.unit)}
               tick={{ fontSize: 11, fill: "var(--ink-3)" }}
               axisLine={false}
@@ -205,7 +214,7 @@ export default function QuarterlyLinesCard({
               />
             )}
             {view.series.map((s) => {
-              const faded = focus.name !== null && focus.name !== s.name;
+              const faded = focus.name !== null && focus.name !== s.name && view.series.some(item => item.name === focus.name);
               return (
                 <Line
                   key={s.name}
