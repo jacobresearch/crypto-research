@@ -112,3 +112,17 @@ def test_sample_reads_the_newest_documents_and_filings(tmp_path):
     got = [p.name for p in decks.decks_for("X", tmp_path / "decks", company, tmp_path / "filings")]
     assert sorted(got) == ["8-K_1_q22026exhibit991.htm", "q1.pdf", "q3.pdf"]
     assert decks.page_texts(filings / "8-K_1_q22026exhibit991.htm") == ["Revenue was $1.0 billion."]
+
+
+def test_accounting_and_templates(tmp_path):
+    assert decks.accounting_of("gross_margin_non_gaap") == "non-GAAP"
+    assert decks.accounting_of("free_cash_flow") == "non-GAAP"
+    assert decks.accounting_of("net_income_gaap") == "GAAP"
+    assert decks.accounting_of("data_center_revenue") == "GAAP"
+    assert decks.accounting_of("guide_revenue") == "GAAP"
+    assert decks.accounting_of("payment_volume") == "KPI"
+    cfg = tmp_path / "m.yaml"
+    cfg.write_text("companies:\n  V:\n    name: Visa\n    periods: fy_sept\n    template: payments\n    metrics:\n      revenue: Net revenue, Visa's definition.\n")
+    loaded = decks.load_config(cfg)["V"]
+    assert loaded["metrics"]["revenue"] == "Net revenue, Visa's definition."
+    assert "payment_volume" in loaded["metrics"] and loaded["note"] == ""

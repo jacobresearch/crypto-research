@@ -5,6 +5,19 @@ Railway; the agents run on the Mac mini (pipeline/scripts) and in GitHub Actions
 
 ## Company onboarding
 
+Three layers of company data:
+
+| Layer | Source | What |
+|---|---|---|
+| Standard financials | SEC company facts (`app.sec_facts`) | Revenue, margins, earnings, cash flow, capex, balances |
+| Industry intelligence | Decks, releases (`app.decks`, templates in `sector_templates.yaml`) | Segments, operating KPIs, guidance |
+| Proprietary intelligence | Our calculations (documented formulas) | Indices, market share, benchmarks |
+
+Rules: GAAP and non-GAAP figures are never mixed (each figure records which); reported
+currency is kept and any conversion is a documented derived figure; calculated values
+are marked as such; restated values keep their history; nothing unverified is published.
+The terminal's Data page (/data) shows coverage per company and the validation queue.
+
 Company figures come from quarterly investor documents, in two steps that run each
 morning in `pipeline/scripts/run_corporate.sh`:
 
@@ -30,14 +43,15 @@ new comparison. Progress is measured in companies with checked history, not PDFs
 **Order:** done: NVIDIA, AMD. Batch 1 (sampling): Microsoft, Alphabet, Amazon, Meta (AI financials).
 Batch 2: TSMC, Micron (chip supply chain). Batch 3: Coinbase, Robinhood (fintech).
 
-**Six-week programme (from 4 January 2027, about 100 public companies):**
+**Programme to 7 February 2027 (100+ validated public companies):**
 
-| Week | Work |
-|---|---|
-| 1 | Finish and validate the first ten; SEC financials layer, sector templates, automatic checks |
-| 2-3 | US-listed companies across all sectors, about 30 a week; profiles go live as batches pass |
-| 4-5 | Non-US companies (ASML, SK Hynix, Samsung, FANUC, Keyence, Adyen, Wise, Siemens) and gaps |
-| 6 | Cross-company indicators, final checks |
+| By | Cumulative | Work |
+|---|---|---|
+| 10 Jan | 10 | SEC layer, templates, automatic checks; the first ten validated |
+| 17 Jan | 45 | First expanded batch |
+| 24 Jan | 80 | Broad US-listed coverage |
+| 31 Jan | 100+ | Non-US companies |
+| 7 Feb | 100+ validated | Proprietary indicators and sector dashboards |
 
 Core financials (revenue, operating and net income, cash flow, capex, balances) come from
 SEC company facts (`app.sec_facts`, signal `company_sec_financials`); decks are read for

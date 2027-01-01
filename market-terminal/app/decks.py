@@ -59,9 +59,20 @@ MAX_CHARS_FOR_MODEL = 90_000
 UNITS = ("usd_bn", "usd_m", "pct")
 
 
-def load_config(path: Path = CONFIG_PATH) -> dict:
+TEMPLATES_PATH = ROOT / "app" / "config" / "sector_templates.yaml"
+
+
+def load_config(path: Path = CONFIG_PATH, templates_path: Path = TEMPLATES_PATH) -> dict:
+    """Companies from deck_metrics.yaml, each with its sector template's metrics added
+    (the company's own definition of a key wins)."""
     import yaml
-    return yaml.safe_load(path.read_text())["companies"]
+    companies = yaml.safe_load(path.read_text())["companies"]
+    templates = yaml.safe_load(templates_path.read_text())["templates"] if templates_path.exists() else {}
+    for ticker, company in companies.items():
+        if company.get("template"):
+            company["metrics"] = {**templates[company["template"]], **(company.get("metrics") or {})}
+        company.setdefault("note", "")
+    return companies
 
 
 # --- Reading a deck ------------------------------------------------------------------
@@ -281,6 +292,20 @@ def kind_of(metric: str) -> str:
     return "outlook" if metric.startswith("guide_") else "reported"
 
 
+NON_GAAP = ("non_gaap", "adjusted", "ebitda", "free_cash_flow", "fee_related", "distributable")
+GAAP = ("revenue", "operating_income", "net_income", "gross_margin", "capex")
+
+
+def accounting_of(metric: str) -> str:
+    """GAAP, non-GAAP or KPI. GAAP and non-GAAP figures are never compared or mixed."""
+    name = metric.removeprefix("guide_") if hasattr(metric, "removeprefix") else metric[6:] if metric.startswith("guide_") else metric
+    if any(w in name for w in NON_GAAP):
+        return "non-GAAP"
+    if name.endswith("_gaap") or name in GAAP or name.endswith("_revenue") or name.endswith("_operating_income"):
+        return "GAAP"
+    return "KPI"
+
+
 def basis_of(metric: str) -> str:
     """quarter, ttm (trailing twelve months) or balance (a stock at period end)."""
     if metric.endswith("_ttm"):
@@ -297,7 +322,8 @@ def to_stored(figure: dict) -> dict:
     out = {"value": scale(figure["value"]), "unit": "pct" if figure["unit"] == "pct" else "usd_bn",
            "page": figure["page"], "quote": figure["quote"], "file": figure["file"], "own": figure["own"],
            "period": figure.get("period"), "currency": "USD", "kind": kind_of(figure["metric"]),
-           "basis": basis_of(figure["metric"]), "validation": "quote-checked"}
+           "basis": basis_of(figure["metric"]), "accounting": accounting_of(figure["metric"]),
+           "validation": "quote-checked"}
     for k in ("low", "high"):
         if figure.get(k) is not None:
             out[k] = scale(figure[k])
@@ -494,9 +520,10 @@ def main(argv: Optional[list] = None) -> None:
 
     if args.output:
         args.output.write_text(json.dumps({"metadata": metadata, "decks": processed}, indent=1))
+    metadata["last_run_failures"] = failures
     if conn is not None:
         try:
-            if processed:
+            if processed or failures:
                 store(conn, metadata, processed)
         finally:
             conn.close()

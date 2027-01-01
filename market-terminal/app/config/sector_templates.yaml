@@ -1,0 +1,101 @@
+# Sector templates for the deck agent (app.decks): the KPIs a sector's decks carry.
+# A company in deck_metrics.yaml with `template: <sector>` gets these metrics plus its
+# own; a company's own definition of the same key wins.
+#
+# Standard financials (revenue, operating and net income, cash flow, capex, balances)
+# come from SEC company facts (app.sec_facts) for SEC filers, so templates carry only
+# what filings don't: segments, operating KPIs and guidance. `revenue` stays in every
+# template so each deck can be checked against the SEC.
+#
+# Accounting: keys ending _non_gaap, or naming adjusted figures, EBITDA or free cash
+# flow, are non-GAAP and are never mixed with GAAP figures. Units: usd_bn, usd_m or pct.
+
+templates:
+  semiconductors:
+    revenue: Total revenue for the quarter.
+    data_center_revenue: Data centre segment or market revenue.
+    hbm_revenue: High-bandwidth memory revenue, where disclosed.
+    gross_margin_non_gaap: Non-GAAP gross margin, percent.
+    guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
+    guide_gross_margin_non_gaap: Non-GAAP gross margin outlook for the next quarter (midpoint), with the range.
+  cloud:
+    revenue: Total revenue for the quarter.
+    cloud_revenue: Cloud segment revenue.
+    cloud_operating_income: Cloud segment operating income.
+    cloud_growth: Cloud revenue growth year on year, percent, as reported.
+    backlog: Remaining performance obligations or cloud backlog at quarter end.
+    capex: Capital expenditures for the quarter as the company states them.
+  robotics:
+    revenue: Total revenue for the quarter.
+    orders: Orders received (bookings) for the quarter.
+    backlog: Order backlog at quarter end.
+    automation_revenue: Robotics or automation segment revenue.
+    guide_revenue: Revenue outlook for the next quarter or year (midpoint), with the range.
+  fintech:
+    revenue: Total net revenue for the quarter.
+    transaction_revenue: Transaction-based revenue.
+    net_interest_revenue: Net interest revenue.
+    customer_assets: Customer or platform assets at quarter end.
+    net_deposits: Net deposits or net new assets for the quarter.
+    adjusted_ebitda: Adjusted EBITDA (non-GAAP).
+  payments:
+    revenue: Net revenue for the quarter.
+    payment_volume: Total payment volume for the quarter.
+    transaction_revenue: Transaction revenue.
+    take_rate: Take rate (revenue as a share of payment volume), percent, as reported.
+    guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
+  tokenization:
+    revenue: Total revenue for the quarter.
+    assets_under_management: Assets under management at quarter end.
+    tokenized_assets: Tokenized or on-chain fund assets at quarter end, where disclosed.
+    net_flows: Net inflows for the quarter.
+  stablecoins:
+    revenue: Total revenue and reserve income for the quarter.
+    reserve_income: Reserve income for the quarter.
+    stablecoin_in_circulation: Stablecoin in circulation at quarter end.
+    distribution_costs: Distribution and transaction costs for the quarter.
+    adjusted_ebitda: Adjusted EBITDA (non-GAAP).
+  crypto:
+    revenue: Total revenue for the quarter.
+    transaction_revenue: Transaction revenue.
+    trading_volume: Trading volume for the quarter.
+    assets_on_platform: Assets on platform or under custody at quarter end.
+    adjusted_ebitda: Adjusted EBITDA (non-GAAP).
+  miners:
+    revenue: Total revenue for the quarter.
+    hpc_revenue: HPC or AI hosting revenue.
+    mining_revenue: Digital asset mining revenue.
+  cybersecurity:
+    revenue: Total revenue for the quarter.
+    arr: Annual recurring revenue at quarter end.
+    rpo: Remaining performance obligations at quarter end.
+    operating_margin_non_gaap: Non-GAAP operating margin, percent.
+    free_cash_flow: Free cash flow for the quarter (non-GAAP).
+    guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
+  quantum:
+    revenue: Total revenue for the quarter.
+    bookings: Bookings for the quarter.
+    backlog: Backlog at quarter end.
+    guide_revenue: Revenue outlook for the year (midpoint), with the range.
+  energy:
+    revenue: Total revenue for the quarter.
+    orders: Orders for the quarter.
+    backlog: Backlog at quarter end.
+    adjusted_ebitda: Adjusted EBITDA (non-GAAP).
+    guide_adjusted_ebitda: Adjusted EBITDA outlook for the year (midpoint), with the range.
+  space:
+    revenue: Total revenue for the quarter.
+    backlog: Contracted backlog at quarter end.
+    adjusted_ebitda: Adjusted EBITDA (non-GAAP).
+    guide_revenue: Revenue outlook for the next quarter or year (midpoint), with the range.
+  biotech:
+    revenue: Total revenue for the quarter.
+    product_revenue: Net product sales.
+    research_development_non_gaap: Non-GAAP R&D expense.
+    guide_revenue: Revenue outlook for the year (midpoint), with the range.
+  credit:
+    revenue: Total revenues for the quarter.
+    assets_under_management: Assets under management at quarter end.
+    fee_related_earnings: Fee-related earnings (non-GAAP).
+    distributable_earnings: Distributable earnings (non-GAAP).
+    inflows: Inflows or capital raised for the quarter.

@@ -82,7 +82,7 @@ def db():
 def page(title: str, content: str) -> HTMLResponse:
     nav = "".join(f'<a href="{href}">{name}</a>' for href, name in (
         ("/", "Briefing"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"), ("/alerts", "Alerts"),
-        ("/health", "Health")))
+        ("/data", "Data"), ("/health", "Health")))
     return HTMLResponse(f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · Terminal</title>
 <style>{STYLE}</style></head><body><header><b>Research terminal</b>{nav}</header>
@@ -384,3 +384,34 @@ def health():
                    for a, h, st, s, e in rows)
     return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>{down}"
                 f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>")
+
+
+@app.get("/data", response_class=HTMLResponse)
+def data_operations():
+    """Company onboarding: coverage per company and the queue of figures to check."""
+    from app import data_ops, decks
+    from app.ingestion.agentic import latest_metadata
+    with db() as conn:
+        deck_meta = latest_metadata(conn, "company_deck_metrics")
+        sec_meta = latest_metadata(conn, "company_sec_financials")
+    view = data_ops.build(deck_meta, sec_meta, decks.load_config(), decks.DECKS_DIR)
+    esc = lambda v: html.escape(str(v))  # noqa: E731
+    gaps = lambda qs: esc(", ".join(qs[:6]) + (f" and {len(qs) - 6} more" if len(qs) > 6 else "")) if qs else "none"  # noqa: E731
+    rows = "".join(
+        f"<tr><td><b>{esc(r['ticker'])}</b> {esc(r['name'])}</td><td>{esc(r['status'])}</td>"
+        f"<td>{r.get('documents', 0)} · {r.get('releases', 0)} releases</td><td>{r['deck_quarters']}</td><td>{r['sec_quarters']}</td>"
+        f"<td>{r['sec_matched']} match · {r['sec_differences']} differ</td>"
+        f"<td class='meta'>decks: {gaps(r['missing_deck'])}<br>SEC: {gaps(r['missing_sec'])}</td></tr>"
+        for r in view["companies"])
+    queue = "".join(
+        f"<tr><td>{esc(e['type'])}</td><td>{esc(e['ticker'])}</td><td>{esc(e['quarter'] or '')}</td>"
+        f"<td>{esc(e['detail'])}</td><td class='meta'>{esc(e['file'] or '')}</td></tr>"
+        for e in view["exceptions"][:300])
+    return page("Data", "<h1>Data operations</h1>"
+                f"<p class='meta'>Coverage since {data_ops.COVERAGE_START}. Deck figures are quote-checked by the agent; "
+                "the queue lists what needs a person.</p>"
+                "<table><tr><th>Company</th><th>Status</th><th>Documents</th><th>Deck quarters</th><th>SEC quarters</th>"
+                f"<th>Cross-check</th><th>Missing quarters</th></tr>{rows}</table>"
+                f"<h2>Validation queue ({len(view['exceptions'])})</h2>"
+                + (f"<table><tr><th>Type</th><th>Company</th><th>Quarter</th><th>Detail</th><th>File</th></tr>{queue}</table>"
+                   if queue else "<p>Nothing to check.</p>"))
