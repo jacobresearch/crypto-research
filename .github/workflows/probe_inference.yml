@@ -5,10 +5,17 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: market-terminal
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install requests
-      - run: python market-terminal/scripts_tmp/probe.py
+      - run: pip install -r requirements.txt
+      - run: python -m unittest tests.test_crypto_inference
+      - run: python -m app.ingestion.crypto_inference --preview out.json
+      - name: Show result
+        if: ${{ !cancelled() }}
+        run: python -c "import json; print('PREVIEW_JSON ' + json.dumps(json.load(open('out.json'))[0]['metadata']))"
