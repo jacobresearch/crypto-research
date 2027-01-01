@@ -1,0 +1,36 @@
+# The crypto project registry for the crossover datasets: one verified entry per
+# project before any of its data is collected. A symbol alone is ambiguous; each entry
+# needs its official site, chain, token contract (or native), business model, and the
+# sources its data comes from. status: verified once each field is checked against the
+# project's own site or docs; unverified entries collect nothing.
+#
+# business_model: hardware, centralised-compute, decentralised-compute,
+#   inference-marketplace, application, machine-infrastructure, spatial-intelligence,
+#   robot-intelligence, machine-economy, agent-payments, gaming, desci
+#
+# Started 1 January 2027 with the decentralised compute projects.
+
+projects:
+  AKT:
+    name: Akash Network
+    site: https://akash.network
+    chain: Akash (Cosmos SDK)
+    token: native (uakt)
+    business_model: decentralised-compute
+    data: [Akash Console API (console-api.akash.network): GPU capacity, leases, spending, prices]
+    status: verified
+    checked: 2027-01-01
+  IO:
+    name: io.net
+    site: https://io.net
+    chain: Solana
+    token: to confirm from io.net's own documentation
+    business_model: decentralised-compute
+    data: [io.net explorer (to assess)]
+    status: unverified
+  POD: {name: null, status: unverified, note: symbol ambiguous; confirm the project meant}
+  ANTS: {name: null, status: unverified, note: reported as Antseed (inference routing); confirm}
+  SURPLUS: {name: null, status: unverified, note: reported as an inference marketplace; confirm}
+  DOT: {name: null, status: unverified, note: DOT is usually Polkadot; confirm which compute project is meant}
+  SEED: {name: null, status: unverified, note: symbol used by several projects; confirm}
+  ORBIO: {name: null, status: unverified, note: reported as inference routing; confirm}

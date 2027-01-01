@@ -105,6 +105,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.mcp_registry
 
+      # Decentralised compute: Akash's GPU capacity, leases, spending and prices (public API).
+      - name: Record Akash GPU network
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.akash_network
+
       # Deglobalisation and the dollar, on the Macro dashboard.
       - name: Record stablecoin supply by currency
         if: ${{ !cancelled() }}
