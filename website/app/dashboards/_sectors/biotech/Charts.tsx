@@ -64,8 +64,8 @@ export function NihGrants({ data }: { data: NihFundingData | null }) {
           "Almost all early biology research in the US starts as a government grant. This is the money before any company or investor takes a risk on an idea: the start of the 'valley of death' between a discovery and a medicine.",
           "The figures are nominal dollars, not adjusted for inflation.",
         ],
-        ["Watch the current fiscal year against the last: cuts or delays at NIH reach university labs first, and biotech start-ups a few years later."],
-        ["USAspending.gov, NIH grant obligations (award types 02 to 05), by federal fiscal year; the year under way is compared only with the same months a year earlier."],
+        ["Watch each new fiscal year against the last: cuts or delays at NIH reach university labs first, and biotech start-ups a few years later."],
+        ["USAspending.gov, NIH grant obligations (award types 02 to 05), by federal fiscal year, from the Department of Health and Human Services' breakdown by sub-agency. The year under way is left out until it ends."],
       )}
       source={{ label: "USAspending.gov", href: data.source }}
     />

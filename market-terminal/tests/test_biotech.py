@@ -24,23 +24,18 @@ class R:
 
 # --- NIH ---------------------------------------------------------------------------------
 
-def test_nih_years_months_and_check():
-    def post(url, json, timeout):
-        if json["group"] == "fiscal_year":
-            return R({"results": [{"time_period": {"fiscal_year": "2025"}, "aggregated_amount": 36e9},
-                                  {"time_period": {"fiscal_year": "2026"}, "aggregated_amount": 35e9},
-                                  {"time_period": {"fiscal_year": "2027"}, "aggregated_amount": 6e9}]})
-        rows = [{"time_period": {"fiscal_year": str(fy), "month": str(m)}, "aggregated_amount": a}
-                for fy, a in ((2026, 35e9 / 12),) for m in range(1, 13)]
-        rows += [{"time_period": {"fiscal_year": "2027", "month": str(m)}, "aggregated_amount": 3e9} for m in (1, 2, 3, 4)]
-        rows += [{"time_period": {"fiscal_year": "2025", "month": "1"}, "aggregated_amount": 2.8e9},
-                 {"time_period": {"fiscal_year": "2025", "month": "2"}, "aggregated_amount": 2.9e9}]
-        return R({"results": rows})
-    value, m = nih.build(date(2027, 1, 1), None, None, post=post)
+def test_nih_sub_agency_years():
+    amounts = {2025: 34e9, 2026: 35e9, 2027: 6e9}
+    def get(url, params, timeout):
+        fy = params["fiscal_year"]
+        if params["page"] == 1:
+            return R({"results": [{"abbreviation": "CMS", "total_obligations": 7e11}], "page_metadata": {"hasNext": True}})
+        rows = [{"abbreviation": "NIH", "name": "National Institutes of Health", "total_obligations": amounts[fy]}] if fy in amounts else []
+        return R({"results": rows, "page_metadata": {"hasNext": False}})
+    value, m = nih.build(date(2027, 1, 1), None, None, get=get)
     assert value == 35.0 and m["latest_full_year"] == "2026"
-    assert m["yearly"]["2027"]["complete"] is False
-    assert "2026-10" in m["monthly"] and "2027-01" not in m["monthly"]   # January 2027 is not over
-    assert m["current_fy_months"] == 3 and m["month_check"] == 1.0
+    assert m["yearly"]["2027"]["complete"] is False and "2019" not in m["yearly"]
+    assert m["current_fy_months"] == 3 and m["current_fy_to_date_bn"] == 6.0
     assert nih.find_problems(m, None) == []
 
 
