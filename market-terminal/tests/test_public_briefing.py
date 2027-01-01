@@ -81,3 +81,17 @@ class PublicBriefing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_briefing_is_published_automatically(monkeypatch):
+    from datetime import date
+    from app import public_briefing as pb, publish, drafts
+    calls = []
+    monkeypatch.setattr(pb, "draft_for_website", lambda *a: 7)
+    monkeypatch.setattr(pb, "public_version", lambda md, h: "## What matters today\nSomething.")
+    monkeypatch.setattr(drafts, "set_status", lambda conn, i, status, note=None: calls.append((i, status)))
+    monkeypatch.setattr(publish, "publish", lambda conn, i: calls.append((i, "published")) or "https://www.jacobjoseph.net/briefing/2027-01-02")
+    assert pb.publish_automatically(None, date(2027, 1, 2), "md", "h", "claude").startswith("Published to the website")
+    assert calls == [(7, "approved"), (7, "published")]
+    monkeypatch.setattr(pb, "draft_for_website", lambda *a: None)
+    assert "left alone" in pb.publish_automatically(None, date(2027, 1, 2), "md", "h", "claude")

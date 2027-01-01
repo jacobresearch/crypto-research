@@ -1,7 +1,8 @@
 """Publishes an approved piece to the website: its Research section, or Daily briefing (roadmap item 5.4).
 
-Called from the terminal's "Publish to website" button on an approved draft;
-the user's click is the approval. Never called by a scheduled job.
+Called from the terminal's "Publish to website" button on an approved draft, where
+the user's click is the approval; and, for the daily briefing only, by the morning
+briefing job, which the user chose to publish without approval (app.public_briefing).
 
     python -m app.publish 12 --dry-run     # write the file to a temporary folder and show it; no git
 
@@ -129,7 +130,17 @@ def publish(conn, draft_id: int, dry_run: bool = False) -> str:
     relative = str(path.relative_to(REPO))
     git("add", relative)
     git("commit", "-m", f"Publish: {draft['title']}\n\nApproved and published from the research terminal (draft {draft_id}).", "--", relative)
-    git("push", "origin", "main")
+    try:
+        git("push", "origin", "main")
+    except RuntimeError:
+        # The Mac's copy is behind GitHub (new code was pushed since its last pull):
+        # bring it up to date, keeping this commit on top, and push again.
+        try:
+            git("pull", "--rebase", "--autostash", "origin", "main")
+        except RuntimeError:
+            subprocess.run(["git", "-C", str(REPO), "rebase", "--abort"], capture_output=True)
+            raise
+        git("push", "origin", "main")
     with conn.cursor() as cur:
         cur.execute("UPDATE drafts SET metadata = metadata || %s WHERE id = %s;",
                     (json.dumps({"slug": piece["slug"], "url": piece["url"], "published_on": piece["published"]}), draft_id))

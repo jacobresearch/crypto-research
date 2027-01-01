@@ -1,12 +1,15 @@
-"""The website version of the daily briefing, as a draft for the user to review.
+"""The website version of the daily briefing, published automatically each morning.
 
-    python -m app.public_briefing     # draft the latest stored briefing
+    python -m app.public_briefing     # draft the latest stored briefing (no publishing)
 
-app.briefing calls this after saving each morning's briefing. Code cuts the public
-version from the finished briefing, with no model involved: only the sections in
-PUBLIC_SECTIONS are carried over, so anything private (research ideas, system
-health, or a section added later) stays in the terminal. The draft goes nowhere
-until the user approves it and clicks "Publish to website".
+app.briefing calls publish_automatically after saving each morning's briefing (the
+user chose, on 1 January 2027, to have the briefing published without approval).
+Code cuts the public version from the finished briefing, with no model involved:
+only the sections in PUBLIC_SECTIONS are carried over, so anything private (research
+ideas, system health, or a section added later) stays in the terminal.
+
+A day's draft the user has already edited, approved, rejected or published is left
+alone and not published again.
 
 Only briefings written by Claude are offered, and entries summarised by the local
 model are left out: local model output is never published.
@@ -82,6 +85,19 @@ def draft_for_website(conn, day: date, markdown: str, headline: str, written_by:
             return draft_id
     return drafts.create(conn, KIND, title_for(day), body, [], written_by,
                          metadata={"briefing_date": day.isoformat(), "generated": fingerprint(body)})
+
+
+def publish_automatically(conn, day: date, markdown: str, headline: str, written_by: str) -> str:
+    """Drafts the day's website briefing and publishes it at once. Returns what happened."""
+    from app import publish
+    draft_id = draft_for_website(conn, day, markdown, headline, written_by)
+    if draft_id is None:
+        return "The day's website briefing was already reviewed or edited; left alone."
+    if not public_version(markdown, headline).strip():
+        return "Nothing public in today's briefing; not published."
+    drafts.set_status(conn, draft_id, "approved", note="Published automatically each morning")
+    url = publish.publish(conn, draft_id)
+    return f"Published to the website: {url}"
 
 
 def main() -> None:
