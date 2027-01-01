@@ -70,7 +70,7 @@ function YieldByBond() {
       legend={<Legend />}
       notes={chartNotes(
         [
-          "Bonds of the same length, secured the same way, priced several points apart. The building is similar; the tenant is not.",
+          "Bonds of similar length, secured the same way, priced several points apart. The tenant is the most visible difference, but not the only one.",
           "Several bonds sold below par, so investors earn more than the coupon: the discount is part of the price of the risk.",
         ],
         ["Watch the next issues from the same landlords: a new tenant or a hyperscaler backstop is the quickest way to borrow for less."],
@@ -92,7 +92,8 @@ function YieldByTenant() {
         h && a ? (
           <>
             Weighted by size, bonds backed by a hyperscaler tenant or backstop were priced to yield {pct(h.yield)}; bonds
-            leased to an AI lab or neocloud with no such backstop, {pct(a.yield)}.
+            leased to an AI lab or neocloud with no such backstop, {pct(a.yield)}. A small sample, and tenant is not the only
+            difference between them.
           </>
         ) : (
           "Average yield at issue by who pays the rent."
@@ -111,11 +112,15 @@ function YieldByTenant() {
       }))}
       notes={chartNotes(
         [
-          "Project bonds borrow the tenant's credit: a lease from Oracle, Meta or a Google-backed tenant makes the bond safer than the landlord could be on its own.",
+          "Project bonds lean on the tenant's credit: a lease from Oracle, Meta or a Google-backed tenant is a stronger promise than the landlord could make on its own.",
           "Investors charge more for a lease from an AI lab or a neocloud, whose revenue depends on demand for computing holding up.",
         ],
         ["A tenant's downgrade or a hyperscaler backstop lapsing would move these bonds more than anything the landlord does."],
-        [FORMULAS.yieldAtIssue, "Averages weight each bond by its principal; bonds without a public issue price are left out. The groups mix five-year bonds with Hut 8's sixteen-year bonds, which were priced lower."],
+        [
+          FORMULAS.yieldAtIssue,
+          "Averages weight each bond by its principal; bonds without a public issue price are left out. The groups mix five-year bonds with Hut 8's sixteen-year bonds, which were priced lower.",
+          "Tenant is not the only difference: maturity, amortisation, when each bond was sold (rates moved through 2025 and 2026), the sponsor's own credit and the sample size (3 to 7 bonds a group) all affect the price. Read the gap as an association, not a measured tenant premium.",
+        ],
       )}
       source={SOURCE}
     />

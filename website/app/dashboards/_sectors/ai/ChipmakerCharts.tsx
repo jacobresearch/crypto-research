@@ -11,6 +11,10 @@ const NVIDIA = "var(--chart-1)";
 const AMD = "var(--chart-8)";
 const HYPERSCALERS = "var(--chart-3)";
 const SOURCE = { label: "NVIDIA and AMD quarterly investor presentations", href: "/companies/nvda" };
+const CAPEX_SOURCE = {
+  label: "Hyperscalers' 10-Q and 10-K filings (SEC company facts); NVIDIA's quarterly investor presentations",
+  href: "/companies/nvda",
+};
 const FISCAL =
   "NVIDIA's fiscal quarters end in late April, July, October and January; they are shown as calendar quarters (fiscal Q3 FY27, to October 2026, as Q3 2026).";
 
@@ -66,7 +70,7 @@ export async function CapexGoes() {
     },
     {
       metric: "Capex and NVIDIA's data centre sales",
-      unitLabel: "US$ billions per quarter: the five hyperscalers' capex against NVIDIA's data centre revenue",
+      unitLabel: "US$ billions per quarter: the five hyperscalers' total capex against NVIDIA's data centre revenue",
       unit: "usdBillions",
       series: [
         { name: "Hyperscaler capex", color: HYPERSCALERS, strong: true, data: hyper("capex") },
@@ -78,7 +82,7 @@ export async function CapexGoes() {
   return (
     <QuarterlyLinesCard
       title="Where the AI capex goes"
-      what={`In ${quarterName(common.q)} Microsoft, Amazon, Alphabet, Meta and Oracle spent ${usd(h.capex)} on capex, leaving ${
+      what={`In ${quarterName(common.q)} Microsoft, Amazon, Alphabet, Meta and Oracle spent ${usd(h.capex)} on capital expenditure (all of it, not only AI), leaving ${
         h.fcf < 0 ? `a free cash flow deficit of ${usd(-h.fcf)}` : `${usd(h.fcf)} of free cash flow`
       }. NVIDIA, which sells them much of the hardware, had ${dc !== undefined ? `${usd(dc)} of data centre revenue and ` : ""}${usd(
         common.value,
@@ -96,10 +100,11 @@ export async function CapexGoes() {
         [
           "Hyperscaler capex covers more than NVIDIA chips: buildings, power, networking, other suppliers' chips and their own. NVIDIA also sells to AI clouds, model builders, enterprises and governments, not only these five.",
           "So the two lines are not the same money. The chart shows the direction of the transfer, not its exact size.",
+          "Capex here is each company's total capital expenditure as filed. None of them reports AI spending separately in its cash flow statement.",
           FISCAL,
         ],
       )}
-      source={SOURCE}
+      source={CAPEX_SOURCE}
     />
   );
 }

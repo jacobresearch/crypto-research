@@ -196,6 +196,9 @@ def is_source_match(kind: str, source: str, category: str, categories: list, sco
     return category in SOURCE_CATEGORIES.get(kind, {}).get(source, set())
 
 
+MAX_CATEGORIES_FOR_OTHERS = 2
+
+
 def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
     """SQL and parameters for one kind's latest items in a category."""
     sql = """
@@ -261,6 +264,9 @@ def library(
                                 points=points.get(doc_id, []))
                     for k, src, t, u, p, c, sc, doc_id, _ in rows
                 ]
-                # Sources that cover the category first, then items only tagged with it.
+                # Sources that cover the category first, then items only tagged with it. An item from
+                # elsewhere counts only if it is about few sectors: one tagged with many (a healthcare-AI
+                # episode also tagged fintech, say) is too loosely related to list under each.
+                found = [i for i in found if i.source_match or len(i.categories) <= MAX_CATEGORIES_FOR_OTHERS]
                 items += sorted(found, key=lambda i: not i.source_match)[:limit]
     return items

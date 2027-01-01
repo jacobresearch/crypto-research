@@ -50,7 +50,7 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
         </Link>
       </div>
       {onDashboard && views.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] pt-4">
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] pt-4 lg:flex-wrap lg:overflow-visible">
           {[DIRECTORY_VIEW, ...views].map((v) => (
             <Link
               key={v.id}

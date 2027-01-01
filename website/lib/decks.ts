@@ -21,6 +21,8 @@ export type DeckCompany = {
   /** Calendar quarter ("2026-Q3") to metric to figure. Outlook metrics start with guide_. */
   quarters: Record<string, Record<string, DeckFigure>>;
   decks: { file: string; sha256: string; quarter: string; kept: number; dropped: string[] }[];
+  /** The quarter as the company names it and the date it ended, where the document says. */
+  periods?: Record<string, { label: string | null; ends: string | null; file: string }>;
 };
 
 export type DeckMetricsData = { as_of: string; companies: Record<string, DeckCompany> };

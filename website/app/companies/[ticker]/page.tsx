@@ -232,8 +232,17 @@ export default async function CompanyProfilePage({ params }: Params) {
         {decks.map((d) => (
           <li key={d.sha256} className="py-2 flex justify-between gap-4">
             <span className="text-ink-2">{deckName(d.file)}</span>
-            <span className="text-ink-3 tabular-nums shrink-0">
-              {quarterName(d.quarter)} · {d.kept} figures
+            <span className="text-ink-3 tabular-nums shrink-0 text-right">
+              {quarterName(d.quarter)}
+              {c.periods?.[d.quarter]?.label && c.periods[d.quarter].label !== quarterName(d.quarter)
+                ? ` (${c.periods[d.quarter].label}${c.periods[d.quarter].ends ? `, ended ${c.periods[d.quarter].ends}` : ""})`
+                : ""}{" "}
+              ·{" "}
+              {d.kept > 0 ? (
+                `${d.kept} figures`
+              ) : (
+                <span className="text-accent">extraction gap: no figures could be read (scanned or image-only)</span>
+              )}
             </span>
           </li>
         ))}

@@ -18,7 +18,8 @@ function buildItems(latest: Record<string, SignalPoint>): Item[] {
     items.push({ label, value: format(value), direction: Math.sign(value) });
   };
 
-  add("10Y–2Y curve", latest.yield_curve_2s10s?.value, formatBps);
+  // Daily market readings first, then quarterly company figures, each labelled with its frequency.
+  add("10Y–2Y curve · daily", latest.yield_curve_2s10s?.value, formatBps);
   add("10Y yield · 10d", latest.dgs10_velocity?.value, formatBps);
   add("10Y real yield · 10d", latest.dfii10_velocity?.value, formatBps);
 
@@ -27,16 +28,16 @@ function buildItems(latest: Record<string, SignalPoint>): Item[] {
     | undefined;
   if (decomposition?.implied_breakeven !== undefined) {
     items.push({
-      label: "10Y breakeven",
+      label: "10Y breakeven · daily",
       value: `${decomposition.implied_breakeven.toFixed(2)}%`,
       direction: Math.sign(decomposition.breakeven_delta_10d ?? 0),
     });
   }
 
-  add("Hyperscaler capex YoY", latest.hyperscaler_capex_growth_yoy_agg?.value, formatPct);
-  add("Hyperscaler revenue YoY", latest.hyperscaler_revenue_growth_yoy_agg?.value, formatPct);
+  add("Hyperscaler capex YoY · quarterly", latest.hyperscaler_capex_growth_yoy_agg?.value, formatPct);
+  add("Hyperscaler revenue YoY · quarterly", latest.hyperscaler_revenue_growth_yoy_agg?.value, formatPct);
   for (const t of CAPEX_TICKERS) {
-    add(`${t.toUpperCase()} capex YoY`, latest[`capex_growth_yoy_${t}`]?.value, formatPct);
+    add(`${t.toUpperCase()} capex YoY · quarterly`, latest[`capex_growth_yoy_${t}`]?.value, formatPct);
   }
   return items;
 }
