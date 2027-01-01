@@ -4,16 +4,16 @@
    switch in one place. Dark applies via the system preference unless the
    visitor picked a theme with the toggle (data-theme on <html>). */
 :root {
-  --bg: #FAFAF8;
+  --bg: #EEF2F8;
   --surface: #FFFFFF;
-  --surface-2: #F3F1EC;
-  --ink: #1A1A1A;
-  --ink-2: #4A4A4A;
-  --ink-3: #7A7A7A;
-  --ink-4: #9C9C9C;
-  --line: #E0DDD8;
-  --accent: #6B3155;
-  --accent-2: #B39AA8;
+  --surface-2: #DDE4EF;
+  --ink: #141A26;
+  --ink-2: #3E4656;
+  --ink-3: #6B7487;
+  --ink-4: #929BAE;
+  --line: #C9D4E6;
+  --accent: #2F5BB7;
+  --accent-2: #85A8E9;
 
   --pos: #2F7A4D;
   --warn: #B07A0B;
@@ -47,23 +47,23 @@
   --hero-ink: #F8F0E0;
   --hero-ink-2: #C9C2A4;
 
-  --shadow: 0 1px 2px rgb(35 20 25 / 0.04), 0 8px 24px -12px rgb(35 20 25 / 0.18);
+  --shadow: 0 1px 2px rgb(25 40 70 / 0.05), 0 8px 24px -12px rgb(25 40 70 / 0.18);
 
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0C0809;
-    --surface: #161011;
-    --surface-2: #1F1718;
+    --bg: #061B1D;
+    --surface: #0A2629;
+    --surface-2: #0F3033;
     --ink: #ECE9E2;
-    --ink-2: #CBC3B4;
-    --ink-3: #9A9083;
-    --ink-4: #776D63;
-    --line: #33292A;
-    --accent: #E6D38A;
-    --accent-2: #8F7E86;
+    --ink-2: #BFD3D4;
+    --ink-3: #8AA6A8;
+    --ink-4: #668587;
+    --line: #1A4145;
+    --accent: #6AC9DE;
+    --accent-2: #0F8F7D;
     --pos: #5BBF84;
     --warn: #E0A84A;
     --neg: #E07468;
@@ -92,16 +92,16 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0C0809;
-  --surface: #161011;
-  --surface-2: #1F1718;
+  --bg: #061B1D;
+  --surface: #0A2629;
+  --surface-2: #0F3033;
   --ink: #ECE9E2;
-  --ink-2: #CBC3B4;
-  --ink-3: #9A9083;
-  --ink-4: #776D63;
-  --line: #33292A;
-  --accent: #E6D38A;
-  --accent-2: #8F7E86;
+  --ink-2: #BFD3D4;
+  --ink-3: #8AA6A8;
+  --ink-4: #668587;
+  --line: #1A4145;
+  --accent: #6AC9DE;
+  --accent-2: #0F8F7D;
   --pos: #5BBF84;
   --warn: #E0A84A;
   --neg: #E07468;
@@ -304,4 +304,29 @@ body {
   .hero-beam { left: 10%; top: 62%; }
   .hero-beam-2 { left: 30%; top: 82%; }
   .hero-shade { background: linear-gradient(180deg, rgb(7 0 0 / 0.85) 0%, rgb(7 0 0 / 0.55) 55%, rgb(7 0 0 / 0.1) 100%); }
+}
+
+/* Page backdrop: soft silk streaks from the theme's palette, fixed behind the
+   content. Sky Silk in the light theme, Mallard in the dark. */
+body { position: relative; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(155deg, transparent 18%, rgb(153 182 236 / 0.35) 30%, transparent 44%),
+    linear-gradient(155deg, transparent 52%, rgb(173 197 237 / 0.30) 64%, transparent 78%),
+    var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::before {
+    background:
+      linear-gradient(155deg, transparent 15%, rgb(15 143 125 / 0.16) 30%, transparent 46%),
+      linear-gradient(155deg, transparent 50%, rgb(67 111 226 / 0.14) 64%, transparent 80%),
+      var(--bg);
+  }
+}
+:root[data-theme="dark"] body::before {
+  background:
+    linear-gradient(155deg, transparent 15%, rgb(15 143 125 / 0.16) 30%, transparent 46%),
+    linear-gradient(155deg, transparent 50%, rgb(67 111 226 / 0.14) 64%, transparent 80%),
+    var(--bg);
 }

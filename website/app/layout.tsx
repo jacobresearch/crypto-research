@@ -42,7 +42,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-bg text-ink font-sans">
+      <body className="min-h-full flex flex-col text-ink font-sans">
         <div className="sm:sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
           <Nav showBriefing={briefings().length > 0} />
           <MarketStrip />
