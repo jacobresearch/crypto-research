@@ -62,6 +62,13 @@ Core financials (revenue, operating and net income, cash flow, capex, balances) 
 SEC company facts (`app.sec_facts`, signal `company_sec_financials`); decks are read for
 segments, KPIs and guidance, and their figures are checked against the SEC's.
 
+**AWS and Google Cloud revenue.** `app.ingestion.cloud_revenue` (also in `run_corporate.sh`)
+reads both segments from the Amazon and Alphabet earnings releases already on this Mac,
+with code rather than a model. It stores nothing if two releases disagree, Alphabet's
+segments do not sum to its total, or AWS growth differs from the rate Amazon states; a
+recast by either company needs a person to decide how to show the break. Signal:
+`cloud_revenue`.
+
 **DePIN disclosures.** Project blogs and updates are read like earnings releases by
 `app.depin_disclosures` (after the company steps in `run_corporate.sh`): posts listed in each
 project's sitemap (`app/config/depin_sources.yaml`) are archived privately in

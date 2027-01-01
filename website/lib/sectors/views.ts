@@ -151,6 +151,7 @@ export const AI_CHARTS: Record<string, string[]> = {
     "How capex guidance moved",
     "Capex guidance against what was spent",
     "Hyperscaler free cash flow",
+    "AWS and Google Cloud revenue",
     "Where the AI capex goes",
     "Guidance against results",
   ],

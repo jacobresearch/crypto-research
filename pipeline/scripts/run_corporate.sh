@@ -36,6 +36,10 @@ cliff=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') DeSci disclosures ==="
 ./venv/bin/python -m app.run app.depin_disclosures --set desci
 desci=$?
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') AWS and Google Cloud revenue ==="
+# Reads the earnings releases the first step keeps on this Mac.
+./venv/bin/python -m app.run app.ingestion.cloud_revenue
+cloud=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') Energy and Space Economy quarterly figures ==="
 # Prepares a review only; nothing reaches the website without the user.
 ./venv/bin/python -m app.run app.dashboard_updates
@@ -43,4 +47,4 @@ quarterly=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') knowledge base ==="
 ./venv/bin/python -m app.run app.knowledge_base
 known=$?
-[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $known -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ] && [ $disclosed -eq 0 ] && [ $humanoids -eq 0 ] && [ $desci -eq 0 ] && [ $approved -eq 0 ] && [ $cliff -eq 0 ] && [ $quarterly -eq 0 ]
+[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $known -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ] && [ $disclosed -eq 0 ] && [ $humanoids -eq 0 ] && [ $desci -eq 0 ] && [ $approved -eq 0 ] && [ $cliff -eq 0 ] && [ $quarterly -eq 0 ] && [ $cloud -eq 0 ]

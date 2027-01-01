@@ -117,7 +117,8 @@ export const sectorContent: SectorContent[] = [
       c("ai", "How much of the work Claude does on its own"),
       c("ai", "Paid APIs for agents: x402 calls"),
       c("ai", "AI agents registered on-chain"),
-      { label: "Cloud revenue and AI subscriptions (coming)" },
+      c("ai", "AWS and Google Cloud revenue"),
+      { label: "AI subscriptions (coming)" },
     ],
     watch: [
       "Capex guidance each earnings season against free cash flow at the five hyperscalers.",

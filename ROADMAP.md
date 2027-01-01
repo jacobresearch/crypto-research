@@ -226,6 +226,7 @@ Each item lists what "done" means. Work top to bottom.
 | 6.3 | Connecting research to production | **Built 31 December 2026:** the drafting agent takes article topics from the memo's agenda first. |
 | 6.4 | Feedback from audience | Engagement data informing priorities. Needs the user's Substack and X statistics (no API is connected, by design); could be entered by hand in the terminal. Not started. |
 | 6.4a | Quarterly figures for Energy and Space Economy | **Built 1 January 2027; review only:** `app/dashboard_updates.py` runs with the nightly filings job. It finds new results from GE Vernova, Tesla, Constellation, Cameco, Rocket Lab, Iridium, Planet and SpaceX, checks them against the published figures and lists them on the terminal's Data page. The user approves each update before it goes on the website. |
+| 6.4b | AWS and Google Cloud revenue | **Built 1 January 2027:** `app/ingestion/cloud_revenue.py` runs with the nightly filings job and feeds the chart on the AI financials page. Microsoft is left out because it publishes no quarterly Azure figure. AI subscription revenue still has no data. |
 | 6.5 | Expand industry coverage | Quantum computing, space, biotech and energy dashboards and sources. Not started. |
 
 ## 5. Risks, resources and costs

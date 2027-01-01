@@ -51,6 +51,16 @@ def test_free_cash_flow_turning_negative_is_notable():
     assert "−$31.8B for Q3 2026" in text["text"] and "turned negative" in text["notable"]
 
 
+def test_cloud_revenue_reports_each_company():
+    def cloud(aws):
+        ends = ["2026-03-31", "2026-06-30", "2026-09-30"]
+        return {"cloud_revenue": {"companies": {"AMZN": {"name": "AWS", "quarters": dict(zip(ends, aws))},
+                                                "GOOGL": {"name": "Google Cloud", "quarters": {ends[0]: 20028}}}}}
+    before = stored(snap(cloud([37587, 42232])))
+    [change] = dc.changes(before, snap(cloud([37587, 42232, 45984])))
+    assert change["text"].startswith("AWS revenue") and "$46.0B for Q3 2026" in change["text"]
+
+
 def test_revision_in_same_period():
     before = stored(snap({"us_data_center_construction": construction({"2026-08": 90, "2026-09": 95, "2026-10": 100})}))
     [change] = dc.changes(before, snap({"us_data_center_construction": construction({"2026-08": 90, "2026-09": 95, "2026-10": 101})}))

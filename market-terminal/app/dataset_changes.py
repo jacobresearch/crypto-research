@@ -71,6 +71,16 @@ def hyperscaler_fcf(m: dict) -> list:
     ]
 
 
+def cloud_revenue(m: dict) -> list:
+    href = "/dashboards/ai/financials#aws-and-google-cloud-revenue"
+    out = []
+    for ticker, c in m["companies"].items():
+        values = [v / 1000 for v in _sorted(c["quarters"])]
+        out.append(_fact(f"{ticker.lower()}_cloud_revenue", f"{c['name']} revenue", values[-1], "usd_bn",
+                         _quarter(max(c["quarters"])), href, "AI", values, history_label="quarters"))
+    return out
+
+
 def data_centre_construction(m: dict) -> list:
     months = sorted(m["months"])
     values = [m["months"][x]["data_centers"] for x in months]
@@ -178,6 +188,7 @@ def chipmaker_decks(m: dict) -> list:
 
 READERS: dict = {
     "hyperscaler_free_cash_flow": hyperscaler_fcf,
+    "cloud_revenue": cloud_revenue,
     "us_data_center_construction": data_centre_construction,
     "stablecoin_supply": stablecoin_supply,
     "tokenized_assets": tokenized_assets,

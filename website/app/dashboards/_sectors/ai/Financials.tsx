@@ -3,6 +3,7 @@ import CapexIntensity from "./CapexIntensity";
 import CapexGuidance from "./CapexGuidance";
 import ValueChainMargins from "./ValueChainMargins";
 import HyperscalerCashFlow from "./HyperscalerCashFlow";
+import CloudRevenue from "./CloudRevenue";
 import { CapexGoes, GuidanceVsResults } from "./ChipmakerCharts";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartPoint, type ChartSeries } from "@/components/SignalChart";
@@ -240,10 +241,11 @@ export default async function AiValueChainPage() {
             <ValueChainMargins />
           </div>
 
-          {/* GUIDANCE AGAINST SPENDING */}
+          {/* GUIDANCE, SPENDING AND WHAT IT EARNS */}
           <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
             <CapexGuidance />
             <HyperscalerCashFlow />
+            <CloudRevenue />
           </div>
 
           {/* WHERE THE SPENDING GOES */}
