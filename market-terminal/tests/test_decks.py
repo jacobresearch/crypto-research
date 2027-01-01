@@ -1,0 +1,54 @@
+from app import decks
+
+NVDA = {"name": "NVIDIA", "note": "", "periods": "fy_minus_1",
+        "metrics": {"revenue": "", "dc_hyperscale": "", "guide_revenue": "", "guide_gross_margin_non_gaap": ""}}
+AMD = {"name": "AMD", "note": "", "periods": "calendar", "metrics": {"revenue": "", "data_center_revenue": ""}}
+PAGES = ["Cover", "GAAP P&L $ in billions Q3 FY27 YoY % Q3 FY26 Revenue $115.8 103% $57.0",
+         "Q4 FY27 Outlook Revenue $130.0 billion* + / - 3% Gross Margin % 71.0% - 72.0%"]
+
+
+def test_quarters():
+    assert decks.quarter_of("Q3 FY27", "fy_minus_1") == "2026-Q3"
+    assert decks.quarter_of("Q4 FY 2025", "fy_minus_1") == "2024-Q4"
+    assert decks.quarter_of("Q3’26", "calendar") == "2026-Q3"
+    assert decks.quarter_of("Q1 2024", "calendar") == "2024-Q1"
+    assert decks.quarter_of("third quarter", "calendar") is None
+
+
+def test_numbers_are_matched_as_written():
+    assert decks.written_in(8546, "Net Revenue $8,546 $4,341")
+    assert decks.written_in(75.0, "Gross Margin % 75.0%")
+    assert not decks.written_in(115.9, "Revenue $115.8")
+
+
+def test_check_keeps_quoted_figures_and_drops_the_rest():
+    answer = {"figures": [
+        {"metric": "revenue", "period": "Q3 FY27", "value": 115.8, "unit": "usd_bn", "page": 2, "quote": "Revenue $115.8 103% $57.0"},
+        {"metric": "revenue", "period": "Q3 FY26", "value": 57.0, "unit": "usd_bn", "page": 2, "quote": "Revenue $115.8 103% $57.0"},
+        {"metric": "revenue", "period": "Q3 FY27", "value": 116.0, "unit": "usd_bn", "page": 2, "quote": "Revenue $115.8"},
+        {"metric": "revenue", "period": "Q3 FY27", "value": 115.8, "unit": "usd_bn", "page": 3, "quote": "Revenue $115.8"},
+        {"metric": "margin", "period": "Q3 FY27", "value": 1, "unit": "pct", "page": 2, "quote": "x"},
+        {"metric": "guide_revenue", "period": "Q4 FY27", "value": 130.0, "low": 126.1, "high": 133.9, "unit": "usd_bn",
+         "page": 3, "quote": "Revenue $130.0 billion* + / - 3%"},
+        {"metric": "guide_gross_margin_non_gaap", "period": "Q4 FY27", "value": 71.5, "low": 71.0, "high": 72.0, "unit": "pct",
+         "page": 3, "quote": "Gross Margin % 71.0% - 72.0%"},
+    ]}
+    kept, dropped = decks.check(answer, PAGES, NVDA)
+    assert [(f["metric"], f["quarter"]) for f in kept] == [
+        ("revenue", "2026-Q3"), ("revenue", "2025-Q3"), ("guide_revenue", "2026-Q4"), ("guide_gross_margin_non_gaap", "2026-Q4")]
+    assert len(dropped) == 3
+
+
+def test_own_quarter_beats_comparison_columns_and_millions_become_billions():
+    meta = {"companies": {}}
+    older = {"file": "AMD/q4.pdf", "sha256": "a", "quarter": "2025-Q4", "kept": 1, "dropped": [], "figures": [
+        {"metric": "data_center_revenue", "period": "Q4'24", "quarter": "2024-Q4", "value": 3859, "unit": "usd_m", "page": 1, "quote": "3,859"}]}
+    own = {"file": "AMD/q4-24.pdf", "sha256": "b", "quarter": "2024-Q4", "kept": 1, "dropped": [], "figures": [
+        {"metric": "data_center_revenue", "period": "Q4'24", "quarter": "2024-Q4", "value": 3860, "unit": "usd_m", "page": 1, "quote": "3,860"}]}
+    decks.merge(meta, "AMD", AMD, older)
+    assert meta["companies"]["AMD"]["quarters"]["2024-Q4"]["data_center_revenue"]["value"] == 3.859
+    decks.merge(meta, "AMD", AMD, own)
+    decks.merge(meta, "AMD", AMD, older)  # reading the later deck again must not undo the deck's own figure
+    slot = meta["companies"]["AMD"]["quarters"]["2024-Q4"]["data_center_revenue"]
+    assert slot["value"] == 3.86 and slot["own"] and slot["file"] == "AMD/q4-24.pdf"
+    assert len(meta["companies"]["AMD"]["decks"]) == 2

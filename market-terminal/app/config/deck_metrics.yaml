@@ -1,0 +1,52 @@
+# Companies whose investor presentations the deck agent (app.decks) reads, and the
+# figures it extracts from each. PDFs go in market-terminal/data/investor_pdfs/<TICKER>/.
+#
+# Each company:
+#   name, periods: how its decks name quarters
+#     calendar  - "Q3 2026", "Q3'26": calendar quarters
+#     fy_minus_1 - "Q3 FY27": fiscal year ends in January, so fiscal Q3 FY27 is
+#                  reported as calendar Q3 2026 (NVIDIA)
+#   note: shown with the data
+#   metrics: key -> definition given to the model. Units: usd_bn, usd_m or pct.
+#   A metric starting guide_ is the company's outlook for a later quarter.
+
+companies:
+  NVDA:
+    name: NVIDIA
+    periods: fy_minus_1
+    note: >-
+      NVIDIA's fiscal year ends in late January, so its fiscal quarters end in late April, July,
+      October and January. Fiscal Q3 FY27 (to October 2026) is shown as Q3 2026.
+    metrics:
+      revenue: Total revenue for the quarter.
+      data_center_revenue: Data Center platform revenue.
+      dc_compute: Data Center compute revenue (GPUs and systems), when split out.
+      dc_networking: Data Center networking revenue, when split out.
+      dc_hyperscale: Data Center Hyperscale sub-market (public clouds and the largest consumer internet companies), from Q1 FY27.
+      dc_acie: Data Center AI Clouds, Industrial and Enterprise (ACIE) sub-market, from Q1 FY27.
+      gaming_revenue: Gaming platform revenue.
+      gross_margin_gaap: GAAP gross margin, percent.
+      gross_margin_non_gaap: Non-GAAP gross margin, percent.
+      operating_income_gaap: GAAP operating income.
+      net_income_gaap: GAAP net income.
+      free_cash_flow: Free cash flow (non-GAAP) for the quarter.
+      guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
+      guide_gross_margin_non_gaap: Non-GAAP gross margin outlook for the next quarter (midpoint), with the range.
+  AMD:
+    name: AMD
+    periods: calendar
+    note: AMD reports calendar quarters. From 2025 its Client and Gaming segments are reported together.
+    metrics:
+      revenue: Total revenue for the quarter.
+      data_center_revenue: Data Center segment net revenue (EPYC CPUs and Instinct GPUs).
+      dc_operating_income: Data Center segment operating income.
+      client_revenue: Client segment net revenue (reported separately until 2024).
+      gaming_revenue: Gaming segment net revenue (reported separately until 2024).
+      client_gaming_revenue: Client and Gaming segment net revenue (from 2025).
+      embedded_revenue: Embedded segment net revenue.
+      gross_margin_gaap: GAAP gross margin, percent.
+      gross_margin_non_gaap: Non-GAAP gross margin, percent.
+      operating_income_gaap: GAAP operating income.
+      net_income_gaap: GAAP net income.
+      guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
+      guide_gross_margin_non_gaap: Non-GAAP gross margin outlook for the next quarter.
