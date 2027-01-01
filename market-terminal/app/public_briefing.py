@@ -27,9 +27,10 @@ PUBLIC_SECTIONS = {
     "From podcasts": "From podcasts",
     "From newsletters": "From newsletters",
     "New reports": "New reports",
-    "Moves in your data": "Moves in the data",
+    "What changed in the dashboards": "What changed in the data",
+    "Moves in your data": "Other moves in the data",
 }
-NOTHING_NEW = ("No new data points", "Nothing significant in the feeds")
+NOTHING_NEW = ("No new data points", "Nothing significant in the feeds", "No dashboard figures changed")
 PROVISIONAL = "*(summary by the local model"
 
 
