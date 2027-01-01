@@ -1,0 +1,38 @@
+name: Probe dataset changes
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: market-terminal
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'PY'
+          import json
+          from app.ingestion.agentic import connect
+          from app import dataset_changes as dc
+          conn = connect()
+          def meta_at(days):
+              with conn.cursor() as cur:
+                  cur.execute("""SELECT DISTINCT ON (signal_name) signal_name, metadata FROM signals
+                                 WHERE signal_name = ANY(%s) AND date <= CURRENT_DATE - %s
+                                 ORDER BY signal_name, date DESC;""", (list(dc.READERS), days))
+                  return dict(cur.fetchall())
+          now, bad = dc.snapshot(conn)
+          print("UNREADABLE", bad)
+          for k, f in now.items():
+              print("FACT", k, f["value"], f["period"], f.get("record"), f.get("largest_move_in"))
+          for days in (1, 7, 40, 100):
+              before, _ = dc.snapshot_from(meta_at(days))
+              print(f"--- changes against {days} days ago ---")
+              for c in dc.changes({k: dc.stored(f) for k, f in before.items()}, now):
+                  print("CHANGE", c["sector"], c["notable"], c["text"])
+          PY
