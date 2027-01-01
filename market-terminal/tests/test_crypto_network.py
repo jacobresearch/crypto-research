@@ -77,3 +77,21 @@ def test_depin_network_shape(monkeypatch):
     n = dr.network("geodnet", date(2027, 1, 2))
     assert n["monthly"]["fees"] == {"2027-01": 100.0} and n["monthly"]["incentives"] == {"2027-01": 100.0}
     assert any("/summary/incentives/geodnet" in c for c in calls)
+
+
+def test_depin_markets_resolves_by_symbol_and_rank(monkeypatch):
+    from app.ingestion import depin_markets as dm
+    monkeypatch.setattr(dm.time, "sleep", lambda s: None)
+
+    def fake(path, params):
+        if path == "/search":
+            return {"coins": [{"id": "grass-2", "symbol": "GRASS", "market_cap_rank": 10149},
+                              {"id": "grass", "symbol": "GRASS", "market_cap_rank": 126},
+                              {"id": "touch-grass", "symbol": "TOUCHGRASS", "market_cap_rank": 1}]}
+        return []
+    monkeypatch.setattr(dm, "get", fake)
+    assert dm.resolve("grass", "GRASS", {}) == "grass"
+    assert dm.resolve("grass", "GRASS", {"GRASS": "kept"}) == "kept"
+    r = dm.row({"id": "grass", "market_cap": 500e6, "fully_diluted_valuation": 2e9, "circulating_supply": 250, "total_supply": 1000},
+               dm.NETWORKS[1])
+    assert r["circulating_share"] == 0.25 and r["name"] == "Grass"

@@ -16,6 +16,7 @@ import {
   StrategyPnl,
   TokenReturns,
 } from "./Onchain";
+import { DepinReturns, DepinSupply, type DepinMarketsData } from "./Depin";
 import type { BitcoinNetworkData, HyperliquidMarketsData, ProtocolRevenueData, StrategyPnlData, TokenReturnsData } from "@/lib/cryptoNetwork";
 import { formatMonth } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
@@ -352,7 +353,7 @@ function latestReport(series: SeriesKey) {
 }
 
 export default async function CryptoPage() {
-  const [data, inference, network, protocols, hyperliquid, returns, strategy] = await Promise.all([
+  const [data, inference, network, protocols, hyperliquid, returns, strategy, depin] = await Promise.all([
     fetchSignalMetadata<CryptoMarketData>("crypto_market"),
     fetchSignalMetadata<CryptoInferenceData>("crypto_inference_tokens"),
     fetchSignalMetadata<BitcoinNetworkData>("bitcoin_network"),
@@ -360,6 +361,7 @@ export default async function CryptoPage() {
     fetchSignalMetadata<HyperliquidMarketsData>("hyperliquid_markets"),
     fetchSignalMetadata<TokenReturnsData>("token_returns"),
     fetchSignalMetadata<StrategyPnlData>("strategy_bitcoin_pnl"),
+    fetchSignalMetadata<DepinMarketsData>("depin_markets"),
   ]);
   const reports = (["exchange-review", "institutional-adoption"] as const).map(latestReport).filter((r) => r !== null);
 
@@ -391,6 +393,14 @@ export default async function CryptoPage() {
         <ProtocolFeeSplit data={protocols} />
         <HyperliquidPayouts data={protocols} />
         <HyperliquidDeployers data={hyperliquid} />
+      </div>
+
+      <h2 id="depin" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        DePIN
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <DepinSupply data={depin} />
+        <DepinReturns data={depin} />
       </div>
 
       <h2 id="trading" className="text-2xl mb-4 scroll-mt-32" style={serif}>
