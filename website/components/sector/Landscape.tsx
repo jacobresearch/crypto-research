@@ -1,17 +1,15 @@
 import Link from "next/link";
 import CardActions from "@/components/CardActions";
-import { LANDSCAPE_AS_OF, companyCount, type Landscape as LandscapeData } from "@/lib/landscapes";
+import { LANDSCAPE_AS_OF, type Landscape as LandscapeData } from "@/lib/landscapes";
 import { profileHref } from "@/lib/profiles";
 import { chartId } from "@/lib/share";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
-const upperFirst = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 // The industry map: who is building the sector, in groups. Names only, no logos. A company
 // with a profile on the site links to it.
 export default function Landscape({ data, sectorName }: { data: LandscapeData; sectorName: string }) {
-  const total = companyCount(data);
-  const title = `Who is building ${data.subject}: ${total} companies in ${data.groups.length} groups`;
+  const title = `${sectorName} Industry Landscape`;
   const id = chartId(title);
   const table = data.groups.flatMap((g) => g.companies.map((c) => ({ group: g.name, company: c.name, ticker: c.ticker ?? "" })));
   return (
@@ -19,10 +17,10 @@ export default function Landscape({ data, sectorName }: { data: LandscapeData; s
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-3 mb-2">
-            {sectorName} market · {LANDSCAPE_AS_OF}
+            {LANDSCAPE_AS_OF}
           </p>
           <h2 className="text-2xl sm:text-3xl leading-tight mb-6" style={serif}>
-            {upperFirst(title)}
+            {title}
           </h2>
         </div>
         <CardActions id={id} title={title} table={table} />
