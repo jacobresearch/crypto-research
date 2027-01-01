@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Installed as ~/Library/LaunchAgents/net.jacobjoseph.backfill.plist.
+     The backfill of older podcasts, posts and reports, nightly at 22:00 for up to four hours. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>net.jacobjoseph.backfill</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_backfill.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/backfill.log</string>
+  <key>StandardErrorPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/backfill.log</string>
+</dict>
+</plist>

@@ -382,8 +382,24 @@ def health():
     body = "".join(f"<tr><td>{html.escape(a)}</td><td><span class='pill {s}'>{s}</span></td><td>{st:%d %b %H:%M}</td>"
                    f"<td>{html.escape(h)}</td><td class='meta'>{html.escape((e or '').strip().splitlines()[-1][:160] if e else '')}</td></tr>"
                    for a, h, st, s, e in rows)
+    backfill = ""
+    if not down:
+        try:
+            from app import backfill as bf
+            with db() as conn:
+                progress = bf.status(conn)
+            cells = "".join(f"<tr><td>{html.escape(r['name'])}</td><td>{r['summarised']}</td><td>{r['waiting']}</td>"
+                            f"<td>{r['failed']}</td><td>{r['reached']:%d %b %Y}</td></tr>" if r["reached"] else
+                            f"<tr><td>{html.escape(r['name'])}</td><td>{r['summarised']}</td><td>{r['waiting']}</td>"
+                            f"<td>{r['failed']}</td><td class='meta'>not started</td></tr>" for r in progress)
+            backfill = (f"<h2>Backfill</h2><p class='meta'>Older podcasts, posts and reports, worked through each night "
+                        f"from 22:00, newest first.</p><table><tr><th>Source</th><th>Summarised</th><th>Waiting</th>"
+                        f"<th>Failed</th><th>Back to</th></tr>{cells}</table>")
+        except Exception as exc:  # noqa: BLE001 - the health table must still show
+            backfill = f"<p class='meta'>Backfill progress unavailable: {html.escape(str(exc)[:160])}</p>"
     return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>{down}"
-                f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>")
+                f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>"
+                f"{backfill}")
 
 
 @app.get("/data", response_class=HTMLResponse)

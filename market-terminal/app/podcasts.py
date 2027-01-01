@@ -136,8 +136,8 @@ def fetch_show(show: dict, since: datetime) -> tuple:
         return [], f"{type(exc).__name__}: {exc}"[:200]
 
 
-def discover(conn, shows: list, since: datetime) -> dict:
-    """Stores new episodes. Returns counts and the feeds that failed."""
+def discover(conn, shows: list, since: datetime, backfill: bool = False) -> dict:
+    """Stores new episodes (marked as backfill if asked). Returns counts and the feeds that failed."""
     with ThreadPoolExecutor(max_workers=10) as pool:
         results = list(pool.map(lambda show: fetch_show(show, since), shows))
     added = duplicates = 0
@@ -158,6 +158,8 @@ def discover(conn, shows: list, since: datetime) -> dict:
                     duplicates += 1
                     continue
                 metadata = {k: ep[k] for k in ("guid", "duration", "publisher", "description")}
+                if backfill:
+                    metadata["backfill"] = True
                 cur.execute("""
                     INSERT INTO documents (kind, source, title, url, media_url, published_at, dedupe_key, categories, metadata)
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (dedupe_key) DO NOTHING;
@@ -397,14 +399,15 @@ def store_summary(conn, doc: dict, answer: dict, result, dropped: list) -> None:
 
 # --- The run -------------------------------------------------------------------------
 
-def waiting(conn, limit: int) -> list:
+def waiting(conn, limit: int, backfill: bool = False) -> list:
+    """Episodes to transcribe or summarise, newest first: the regular queue, or the backfill's."""
     with conn.cursor() as cur:
-        cur.execute("""
+        cur.execute(f"""
             SELECT id, source, title, media_url, published_at, categories, status, text, metadata, updated_at
             FROM documents
-            WHERE kind = %s AND status IN ('new', 'transcribed') AND attempts < %s
+            WHERE kind = %s AND status IN ('new', 'transcribed') AND attempts < %s AND {documents.IS_BACKFILL} = %s
             ORDER BY status = 'transcribed' DESC, published_at DESC LIMIT %s;
-        """, (KIND, documents.MAX_ATTEMPTS, limit))
+        """, (KIND, documents.MAX_ATTEMPTS, backfill, limit))
         names = [c.name for c in cur.description]
         return [dict(zip(names, row)) for row in cur.fetchall()]
 
@@ -452,7 +455,7 @@ def summarise_and_store(conn, doc: dict, claude: bool = True, allow_fallback: bo
     return f"summarised by {label}: {len(answer['insights'])} insights kept, {len(dropped)} dropped", claude_error
 
 
-def process(conn, doc: dict, claude: bool = True) -> tuple:
+def process(conn, doc: dict, claude: bool = True, allow_fallback: bool = True) -> tuple:
     """Moves one episode as far as it can go. Returns (what happened, Claude Code's error or None)."""
     if not still_waiting(conn, doc["id"]):
         return "skipped: no longer waiting", None
@@ -467,7 +470,7 @@ def process(conn, doc: dict, claude: bool = True) -> tuple:
         conn.commit()
         doc = dict(doc, status="transcribed", text=transcript["text"],
                    metadata=dict(doc["metadata"], transcribed_at=datetime.now(timezone.utc).isoformat()))
-    return summarise_and_store(conn, doc, claude=claude)
+    return summarise_and_store(conn, doc, claude=claude, allow_fallback=allow_fallback)
 
 
 def main(argv: Optional[list] = None) -> None:

@@ -13,6 +13,9 @@ import hashlib
 import re
 
 MAX_ATTEMPTS = 3
+# Items found by a backfill (app.backfill) carry metadata.backfill = true. The regular runs
+# leave them alone, so new items never wait behind old ones.
+IS_BACKFILL = "COALESCE((metadata->>'backfill')::boolean, false)"
 
 SCHEMA_STATEMENTS = [
     """

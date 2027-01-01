@@ -89,7 +89,7 @@ def fetch(publisher: dict, since: datetime) -> tuple:
         return [], f"{type(exc).__name__}: {exc}"[:200]
 
 
-def discover(conn, publishers: list, since: datetime) -> dict:
+def discover(conn, publishers: list, since: datetime, backfill: bool = False) -> dict:
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(lambda p: fetch(p, since), publishers))
     added = 0
@@ -102,7 +102,8 @@ def discover(conn, publishers: list, since: datetime) -> dict:
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (dedupe_key) DO NOTHING;
                 """, (KIND, r["source"], r["title"], r["url"], r["pdf"], r["published_at"] or now,
                       documents.dedupe_key(KIND, guid=r["url"]), r["categories"], r["abstract"],
-                      json.dumps({"abstract": r["abstract"], "date_from_feed": bool(r["published_at"])})))
+                      json.dumps({"abstract": r["abstract"], "date_from_feed": bool(r["published_at"]),
+                                  **({"backfill": True} if backfill else {})})))
                 added += cur.rowcount
     conn.commit()
     return {"added": added, "feed_failures": [{"publisher": p["name"], "error": e} for p, (_, e) in zip(publishers, results) if e]}
@@ -326,6 +327,18 @@ def process(conn, doc: dict) -> str:
     return f"{len(pages)} pages; {len(answer['findings'])} findings and {len(answer['statistics'])} statistics kept, {len(dropped)} dropped"
 
 
+def relevant_waiting(conn, limit: int, backfill: bool = False) -> list:
+    """Relevant reports still to summarise, newest first: the regular queue, or the backfill's."""
+    with conn.cursor() as cur:
+        cur.execute(f"""
+            SELECT id, source, title, url, media_url, categories FROM documents
+            WHERE kind = %s AND status IN ('new', 'transcribed') AND (metadata->>'relevance')::int >= %s
+            AND attempts < %s AND {documents.IS_BACKFILL} = %s ORDER BY published_at DESC LIMIT %s;
+        """, (KIND, RELEVANT, documents.MAX_ATTEMPTS, backfill, limit))
+        names = [c.name for c in cur.description]
+        return [dict(zip(names, row)) for row in cur.fetchall()]
+
+
 def main(argv: Optional[list] = None) -> None:
     from app.ingestion.agentic import connect
     from app.podcasts import record_failure
@@ -343,14 +356,7 @@ def main(argv: Optional[list] = None) -> None:
             print(f"Warning: feed failed for {failure['publisher']}: {failure['error']}", file=sys.stderr)
         screened, relevant = screen(conn)
         print(f"Discovery: {found['added']} new reports; screened {screened}, {relevant} relevant.")
-        with conn.cursor() as cur:
-            cur.execute("""
-                SELECT id, source, title, url, media_url, categories FROM documents
-                WHERE kind = %s AND status IN ('new', 'transcribed') AND (metadata->>'relevance')::int >= %s
-                AND attempts < %s ORDER BY published_at DESC LIMIT %s;
-            """, (KIND, RELEVANT, documents.MAX_ATTEMPTS, args.limit))
-            names = [c.name for c in cur.description]
-            waiting = [dict(zip(names, row)) for row in cur.fetchall()]
+        waiting = relevant_waiting(conn, args.limit)
         done = failed = 0
         for doc in waiting:
             if time.monotonic() - started > RUN_BUDGET_MINUTES * 60:

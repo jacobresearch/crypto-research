@@ -163,9 +163,79 @@ def fetch(newsletter: dict, since: datetime) -> tuple:
         return [], f"{type(exc).__name__}: {exc}"[:200]
 
 
-def discover(conn, newsletters: list, since: datetime) -> dict:
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda n: fetch(n, since), newsletters))
+def archive_base(newsletter: dict) -> Optional[str]:
+    """The site a Substack's archive API lives on: its feed address without /feed."""
+    feed = newsletter.get("feed", "")
+    if not feed.rstrip("/").endswith("/feed"):
+        return None
+    return feed.rstrip("/")[: -len("/feed")]
+
+
+def archive_posts(newsletter: dict, since: datetime, get=requests.get, max_pages: int = 20,
+                  known: frozenset = frozenset(), pause: float = 0.5) -> list:
+    """Free posts since a date from a Substack's archive, for the backfill: the feed carries only
+    the latest ~20. Paid posts are skipped entirely. A site that is not on Substack returns []."""
+    from app.briefing import plain_text
+
+    base = archive_base(newsletter)
+    if not base:
+        return []
+    headers = {"User-Agent": USER_AGENT}
+    found, offset = [], 0
+    for _ in range(max_pages):
+        r = get(f"{base}/api/v1/archive", params={"sort": "new", "offset": offset, "limit": 25}, headers=headers, timeout=30)
+        if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
+            return found
+        page = r.json()
+        if not isinstance(page, list) or not page:
+            return found
+        for post in page:
+            published = datetime.fromisoformat(str(post.get("post_date", "")).replace("Z", "+00:00")) if post.get("post_date") else None
+            if published is None:
+                continue
+            if published < since:
+                return found
+            if post.get("audience") != "everyone" or not post.get("slug") or not post.get("canonical_url"):
+                continue
+            if post["canonical_url"] in known:
+                continue  # stored on an earlier night
+            time.sleep(pause)  # gently: one post at a time
+            full = get(f"{base}/api/v1/posts/{post['slug']}", headers=headers, timeout=30)
+            if full.status_code == 429:
+                return found  # Substack asks us to slow down: the rest waits for tomorrow
+            if full.status_code != 200:
+                continue
+            text = plain_text(full.json().get("body_html") or "")[:MAX_TEXT_CHARS]
+            words = len(text.split())
+            found.append({"source": newsletter["name"], "title": plain_text(post.get("title") or ""), "url": post["canonical_url"],
+                          "published_at": published, "categories": list(newsletter.get("categories", [])),
+                          "text": text, "words": words, "preview_only": words < FULL_POST_WORDS, "author": ""})
+        offset += len(page)
+    return found
+
+
+def fetch_with_archive(newsletter: dict, since: datetime, known: frozenset = frozenset()) -> tuple:
+    """The feed, then older free posts from the archive (for the backfill)."""
+    posts, error = fetch(newsletter, since)
+    try:
+        seen = {p["url"] for p in posts} | known
+        posts += [p for p in archive_posts(newsletter, since, known=frozenset(seen)) if p["url"] not in seen]
+    except Exception as exc:  # noqa: BLE001 - the feed's posts still count
+        error = error or f"archive: {type(exc).__name__}: {exc}"[:200]
+    return posts, error
+
+
+def discover(conn, newsletters: list, since: datetime, backfill: bool = False) -> dict:
+    """Stores new posts. A backfill also reads each Substack's archive and marks what it stores."""
+    if backfill:
+        with conn.cursor() as cur:
+            cur.execute("SELECT url FROM documents WHERE kind = %s AND published_at >= %s;", (KIND, since))
+            known = frozenset(row[0] for row in cur.fetchall())
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(lambda n: fetch_with_archive(n, since, known), newsletters))
+    else:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda n: fetch(n, since), newsletters))
     added = 0
     with conn.cursor() as cur:
         for posts, _ in results:
@@ -176,7 +246,7 @@ def discover(conn, newsletters: list, since: datetime) -> dict:
                 """, (KIND, post["source"], post["title"], post["url"], post["published_at"],
                       documents.dedupe_key(KIND, guid=post["url"]), post["categories"], post["text"],
                       json.dumps({"words": post["words"], "preview_only": post["preview_only"], "author": post["author"],
-                                  "listed_categories": post["categories"]})))
+                                  "listed_categories": post["categories"], **({"backfill": True} if backfill else {})})))
                 added += cur.rowcount
     conn.commit()
     failures = [{"newsletter": n["name"], "error": e} for n, (_, e) in zip(newsletters, results) if e]
@@ -344,7 +414,8 @@ def main(argv: Optional[list] = None) -> None:
 
         processed = failed = 0
         claude_ok = True
-        for doc in select(conn, "status = 'new' AND attempts < %s", (documents.MAX_ATTEMPTS,), args.limit):
+        for doc in select(conn, f"status = 'new' AND attempts < %s AND NOT {documents.IS_BACKFILL}",
+                          (documents.MAX_ATTEMPTS,), args.limit):
             if time.monotonic() - started > RUN_BUDGET_MINUTES * 60:
                 print("Time budget used; the rest wait for the next run.")
                 break
