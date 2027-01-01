@@ -36,7 +36,7 @@ export default function CategorySidebar() {
   }, [pathname]);
 
   return (
-    <nav aria-label="Market Intelligence" className="lg:sticky lg:top-28 lg:py-10 lg:pl-8 lg:pr-4">
+    <nav aria-label="Market Intelligence" className="lg:sticky lg:top-20 lg:py-10 lg:pl-8 lg:pr-4">
       <p className="hidden lg:block text-xs font-medium uppercase tracking-wide text-ink-3 mb-3 pl-4">
         Market Intelligence
       </p>

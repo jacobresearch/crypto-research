@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { DM_Serif_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/nav";
-import MarketStrip from "@/components/MarketStrip";
 import CategorySidebar from "@/components/CategorySidebar";
 import { briefings } from "@/lib/briefings";
 import { SITE_URL } from "@/lib/share";
@@ -50,7 +49,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col text-ink font-sans">
         <div className="sm:sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
           <Nav showBriefing={briefings().length > 0} />
-          <MarketStrip />
         </div>
         <div className="flex-1 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
           <aside className="border-b border-line lg:border-b-0 lg:border-r">
