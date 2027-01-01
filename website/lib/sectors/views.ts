@@ -48,6 +48,8 @@ export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
   ],
   crypto: [
     { id: "market", name: "Market" },
+    { id: "bitcoin-network", name: "Bitcoin Network" },
+    { id: "protocol-revenue", name: "Protocol Revenue" },
     { id: "trading", name: "Spot Trading" },
     { id: "derivatives", name: "Derivatives" },
     { id: "institutions", name: "Company Holders" },

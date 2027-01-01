@@ -148,6 +148,28 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.crypto_market
 
+      # Bitcoin network, protocol fees, Hyperliquid markets, token returns and
+      # Strategy's bitcoin gains, on the Crypto dashboard (free public APIs and SEC filings).
+      - name: Record Bitcoin difficulty, transactions and fees
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.bitcoin_network
+
+      - name: Record where protocol fees go
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.protocol_revenue
+
+      - name: Record Hyperliquid volume by who listed the market
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.hyperliquid_markets
+
+      - name: Record token returns
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.token_returns
+
+      - name: Record Strategy's bitcoin gains and losses
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.strategy_bitcoin
+
       # Payment volume and take rates from earnings releases on SEC EDGAR, on the
       # Payments dashboard. Only new releases are read.
       - name: Record payment volume and take rates

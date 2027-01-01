@@ -1,0 +1,140 @@
+"""Strategy (formerly MicroStrategy): the paper gain or loss on its bitcoin each quarter.
+
+Since 1 January 2025 Strategy carries its bitcoin at fair value, so each quarter's
+income statement includes an unrealized gain or loss on digital assets. This import
+takes those quarterly figures from Strategy's XBRL filings (SEC company facts), and the
+fair value of its bitcoin at each quarter end.
+
+For the quarter not yet reported it adds an estimate, clearly marked:
+    fair value at the last reported quarter end x (Bitcoin price now / price then - 1).
+That counts only bitcoin held at that date, not bitcoin bought since, so it is a guide
+to direction and size, not a forecast of the reported figure.
+
+Quarterly figures: a 10-Q's three-month value where one is filed; a fourth quarter is
+the annual figure less the nine-month figure, marked as calculated.
+
+    python -m app.ingestion.strategy_bitcoin                     # update the signal
+    python -m app.ingestion.strategy_bitcoin --preview out.json  # no database
+"""
+from datetime import date, datetime, timezone
+from typing import Optional
+
+from app.ingestion.agentic import get_json, run
+
+SIGNAL_NAME = "strategy_bitcoin_pnl"
+CIK = "0001050446"
+SOURCE_URL = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001050446&type=10-Q"
+GAIN_CONCEPTS = ["CryptoAssetUnrealizedGainLossOperating", "CryptoAssetUnrealizedGainLossNonoperating",
+                 "CryptoAssetFairValueGainLossOperating", "CryptoAssetGainLossOperating"]
+VALUE_CONCEPTS = ["CryptoAssetFairValueNoncurrent", "CryptoAssetFairValue", "CryptoAssetFairValueCurrent"]
+PRICE_URL = "https://coins.llama.fi/prices/historical/{ts}/coingecko:bitcoin"
+PRICE_NOW_URL = "https://coins.llama.fi/prices/current/coingecko:bitcoin"
+FIRST_PERIOD = "2025-01-01"
+
+
+def days(start: str, end: str) -> int:
+    return (date.fromisoformat(end) - date.fromisoformat(start)).days
+
+
+def quarter_of(end: str) -> str:
+    d = date.fromisoformat(end)
+    return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
+
+
+def entries(facts: dict, concepts: list) -> tuple:
+    """(concept, USD entries) for the first concept Strategy reports."""
+    gaap = (facts.get("facts") or {}).get("us-gaap") or {}
+    for c in concepts:
+        rows = ((gaap.get(c) or {}).get("units") or {}).get("USD") or []
+        if rows:
+            return c, rows
+    return None, []
+
+
+def latest_filed(rows: list) -> dict:
+    """(start, end) -> the most recently filed value, so restatements win."""
+    out = {}
+    for r in sorted(rows, key=lambda r: r.get("filed", "")):
+        out[(r.get("start"), r["end"])] = r
+    return out
+
+
+def quarters(rows: list) -> list:
+    by_period = latest_filed([r for r in rows if r.get("start") and r["start"] >= FIRST_PERIOD])
+    out = {}
+    for (start, end), r in by_period.items():
+        if 80 <= days(start, end) <= 100:
+            out[quarter_of(end)] = {"quarter": quarter_of(end), "end": end, "usd_bn": round(r["val"] / 1e9, 3), "calculated": False, "form": r.get("form")}
+    for (start, end), r in by_period.items():
+        q = quarter_of(end)
+        if days(start, end) > 350 and q not in out:
+            nine = next((v for (s, e), v in by_period.items() if s == start and 260 <= days(s, e) <= 280), None)
+            if nine:
+                out[q] = {"quarter": q, "end": end, "usd_bn": round((r["val"] - nine["val"]) / 1e9, 3), "calculated": True,
+                          "formula": "full year less nine months", "form": r.get("form")}
+    return sorted(out.values(), key=lambda q: q["end"])
+
+
+def fair_values(rows: list) -> dict:
+    return {end: round(r["val"] / 1e9, 3) for (_, end), r in latest_filed([r for r in rows if not r.get("start")]).items() if end >= "2024-12-31"}
+
+
+def price_on(day: str) -> Optional[float]:
+    ts = int(datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp()) + 20 * 3600  # 4 p.m. New York
+    coin = (get_json(PRICE_URL.format(ts=ts)).get("coins") or {}).get("coingecko:bitcoin") or {}
+    return round(coin["price"], 2) if coin.get("price") else None
+
+
+def quarter_end_after(end: str) -> str:
+    d = date.fromisoformat(end)
+    m = d.month + 3
+    y, m = d.year + (m > 12), (m - 1) % 12 + 1
+    return {3: f"{y}-03-31", 6: f"{y}-06-30", 9: f"{y}-09-30", 12: f"{y}-12-31"}[m]
+
+
+def build(today: date, stored: Optional[dict], conn) -> tuple:
+    from app.ingestion.sec_common import fetch_company_facts
+    facts = fetch_company_facts(CIK)
+    gain_concept, gain_rows = entries(facts, GAIN_CONCEPTS)
+    value_concept, value_rows = entries(facts, VALUE_CONCEPTS)
+    qs = quarters(gain_rows)
+    values = fair_values(value_rows)
+    estimate = None
+    if qs and qs[-1]["end"] in values:
+        last = qs[-1]["end"]
+        nxt = quarter_end_after(last)
+        complete = today.isoformat() > nxt
+        then = price_on(last)
+        if complete:  # the quarter has ended but isn't reported yet: use its closing price
+            end_price, end_date = price_on(nxt), nxt
+        else:
+            now = (get_json(PRICE_NOW_URL).get("coins") or {}).get("coingecko:bitcoin") or {}
+            end_price = now.get("price")
+            end_date = datetime.fromtimestamp(now["timestamp"], tz=timezone.utc).strftime("%Y-%m-%d") if end_price else None
+        if end_price and then:
+            estimate = {"quarter": quarter_of(nxt), "end": nxt, "complete": complete,
+                        "usd_bn": round(values[last] * (end_price / then - 1), 3),
+                        "fair_value_start_usd_bn": values[last], "price_start": then, "price_end": round(end_price, 2),
+                        "price_date": end_date,
+                        "formula": "fair value at the last quarter end x (price now / price then - 1)"}
+    metadata = {"as_of": today.isoformat(), "source": SOURCE_URL, "concepts": {"gain": gain_concept, "fair_value": value_concept},
+                "quarters": qs, "fair_value_usd_bn": values, "estimate": estimate}
+    return (qs[-1]["usd_bn"] if qs else None), metadata
+
+
+def find_problems(metadata: dict, stored: Optional[dict]) -> list:
+    problems = []
+    if len(metadata["quarters"]) < 3:
+        problems.append(f"only {len(metadata['quarters'])} quarters of unrealized gains found ({metadata['concepts']})")
+    if stored and len(metadata["quarters"]) < len(stored.get("quarters") or []):
+        problems.append("fewer quarters than last time")
+    return problems
+
+
+def describe(m: dict) -> str:
+    e = m["estimate"]
+    return f"{SIGNAL_NAME}: {len(m['quarters'])} quarters; estimate {e['quarter'] + ' ' + str(e['usd_bn']) + 'bn' if e else 'none'}"
+
+
+if __name__ == "__main__":
+    run(SIGNAL_NAME, build, find_problems, describe)
