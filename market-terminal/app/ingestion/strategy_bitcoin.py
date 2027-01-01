@@ -16,6 +16,7 @@ the annual figure less the nine-month figure, marked as calculated.
     python -m app.ingestion.strategy_bitcoin                     # update the signal
     python -m app.ingestion.strategy_bitcoin --preview out.json  # no database
 """
+import re
 from datetime import date, datetime, timezone
 from typing import Optional
 
@@ -24,8 +25,6 @@ from app.ingestion.agentic import get_json, run
 SIGNAL_NAME = "strategy_bitcoin_pnl"
 CIK = "0001050446"
 SOURCE_URL = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001050446&type=10-Q"
-GAIN_CONCEPTS = ["CryptoAssetUnrealizedGainLossOperating", "CryptoAssetUnrealizedGainLossNonoperating",
-                 "CryptoAssetFairValueGainLossOperating", "CryptoAssetGainLossOperating"]
 VALUE_CONCEPTS = ["CryptoAssetFairValueNoncurrent", "CryptoAssetFairValue", "CryptoAssetFairValueCurrent"]
 PRICE_URL = "https://coins.llama.fi/prices/historical/{ts}/coingecko:bitcoin"
 PRICE_NOW_URL = "https://coins.llama.fi/prices/current/coingecko:bitcoin"
@@ -41,14 +40,37 @@ def quarter_of(end: str) -> str:
     return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
 
 
+GAIN_PATTERN = re.compile(r"(Crypto|Digital)Assets?.*Unrealized.*Gain|Unrealized.*(Gain|Loss).*(Crypto|Digital)Asset|^CryptoAsset(FairValue)?GainLoss(Operating|Nonoperating)?$")
+
+
 def entries(facts: dict, concepts: list) -> tuple:
-    """(concept, USD entries) for the first concept Strategy reports."""
+    """(concept, USD entries) for the first listed us-gaap concept Strategy reports."""
     gaap = (facts.get("facts") or {}).get("us-gaap") or {}
     for c in concepts:
         rows = ((gaap.get(c) or {}).get("units") or {}).get("USD") or []
         if rows:
             return c, rows
     return None, []
+
+
+def gain_entries(facts: dict) -> tuple:
+    """Every USD entry under any concept for the unrealized gain on digital assets, in any taxonomy.
+
+    Strategy has tagged different quarters with different concepts (us-gaap and its own),
+    so all are pooled; where two give the same period, the latest filing wins.
+    """
+    used, rows = [], []
+    for taxonomy, concepts in (facts.get("facts") or {}).items():
+        if taxonomy == "dei":
+            continue
+        for name, concept in concepts.items():
+            if "Realized" in name.replace("Unrealized", "") or not GAIN_PATTERN.search(name):
+                continue
+            usd = (concept.get("units") or {}).get("USD") or []
+            if usd:
+                used.append(f"{taxonomy}:{name}")
+                rows += usd
+    return used, rows
 
 
 def latest_filed(rows: list) -> dict:
@@ -95,7 +117,7 @@ def quarter_end_after(end: str) -> str:
 def build(today: date, stored: Optional[dict], conn) -> tuple:
     from app.ingestion.sec_common import fetch_company_facts
     facts = fetch_company_facts(CIK)
-    gain_concept, gain_rows = entries(facts, GAIN_CONCEPTS)
+    gain_concept, gain_rows = gain_entries(facts)
     value_concept, value_rows = entries(facts, VALUE_CONCEPTS)
     qs = quarters(gain_rows)
     values = fair_values(value_rows)

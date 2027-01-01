@@ -285,7 +285,7 @@ export function HyperliquidPayouts({ data }: { data: ProtocolRevenueData | null 
   const months = Object.keys(hl.monthly.holders).sort().slice(-14);
   const rows = months.map((m) => ({
     month: m,
-    value: hl.monthly.holders[m],
+    value: Math.round((hl.monthly.holders[m] / 1e6) * 10) / 10,
     partial: m === current,
     details: [["Fees", usdM(hl.monthly.fees[m] ?? 0)] as [string, string], ["Share of fees", `${(((hl.monthly.holders[m] ?? 0) / (hl.monthly.fees[m] || 1)) * 100).toFixed(0)}%`] as [string, string]],
   }));
@@ -293,16 +293,17 @@ export function HyperliquidPayouts({ data }: { data: ProtocolRevenueData | null 
   if (done.length < 6) return <Unavailable what="Hyperliquid's payouts" />;
   const last = done.at(-1)!;
   const peak = done.reduce((a, r) => (r.value > a.value ? r : a), done[0]);
+  const m = (v: number) => `$${v.toFixed(1)}M`;
   return (
     <MonthlyBarsCard
       title="Hyperliquid's buybacks for HYPE holders"
-      what={`Hyperliquid's Assistance Fund received ${usdM(last.value)} in ${monthName(last.month)} to buy back HYPE${
-        peak.month !== last.month ? `, against a peak of ${usdM(peak.value)} in ${monthName(peak.month)}` : ", the most of any month shown"
+      what={`Hyperliquid's Assistance Fund received ${m(last.value)} in ${monthName(last.month)} to buy back HYPE${
+        peak.month !== last.month ? `, against a peak of ${m(peak.value)} in ${monthName(peak.month)}` : ", the most of any month shown"
       }.`}
-      unitLabel="Sent to token holders each month (Assistance Fund buybacks), US$"
+      unitLabel="Sent to token holders each month (Assistance Fund buybacks), US$ millions"
       rows={rows}
       color="var(--chart-3)"
-      valueLabel="US$"
+      valueLabel="US$ million"
       notes={chartNotes(
         [
           "Almost all of Hyperliquid's trading fees go to its Assistance Fund, which buys HYPE on the market: one of the largest continuous buybacks in crypto.",
@@ -326,7 +327,7 @@ const DEPLOYER_COLORS = ["var(--ink-4)", "var(--chart-3)", "var(--chart-1)", "va
 export function HyperliquidDeployers({ data }: { data: HyperliquidMarketsData | null }) {
   if (!data || data.latest.length < 2) return <Unavailable what="Hyperliquid's markets" />;
   const total = data.total_24h_usd;
-  const ranked = [...data.latest].sort((a, b) => b.volume_24h_usd - a.volume_24h_usd);
+  const ranked = [...data.latest].filter((r) => r.volume_24h_usd > 0).sort((a, b) => b.volume_24h_usd - a.volume_24h_usd);
   const outside = ranked.filter((r) => r.dex);
   const outsideTotal = outside.reduce((s, r) => s + r.volume_24h_usd, 0);
   const top = outside[0];
@@ -433,7 +434,7 @@ export function TokenReturns({ data }: { data: TokenReturnsData | null }) {
         ["Watch whether this year's leaders keep their gains as the new year starts, or whether last year's losers rebound."],
         [
           "Prices at 00:00 UTC on 1 January (DefiLlama coin prices, CoinGecko ids).",
-          `Tokens worth $${data.min_market_cap_usd_bn}B or more on CoinGecko today, leaving out stablecoins, wrapped, bridged and liquid-staking tokens and tokenised gold, which track another asset.`,
+          `Tokens worth $${data.min_market_cap_usd_bn}B or more on CoinGecko today, leaving out stablecoins, wrapped, bridged and liquid-staking tokens and tokenised gold, which track another asset, and tokens priced near $1 at both dates that moved less than 10% (tokenised funds).`,
           "Because the list is today's large tokens, tokens that fell below $1B during the year are missing, so returns look better than the market's. Bars beyond ±120% are cut; labels give the full change.",
         ],
       )}

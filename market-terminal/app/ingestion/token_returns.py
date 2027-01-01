@@ -5,6 +5,9 @@ stablecoins, wrapped and bridged tokens and liquid-staking tokens (which track a
 token's price). Prices at 00:00 UTC on 1 January come from DefiLlama's coin prices,
 which use CoinGecko ids. A token without a price on a date is left out of that year.
 
+Tokens priced near US$1 at both dates that moved under 10% (tokenised funds and
+stablecoins CoinGecko's categories miss) are also left out.
+
 Because the list is today's large tokens, last year's returns leave out tokens that
 fell below US$1 billion during the year (survivorship); the website says so.
 
@@ -60,6 +63,11 @@ def prices_on(day: str, ids: list) -> dict:
     return out
 
 
+def stable_value(then: Optional[float], now: Optional[float]) -> bool:
+    """A token priced near $1 at both dates and barely moving: a tokenised fund or stablecoin the categories missed."""
+    return bool(then and now and 0.9 <= then <= 1.3 and 0.9 <= now <= 1.3 and abs(now / then - 1) < 0.1)
+
+
 def pct(now: Optional[float], then: Optional[float]) -> Optional[float]:
     return round((now / then - 1) * 100, 2) if now and then else None
 
@@ -70,12 +78,14 @@ def build(today: date, stored: Optional[dict], conn) -> tuple:
     ids = [t["id"] for t in tokens]
     year = today.year
     start, prev_start = prices_on(f"{year}-01-01", ids), prices_on(f"{year - 1}-01-01", ids)
+    stable = [t["id"] for t in tokens if stable_value(prev_start.get(t["id"]) or start.get(t["id"]), t["current_price"])]
+    tokens = [t for t in tokens if t["id"] not in stable]
     rows = [{"id": t["id"], "symbol": t["symbol"].upper(), "name": t["name"], "market_cap_usd_bn": round(t["market_cap"] / 1e9, 2),
              "price_now": t["current_price"], "price_year_start": start.get(t["id"]), "price_prev_year_start": prev_start.get(t["id"]),
              "ytd_pct": pct(t["current_price"], start.get(t["id"])),
              "prev_year_pct": pct(start.get(t["id"]), prev_start.get(t["id"]))} for t in tokens]
     metadata = {"as_of": today.isoformat(), "year": year, "prev_year": year - 1, "sources": SOURCES,
-                "min_market_cap_usd_bn": MIN_MARKET_CAP / 1e9, "left_out_categories": LEAVE_OUT, "tokens": rows}
+                "min_market_cap_usd_bn": MIN_MARKET_CAP / 1e9, "left_out_categories": LEAVE_OUT, "left_out_stable_value": stable, "tokens": rows}
     return len(rows), metadata
 
 

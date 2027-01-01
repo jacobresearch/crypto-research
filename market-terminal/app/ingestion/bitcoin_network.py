@@ -37,6 +37,11 @@ MIN_ADJUSTMENTS = 400
 MIN_DAYS = 700
 
 
+def trillions(v: float) -> float:
+    """Difficulty in trillions to 6 significant figures, so early years' tiny values aren't rounded to 0."""
+    return float(f"{v / 1e12:.6g}")
+
+
 def utc_day(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
 
@@ -63,14 +68,14 @@ def month_ends(adjs: list, today: date) -> dict:
         nxt = f"{year + (month == 12)}-{month % 12 + 1:02d}-01"
         v = in_effect(adjs, nxt)  # no adjustment lies in the future, so this month's is the latest
         if v:
-            out[f"{year}-{month:02d}"] = round(v / 1e12, 4)
+            out[f"{year}-{month:02d}"] = trillions(v)
         year, month = year + (month == 12), month % 12 + 1
     return out
 
 
 def year_starts(adjs: list, today: date) -> dict:
     """Year -> difficulty (trillions) in effect on 1 January, from 2010."""
-    return {str(y): round(in_effect(adjs, f"{y}-01-01") / 1e12, 4)
+    return {str(y): trillions(in_effect(adjs, f"{y}-01-01"))
             for y in range(int(adjs[0][0][:4]) + 1, today.year + 1) if in_effect(adjs, f"{y}-01-01")}
 
 

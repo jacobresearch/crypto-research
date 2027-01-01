@@ -45,3 +45,22 @@ def test_strategy_quarters_and_q4_calculated():
     assert qs[1]["usd_bn"] == -17.4 and qs[1]["calculated"]
     assert sb.quarter_end_after("2026-09-30") == "2026-12-31"
     assert sb.quarter_end_after("2026-12-31") == "2027-03-31"
+
+
+def test_early_difficulty_not_rounded_to_zero():
+    assert bn.trillions(1.18) == 1.18e-12
+
+
+def test_stable_value_tokens():
+    from app.ingestion.token_returns import stable_value
+    assert stable_value(1.0, 1.006) and stable_value(1.05, 1.10)
+    assert not stable_value(1.0, 1.5) and not stable_value(25.4, 70.0)
+
+
+def test_strategy_pools_concepts():
+    facts = {"facts": {"us-gaap": {"CryptoAssetUnrealizedGainLossOperating": {"units": {"USD": [{"start": "2026-04-01", "end": "2026-06-30", "val": -8.3e9, "filed": "2026-08-03"}]}},
+                                   "CryptoAssetRealizedGainLoss": {"units": {"USD": [{"start": "2026-01-01", "end": "2026-03-31", "val": 1, "filed": "x"}]}}},
+                       "mstr": {"UnrealizedLossGainOnDigitalAssets": {"units": {"USD": [{"start": "2026-01-01", "end": "2026-03-31", "val": -14.5e9, "filed": "2026-05-01"}]}}}}}
+    used, rows = sb.gain_entries(facts)
+    assert sorted(used) == ["mstr:UnrealizedLossGainOnDigitalAssets", "us-gaap:CryptoAssetUnrealizedGainLossOperating"]
+    assert [q["quarter"] for q in sb.quarters(rows)] == ["2026-Q1", "2026-Q2"]
