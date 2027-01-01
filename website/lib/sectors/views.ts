@@ -11,6 +11,7 @@ export const AI_VIEWS: SectorView[] = [
   { id: "data-centres", name: "Data Centres", description: "Frontier data centre capacity and US construction spending." },
   { id: "energy", name: "Energy", description: "The power drawn by the AI chips shipped so far." },
   { id: "financials", name: "Corporate Financials", description: "Hyperscaler capex, margins and free cash flow, where the spending goes, and chipmakers' guidance." },
+  { id: "credit", name: "Credit", description: "The bonds that pay for AI data centres: what they cost, who pays the rent and when they fall due." },
   { id: "adoption", name: "Adoption", description: "Enterprise AI use across Europe, by company size and country." },
   { id: "agentic-economy", name: "Agentic Economy", description: "Automation, MCP servers, on-chain agents and paid API calls." },
 ];
@@ -78,6 +79,7 @@ export const AI_CHARTS: Record<string, string[]> = {
     "Where the AI capex goes",
     "Guidance against results",
   ],
+  credit: ["What it cost to borrow against a data centre", "Who pays the rent sets the price", "When the money falls due"],
   adoption: ["Enterprise AI adoption in Europe", "AI adoption by country"],
   "agentic-economy": [
     "How much of the work Claude does on its own",

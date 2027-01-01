@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import AiCredit from "./ai/Credit";
 import AiFinancials from "./ai/Financials";
 import { Adoption, Agentic, DataCentres, Energy, Models, Semiconductors } from "./ai/Subsectors";
 import Crypto from "./crypto/page";
@@ -18,6 +19,7 @@ export const dashboardPages: Record<string, Record<string, ComponentType>> = {
     "data-centres": DataCentres,
     energy: Energy,
     financials: AiFinancials,
+    credit: AiCredit,
     adoption: Adoption,
     "agentic-economy": Agentic,
   },
