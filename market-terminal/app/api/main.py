@@ -1,12 +1,12 @@
 import os
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import List, Optional
 
 import psycopg2
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -134,3 +134,66 @@ def signal_latest(signal_name: str):
 
     date_, value, metadata = row
     return SignalPoint(signal_name=signal_name, date=date_, value=value, metadata=metadata or {})
+
+
+# --- Library: what the agents read, as public links ------------------------------
+#
+# Titles, sources, dates and links only. Transcripts, post text and summaries are
+# private research notes and never leave the database (see the source configs).
+
+LIBRARY_KINDS = ("podcast_episode", "newsletter_post", "news_article", "report")
+NEWS_MIN_SCORE = 3
+
+
+class LibraryItem(BaseModel):
+    kind: str
+    source: str
+    title: str
+    url: Optional[str] = None
+    published_at: Optional[datetime] = None
+    categories: List[str] = Field(default_factory=list)
+
+
+def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
+    """SQL and parameters for one kind's latest items in a category."""
+    sql = """
+        SELECT kind, source, title, url, published_at, categories
+        FROM documents
+        WHERE kind = %s
+          AND url IS NOT NULL
+          AND status NOT IN ('failed', 'skipped')
+          AND published_at > NOW() - make_interval(days => %s)
+    """
+    params: list = [kind, days]
+    if kind == "news_article":
+        # Stories the news agent scored as significant, in the category it chose.
+        sql += " AND (metadata->>'score')::int >= %s AND (metadata->>'score_category' = %s OR %s = ANY(categories))"
+        params += [NEWS_MIN_SCORE, category, category]
+    else:
+        sql += " AND %s = ANY(categories)"
+        params.append(category)
+    sql += " ORDER BY published_at DESC LIMIT %s;"
+    params.append(limit)
+    return sql, params
+
+
+@app.get("/library", response_model=List[LibraryItem])
+def library(
+    category: str,
+    kinds: str = ",".join(LIBRARY_KINDS),
+    limit: int = Query(12, ge=1, le=50),
+    days: int = Query(60, ge=1, le=365),
+):
+    wanted = [k for k in kinds.split(",") if k in LIBRARY_KINDS]
+    if not wanted:
+        raise HTTPException(status_code=400, detail=f"kinds must be among {', '.join(LIBRARY_KINDS)}")
+    items: List[LibraryItem] = []
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            for kind in wanted:
+                cur.execute(*library_query(category, kind, limit, days))
+                items += [
+                    LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [])
+                    for k, src, t, u, p, c in cur.fetchall()
+                ]
+    return items
