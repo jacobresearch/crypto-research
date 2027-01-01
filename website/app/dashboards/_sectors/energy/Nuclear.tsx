@@ -82,7 +82,7 @@ export default function Nuclear() {
       </Link>
       <details className="border-y border-line py-4 text-sm" id="nuclear-sources">
         <summary className="cursor-pointer font-medium">Quarterly disclosures and source tables</summary>
-        <p className="my-3 text-ink-2">Each link opens the original quarterly release or the three-month uranium segment table. Coverage is reviewed manually.</p>
+        <p className="my-3 text-ink-2">Each link opens the original quarterly release or the three-month uranium segment table.</p>
         <table className="w-full text-right text-xs sm:text-sm tabular-nums">
           <thead><tr><th className="text-left">Period</th><th>Constellation</th><th>Cameco</th></tr></thead>
           <tbody>{quarters.slice().reverse().map(row => (

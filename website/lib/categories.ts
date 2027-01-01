@@ -129,8 +129,8 @@ export const categories: Category[] = [
     slug: "biotech",
     name: "Biotech",
     summary: "Drug development, approvals and the funding behind new therapies.",
-    // Dashboards built 1 January 2027; listed once approved (the page itself is reachable).
-    live: false,
+    live: true,
+    liveLabel: "Daily data",
   },
   {
     slug: "energy",

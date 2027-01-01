@@ -108,7 +108,7 @@ export default function PowerMarkets() {
       <section id="sources" className="scroll-mt-32">
         <h2 className="text-2xl" style={serif}>Investor presentations</h2>
         <p className="text-sm text-ink-2 max-w-2xl mt-2 mb-4">
-          Reviewed through {period}. Each link opens the deck containing that quarter’s figures, sometimes in a comparison column. The first wind figure predates consistent reporting of repowering and is left blank.
+          Figures through {period}. Each link opens the deck containing that quarter’s figures, sometimes in a comparison column. The first wind figure predates consistent reporting of repowering and is left blank.
         </p>
         <table className="w-full text-xs sm:text-sm text-right tabular-nums">
           <thead className="text-ink-3"><tr>{["Period", "Gas", "Wind", "Grid", "Storage"].map(h =>
