@@ -2,7 +2,7 @@ name: Daily Update
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 4 * * *'
   workflow_dispatch: {}
 
 # Every step runs even if an earlier one failed, so one broken source cannot
@@ -110,6 +110,19 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.akash_network
 
+      - name: Record io.net GPU counts
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.ionet_network
+
+      # Price indices: every observation is kept, so price changes and withdrawn offers stay in the history.
+      - name: Record GPU rental prices
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.gpu_prices
+
+      - name: Record inference prices
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.inference_prices
+
       # Deglobalisation and the dollar, on the Macro dashboard.
       - name: Record stablecoin supply by currency
         if: ${{ !cancelled() }}
@@ -134,6 +147,28 @@ jobs:
       - name: Record crypto market, exchanges and company holdings
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.crypto_market
+
+      # Bitcoin network, protocol fees, Hyperliquid markets, token returns and
+      # Strategy's bitcoin gains, on the Crypto dashboard (free public APIs and SEC filings).
+      - name: Record Bitcoin difficulty, transactions and fees
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.bitcoin_network
+
+      - name: Record where protocol fees go
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.protocol_revenue
+
+      - name: Record Hyperliquid volume by who listed the market
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.hyperliquid_markets
+
+      - name: Record token returns
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.token_returns
+
+      - name: Record Strategy's bitcoin gains and losses
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.strategy_bitcoin
 
       # Payment volume and take rates from earnings releases on SEC EDGAR, on the
       # Payments dashboard. Only new releases are read.

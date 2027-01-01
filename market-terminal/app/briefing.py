@@ -803,11 +803,13 @@ def main(argv: Optional[list] = None) -> None:
         store(conn, today, markdown, answer, result, new_baseline, stats)
         if result.provider == "claude":
             try:
-                from app.public_briefing import draft_for_website
-                draft_for_website(conn, today, markdown, answer["headline"], f"{result.provider} ({result.model})")
+                from app.public_briefing import publish_automatically
+                print(publish_automatically(conn, today, markdown, answer["headline"], f"{result.provider} ({result.model})"))
             except Exception as exc:  # noqa: BLE001 - the private briefing must still be saved
                 conn.rollback()
-                print(f"Warning: no website draft of the briefing: {exc}", file=sys.stderr)
+                print(f"Warning: the briefing was not published to the website: {exc}", file=sys.stderr)
+        else:
+            print("Written by the local model, so not published to the website.", file=sys.stderr)
     finally:
         conn.close()
 

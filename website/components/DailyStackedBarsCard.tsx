@@ -8,6 +8,9 @@ import SeriesLegend, { useSeriesFocus } from "./SeriesLegend";
 /** One bar: a day (YYYY-MM-DD) and each series' value that day. */
 export type DayRow = { day: string; total: number } & Record<string, number | string>;
 
+type Unit = "tokens" | "usdBillions";
+const fmt = (v: number, unit: Unit) => (unit === "usdBillions" ? `$${v.toFixed(v >= 10 ? 0 : 1)}B` : formatTokens(v));
+const axisUsd = (v: number) => `$${v}B`;
 const axisTokens = (v: number) => (v >= 1e12 ? `${Number((v / 1e12).toPrecision(2))}T` : v ? `${Math.round(v / 1e9)}B` : "0");
 const shortDay = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -17,7 +20,9 @@ function DayTooltip({
   payload,
   series,
   tooltipKeys,
+  unit = "tokens",
 }: {
+  unit?: Unit;
   active?: boolean;
   payload?: { payload: DayRow }[];
   series: { name: string; color: string }[];
@@ -35,7 +40,7 @@ function DayTooltip({
       <p className="font-medium text-ink">
         {new Date(`${row.day}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}
       </p>
-      <p className="text-ink-2 tabular-nums">{formatTokens(row.total)} tokens in all</p>
+      <p className="text-ink-2 tabular-nums">{unit === "usdBillions" ? `${fmt(row.total, unit)} in all` : `${formatTokens(row.total)} tokens in all`}</p>
       <dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-0.5 mt-1.5">
         {lines.map(([name, v]) => (
           <div key={name} className="contents">
@@ -43,7 +48,7 @@ function DayTooltip({
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color[name] ?? "var(--ink-4)" }} />
               {name}
             </dt>
-            <dd className="text-ink text-right tabular-nums">{formatTokens(v)}</dd>
+            <dd className="text-ink text-right tabular-nums">{fmt(v, unit)}</dd>
           </div>
         ))}
       </dl>
@@ -58,6 +63,7 @@ export default function DailyStackedBarsCard({
   series,
   legendValues,
   tooltipKeys,
+  unit = "tokens",
   ...text
 }: CardText & {
   rows: DayRow[];
@@ -67,6 +73,8 @@ export default function DailyStackedBarsCard({
   legendValues?: Record<string, string>;
   /** Keys of each row to list in the tooltip, largest first; the stacked series if left out. */
   tooltipKeys?: string[];
+  /** What the values are: token counts (the default) or US$ billions. */
+  unit?: Unit;
 }) {
   const focus = useSeriesFocus();
   const ticks = niceTicks(Math.max(...rows.map((r) => r.total)));
@@ -95,14 +103,14 @@ export default function DailyStackedBarsCard({
               domain={[0, ticks[ticks.length - 1]]}
               ticks={ticks}
               width={42}
-              tickFormatter={axisTokens}
+              tickFormatter={unit === "usdBillions" ? axisUsd : axisTokens}
               tick={{ fontSize: 11, fill: "var(--ink-3)" }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
               cursor={{ fill: "var(--line)", fillOpacity: 0.4 }}
-              content={<DayTooltip series={series} tooltipKeys={tooltipKeys} />}
+              content={<DayTooltip series={series} tooltipKeys={tooltipKeys} unit={unit} />}
             />
             {series.map((s) => {
               const faded = focus.name !== null && focus.name !== s.name;

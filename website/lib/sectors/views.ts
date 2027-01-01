@@ -35,6 +35,44 @@ const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   cybersecurity: SINGLE,
 };
 
+/** The sections of single-page sectors' dashboards, shown as a row of links under Dashboards. */
+export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
+  macro: [
+    { id: "aging-population", name: "Aging Population" },
+    { id: "deglobalisation", name: "Deglobalisation & the Dollar" },
+    { id: "yields", name: "Yields" },
+  ],
+  robotics: [
+    { id: "production", name: "Production" },
+    { id: "demand", name: "Demand" },
+    { id: "companies", name: "Companies" },
+  ],
+  crypto: [
+    { id: "market", name: "Market" },
+    { id: "bitcoin-network", name: "Bitcoin Network" },
+    { id: "protocol-revenue", name: "Protocol Revenue" },
+    { id: "trading", name: "Spot Trading" },
+    { id: "derivatives", name: "Derivatives" },
+    { id: "institutions", name: "Company Holders" },
+    { id: "ai-inference", name: "AI Inference" },
+  ],
+  stablecoins: [
+    { id: "supply", name: "Supply" },
+    { id: "issuers", name: "Issuers & Backing" },
+    { id: "chains", name: "Chains" },
+  ],
+  tokenization: [
+    { id: "market-size", name: "Market Size" },
+    { id: "assets", name: "Assets & Issuers" },
+  ],
+  payments: [
+    { id: "volume", name: "Volume" },
+    { id: "take-rates", name: "Take Rates" },
+  ],
+  cybersecurity: [{ id: "banks", name: "Banks" }],
+  fintech: [],
+};
+
 export const COMPANIES_VIEW: SectorView = { id: "companies", name: "Companies" };
 export const MEDIA_VIEW: SectorView = { id: "media", name: "Research & Media" };
 

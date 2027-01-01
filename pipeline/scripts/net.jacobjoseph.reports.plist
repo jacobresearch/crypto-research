@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Installed as ~/Library/LaunchAgents/net.jacobjoseph.reports.plist.
-     Daily at 05:20 UK time, finished before the 07:30 briefing. -->
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>net.jacobjoseph.reports</string>
-  <key>ProgramArguments</key>
-  <array><string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_reports.sh</string></array>
-  <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>20</integer></dict>
-  <key>StandardOutPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/reports.log</string>
-  <key>StandardErrorPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/reports.log</string>
+	<key>Label</key>
+	<string>net.jacobjoseph.reports</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_reports.sh</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/reports.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/reports.log</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>4</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+	</dict>
 </dict>
 </plist>

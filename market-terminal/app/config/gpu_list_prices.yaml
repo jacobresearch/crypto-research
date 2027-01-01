@@ -1,0 +1,17 @@
+# Published GPU list prices, checked by hand, for the GPU price index (app.ingestion.gpu_prices).
+# Each entry is recorded once, on its checked date. When a page changes, add a new entry
+# with the new date rather than editing the old one, so the history keeps both.
+
+prices:
+  - {provider: CoreWeave, gpu: H100, pricing_model: on-demand, instance_usd_per_hour: 64.56, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "HGX H100"}
+  - {provider: CoreWeave, gpu: H100, pricing_model: spot, instance_usd_per_hour: 22.24, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "HGX H100; spot capacity can be interrupted (Spot Terms of Service)"}
+  - {provider: CoreWeave, gpu: H200, pricing_model: on-demand, instance_usd_per_hour: 65.12, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "HGX H200"}
+  - {provider: CoreWeave, gpu: H200, pricing_model: spot, instance_usd_per_hour: 23.68, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "HGX H200; spot"}
+  - {provider: CoreWeave, gpu: A100, pricing_model: on-demand, instance_usd_per_hour: 33.92, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing"}
+  - {provider: CoreWeave, gpu: A100, pricing_model: spot, instance_usd_per_hour: 11.04, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "spot"}
+  - {provider: CoreWeave, gpu: B200, pricing_model: on-demand, instance_usd_per_hour: 115.04, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "HGX B200"}
+  - {provider: CoreWeave, gpu: B200, pricing_model: spot, instance_usd_per_hour: 40.08, gpus_per_instance: 8, checked: 2027-01-01, source: "https://www.coreweave.com/pricing", terms: "HGX B200; spot"}
+  - {provider: AWS, gpu: H100, pricing_model: committed, instance_usd_per_hour: 47.757, gpus_per_instance: 8, checked: 2027-01-01, region: "US East (N. Virginia) and others", source: "https://aws.amazon.com/ec2/capacityblocks/pricing/", terms: "EC2 Capacity Blocks, p5.48xlarge, reserved in advance"}
+  - {provider: AWS, gpu: H200, pricing_model: committed, instance_usd_per_hour: 54.924, gpus_per_instance: 8, checked: 2027-01-01, region: "US East (Ohio) and others", source: "https://aws.amazon.com/ec2/capacityblocks/pricing/", terms: "Capacity Blocks, p5e.48xlarge"}
+  - {provider: AWS, gpu: A100, pricing_model: committed, instance_usd_per_hour: 13.57, gpus_per_instance: 8, checked: 2027-01-01, region: "US East (N. Virginia) and others", source: "https://aws.amazon.com/ec2/capacityblocks/pricing/", terms: "Capacity Blocks, p4d.24xlarge (A100 40GB)"}
+  - {provider: AWS, gpu: B200, pricing_model: committed, instance_usd_per_hour: 113.666, gpus_per_instance: 8, checked: 2027-01-01, region: "US East (Ohio) and others", source: "https://aws.amazon.com/ec2/capacityblocks/pricing/", terms: "Capacity Blocks, p6-b200.48xlarge; $15.629 per GPU from 7 January 2027 in most regions"}

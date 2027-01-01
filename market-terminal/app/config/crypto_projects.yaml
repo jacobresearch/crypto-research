@@ -24,10 +24,10 @@ projects:
     name: io.net
     site: https://io.net
     chain: Solana
-    token: to confirm from io.net's own documentation
+    token: IO (Solana SPL); contract to confirm from io.net's documentation
     business_model: decentralised-compute
-    data: [io.net explorer (to assess)]
-    status: unverified
+    data: [io.net explorer endpoint api.io.solutions/v1/io-explorer/network/info: GPUs registered, verified, active]
+    status: partly verified (data source confirmed; token contract to confirm)
   POD: {name: null, status: unverified, note: symbol ambiguous; confirm the project meant}
   ANTS: {name: null, status: unverified, note: reported as Antseed (inference routing); confirm}
   SURPLUS: {name: null, status: unverified, note: reported as an inference marketplace; confirm}

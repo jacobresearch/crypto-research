@@ -5,6 +5,18 @@ import RankedBarsCard, { type RankedRow } from "@/components/RankedBarsCard";
 import type { CryptoMarketData } from "@/lib/crypto";
 import type { CryptoInferenceData } from "@/lib/cryptoInference";
 import { InferenceTokens, VeniceRevenue } from "./AiInference";
+import {
+  BitcoinFees,
+  BitcoinTransactions,
+  DifficultyHistory,
+  DifficultyYears,
+  HyperliquidDeployers,
+  HyperliquidPayouts,
+  ProtocolFeeSplit,
+  StrategyPnl,
+  TokenReturns,
+} from "./Onchain";
+import type { BitcoinNetworkData, HyperliquidMarketsData, ProtocolRevenueData, StrategyPnlData, TokenReturnsData } from "@/lib/cryptoNetwork";
 import { formatMonth } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
@@ -340,9 +352,14 @@ function latestReport(series: SeriesKey) {
 }
 
 export default async function CryptoPage() {
-  const [data, inference] = await Promise.all([
+  const [data, inference, network, protocols, hyperliquid, returns, strategy] = await Promise.all([
     fetchSignalMetadata<CryptoMarketData>("crypto_market"),
     fetchSignalMetadata<CryptoInferenceData>("crypto_inference_tokens"),
+    fetchSignalMetadata<BitcoinNetworkData>("bitcoin_network"),
+    fetchSignalMetadata<ProtocolRevenueData>("protocol_revenue"),
+    fetchSignalMetadata<HyperliquidMarketsData>("hyperliquid_markets"),
+    fetchSignalMetadata<TokenReturnsData>("token_returns"),
+    fetchSignalMetadata<StrategyPnlData>("strategy_bitcoin_pnl"),
   ]);
   const reports = (["exchange-review", "institutional-adoption"] as const).map(latestReport).filter((r) => r !== null);
 
@@ -352,7 +369,29 @@ export default async function CryptoPage() {
       <h2 id="market" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Market
       </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">{data ? <BitcoinPrice data={data} /> : <Unavailable />}</div>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        {data ? <BitcoinPrice data={data} /> : <Unavailable />}
+        <TokenReturns data={returns} />
+      </div>
+
+      <h2 id="bitcoin-network" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Bitcoin Network
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <DifficultyYears data={network} />
+        <DifficultyHistory data={network} />
+        <BitcoinTransactions data={network} />
+        <BitcoinFees data={network} />
+      </div>
+
+      <h2 id="protocol-revenue" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Protocol Revenue
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <ProtocolFeeSplit data={protocols} />
+        <HyperliquidPayouts data={protocols} />
+        <HyperliquidDeployers data={hyperliquid} />
+      </div>
 
       <h2 id="trading" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Spot Trading
@@ -386,6 +425,7 @@ export default async function CryptoPage() {
         ) : (
           <Unavailable />
         )}
+        <StrategyPnl data={strategy} />
       </div>
 
       <h2 id="ai-inference" className="text-2xl mb-4 scroll-mt-32" style={serif}>

@@ -9,8 +9,9 @@ export default function StackedBarsCard({
   rows,
   legend,
   format,
+  labelWidth = "3.5rem",
   ...text
-}: CardText & { rows: StackRow[]; legend: React.ReactNode; format: (v: number) => string }) {
+}: CardText & { rows: StackRow[]; legend: React.ReactNode; format: (v: number) => string; labelWidth?: string }) {
   const top = Math.max(...rows.map((r) => r.parts.reduce((s, p) => s + p.value, 0)));
   return (
     <CardFrame
@@ -18,7 +19,7 @@ export default function StackedBarsCard({
       legend={legend}
       table={rows.flatMap((r) => r.parts.filter((p) => p.value > 0).map((p) => ({ row: r.label, part: p.name, value: p.value })))}
     >
-      <div className="grid grid-cols-[3.5rem_1fr_4.5rem] gap-x-2 text-xs">
+      <div className="grid gap-x-2 text-xs" style={{ gridTemplateColumns: `${labelWidth} 1fr 4.5rem` }}>
         {rows.map((r) => (
           <div key={r.label} className="contents">
             <div className="py-[5px] text-ink-2 tabular-nums">{r.label}</div>
