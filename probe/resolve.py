@@ -93,7 +93,7 @@ def main(src, dst):
             host = f"{p.group(1)}.substack.com"
             row["feeds"] = [{"subdomain": p.group(1), "host": host, **describe_feed(host)}]
         out.append(row)
-        print(json.dumps(row)[:300], flush=True)
+        print("ROW " + json.dumps(row), flush=True)
         time.sleep(1)
     json.dump(out, open(dst, "w"), indent=1)
 
