@@ -31,25 +31,50 @@ def fiscal_year(d: date) -> int:
     return d.year + 1 if d.month >= 10 else d.year
 
 
-def query(group: str, start: date, end: date, post=requests.post) -> list:
+# Filter wordings USAspending has accepted for NIH; the first that returns money is used.
+AGENCY_FILTERS = [
+    {"type": "awarding", "tier": "subtier", "name": "National Institutes of Health",
+     "toptier_name": "Department of Health and Human Services"},
+    {"type": "awarding", "tier": "subtier", "name": "National Institutes of Health"},
+    {"type": "funding", "tier": "subtier", "name": "National Institutes of Health",
+     "toptier_name": "Department of Health and Human Services"},
+]
+_last_raw: list = []
+
+
+def amount(r: dict) -> float:
+    """aggregated_amount, or the grant obligations field newer responses also carry."""
+    return float(r.get("aggregated_amount") or r.get("Grant_Obligations") or 0)
+
+
+def query(group: str, start: date, end: date, post=requests.post, agency: Optional[dict] = None) -> list:
     body = {"group": group, "filters": {
         "time_period": [{"start_date": start.isoformat(), "end_date": end.isoformat()}],
-        "agencies": [{"type": "awarding", "tier": "subtier", "name": "National Institutes of Health",
-                      "toptier_name": "Department of Health and Human Services"}],
+        "agencies": [agency or AGENCY_FILTERS[0]],
         "award_type_codes": GRANTS}}
     r = post(API, json=body, timeout=90)
     r.raise_for_status()
-    return r.json().get("results") or []
+    rows = r.json().get("results") or []
+    _last_raw[:] = rows[-1:]
+    return rows
+
+
+def pick_agency(start: date, end: date, post) -> tuple:
+    for agency in AGENCY_FILTERS:
+        rows = query("fiscal_year", start, end, post, agency)
+        if any(amount(r) for r in rows):
+            return agency, rows
+    return AGENCY_FILTERS[0], rows
 
 
 def build(today: date, stored: Optional[dict], conn, post=requests.post) -> tuple:
     current = fiscal_year(today)
-    years = query("fiscal_year", date(FIRST_FY - 1, 10, 1), today, post)
+    agency, years = pick_agency(date(FIRST_FY - 1, 10, 1), today, post)
     yearly = {}
     for r in years:
         fy = int(r["time_period"]["fiscal_year"])
-        yearly[str(fy)] = {"obligations_bn": round(r["aggregated_amount"] / 1e9, 3), "complete": fy < current}
-    months = query("month", date(current - 2, 10, 1), today, post)
+        yearly[str(fy)] = {"obligations_bn": round(amount(r) / 1e9, 3), "complete": fy < current}
+    months = query("month", date(current - 2, 10, 1), today, post, agency)
     monthly = {}
     for r in months:
         tp = r["time_period"]
@@ -58,7 +83,7 @@ def build(today: date, stored: Optional[dict], conn, post=requests.post) -> tupl
         cal_year = fy - 1 if cal_month >= 10 else fy
         key = f"{cal_year}-{cal_month:02d}"
         if key < today.strftime("%Y-%m"):
-            monthly[key] = round(r["aggregated_amount"] / 1e9, 3)
+            monthly[key] = round(amount(r) / 1e9, 3)
     full = [y for y, v in sorted(yearly.items()) if v["complete"]]
     latest = full[-1] if full else None
     # Same months of the current and previous fiscal year, so the part year is compared fairly.
@@ -74,6 +99,8 @@ def build(today: date, stored: Optional[dict], conn, post=requests.post) -> tupl
     metadata = {
         "as_of": today.isoformat(),
         "month_check": month_check,
+        "agency_filter": agency,
+        "sample_row": _last_raw[0] if _last_raw else None,
         "yearly": yearly,
         "monthly": dict(sorted(monthly.items())),
         "latest_full_year": latest,
@@ -94,7 +121,7 @@ def find_problems(metadata: dict, stored: Optional[dict]) -> list:
         return ["no complete fiscal year returned"]
     v = metadata["yearly"][y]["obligations_bn"]
     low, high = PLAUSIBLE_BN
-    problems = [] if low <= v <= high else [f"FY{y} NIH grants of ${v}B is outside ${low}-{high}B: check the query"]
+    problems = [] if low <= v <= high else [f"FY{y} NIH grants of ${v}B is outside ${low}-{high}B: check the query (last row returned: {metadata.get('sample_row')})"]
     check = metadata.get("month_check")
     if check is not None and abs(check - 1) > 0.03:
         problems.append(f"monthly figures add up to {check:.0%} of the yearly total: month numbering is off")

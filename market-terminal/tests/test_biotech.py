@@ -186,3 +186,17 @@ def test_stale_cash_uses_fallback_or_is_left_out():
     newer = dict(old, CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents=usd([{"form": "10-Q", "end": "2026-09-30", "val": 7e9}]))
     b = sheets.balance({"facts": {"us-gaap": newer}}, date(2027, 1, 1))
     assert b["as_of"] == "2026-09-30" and b["cash_bn"] == 7.0 and b["cash_includes_restricted"]
+
+
+def test_rd_mis_tagged_years_left_blank():
+    from app.ingestion.pharma_rd import build, PHARMA
+    def fake(cik):
+        name = [n for n, c in PHARMA.values() if c == cik][0]
+        vals = ({"2019": 11e9, "2020": 12e9, "2021": 0.0, "2022": 0.0, "2023": 0.48e9}
+                if name == "Johnson & Johnson" else {str(y): 5e9 for y in range(2012, 2024)})
+        rows = [{"form": "10-K", "start": f"{y}-01-01", "end": f"{y}-12-31", "val": v, "filed": f"{int(y) + 1}-02-01"}
+                for y, v in vals.items()]
+        return {"entityName": name, "facts": {"us-gaap": {"ResearchAndDevelopmentExpense": {"units": {"USD": rows}}}}}
+    _, m = build(date(2027, 1, 1), None, None, fake)
+    assert m["by_company"]["JNJ"]["rd_bn"] == {"2019": 11.0, "2020": 12.0}
+    assert "Johnson & Johnson" not in m["group_members"]

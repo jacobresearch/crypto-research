@@ -38,18 +38,27 @@ def fiscal_year(end: date) -> str:
 
 
 def annual_rd(facts: dict) -> dict:
-    """{fiscal year: R&D expense in US$} from 10-K full-year values; concepts merged, the first listed preferred."""
+    """{fiscal year: R&D expense in US$} from 10-K full-year values.
+
+    Within a concept the latest filing wins (restatements); across concepts the largest value
+    wins, because some filers (Johnson & Johnson from 2021) move their main R&D line to another
+    concept and leave a small item, such as acquired in-process R&D, under the usual one."""
     gaap = (facts.get("facts") or {}).get("us-gaap") or {}
-    out: dict = {}
+    best: dict = {}
     for concept in RD_CONCEPTS:
+        latest: dict = {}
         for v in ((gaap.get(concept) or {}).get("units") or {}).get("USD", []):
             if not str(v.get("form", "")).startswith("10-K") or not v.get("start") or not v.get("end"):
                 continue
             start, end = date.fromisoformat(v["start"]), date.fromisoformat(v["end"])
             if not 350 <= (end - start).days <= 380:
                 continue
-            out.setdefault(fiscal_year(end), v["val"])
-    return out
+            y = fiscal_year(end)
+            if y not in latest or str(v.get("filed", "")) > latest[y][0]:
+                latest[y] = (str(v.get("filed", "")), v["val"])
+        for y, (_, val) in latest.items():
+            best[y] = max(best.get(y, val), val)
+    return best
 
 
 def build(today: date, stored: Optional[dict], conn, facts_for=fetch_company_facts) -> tuple:
@@ -62,6 +71,17 @@ def build(today: date, stored: Optional[dict], conn, facts_for=fetch_company_fac
                 failures.append(f"{ticker}: CIK {cik} belongs to {facts.get('entityName')}")
                 continue
             series = {y: v for y, v in annual_rd(facts).items() if int(y) >= FIRST_YEAR}
+            # A year under a third of the last believable one is a tagging change, not a real cut: left blank.
+            odd, last = [], None
+            for y in sorted(series):
+                if last is not None and series[y] < last / 3:
+                    odd.append(y)
+                else:
+                    last = series[y]
+            for y in odd:
+                series.pop(y)
+            if odd:
+                failures.append(f"{ticker}: R&D for {', '.join(odd)} looks mis-tagged, left blank")
             if series:
                 rd[ticker] = series
             else:
