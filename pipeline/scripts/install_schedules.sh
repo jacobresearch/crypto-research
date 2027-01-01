@@ -9,7 +9,7 @@
 # 06:15 drafting on weekdays.
 cd "$(dirname "$0")" || exit 1
 uid=$(id -u)
-labels=(${@:-corporate reports briefing drafting terminal})
+if (( $# )); then labels=("$@"); else labels=(corporate reports briefing drafting terminal); fi
 for name in $labels; do
   label=net.jacobjoseph.$name
   plist=$label.plist
