@@ -6,7 +6,7 @@ import { chartNotes } from "@/lib/notes";
 import { quarterPoints } from "@/lib/energy";
 import { cso, ireland } from "@/lib/energy/supply.json";
 import { ENERGY_CHARTS } from "@/lib/sectors/views";
-import Headline from "./Headline";
+import Headline from "@/components/sector/DashboardHeadline";
 
 const [metered, mix, agreements, globalTitle] = ENERGY_CHARTS["data-centres"];
 const blue = "var(--chart-1)";

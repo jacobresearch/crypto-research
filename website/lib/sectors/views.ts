@@ -37,6 +37,11 @@ const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   fintech: SINGLE,
   payments: SINGLE,
   cybersecurity: SINGLE,
+  "space-economy": [
+    { id: "launch", name: "Launch & spacecraft", description: "How much launch capacity goes to outside customers, and what is on order at Rocket Lab?" },
+    { id: "connectivity", name: "Connectivity", description: "Starlink subscriptions, revenue mix and Iridium’s connected devices." },
+    { id: "earth-observation", name: "Earth observation", description: "How much of Planet’s imagery business is recurring, and when could contracted work become revenue?" },
+  ],
   energy: [
     { id: "charts", name: "Power infrastructure", description: "Turbine orders, grid equipment demand and battery deployment at GE Vernova and Tesla." },
     { id: "nuclear", name: "Nuclear & uranium", description: "Constellation’s nuclear output and outage days alongside Cameco’s uranium production and sales." },
@@ -165,6 +170,12 @@ const AI_SECTIONS: Record<string, string> = {
   "hyperscaler-capex": "financials",
 };
 
+export const SPACE_CHARTS = {
+  launch: ["Rocket Lab order book", "Who uses Falcon?", "SpaceX launch activity"],
+  connectivity: ["Starlink subscriptions", "SpaceX connectivity revenue", "Iridium connected devices"],
+  "earth-observation": ["Planet contracted work", "Recurring contract value", "When could Planet recognise revenue?"],
+};
+
 export const ENERGY_CHARTS = {
   charts: ["Turbine orders and sales", "Grid equipment demand", "Battery storage deployments", "Megapack factory capacity"],
   nuclear: ["Nuclear generation and utilisation", "Nuclear outage days", "Uranium production and sales"],
@@ -174,6 +185,7 @@ export const ENERGY_CHARTS = {
 const directories: Record<string, Record<string, string[]>> = {
   ai: AI_CHARTS,
   energy: ENERGY_CHARTS,
+  "space-economy": SPACE_CHARTS,
   "quantum-computing": QUANTUM_CHARTS,
 };
 

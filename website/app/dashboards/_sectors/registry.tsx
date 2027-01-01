@@ -13,6 +13,9 @@ import PowerMarkets from "./energy/page";
 import Fintech from "./fintech/page";
 import Macro from "./macro/page";
 import Payments from "./payments/page";
+import Launch from "./space/Launch";
+import Connectivity from "./space/Connectivity";
+import Earth from "./space/Earth";
 import Robotics from "./robotics/page";
 import Stablecoins from "./stablecoins/page";
 import Tokenization from "./tokenization/page";
@@ -37,6 +40,7 @@ export const dashboardPages: Record<string, Record<string, ComponentType>> = {
   stablecoins: { charts: Stablecoins },
   tokenization: { charts: Tokenization },
   fintech: { charts: Fintech },
+  "space-economy": { launch: Launch, connectivity: Connectivity, "earth-observation": Earth },
   energy: { charts: PowerMarkets, nuclear: Nuclear, "data-centres": Demand },
   payments: { charts: Payments },
   cybersecurity: { charts: Cybersecurity },

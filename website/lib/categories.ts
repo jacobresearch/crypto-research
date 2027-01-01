@@ -121,8 +121,9 @@ export const categories: Category[] = [
   {
     slug: "space-economy",
     name: "Space Economy",
-    summary: "Launches, satellites and the businesses built on access to orbit.",
-    live: false,
+    summary: "Launch capacity, satellite connectivity and the market for Earth observation data.",
+    live: true,
+    liveLabel: "Quarterly data",
   },
   {
     slug: "biotech",

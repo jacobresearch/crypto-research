@@ -736,8 +736,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Launch",
         text: "Getting payloads to orbit.",
+        charts: [c("space-economy", "Who uses Falcon?"), c("space-economy", "SpaceX launch activity")],
         companies: [
-          { name: "SpaceX", note: "Falcon 9, Starship and most launches worldwide; private" },
+          { name: "SpaceX", ticker: "SPCX", note: "Falcon, Starship and the Starlink network" },
           { name: "Rocket Lab", ticker: "RKLB", note: "Electron and Neutron rockets and spacecraft" },
           { name: "Blue Origin", note: "New Glenn rocket; private" },
         ],
@@ -745,7 +746,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Satellites and manufacturing",
         text: "Building spacecraft.",
+        charts: [c("space-economy", "Rocket Lab order book")],
         companies: [
+          { name: "Rocket Lab", ticker: "RKLB", note: "Spacecraft and satellite components" },
           { name: "Airbus", ticker: "AIR.PA", note: "Satellites and space systems" },
           { name: "Lockheed Martin", ticker: "LMT", note: "Military and government spacecraft" },
         ],
@@ -753,7 +756,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Connectivity",
         text: "Internet and phone service from orbit.",
+        charts: [c("space-economy", "Starlink subscriptions"), c("space-economy", "Iridium connected devices")],
         companies: [
+          { name: "Iridium", ticker: "IRDM", note: "Satellite voice, broadband and connected devices" },
           { name: "Starlink", note: "SpaceX's satellite internet, the largest constellation" },
           { name: "AST SpaceMobile", ticker: "ASTS", note: "Satellite service direct to ordinary phones" },
           { name: "Eutelsat", ticker: "ETL.PA", note: "OneWeb low-orbit internet" },
@@ -762,6 +767,7 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Earth observation",
         text: "Images and data from orbit.",
+        charts: [c("space-economy", "Planet contracted work"), c("space-economy", "Recurring contract value")],
         companies: [{ name: "Planet Labs", ticker: "PL", note: "Daily satellite images of the Earth" }],
       },
     ],

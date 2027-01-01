@@ -5,7 +5,7 @@ import { quarterPoints, type Transform } from "@/lib/energy";
 import supply from "@/lib/energy/supply.json";
 import { chartNotes } from "@/lib/notes";
 import { ENERGY_CHARTS } from "@/lib/sectors/views";
-import Headline from "./Headline";
+import Headline from "@/components/sector/DashboardHeadline";
 
 const [generation, outages, uranium] = ENERGY_CHARTS.nuclear;
 const { quarters } = supply;
