@@ -145,6 +145,28 @@ LIBRARY_KINDS = ("podcast_episode", "newsletter_post", "news_article", "report")
 NEWS_MIN_SCORE = 3
 
 
+SOURCES_DIR = Path(__file__).resolve().parents[1] / "config" / "sources"
+SOURCE_FILES = {"podcast_episode": ("podcasts.yaml", "podcasts"),
+                "newsletter_post": ("newsletters.yaml", "newsletters"),
+                "report": ("reports.yaml", "publishers")}
+
+
+def source_categories() -> dict:
+    """{kind: {source name: the categories it is listed under}} from the source configs."""
+    import yaml
+    out = {}
+    for kind, (filename, key) in SOURCE_FILES.items():
+        try:
+            entries = yaml.safe_load((SOURCES_DIR / filename).read_text())[key]
+        except (OSError, KeyError, TypeError):
+            entries = []
+        out[kind] = {e["name"]: set(e.get("categories") or []) for e in entries if e.get("name")}
+    return out
+
+
+SOURCE_CATEGORIES = source_categories()
+
+
 class LibraryItem(BaseModel):
     kind: str
     source: str
@@ -152,12 +174,21 @@ class LibraryItem(BaseModel):
     url: Optional[str] = None
     published_at: Optional[datetime] = None
     categories: List[str] = Field(default_factory=list)
+    # True when the source itself covers the category (a listed AI podcast), false
+    # when the episode or post was only tagged with it for what it discussed.
+    source_match: bool = False
+
+
+def is_source_match(kind: str, source: str, category: str, categories: list, score_category: Optional[str]) -> bool:
+    if kind == "news_article":
+        return score_category == category or (not score_category and category in categories)
+    return category in SOURCE_CATEGORIES.get(kind, {}).get(source, set())
 
 
 def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
     """SQL and parameters for one kind's latest items in a category."""
     sql = """
-        SELECT kind, source, title, url, published_at, categories
+        SELECT kind, source, title, url, published_at, categories, metadata->>'score_category'
         FROM documents
         WHERE kind = %s
           AND url IS NOT NULL
@@ -191,9 +222,13 @@ def library(
     with get_db_connection() as conn:
         with conn.cursor() as cur:
             for kind in wanted:
-                cur.execute(*library_query(category, kind, limit, days))
-                items += [
-                    LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [])
-                    for k, src, t, u, p, c in cur.fetchall()
+                cur.execute(*library_query(category, kind, limit * 4, days))
+                rows = cur.fetchall()
+                found = [
+                    LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
+                                source_match=is_source_match(k, src, category, c or [], sc))
+                    for k, src, t, u, p, c, sc in rows
                 ]
+                # Sources that cover the category first, then items only tagged with it.
+                items += sorted(found, key=lambda i: not i.source_match)[:limit]
     return items
