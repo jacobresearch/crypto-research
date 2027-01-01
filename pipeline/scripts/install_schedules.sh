@@ -10,10 +10,23 @@
 cd "$(dirname "$0")" || exit 1
 uid=$(id -u)
 if (( $# )); then labels=("$@"); else labels=(corporate reports briefing drafting terminal); fi
+failed=0
 for name in $labels; do
   label=net.jacobjoseph.$name
   plist=$label.plist
-  cp "$plist" "$HOME/Library/LaunchAgents/$plist"
+  cp "$plist" "$HOME/Library/LaunchAgents/$plist" || { failed=1; continue; }
   launchctl bootout "gui/$uid/$label" 2>/dev/null
-  launchctl bootstrap "gui/$uid" "$HOME/Library/LaunchAgents/$plist" && echo "loaded $label"
+  # bootout returns before a running job (the terminal) has finished closing, and
+  # loading it again fails until then: wait for it to go, then try a few times.
+  for i in {1..30}; do
+    launchctl print "gui/$uid/$label" >/dev/null 2>&1 || break
+    sleep 1
+  done
+  loaded=0
+  for i in {1..5}; do
+    if launchctl bootstrap "gui/$uid" "$HOME/Library/LaunchAgents/$plist" 2>/dev/null; then loaded=1; break; fi
+    sleep 2
+  done
+  if (( loaded )); then echo "loaded $label"; else echo "FAILED to load $label" >&2; failed=1; fi
 done
+exit $failed
