@@ -129,7 +129,8 @@ async function Media({ slug, name }: { slug: string; name: string }) {
     <>
       <p className="text-sm text-ink-2 leading-relaxed mb-10 max-w-2xl">
         What the research agents are reading on {name}: the latest podcasts, news, newsletters and institutional reports
-        from the research list, newest first. Links go to the original publishers.
+        from the research list, newest first. Tap a podcast, post or report for a summary of up to five points, then follow
+        the link to the original. News links go straight to the publisher.
       </p>
 
       {research.length > 0 && (

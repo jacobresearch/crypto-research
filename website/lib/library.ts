@@ -12,6 +12,8 @@ export type LibraryItem = {
   categories: string[];
   /** The source itself covers the sector, rather than one episode or post touching on it. */
   source_match: boolean;
+  /** Up to five summary points in the research agents' own words; empty for news and paid posts. */
+  points?: string[];
 };
 
 export const LIBRARY_SECTIONS: { kind: LibraryKind; title: string; blurb: string }[] = [
