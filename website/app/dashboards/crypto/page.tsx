@@ -3,6 +3,8 @@ import Link from "next/link";
 import MonthlyLinesCard from "@/components/MonthlyLinesCard";
 import RankedBarsCard, { type RankedRow } from "@/components/RankedBarsCard";
 import type { CryptoMarketData } from "@/lib/crypto";
+import type { CryptoInferenceData } from "@/lib/cryptoInference";
+import { InferenceTokens, VeniceRevenue } from "./AiInference";
 import { formatMonth } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
@@ -338,7 +340,10 @@ function latestReport(series: SeriesKey) {
 }
 
 export default async function CryptoPage() {
-  const data = await fetchSignalMetadata<CryptoMarketData>("crypto_market");
+  const [data, inference] = await Promise.all([
+    fetchSignalMetadata<CryptoMarketData>("crypto_market"),
+    fetchSignalMetadata<CryptoInferenceData>("crypto_inference_tokens"),
+  ]);
   const reports = (["exchange-review", "institutional-adoption"] as const).map(latestReport).filter((r) => r !== null);
 
   return (
@@ -385,6 +390,14 @@ export default async function CryptoPage() {
         ) : (
           <Unavailable />
         )}
+      </div>
+
+      <h2 id="ai-inference" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        AI Inference
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <InferenceTokens data={inference} />
+        <VeniceRevenue />
       </div>
 
       {reports.length > 0 && (

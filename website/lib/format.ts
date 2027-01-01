@@ -27,3 +27,7 @@ export function niceTicks(peak: number, count = 5): number[] {
   const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough) ?? power * 10;
   return Array.from({ length: Math.ceil(peak / step) + 1 }, (_, i) => i * step);
 }
+
+/** AI tokens: 3.29T, 561B, 138M. */
+export const formatTokens = (v: number) =>
+  v >= 1e12 ? `${(v / 1e12).toFixed(2)}T` : v >= 1e9 ? `${Math.round(v / 1e9).toLocaleString("en-US")}B` : `${Math.round(v / 1e6)}M`;

@@ -62,6 +62,7 @@ export const categories: Category[] = [
       { id: "trading", name: "Spot Trading" },
       { id: "derivatives", name: "Derivatives" },
       { id: "institutions", name: "Company Holders" },
+      { id: "ai-inference", name: "AI Inference" },
     ],
   },
   {
