@@ -7,6 +7,7 @@ import { getLibrary } from "@/lib/market";
 import type { LibraryItem, LibraryKind } from "@/lib/library";
 import { PROFILES, profileHref } from "@/lib/profiles";
 import { allArticles } from "@/lib/published";
+import { briefings } from "@/lib/briefings";
 import { chartId } from "@/lib/share";
 import {
   LANDSCAPE_VIEW,
@@ -21,7 +22,7 @@ import {
 import chartIndex from "./chart-index.json";
 import { allReports, makeSlug, protocolResearch, seriesMeta } from "@/app/reports/data";
 
-export type Hit = { kind: "chart" | "dashboard" | "company" | "research"; title: string; href: string; context: string;
+export type Hit = { kind: "briefing" | "chart" | "dashboard" | "company" | "research"; title: string; href: string; context: string;
   /** YYYYMMDD for dated pieces (day 0 when only the month is known), for newest-first order. */
   date?: number };
 type Entry = Hit & { text: string };
@@ -111,6 +112,11 @@ function entries(): Entry[] {
     add({ kind: "research", title: a.title, href: `/research/${a.slug}`, context: `${a.date} · ${about}`,
       date: dateKey("published" in a ? a.published : a.date) });
   }
+  for (const b of briefings()) {
+    // The whole briefing is published, so its text is searched, not only its title.
+    const body = b.html.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+    add({ kind: "briefing", title: b.title, href: `/briefing/${b.slug}`, context: b.standfirst, date: dateKey(b.slug) }, body);
+  }
   for (const r of allReports()) {
     add({ kind: "research", title: `${seriesMeta[r.series].label}, ${r.month} ${r.year}`, href: `/reports/${makeSlug(r.series, r.month, r.year)}`,
       context: `Report · ${r.month} ${r.year} · ${r.insight}`, date: dateKey(`${r.month} ${r.year}`) });
@@ -138,7 +144,7 @@ export function searchSite(words: string[], perKind = 8): Record<Hit["kind"], Hi
   const pool = all.length ? all : words.length > 1 ? scored.filter((s) => s.found >= Math.ceil(words.length / 2)) : [];
   // Dated pieces newest first; undated pages (charts, dashboards, companies) by how well they match.
   pool.sort((a, b) => (b.e.date ?? 0) - (a.e.date ?? 0) || b.score - a.score);
-  const by: Record<Hit["kind"], Hit[]> = { chart: [], dashboard: [], company: [], research: [] };
+  const by: Record<Hit["kind"], Hit[]> = { briefing: [], chart: [], dashboard: [], company: [], research: [] };
   for (const { e } of pool) {
     if (by[e.kind].length < perKind) by[e.kind].push({ kind: e.kind, title: e.title, href: e.href, context: e.context, date: e.date });
   }

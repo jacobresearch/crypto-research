@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LibraryList from "@/components/sector/LibraryList";
+import { briefings } from "@/lib/briefings";
 import { MEDIA_GROUPS, searchMedia, searchSite, searchWords, type Hit } from "@/lib/terminal/search";
 
 export const metadata: Metadata = {
   title: "Terminal — Jacob Joseph",
   description:
-    "Search the charts, dashboards, company profiles, research, podcasts, reports and news behind Jacob Joseph's market intelligence.",
+    "Search the daily briefings, charts, dashboards, company profiles, research, podcasts, reports and news behind Jacob Joseph's market intelligence.",
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 const EXAMPLES = ["NVIDIA", "stablecoin supply", "humanoid", "bitcoin mining", "hyperscaler capex", "nuclear", "tokenised treasuries", "Helium"];
 const SITE_GROUPS: { kind: Hit["kind"]; title: string }[] = [
+  { kind: "briefing", title: "Daily briefings" },
   { kind: "chart", title: "Charts" },
   { kind: "dashboard", title: "Dashboards" },
   { kind: "company", title: "Companies" },
@@ -43,6 +45,7 @@ export default async function TerminalPage({ searchParams }: Props) {
     Promise.resolve(words.length ? searchSite(words) : null),
     searchMedia(words),
   ]);
+  const latest = briefings()[0];
   const siteCount = site ? Object.values(site).reduce((n, l) => n + l.length, 0) : 0;
   const mediaCount = Object.values(media).reduce((n, l) => n + l.length, 0);
 
@@ -53,7 +56,7 @@ export default async function TerminalPage({ searchParams }: Props) {
         Search the research
       </h1>
       <p className="text-sm text-ink-2 leading-relaxed max-w-2xl mb-6">
-        One search across the dashboards, company profiles, research and everything the research agents read: podcasts,
+        One search across the daily briefings, dashboards, company profiles, research and everything the research agents read: podcasts,
         reports, articles and news. Results come from what is already published here, with a link to each chart or
         original. Nothing is written by AI on the spot.
       </p>
@@ -102,6 +105,25 @@ export default async function TerminalPage({ searchParams }: Props) {
               </div>
             ))}
           </div>
+        </section>
+      )}
+
+      {!words.length && latest && (
+        <section className="mb-14">
+          <h2 className="text-2xl mb-4" style={serif}>
+            Latest daily briefing
+          </h2>
+          <Link href={`/briefing/${latest.slug}`} className="card block p-5 sm:p-6 hover:border-accent transition-colors">
+            <p className="text-lg text-ink mb-1" style={serif}>
+              {latest.title} →
+            </p>
+            <p className="text-sm text-ink-2 leading-relaxed">{latest.standfirst}</p>
+          </Link>
+          <p className="text-xs text-ink-3 mt-3">
+            <Link href="/briefing" className="underline underline-offset-4 hover:text-accent">
+              All daily briefings
+            </Link>
+          </p>
         </section>
       )}
 
