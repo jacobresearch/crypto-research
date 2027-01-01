@@ -11,6 +11,8 @@ import ValueChainMargins from "./ValueChainMargins";
 import EuAdoption from "./EuAdoption";
 import AgenticEconomy from "./AgenticEconomy";
 import DataCenterCapacity from "./DataCenterCapacity";
+import DataCenterConstruction from "./DataCenterConstruction";
+import HyperscalerCashFlow from "./HyperscalerCashFlow";
 import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartPoint, type ChartSeries } from "@/components/SignalChart";
@@ -241,6 +243,7 @@ export default async function AiValueChainPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <DataCenterCapacity />
+        <DataCenterConstruction />
       </div>
 
       <h2 id="energy" className="text-2xl mb-4 scroll-mt-32" style={serif}>
@@ -325,6 +328,7 @@ export default async function AiValueChainPage() {
           {/* GUIDANCE AGAINST SPENDING */}
           <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
             <CapexGuidance />
+            <HyperscalerCashFlow />
           </div>
 
           {/* PER-COMPANY CARDS */}

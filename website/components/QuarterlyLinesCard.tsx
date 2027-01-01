@@ -27,7 +27,15 @@ export type QuarterView = {
   series: QuarterSeries[];
   /** A dashed level across the chart, such as 100% of revenue. */
   reference?: { y: number; label: string };
+  /** What the values are: percent (the default) or US$ billions. */
+  unit?: Unit;
 };
+
+type Unit = "percent" | "usdBillions";
+const formatValue = (v: number, unit: Unit = "percent") =>
+  unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(1)}B` : `${v.toFixed(1)}%`;
+const formatAxis = (v: number, unit: Unit = "percent") =>
+  unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v)}B` : `${v}%`;
 
 type Row = { time: number; quarter: string } & Record<string, number | string>;
 
@@ -47,10 +55,12 @@ function QuarterTooltip({
   active,
   payload,
   series,
+  unit,
 }: {
   active?: boolean;
   payload?: { payload: Row }[];
   series: QuarterSeries[];
+  unit?: Unit;
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
@@ -67,7 +77,7 @@ function QuarterTooltip({
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} />
               {s.name}
             </dt>
-            <dd className="text-ink text-right tabular-nums">{(row[s.name] as number).toFixed(1)}%</dd>
+            <dd className="text-ink text-right tabular-nums">{formatValue(row[s.name] as number, unit)}</dd>
           </div>
         ))}
       </dl>
@@ -165,13 +175,13 @@ export default function QuarterlyLinesCard({
               type="number"
               domain={[allTicks[0], allTicks[allTicks.length - 1]]}
               ticks={allTicks}
-              width={40}
-              tickFormatter={(v: number) => `${v}%`}
+              width={view.unit === "usdBillions" ? 52 : 40}
+              tickFormatter={(v: number) => formatAxis(v, view.unit)}
               tick={{ fontSize: 11, fill: "var(--ink-3)" }}
               axisLine={false}
               tickLine={false}
             />
-            <Tooltip cursor={{ stroke: "var(--line)" }} content={<QuarterTooltip series={view.series} />} />
+            <Tooltip cursor={{ stroke: "var(--line)" }} content={<QuarterTooltip series={view.series} unit={view.unit} />} />
             {low < 0 && <ReferenceLine y={0} stroke="var(--line)" />}
             {view.reference && (
               <ReferenceLine
