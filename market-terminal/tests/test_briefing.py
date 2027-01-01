@@ -136,3 +136,18 @@ def test_dashboard_changes_render_by_sector_with_chart_links():
     assert "**AI**" in dash and "**Notable:** Hyperscaler free cash flow" in dash
     assert "Spending now exceeds operating cash. [Chart](https://www.jacobjoseph.net/dashboards/ai/financials" in dash
     assert "capex: new data" in out.split("## Moves in your data")[1]
+
+
+def test_percentage_signals_carry_a_unit():
+    from datetime import date
+    from app.briefing import find_moves, with_unit
+    assert with_unit("revenue_growth_yoy_coin", -34.95) == "-34.95%"
+    assert with_unit("stablecoin_supply", 278.12) == "278.12"
+    moves = find_moves({"revenue_growth_yoy_hood": [(date(2026, 6, 30), 32.25), (date(2026, 9, 30), 11.77)]},
+                       {"revenue_growth_yoy_hood": ["2026-06-30", 32.25]})
+    assert "11.77%" in moves[0]["text"] and "32.25%" in moves[0]["text"]
+
+
+def test_rounded_percentages_pass_the_number_check():
+    from app.briefing import unsupported_numbers
+    assert not unsupported_numbers("growth fell from 32.3% to 11.8%", ["new data: 11.77%, against 32.25%"])

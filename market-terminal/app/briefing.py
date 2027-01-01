@@ -242,6 +242,15 @@ def format_value(value: float) -> str:
     return f"{value:,.3g}" if magnitude < 1 else f"{value:,.2f}"
 
 
+# Signals whose values are percentages, by name: growth rates, shares and margins.
+PERCENT_SIGNAL = re.compile(r"(growth|_yoy|_pct|percent|margin|_share)")
+
+
+def with_unit(name: str, value: float) -> str:
+    """The value as the briefing shows it, with % for signals that are percentages."""
+    return f"{value:,.2f}%" if PERCENT_SIGNAL.search(name) else format_value(value)
+
+
 def find_moves(series: dict, baseline: dict) -> list:
     """Compares each signal's history with what the last briefing saw.
 
@@ -259,15 +268,15 @@ def find_moves(series: dict, baseline: dict) -> list:
             previous_date, previous = points[-2]
             moves.append({
                 "signal": name, "kind": "new data point",
-                "text": f"{name}: new data for {latest_date}: {format_value(latest)}, "
-                        f"against {format_value(previous)} for {previous_date}.",
+                "text": f"{name}: new data for {latest_date}: {with_unit(name, latest)}, "
+                        f"against {with_unit(name, previous)} for {previous_date}.",
             })
             continue
         if seen and latest_date.isoformat() == seen[0] and seen[1] is not None and abs(latest - seen[1]) > 1e-9 * max(1, abs(seen[1])):
             moves.append({
                 "signal": name, "kind": "revision",
-                "text": f"{name}: the value for {latest_date} was revised from {format_value(seen[1])} "
-                        f"to {format_value(latest)}.",
+                "text": f"{name}: the value for {latest_date} was revised from {with_unit(name, seen[1])} "
+                        f"to {with_unit(name, latest)}.",
             })
             continue
         if len(points) > LONG_SERIES_POINTS and (not seen or latest_date.isoformat() > seen[0]):
@@ -277,7 +286,7 @@ def find_moves(series: dict, baseline: dict) -> list:
             if spread and abs(change) / spread >= UNUSUAL_MOVE_Z:
                 moves.append({
                     "signal": name, "kind": "unusual move",
-                    "text": f"{name}: moved {change:+.3g} on {latest_date} to {format_value(latest)}, "
+                    "text": f"{name}: moved {change:+.3g}{' points' if PERCENT_SIGNAL.search(name) else ''} on {latest_date} to {with_unit(name, latest)}, "
                             f"{abs(change) / spread:.1f} times its typical daily move over the last "
                             f"{LONG_SERIES_POINTS} observations.",
                 })
@@ -397,6 +406,8 @@ no investment advice. Present any implication as a hypothesis.
 Rules:
 - Use only the news items, podcast episodes, newsletter posts, reports and data moves provided. Cite them by their IDs.
 - Do not state any number that does not appear in the items you cite.
+- Write every figure with its unit. A data move marked % is a percentage: write it with %,
+  rounded to one decimal place (growth fell from 32.3% to 11.8%), never as a bare number.
 - Prefer primary sources and stories with real consequences for industry economics,
   regulation or competitive position. Skip opinion, listicles and price chatter.
 - For data moves, say what the change means for the narrative its chart tracks, and connect it to
@@ -506,7 +517,9 @@ def supported(value: str, available: list) -> bool:
     """True if a source holds `value`, allowing the model to round to fewer decimals."""
     places = len(value.split(".")[1]) if "." in value else 0
     number = float(value)
-    return any(round(source, places) == number for source in available)
+    # Within half a unit of the last decimal written, so 32.25 may be written 32.3 or 32.2.
+    tolerance = 0.5 * 10 ** -places + 1e-9
+    return any(abs(abs(source) - abs(number)) <= tolerance for source in available)
 
 
 def unsupported_numbers(text: str, sources: list) -> set:
