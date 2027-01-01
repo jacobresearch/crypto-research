@@ -1,35 +1,32 @@
 import json, re, requests
 H = {"User-Agent": "Mozilla/5.0 (research data import)", "accept": "*/*"}
-URLS = [
-    "https://api.surplusintelligence.ai/api/analytics/usage",
-    "https://antseedstats.com/api/v1/network/daily",
-    "https://api.chutes.ai/invocations/stats/llm",
-    "https://near.ai/stats",
-    "https://engy.ai/usage",
-    "https://www.orbio.so/analytics",
-    "https://openrouter.ai/provider/venice",
-    "https://openrouter.ai/provider/pearl-research",
-    "https://openrouter.ai/api/frontend/v1/public/stats/rankings/models?view=day",
-]
-for u in URLS:
-    print("\n=====", u)
-    try:
-        r = requests.get(u, headers=H, timeout=60)
-        ct = r.headers.get("content-type", "")
-        print("status", r.status_code, ct, "bytes", len(r.content))
-        t = r.text
-        if "json" in ct:
-            j = r.json()
-            if isinstance(j, dict):
-                print("keys", list(j)[:20])
-                for k, v in list(j.items())[:6]:
-                    s = json.dumps(v)[:500]; print(" ", k, "=>", s)
-            elif isinstance(j, list):
-                print("list len", len(j)); print(json.dumps(j[:2])[:900]); print(json.dumps(j[-2:])[:900])
-        else:
-            for pat in [r"[Tt]okens?[^<]{0,80}", r'"(?:date|day)"\s*:\s*"[^"]+"[^{}]{0,200}', r'\\"(?:date|day)\\":\\"[^\\]+\\"[^{}]{0,250}']:
-                hits = re.findall(pat, t)
-                print("pattern", pat[:25], "hits", len(hits))
-                for h in hits[:4]: print("   ", h[:300])
-    except Exception as e:
-        print("ERR", repr(e)[:300])
+def get(u, **kw):
+    r = requests.get(u, headers=H, timeout=60, **kw); return r
+def around(t, key, n=3, w=400):
+    idx = [m.start() for m in re.finditer(re.escape(key), t)][:n]
+    for i in idx: print("   ...", t[max(0,i-150):i+w].replace("\n"," "))
+# Surplus history params
+for q in ["?from=2026-10-01&to=2026-12-31", "?range=90d", "?days=120"]:
+    j = get("https://api.surplusintelligence.ai/api/analytics/usage"+q).json()
+    print("surplus", q, j["range"], len(j["daily"]))
+# AntSeed history params
+for q in ["?from=2026-10-01&to=2026-12-31", "?days=120"]:
+    r = get("https://antseedstats.com/api/v1/network/daily"+q); j = r.json()
+    print("antseed", q, r.status_code, j.get("data", {}).get("from"), len(j.get("data", {}).get("days", [])))
+# NEAR
+t = get("https://near.ai/stats").text
+for k in ["2026-12-2", "tokens_served", "tokensServed", "teeTokens", "\\\"tokens"]:
+    print("NEAR key", k, t.count(k)); around(t, k, 2)
+# Engy
+t = get("https://engy.ai/usage").text
+around(t, '\\"date\\":\\"2026-12-28\\"', 1, 700)
+# Orbio
+t = get("https://www.orbio.so/analytics").text
+around(t, '\\"day\\":\\"2026-12-28\\"', 1, 700)
+# OpenRouter provider pages
+for slug in ["venice", "pearl-research", "darkbloom", "akashml", "io-net", "ionet", "chutes", "phala", "near-ai"]:
+    r = get(f"https://openrouter.ai/provider/{slug}"); t = r.text
+    print("\nOR", slug, r.status_code, len(t))
+    for k in ["2026-12-2", "total_tokens", "tokens\\\":", "Tokens processed"]:
+        c = t.count(k); print("  key", k, c)
+        if c and k != "Tokens processed": around(t, k, 1, 300)
