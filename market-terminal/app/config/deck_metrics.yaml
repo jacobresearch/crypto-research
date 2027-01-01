@@ -170,7 +170,7 @@ companies:
   MU:
     name: Micron
     periods: fy_sept
-    enabled: false
+    enabled: sample
     categories: [ai]
     note: >-
       Micron's fiscal year ends around 1 September: fiscal Q1 FY27 (September to November 2026)
@@ -193,7 +193,7 @@ companies:
   COIN:
     name: Coinbase
     periods: calendar
-    enabled: false
+    enabled: sample
     categories: [fintech, crypto]
     note: Coinbase reports calendar quarters. Earlier quarters come from its shareholder letters.
     metrics:
@@ -212,7 +212,7 @@ companies:
   HOOD:
     name: Robinhood
     periods: calendar
-    enabled: false
+    enabled: sample
     # Robinhood's investor site refuses the collector; its earnings releases come from the SEC filings archive.
     filings: robinhoodexhibit991
     categories: [fintech]

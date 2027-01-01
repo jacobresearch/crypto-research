@@ -71,7 +71,10 @@ def load_sources(path: Path = SOURCES_PATH) -> dict:
 
 def session() -> requests.Session:
     s = requests.Session()
-    s.headers.update({"User-Agent": USER_AGENT, "Accept": "*/*"})
+    # The headers a browser sends: some investor sites refuse requests without them.
+    s.headers.update({"User-Agent": USER_AGENT,
+                      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
+                      "Accept-Language": "en-GB,en;q=0.9"})
     return s
 
 

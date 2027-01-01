@@ -41,7 +41,9 @@ restates it, the earlier values in `history`. Documents before 2023 are kept.
 new comparison. Progress is measured in companies with checked history, not PDFs.
 
 **Order:** done: NVIDIA, AMD. Batch 1 (sampling): Microsoft, Alphabet, Amazon, Meta (AI financials).
-Batch 2: TSMC, Micron (chip supply chain). Batch 3: Coinbase, Robinhood (fintech).
+Batch 2 (sampling from 2 Jan): Micron; TSMC waits on its results pages, which returned no
+documents to the collector. Batch 3 (sampling from 2 Jan): Coinbase, Robinhood (fintech;
+Robinhood from its SEC earnings releases).
 
 **Programme to 7 February 2027 (100+ validated public companies):**
 
