@@ -369,6 +369,13 @@ def podcast_text(episode: dict) -> str:
 
 # --- Health ------------------------------------------------------------------
 
+def quarterly_ready() -> list:
+    """Companies whose new Energy or Space Economy figures are waiting for the user's review."""
+    from app.dashboard_updates import latest_review
+    review = latest_review()
+    return sorted({r["ticker"] for r in (review or {}).get("sources", []) if r["status"] == "ready for review"})
+
+
 def load_health(conn) -> dict:
     from app.checks import freshness
     from app.run import supersedes, unrecorded_runs
@@ -405,6 +412,7 @@ def load_health(conn) -> dict:
         "failed_runs": failed,
         "stopped_signals": [{"signal": n, "latest": str(d), "days": a} for n, d, a in stopped],
         "current_signals": len(current),
+        "quarterly_ready": quarterly_ready(),
     }
 
 
@@ -732,6 +740,8 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
     if health["stopped_signals"]:
         out.append(f"\n**{len(health['stopped_signals'])} signals stopped updating:** "
                    + ", ".join(f"`{s['signal']}` ({s['days']} days)" for s in health["stopped_signals"]))
+    if health.get("quarterly_ready"):
+        out.append(f"\n**New quarterly figures to review:** {', '.join(health['quarterly_ready'])} (terminal, Data page).")
     out.append(f"\n{health['current_signals']} signals are up to date.")
     if failures:
         noun = "feed" if len(failures) == 1 else "feeds"

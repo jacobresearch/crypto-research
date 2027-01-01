@@ -16,6 +16,12 @@ export function slide(id: string, topic: "turbines" | "grid") {
   return deck.url + "#page=" + deck[topic];
 }
 
+/** "GE Vernova · Q3 2026, slide 34", linked to that slide. */
+export const gevSource = (topic: "turbines" | "grid") => ({
+  label: `GE Vernova · ${period}, slide ${history.sources[latest.deck as keyof typeof history.sources][topic]}`,
+  href: slide(latest.deck, topic),
+});
+
 export const titles = {
   generation: ENERGY_CHARTS.charts[0],
   grid: ENERGY_CHARTS.charts[1],

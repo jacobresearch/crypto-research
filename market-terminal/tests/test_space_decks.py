@@ -8,7 +8,8 @@ import pytest
 from app.space_decks import build, rocket
 
 
-DATA = json.loads((Path(__file__).resolve().parents[2] / "website/lib/space/history.json").read_text())
+# A frozen copy through Q3 2026; tests/test_dashboard_updates.py checks the live file.
+DATA = json.loads((Path(__file__).parent / "fixtures/quarterly/space/history.json").read_text())
 QUARTERS = [f"{year}-Q{q}" for year in range(2023, 2027) for q in range(1, 5) if (year, q) <= (2026, 3)]
 
 

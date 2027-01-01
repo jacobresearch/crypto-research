@@ -389,7 +389,7 @@ def health():
 @app.get("/data", response_class=HTMLResponse)
 def data_operations():
     """Company onboarding: coverage per company and the queue of figures to check."""
-    from app import data_ops, decks
+    from app import dashboard_updates, data_ops, decks
     from app.ingestion.agentic import latest_metadata
     with db() as conn:
         deck_meta = latest_metadata(conn, "company_deck_metrics")
@@ -407,6 +407,12 @@ def data_operations():
         f"<tr><td>{esc(e['type'])}</td><td>{esc(e['ticker'])}</td><td>{esc(e['quarter'] or '')}</td>"
         f"<td>{esc(e['detail'])}</td><td class='meta'>{esc(e['file'] or '')}</td></tr>"
         for e in view["exceptions"][:300])
+    review = dashboard_updates.latest_review()
+    quarterly = "".join(
+        f"<tr><td><b>{esc(r['ticker'])}</b></td><td>{esc(r['end'])}</td><td>{esc(r['status'])}</td>"
+        f"<td>{esc(r.get('reason') or json.dumps(r['values']) if 'values' in r or 'reason' in r else '')}</td>"
+        f"<td>{'<a href=' + chr(34) + esc(r['url']) + chr(34) + '>document</a>' if r.get('url') else ''}</td></tr>"
+        for r in (review or {}).get("sources", []))
     return page("Data", "<h1>Data operations</h1>"
                 f"<p class='meta'>Coverage since {data_ops.COVERAGE_START}. Deck figures are quote-checked by the agent; "
                 "the queue lists what needs a person.</p>"
@@ -414,4 +420,8 @@ def data_operations():
                 f"<th>Cross-check</th><th>Missing quarters</th></tr>{rows}</table>"
                 f"<h2>Validation queue ({len(view['exceptions'])})</h2>"
                 + (f"<table><tr><th>Type</th><th>Company</th><th>Quarter</th><th>Detail</th><th>File</th></tr>{queue}</table>"
-                   if queue else "<p>Nothing to check.</p>"))
+                   if queue else "<p>Nothing to check.</p>")
+                + "<h2>Energy and Space Economy quarterly figures</h2>"
+                + (f"<p class='meta'>Checked {esc(review['checked'])}. New figures stay here until you approve them for the website.</p>"
+                   f"<table><tr><th>Company</th><th>Quarter end</th><th>Status</th><th>Figures or reason</th><th>Source</th></tr>{quarterly}</table>"
+                   if review else "<p>No check has run yet.</p>"))

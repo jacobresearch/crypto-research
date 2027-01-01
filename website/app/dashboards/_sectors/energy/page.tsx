@@ -2,7 +2,7 @@ import QuarterlyLinesCard, { type QuarterView } from "@/components/QuarterlyLine
 import StackedBarsCard from "@/components/StackedBarsCard";
 import { quarterName } from "@/lib/decks";
 import { chartNotes } from "@/lib/notes";
-import { indicators, latest, megapack, period, points, quarters, slide, titles, type Quarter, type Transform } from "@/lib/energy";
+import { gevSource, indicators, latest, megapack, period, points, quarters, slide, titles, type Quarter, type Transform } from "@/lib/energy";
 
 const blue = "var(--chart-1)";
 const orange = "var(--chart-2)";
@@ -65,7 +65,7 @@ export default function PowerMarkets() {
       <section id="generation" className="scroll-mt-32">
         <QuarterlyLinesCard title={titles.generation} views={gasAndWind}
           what="GE Vernova took orders for 16.6 GW of gas turbines in Q3 2026, more than three times the 5.3 GW it sold. Wind showed the opposite pattern, with sales ahead of orders."
-          source={{label: "GE Vernova · Q3 2026, slide 34", href: slide(latest.deck, "turbines")}}
+          source={gevSource("turbines")}
           notes={chartNotes(
             ["A sustained gap between orders and sales suggests that turbine manufacturers could be a bottleneck for new power projects."],
             ["Switch to the trailing year to see whether the gap persists beyond a single large order. Watch for higher sales as factories expand."],
@@ -77,7 +77,7 @@ export default function PowerMarkets() {
         <section id="grid" className="scroll-mt-32 min-w-0">
           <QuarterlyLinesCard title={titles.grid} views={grid}
             what={<>GE Vernova’s Electrification equipment backlog reached $42.2B. Its <a href="https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf" className="underline">Q3 release</a> attributes $5B to Prolec GE, so acquisitions explain part of the increase.</>}
-            source={{label: "GE Vernova · Q3 2026, slide 31", href: slide(latest.deck, "grid")}}
+            source={gevSource("grid")}
             notes={chartNotes(
               ["The equipment business covers transmission, grid integration, power conversion and storage. Its backlog gives a broader measure of equipment demand than transformer orders alone."],
               ["Watch new orders alongside the quarter-end balance. A rising balance can reflect longer delivery times as well as strong demand."],
@@ -96,7 +96,7 @@ export default function PowerMarkets() {
         </section>
       </div>
       <StackedBarsCard title={titles.factories} legend={null} labelWidth="5rem" format={v => v + " GWh"}
-        what={`Tesla lists ${total} GWh of annual Megapack manufacturing capacity across three sites. Texas is the largest. The deployment figures above also include Powerwall, so dividing them by this capacity would give a misleading utilisation rate.`}
+        what={`Tesla lists ${total} GWh of annual Megapack manufacturing capacity across ${factories.length} sites. ${factories[0][0]} is the largest. The deployment figures above also include Powerwall, so dividing them by this capacity would give a misleading utilisation rate.`}
         unitLabel={`Installed annual capacity · GWh per year · ${quarterName(megapack.period)}`}
         rows={factories.map(([label, value]) => ({label, total: value + " GWh", parts: [{name:"Megapack (GWh/year)", value, color:teal}]}))}
         source={{...update, label: update.label + ", slide 6"}}

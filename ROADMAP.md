@@ -225,6 +225,7 @@ Each item lists what "done" means. Work top to bottom.
 | 6.2 | Hypothesis tracking | **Built 31 December 2026:** a `hypotheses` table with a running evidence log. The agent may change its confidence, but can only *suggest* supported or refuted; the user decides on the terminal's Research page. |
 | 6.3 | Connecting research to production | **Built 31 December 2026:** the drafting agent takes article topics from the memo's agenda first. |
 | 6.4 | Feedback from audience | Engagement data informing priorities. Needs the user's Substack and X statistics (no API is connected, by design); could be entered by hand in the terminal. Not started. |
+| 6.4a | Quarterly figures for Energy and Space Economy | **Built 1 January 2027; review only:** `app/dashboard_updates.py` runs with the nightly filings job. It finds new results from GE Vernova, Tesla, Constellation, Cameco, Rocket Lab, Iridium, Planet and SpaceX, checks them against the published figures and lists them on the terminal's Data page. The user approves each update before it goes on the website. |
 | 6.5 | Expand industry coverage | Quantum computing, space, biotech and energy dashboards and sources. Not started. |
 
 ## 5. Risks, resources and costs

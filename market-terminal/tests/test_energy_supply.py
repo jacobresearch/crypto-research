@@ -7,7 +7,8 @@ import pytest
 
 from app.energy_supply import build, nuclear, uranium, demand
 
-ARCHIVE = json.loads((Path(__file__).resolve().parents[2] / "website/lib/energy/supply.json").read_text())
+# A frozen copy through Q3 2026; tests/test_dashboard_updates.py checks the live file.
+ARCHIVE = json.loads((Path(__file__).parent / "fixtures/quarterly/energy/supply.json").read_text())
 
 
 def test_reported_quarters():

@@ -34,11 +34,14 @@ const metrics = [
   ["launches","Total launches"], ["customer","Customer"], ["internal","Internal"], ["mass","Tonnes to orbit"],
 ] as const;
 const [prior, current] = nine;
+// The January–September table comes from the third-quarter release, not the latest one.
+const nineMonths = starlink.find(r => r.q === current.year + "-Q3")!;
+const nineSource = {label:"SpaceX · " + quarterName(nineMonths.q) + " operating metrics",href:nineMonths.url};
 
 export default function Launch() {
   return (
     <div className="space-y-7">
-      <Headline label="Launch & spacecraft · Q3 2026" title="What drove Rocket Lab’s order book past $3 billion?" figures={[
+      <Headline label={"Launch & spacecraft · " + quarterName(latest.q)} title="What drove Rocket Lab’s order book past $3 billion?" figures={[
         {label:"Rocket Lab backlog", value:"$" + (latest.total / 1000).toFixed(2) + "B", chart:backlog},
         {label:"Launch share of backlog", value:percent(latest.launch, latest.total).toFixed(1) + "%", chart:backlog},
         {label:"SpaceX launches · Jan–Sep", value:String(current.launches), chart:activity},
@@ -67,7 +70,7 @@ export default function Launch() {
           )}/>
         <CardFrame title={activity} unitLabel="SpaceX · January–September · All launches and metric tonnes"
           what="SpaceX flew 15 fewer missions in the first nine months of 2026 than a year earlier. Mass delivered to orbit fell more slowly than flight count."
-          source={{label:"SpaceX · Q3 2026 operating metrics",href:last(starlink).url}}
+          source={nineSource}
           legend={null} table={nine.map(({year,mass,...row}) => ({period:"Jan–Sep " + year,...row,tonnes_to_orbit:mass}))}
           notes={chartNotes(
             ["Mass to orbit helps distinguish a shift in payload size from a change in launch frequency."],
@@ -85,7 +88,7 @@ export default function Launch() {
         </CardFrame>
       </div>
       <Sources links={[
-        {label:"SpaceX · S-1/A",url:s1}, {label:"SpaceX · Q3 2026",url:last(starlink).url},
+        {label:"SpaceX · S-1/A",url:s1}, {label:"SpaceX · " + quarterName(nineMonths.q),url:nineMonths.url},
         {label:"Rocket Lab · Q3 2026 slides",url:slide},
         ...rocket.slice().reverse().map(r => ({label:"Rocket Lab · " + quarterName(r.q),url:r.url})),
       ]}/>

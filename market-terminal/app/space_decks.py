@@ -89,6 +89,36 @@ def planet(text):
     return row
 
 
+def spacex_report(text, q, url):
+    """Require labelled three-month, sequential and prior-year columns, even at year end."""
+    year, quarter = int(q[:4]), int(q[-1])
+    prior = f"{year}-Q{quarter-1}" if quarter > 1 else f"{year-1}-Q4"
+    month, previous, comparable = quarter_date(q), quarter_date(prior), quarter_date(f"{year-1}-Q{quarter}")
+    header = f"{month} {previous} {comparable}"
+    if quarter > 1:
+        header += f" {month} {comparable}"
+    size = 3 if quarter == 1 else 5
+    for label in ("Customer launches", "Starlink"):
+        match(r"in millions \(except where noted\) Three Months Ended [^0-9]{0,45}" + header + " " + label, text)
+
+    def read(label):
+        return [number(x) for x in match(label + r"(?: \$?([\d,.]+))" * size, text).groups()]
+
+    r = dict(q=q, url=url,
+             customer=read(r"Customer launches \(#\)"), internal=read(r"Internal launches \(#\)"),
+             launches=read(r"Total launches \(#\)"), mass=read(r"Mass to orbit \(in metric tons ?\)"),
+             subscribers=read(r"Starlink (?:consumer )?Subscribers \(#,? in millions, as of period end\)"),
+             arpu=read(r"Starlink (?:consumer )?ARPU \(\$ per month\)"),
+             consumer=read("Consumer revenues"), enterprise=read("Enterprise & government revenues"),
+             connectivity=read("Connectivity revenues"))
+    for i in range(size):
+        if r["launches"][i] != r["customer"][i]+r["internal"][i]:
+            raise ValueError("SpaceX launch counts")
+        if abs(r["consumer"][i]+r["enterprise"][i]-r["connectivity"][i]) > 1:
+            raise ValueError("SpaceX revenue reconciliation")
+    return r
+
+
 def spacex(root):
     s = extract(root / "SPCX/S1_spaceexplorationtechnologi.htm")
     falcon = match(r"With respect to Falcon launches, .{0,100}2023, 2024, and 2025 totaled (\d+) , (\d+) , and (\d+) , "
@@ -104,31 +134,11 @@ def spacex(root):
     for q in ["2026-Q2", "2026-Q3"]:
         p, = (root/"SPCX"/q).glob("8-K_*.htm")
         text = extract(p)
-        month = quarter_date(q)
-        prior = quarter_date(q[:-1]+str(int(q[-1])-1))
-        year_ago = month.replace("2026", "2025")
-        header = f"{month} {prior} {year_ago} {month} {year_ago}"
-        def read(label):
-            return [number(x) for x in match(label + r"(?: \$?([\d,.]+))" * 5, text).groups()]
-        if header + " Customer launches" not in text or header + " Starlink" not in text:
-            raise ValueError(f"Check SpaceX column dates {q}")
-        reports.append(dict(q=q, url=source("SPCX", p),
-            customer=read(r"Customer launches \(#\)"), internal=read(r"Internal launches \(#\)"),
-            launches=read(r"Total launches \(#\)"), mass=read(r"Mass to orbit \(in metric tons ?\)"),
-            subscribers=read(r"Starlink (?:consumer )?Subscribers \(#,? in millions, as of period end\)"),
-            arpu=read(r"Starlink (?:consumer )?ARPU \(\$ per month\)"),
-            consumer=read("Consumer revenues"), enterprise=read("Enterprise & government revenues"),
-            connectivity=read("Connectivity revenues")))
+        reports.append(spacex_report(text, q, source("SPCX", p)))
     second, third = reports
     for key in ("customer", "internal", "launches", "mass", "subscribers", "arpu", "consumer", "enterprise", "connectivity"):
         if second[key][0] != third[key][1]:
             raise ValueError(f"Check SpaceX Q2 revision: {key}")
-    for r in reports:
-        for i in range(5):
-            if r["launches"][i] != r["customer"][i]+r["internal"][i]:
-                raise ValueError("SpaceX launch counts")
-            if abs(r["consumer"][i]+r["enterprise"][i]-r["connectivity"][i]) > 1:
-                raise ValueError("SpaceX revenue reconciliation")
     if any(r["customer"] + r["internal"] != r["falcon"] for r in annual):
         raise ValueError("Falcon counts")
     if second["subscribers"][1] != float(subscribers[1]):

@@ -1,8 +1,14 @@
 # Energy dashboard
 
-This is a reviewed snapshot of equipment demand and deployment. It covers GE Vernova and Tesla. There is no scheduled ingestion or production database dependency.
+This is a reviewed snapshot of equipment demand and deployment. It covers GE Vernova and Tesla. There is no production database dependency.
 
-## Refresh
+## Quarterly updates
+
+`python -m app.dashboard_updates` (market-terminal) runs each night with the filings job. It looks for the next quarter's results, checks them against the published figures and writes a review to market-terminal/data/review/quarterly/, which the terminal's Data page shows. It never changes the website.
+
+To accept a review: check the values against the linked documents, run `python -m app.dashboard_updates --apply` from market-terminal, rewrite the captions it lists, build the site and publish as usual. The steps below rebuild the whole history from scratch, for checking or when a layout changes.
+
+## Rebuild from scratch
 
 1. Use the [GE Vernova earnings archive](https://www.gevernova.com/investors/reports-filings) to collect quarterly webcast presentations in a private directory. Keep original PDF filenames. Add each release date and the pages for unit metrics and Electrification to the GEV list in market-terminal/app/energy_decks.py. Check both the previous and current quarter labels.
 2. Use the existing Tesla exhibits under market-terminal/data/filings/TSLA or supply the original 8-K exhibit files in the private directory. The early comparison deck is named 8-K_0000950170-24-046895_tsla-ex99_1.htm. Each source URL is in history.json. Append new investor updates to TESLA in release order.
@@ -25,7 +31,7 @@ venv/bin/python -m pytest tests/test_energy_decks.py tests/test_decks.py tests/t
 
 ## Nuclear, uranium and data centre demand
 
-The new pages use supply.json, a separate reviewed snapshot. The original power infrastructure page remains at /dashboards/energy/charts. These jobs are local and do not change production tables or schedules.
+The new pages use supply.json, a separate reviewed snapshot. The original power infrastructure page remains at /dashboards/energy/charts. The full rebuild below is run by hand and does not change production tables.
 
 ### Source archive
 

@@ -70,6 +70,17 @@ def storage_rows(text, period):
         yield q, float(raw.replace(",", "")) / (1000 if values[1] == "MWh" else 1), values[1]
 
 
+def capacity_sites(text):
+    """Annual GWh of each Megapack factory in production. Sites still being built are left out."""
+    capacity = required(r"Installed Annual Manufacturing Capacity .+?Energy Generation and Storage (.+?) Robotics ", text)[1]
+    sites = re.findall(r"(\w+) Megapack (?:(\d+) GWh Production|- "
+                       r"(?:In development|Design development|Construction|Commissioning|Pilot production))", capacity)
+    producing = {name: int(gwh) for name, gwh in sites if gwh}
+    if not producing or len(dict(sites)) != len(sites) or capacity.count("Megapack") != len(sites):
+        raise ValueError("Verify Megapack capacity and production status")
+    return producing
+
+
 def build(folder):
     gev, tesla, sources = {}, {}, {}
     for date, (unit_page, grid_page) in GEV.items():
@@ -105,14 +116,10 @@ def build(folder):
                     raise ValueError(f"Review deployment revision in {period} for {q}")
             elif value >= 0:
                 tesla[q] = {"gwh": value, "unit": unit, "url": url}
-    capacity = required(r"Installed Annual Manufacturing Capacity .+?Energy Generation and Storage (.+?) Robotics ", text)[1]
-    sites = re.findall(r"(\w+) Megapack (\d+) GWh Production", capacity)
-    if len(sites) != 3 or capacity.count("Megapack") != len(sites):
-        raise ValueError("Verify Megapack capacity and production status")
     if set(gev) != set(tesla):
         raise ValueError("Check coverage before publishing")
     return {"sources": sources,
-            "megapack": {"period": period, "annual_gwh": {name: int(n) for name, n in sites}},
+            "megapack": {"period": period, "annual_gwh": capacity_sites(text)},
             "quarters": [
         dict(q=q, **gev[q], storage=tesla[q]) for q in sorted(gev)
     ]}

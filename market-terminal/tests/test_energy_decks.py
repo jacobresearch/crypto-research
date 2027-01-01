@@ -5,10 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from app.energy_decks import build, gev_rows, storage_rows
+from app.energy_decks import capacity_sites, build, gev_rows, storage_rows
 
 
-ARCHIVE = json.loads((Path(__file__).resolve().parents[2] / "website/lib/energy/history.json").read_text())
+# A frozen copy through Q3 2026; tests/test_dashboard_updates.py checks the live file.
+ARCHIVE = json.loads((Path(__file__).parent / "fixtures/quarterly/energy/history.json").read_text())
 
 
 def test_coverage_and_units():
@@ -61,3 +62,13 @@ def test_local_presentations():
     if "ENERGY_DECK_DIR" not in os.environ:
         pytest.skip("Set ENERGY_DECK_DIR to reconcile private investor presentations")
     assert build(Path(os.environ["ENERGY_DECK_DIR"])) == ARCHIVE
+
+
+def test_megapack_sites_under_construction_are_left_out():
+    table = ("Installed Annual Manufacturing Capacity Region Energy Generation and Storage California Megapack 40 GWh Production "
+             "Nevada Powerwall >6 GWh Production Shanghai Megapack 20 GWh Production Texas Megapack - Construction Robotics ")
+    assert capacity_sites(table) == {"California": 40, "Shanghai": 20}
+    assert capacity_sites(table.replace("- Construction", "50 GWh Production"))["Texas"] == 50
+    for bad in (table.replace("- Construction", "- Paused"), table.replace("40 GWh", ">40 GWh"), table.replace("Texas", "Shanghai")):
+        with pytest.raises(ValueError):
+            capacity_sites(bad)

@@ -1,0 +1,306 @@
+{
+  "sources": {
+    "04252024": {
+      "url": "https://www.gevernova.com/sites/default/files/2025-04/gev_webcast_presentation_04252024.pdf",
+      "turbines": 19,
+      "grid": 18
+    },
+    "07242024": {
+      "url": "https://www.gevernova.com/sites/default/files/2025-04/gev_webcast_presentation_07242024.pdf",
+      "turbines": 21,
+      "grid": 19
+    },
+    "10232024": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_10232024.pdf",
+      "turbines": 21,
+      "grid": 19
+    },
+    "01222025": {
+      "url": "https://www.gevernova.com/sites/default/files/2025-04/gev_webcast_presentation_01222025.pdf",
+      "turbines": 22,
+      "grid": 20
+    },
+    "04232025": {
+      "url": "https://www.gevernova.com/sites/default/files/2025-04/gev_webcast_presentation_04232025.pdf",
+      "turbines": 20,
+      "grid": 18
+    },
+    "07232025": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_07232025.pdf",
+      "turbines": 20,
+      "grid": 18
+    },
+    "10222025": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_10222025.pdf",
+      "turbines": 32,
+      "grid": 30
+    },
+    "01282026": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_01282026.pdf",
+      "turbines": 22,
+      "grid": 20
+    },
+    "04222026": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_04222026.pdf",
+      "turbines": 21,
+      "grid": 18
+    },
+    "07222026": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_07222026.pdf",
+      "turbines": 19,
+      "grid": 16
+    },
+    "10282026": {
+      "url": "https://www.gevernova.com/sites/default/files/gev_webcast_presentation_10282026.pdf",
+      "turbines": 34,
+      "grid": 31
+    }
+  },
+  "megapack": {
+    "period": "2026-Q3",
+    "annual_gwh": {
+      "California": 40,
+      "Shanghai": 20,
+      "Texas": 50
+    }
+  },
+  "quarters": [
+    {
+      "q": "2023-Q1",
+      "gas_orders_gw": 2.3,
+      "gas_sales_gw": 3.6,
+      "grid_orders_m": 3361,
+      "grid_backlog_m": 8875,
+      "deck": "04252024",
+      "storage": {
+        "gwh": 3.889,
+        "unit": "MWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017024046895/tsla-ex99_1.htm"
+      }
+    },
+    {
+      "q": "2023-Q2",
+      "gas_orders_gw": 2.1,
+      "wind_orders_gw": 3.1,
+      "gas_sales_gw": 2.3,
+      "wind_sales_gw": 2.5,
+      "grid_orders_m": 4530,
+      "grid_backlog_m": 12496,
+      "deck": "07242024",
+      "wind_deck": "07242024",
+      "storage": {
+        "gwh": 3.653,
+        "unit": "MWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017024046895/tsla-ex99_1.htm"
+      }
+    },
+    {
+      "q": "2023-Q3",
+      "gas_orders_gw": 3.1,
+      "wind_orders_gw": 1.8,
+      "gas_sales_gw": 2.7,
+      "wind_sales_gw": 2.6,
+      "grid_orders_m": 1637,
+      "grid_backlog_m": 12774,
+      "deck": "10232024",
+      "wind_deck": "10232024",
+      "storage": {
+        "gwh": 3.98,
+        "unit": "MWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017024046895/tsla-ex99_1.htm"
+      }
+    },
+    {
+      "q": "2023-Q4",
+      "gas_orders_gw": 2.1,
+      "wind_orders_gw": 2.7,
+      "gas_sales_gw": 5.3,
+      "wind_sales_gw": 2.1,
+      "grid_orders_m": 1436,
+      "grid_backlog_m": 13233,
+      "deck": "01222025",
+      "wind_deck": "01222025",
+      "storage": {
+        "gwh": 3.202,
+        "unit": "MWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017024046895/tsla-ex99_1.htm"
+      }
+    },
+    {
+      "q": "2024-Q1",
+      "gas_orders_gw": 4.9,
+      "gas_sales_gw": 2.3,
+      "grid_orders_m": 3012,
+      "grid_backlog_m": 14849,
+      "deck": "04252024",
+      "wind_orders_gw": 0.7,
+      "wind_sales_gw": 1.1,
+      "wind_deck": "04232025",
+      "storage": {
+        "gwh": 4.053,
+        "unit": "MWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000095017024046895/tsla-ex99_1.htm"
+      }
+    },
+    {
+      "q": "2024-Q2",
+      "gas_orders_gw": 4.1,
+      "wind_orders_gw": 1.8,
+      "gas_sales_gw": 1.5,
+      "wind_sales_gw": 1.6,
+      "grid_orders_m": 4184,
+      "grid_backlog_m": 17540,
+      "deck": "07242024",
+      "wind_deck": "07242024",
+      "storage": {
+        "gwh": 9.4,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2024-Q3",
+      "gas_orders_gw": 5.1,
+      "wind_orders_gw": 1.2,
+      "gas_sales_gw": 3.3,
+      "wind_sales_gw": 2.4,
+      "grid_orders_m": 1891,
+      "grid_backlog_m": 18624,
+      "deck": "10232024",
+      "wind_deck": "10232024",
+      "storage": {
+        "gwh": 6.9,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2024-Q4",
+      "gas_orders_gw": 6.1,
+      "wind_orders_gw": 1.6,
+      "gas_sales_gw": 4.8,
+      "wind_sales_gw": 2.7,
+      "grid_orders_m": 3966,
+      "grid_backlog_m": 20005,
+      "deck": "01222025",
+      "wind_deck": "01222025",
+      "storage": {
+        "gwh": 11.0,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2025-Q1",
+      "gas_orders_gw": 7.1,
+      "wind_orders_gw": 0.1,
+      "gas_sales_gw": 3.0,
+      "wind_sales_gw": 1.3,
+      "grid_orders_m": 2808,
+      "grid_backlog_m": 21996,
+      "deck": "04232025",
+      "wind_deck": "04232025",
+      "storage": {
+        "gwh": 10.4,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025018851/exhbit991.htm"
+      }
+    },
+    {
+      "q": "2025-Q2",
+      "gas_orders_gw": 5.1,
+      "wind_orders_gw": 1.6,
+      "gas_sales_gw": 5.2,
+      "wind_sales_gw": 1.7,
+      "grid_orders_m": 2746,
+      "grid_backlog_m": 23950,
+      "deck": "07232025",
+      "wind_deck": "07232025",
+      "storage": {
+        "gwh": 9.6,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025035738/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2025-Q3",
+      "gas_orders_gw": 7.4,
+      "wind_orders_gw": 0.9,
+      "gas_sales_gw": 4.0,
+      "wind_sales_gw": 2.1,
+      "grid_orders_m": 4468,
+      "grid_backlog_m": 26455,
+      "deck": "10222025",
+      "wind_deck": "10222025",
+      "storage": {
+        "gwh": 12.5,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045861/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2025-Q4",
+      "gas_orders_gw": 10.2,
+      "wind_orders_gw": 2.2,
+      "gas_sales_gw": 3.1,
+      "wind_sales_gw": 1.9,
+      "grid_orders_m": 6323,
+      "grid_backlog_m": 30508,
+      "deck": "01282026",
+      "wind_deck": "01282026",
+      "storage": {
+        "gwh": 14.2,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003837/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2026-Q1",
+      "gas_orders_gw": 8.1,
+      "wind_orders_gw": 0.6,
+      "gas_sales_gw": 4.2,
+      "wind_sales_gw": 0.6,
+      "grid_orders_m": 6421,
+      "grid_backlog_m": 38598,
+      "deck": "04222026",
+      "wind_deck": "04222026",
+      "storage": {
+        "gwh": 8.8,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2026-Q2",
+      "gas_orders_gw": 12.1,
+      "wind_orders_gw": 0.6,
+      "gas_sales_gw": 3.3,
+      "wind_sales_gw": 1.4,
+      "grid_orders_m": 5667,
+      "grid_backlog_m": 40589,
+      "deck": "07222026",
+      "wind_deck": "07222026",
+      "storage": {
+        "gwh": 13.5,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm"
+      }
+    },
+    {
+      "q": "2026-Q3",
+      "gas_orders_gw": 16.6,
+      "wind_orders_gw": 1.5,
+      "gas_sales_gw": 5.3,
+      "wind_sales_gw": 2.1,
+      "grid_orders_m": 4826,
+      "grid_backlog_m": 42204,
+      "deck": "10282026",
+      "wind_deck": "10282026",
+      "storage": {
+        "gwh": 13.7,
+        "unit": "GWh",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm"
+      }
+    }
+  ]
+}
