@@ -1,5 +1,5 @@
-// Editorial review of official product pages. An omitted key is unknown, never a negative.
-export const reviewed = "2027-01-01";
+// From official product pages. An omitted key is unknown, never a negative.
+export const asOf = "2027-01-01";
 export const products = ["Stocks", "Crypto", "Options", "Events", "Cards", "Savings", "Loans"] as const;
 export type Product = typeof products[number];
 export type Evidence = { detail: string; url: string; limited?: boolean };

@@ -54,7 +54,7 @@ export default async function Flows() {
   return <section className="mb-10 scroll-mt-36" id="customer-flows">
     <h2 className="text-2xl font-serif mb-2">Customer flows and revenue mix</h2>
     <p className="text-sm text-ink-3 mb-5">Company disclosures · Last common quarter {latest ? quarterName(latest.q) : "unavailable"} · {signal?.companies?.HOOD || signal?.companies?.SCHW ? "Archive and deck feed" : "Checked archive only"}</p>
-    {held.length > 0 && <p className="text-sm mb-4">Conflicting observations withheld for review: {held.join(", ")}</p>}
+    {held.length > 0 && <p className="text-sm mb-4">Conflicting figures held back until the sources agree: {held.join(", ")}</p>}
     <div className="grid gap-5 items-start xl:grid-cols-2">
       {latest && latestFlows && views.length ? <QuarterlyLinesCard title="Who attracted more new money?"
         what={`In ${quarterName(latest.q)}, Schwab took in ${usd(latestFlows.values[1])} and Robinhood ${usd(latestFlows.values[0])}. Relative to opening assets, those flows were ${pct(latest.values[1])} and ${pct(latest.values[0])}, respectively.`}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import CardActions from "@/components/CardActions";
-import { platforms, products, reviewed, type Platform, type Product } from "@/lib/fintech/products";
+import { asOf, platforms, products, type Platform, type Product } from "@/lib/fintech/products";
 import { chartId } from "@/lib/share";
 
 const title = "Financial super app tracker";
@@ -17,7 +17,7 @@ export default function SuperApps() {
   const table = rows.flatMap(p => products.map(key => {
     const item = p.offers[key];
     return { platform: p.name, market: p.market, product: key, status: !item ? "Unverified" : item.limited ? "Limited" : "Offered",
-      detail: item?.detail, source: item?.url, reviewed };
+      detail: item?.detail, source: item?.url, as_of: asOf };
   }));
   const detail = selection?.platform.offers[selection.product];
   const control = "rounded border border-line bg-surface py-2 px-3 text-sm text-ink";
@@ -78,7 +78,7 @@ export default function SuperApps() {
         </div>}
       <p className="text-xs sm:hidden text-ink-3 mt-2">Scroll sideways for all products.</p>
       <p className="mt-4 text-xs leading-relaxed text-ink-3">
-        Company product pages reviewed 1 January 2027. Coverage includes partner products. Limited access marks a documented rollout, membership or other special restriction.
+        From company product pages, as of 1 January 2027. Coverage includes partner products. Limited access marks a documented rollout, membership or other special restriction.
         Eligibility rules apply throughout. A dash means availability is unverified. Cards include debit and credit. Loans exclude margin and card balances. Events are prediction contracts.
         Availability says nothing about customer adoption.
       </p>

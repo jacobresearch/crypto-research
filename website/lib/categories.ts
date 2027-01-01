@@ -108,7 +108,8 @@ export const categories: Category[] = [
     slug: "quantum-computing",
     name: "Quantum Computing",
     summary: "Hardware, software and the path to commercial use.",
-    live: false,
+    live: true,
+    liveLabel: "Quarterly data",
   },
   {
     slug: "cybersecurity",

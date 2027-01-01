@@ -8,7 +8,7 @@ import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
 import { sectorResearch } from "@/lib/sectors/research";
 import { profileHref } from "@/lib/profiles";
-import { AI_CHARTS, COMPANIES_VIEW, DIRECTORY_VIEW, MEDIA_VIEW, chartHref, dashboardViews, sectorViews } from "@/lib/sectors/views";
+import { chartTitles, COMPANIES_VIEW, DIRECTORY_VIEW, MEDIA_VIEW, chartHref, dashboardViews, sectorViews } from "@/lib/sectors/views";
 import type { LibraryItem } from "@/lib/library";
 import { dashboardPages } from "../../_sectors/registry";
 
@@ -97,7 +97,7 @@ function Directory({ slug }: { slug: string }) {
           </Link>
           {v.description && <p className="text-sm text-ink-2 leading-relaxed mb-3">{v.description}</p>}
           <ul className="space-y-1 text-sm mt-auto">
-            {(slug === "ai" ? (AI_CHARTS[v.id] ?? []) : []).map((title) => (
+            {chartTitles(slug, v.id).map((title) => (
               <li key={title}>
                 <Link href={chartHref(slug, title)} className="text-accent hover:underline underline-offset-4">
                   {title}

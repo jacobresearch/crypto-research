@@ -63,7 +63,8 @@ UNITS = ("usd_bn", "usd_m", "pct")
 
 def units_for(company: dict) -> tuple:
     cur = str(company.get("currency") or "USD").lower()
-    return UNITS if cur == "usd" else (f"{cur}_bn", f"{cur}_m", "pct")
+    units = UNITS if cur == "usd" else (f"{cur}_bn", f"{cur}_m", "pct")
+    return units + ("usd_k",) if cur == "usd" and company.get("allow_thousands") else units
 
 
 TEMPLATES_PATH = ROOT / "app" / "config" / "sector_templates.yaml"
@@ -331,7 +332,8 @@ def to_stored(figure: dict) -> dict:
     """A figure in billions of its reporting currency (US$ unless stated) or percent, with where it came from."""
     cur = "pct" if figure["unit"] == "pct" else figure["unit"].split("_")[0]
     def scale(v):
-        return None if v is None else (float(v) / 1000 if figure["unit"].endswith("_m") else float(v))
+        divisor = {"k": 1_000_000, "m": 1_000}.get(figure["unit"].split("_")[-1], 1)
+        return None if v is None else float(v) / divisor
     out = {"value": scale(figure["value"]), "unit": "pct" if cur == "pct" else f"{cur}_bn",
            "page": figure["page"], "quote": figure["quote"], "file": figure["file"], "own": figure["own"],
            "period": figure.get("period"), "currency": "USD" if cur == "pct" else cur.upper(), "kind": kind_of(figure["metric"]),

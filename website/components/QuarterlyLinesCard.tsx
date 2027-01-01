@@ -27,14 +27,18 @@ export type QuarterView = {
   series: QuarterSeries[];
   /** A dashed level across the chart, such as 100% of revenue. */
   reference?: { y: number; label: string };
-  /** What the values are: percent (the default) or US$ billions. */
+  /** What the values are: percent (the default) or US$ in millions or billions. */
   unit?: Unit;
+  /** Label short histories by quarter and preserve gaps between observations. */
+  quarterlyDetail?: boolean;
 };
 
-type Unit = "percent" | "usdBillions";
+type Unit = "percent" | "usdBillions" | "usdMillions";
 const formatValue = (v: number, unit: Unit = "percent") =>
+  unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
   unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(1)}B` : `${v.toFixed(1)}%`;
 const formatAxis = (v: number, unit: Unit = "percent") =>
+  unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
   unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v)}B` : `${v}%`;
 
 type Row = { time: number; quarter: string } & Record<string, number | string>;
@@ -61,6 +65,8 @@ function QuarterTooltip({
   payload?: { payload: Row }[];
   series: QuarterSeries[];
   unit?: Unit;
+  /** Label short histories by quarter and preserve gaps between observations. */
+  quarterlyDetail?: boolean;
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
@@ -146,6 +152,9 @@ export default function QuarterlyLinesCard({
     (t) => t >= rows[0].time,
   );
 
+  const byQuarter = view.quarterlyDetail;
+  const tickStep = Math.max(1, Math.ceil((rows.length - 1) / 3));
+  const quarterTicks = rows.filter((_, i) => i % tickStep === 0 || i === rows.length - 1).map(r => r.time);
   return (
     <CardFrame
       table={rows}
@@ -166,8 +175,11 @@ export default function QuarterlyLinesCard({
               dataKey="time"
               type="number"
               domain={[rows[0].time, rows[rows.length - 1].time]}
-              ticks={yearTicks}
-              tickFormatter={(t: number) => String(new Date(t).getUTCFullYear())}
+              ticks={byQuarter ? quarterTicks : yearTicks}
+              tickFormatter={(t: number) => {
+                const date = new Date(t);
+                return byQuarter ? "Q" + (date.getUTCMonth() + 1) / 3 + " ’" + String(date.getUTCFullYear()).slice(-2) : String(date.getUTCFullYear());
+              }}
               tick={{ fontSize: 10, fill: "var(--ink-3)" }}
               axisLine={{ stroke: "var(--line)" }}
               tickLine={false}
@@ -176,7 +188,7 @@ export default function QuarterlyLinesCard({
               type="number"
               domain={[allTicks[0], allTicks[allTicks.length - 1]]}
               ticks={allTicks}
-              width={view.unit === "usdBillions" ? 52 : 40}
+              width={view.unit === "usdMillions" ? 64 : view.unit === "usdBillions" ? 52 : 40}
               tickFormatter={(v: number) => formatAxis(v, view.unit)}
               tick={{ fontSize: 11, fill: "var(--ink-3)" }}
               axisLine={false}
@@ -204,9 +216,9 @@ export default function QuarterlyLinesCard({
                   strokeWidth={s.strong ? 3 : 2}
                   strokeDasharray={s.dashed ? "5 3" : undefined}
                   strokeOpacity={faded ? 0.15 : 1}
-                  dot={false}
+                  dot={byQuarter && rows.length <= 8 && !faded ? { r: 2.5, fill: s.color } : false}
                   activeDot={faded ? false : { r: 4, stroke: "var(--surface)", strokeWidth: 2 }}
-                  connectNulls
+                  connectNulls={!byQuarter}
                   isAnimationActive={false}
                 />
               );

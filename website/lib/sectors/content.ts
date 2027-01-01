@@ -681,6 +681,7 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Hardware",
         text: "Companies building quantum processors.",
+        charts: [c("quantum-computing", "Quantum hardware milestones"), c("quantum-computing", "Quarterly revenue"), c("quantum-computing", "Contracted work")],
         companies: [
           { name: "IBM", ticker: "IBM", note: "Superconducting processors and a public roadmap to error correction" },
           { name: "Google Quantum AI", ticker: "GOOGL", note: "Superconducting chips, part of Alphabet" },
@@ -688,12 +689,16 @@ export const sectorContent: SectorContent[] = [
           { name: "Quantinuum", note: "Trapped-ion computers, majority owned by Honeywell" },
           { name: "Rigetti", ticker: "RGTI", note: "Superconducting processors" },
           { name: "D-Wave", ticker: "QBTS", note: "Quantum annealing systems" },
+          { name: "Quantum Computing Inc.", ticker: "QUBT", note: "Photonics and advanced packaging" },
+          { name: "QuEra", note: "Neutral-atom processors" },
+          { name: "Xanadu", note: "Photonic processors" },
           { name: "PsiQuantum", note: "Photonic quantum computers; private" },
         ],
       },
       {
         layer: "Cloud access and software",
         text: "Running programs on quantum hardware.",
+        charts: [c("quantum-computing", "D-Wave cloud adoption")],
         companies: [
           { name: "Amazon", ticker: "AMZN", note: "Amazon Braket quantum cloud" },
           { name: "Microsoft", ticker: "MSFT", note: "Azure Quantum and its own qubit research" },
@@ -707,7 +712,7 @@ export const sectorContent: SectorContent[] = [
     ],
     watch: [
       "Error-corrected (logical) qubit counts against company roadmaps.",
-      "Government deadlines for moving to post-quantum encryption.",
+      "How much cloud revenue comes from applications customers use in production.",
       "How bitcoin, Ethereum and banks plan to upgrade their cryptography.",
     ],
   },

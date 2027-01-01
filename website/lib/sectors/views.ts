@@ -4,7 +4,7 @@ import { chartId } from "../share";
 
 export type SectorView = { id: string; name: string; description?: string };
 
-/** AI's dashboards are split into subsector pages; other sectors keep one page. */
+/** AI dashboards are split into subsector pages. */
 export const AI_VIEWS: SectorView[] = [
   { id: "models", name: "Models & Intelligence", description: "Training compute, algorithmic efficiency, training data and reasoning." },
   { id: "semiconductors", name: "Semiconductors", description: "AI chip performance and shipments, NVIDIA's customers and NVIDIA against AMD." },
@@ -25,6 +25,10 @@ const SINGLE: SectorView[] = [{ id: "charts", name: "Dashboards" }];
 /** Sectors with dashboards; the rest have an overview, companies and media only. */
 const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   ai: AI_VIEWS,
+  "quantum-computing": [
+    { id: "hardware", name: "Hardware race", description: "Explore processor releases by architecture, gate quality and the targets companies have set." },
+    { id: "commercialisation", name: "Commercialisation", description: "Compare quarterly revenue, new orders and contracted work across four listed companies." },
+  ],
   macro: SINGLE,
   robotics: SINGLE,
   crypto: SINGLE,
@@ -102,6 +106,11 @@ export const dashboardsHref = (slug: string): string | null => {
   return `/dashboards/${slug}/${views.length > 1 ? DIRECTORY_VIEW.id : views[0].id}`;
 };
 
+export const QUANTUM_CHARTS = {
+  hardware: ["Quantum hardware milestones", "Rigetti’s 108-qubit system", "Roadmap targets"],
+  commercialisation: ["D-Wave cloud adoption", "Quarterly revenue", "D-Wave bookings and revenue", "Contracted work"],
+};
+
 // Which AI page each chart is on, by card title.
 export const AI_CHARTS: Record<string, string[]> = {
   models: [
@@ -151,14 +160,23 @@ const AI_SECTIONS: Record<string, string> = {
   "hyperscaler-capex": "financials",
 };
 
-const AI_CHART_VIEW: Record<string, string> = Object.fromEntries(
-  Object.entries(AI_CHARTS).flatMap(([view, titles]) => titles.map((t) => [chartId(t), view])),
-);
+const directories: Record<string, Record<string, string[]>> = {
+  ai: AI_CHARTS,
+  "quantum-computing": QUANTUM_CHARTS,
+};
 
-/** The page a chart is on, with its anchor: chartHref("ai", "Hyperscaler free cash flow"). */
+export const chartTitles = (slug: string, view: string) => directories[slug]?.[view] ?? [];
+
+function viewForChart(slug: string, id: string) {
+  return Object.entries(directories[slug] ?? {}).find(([, titles]) =>
+    titles.some(title => chartId(title) === id)
+  )?.[0];
+}
+
+/** Link directly to a chart, including its subpage in a multi-page sector. */
 export function chartHref(slug: string, title: string): string {
   const id = chartId(title);
-  const view = slug === "ai" ? (AI_CHART_VIEW[id] ?? "financials") : "charts";
+  const view = viewForChart(slug, id) ?? (slug === "ai" ? "financials" : "charts");
   return `/dashboards/${slug}/${view}#${id}`;
 }
 
@@ -171,9 +189,10 @@ export function sectionHref(slug: string, section: string): string {
 /** Where an old /dashboards/<slug>#anchor link now points, or null if the sector has no dashboards. */
 export function legacyHref(slug: string, anchor: string): string | null {
   if (dashboardViews(slug).length === 0) return null;
-  if (slug === "ai") {
-    if (AI_CHART_VIEW[anchor]) return `/dashboards/ai/${AI_CHART_VIEW[anchor]}#${anchor}`;
-    if (AI_SECTIONS[anchor]) return `/dashboards/ai/${AI_SECTIONS[anchor]}`;
+  if (directories[slug]) {
+    const view = viewForChart(slug, anchor);
+    if (view) return `/dashboards/${slug}/${view}#${anchor}`;
+    if (slug === "ai" && AI_SECTIONS[anchor]) return `/dashboards/ai/${AI_SECTIONS[anchor]}`;
     return null;
   }
   return `/dashboards/${slug}/charts#${anchor}`;

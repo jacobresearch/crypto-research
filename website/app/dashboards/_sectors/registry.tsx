@@ -1,3 +1,5 @@
+import QuantumHardware from "./quantum/Hardware";
+import QuantumCommerce from "./quantum/Commerce";
 import type { ComponentType } from "react";
 import AiCredit from "./ai/Credit";
 import DecentralisedCompute from "./ai/DecentralisedCompute";
@@ -25,6 +27,7 @@ export const dashboardPages: Record<string, Record<string, ComponentType>> = {
     adoption: Adoption,
     "agentic-economy": Agentic,
   },
+  "quantum-computing": { hardware: QuantumHardware, commercialisation: QuantumCommerce },
   macro: { charts: Macro },
   robotics: { charts: Robotics },
   crypto: { charts: Crypto },

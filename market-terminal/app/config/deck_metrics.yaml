@@ -294,3 +294,47 @@ companies:
       robot_orders_yoy: Robot division orders, change on the same quarter a year earlier, percent.
       operating_margin: Operating income as a share of net sales for the quarter, percent.
 
+
+  IONQ:
+    name: IonQ
+    periods: calendar
+    enabled: false
+    categories: [quantum-computing]
+    template: quantum
+    allow_thousands: true
+    metrics:
+      revenue: Consolidated three-month revenue only. Use usd_k for tables in thousands.
+      rpo: Period-end remaining performance obligations, separate from bookings and backlog.
+
+  QBTS:
+    name: D-Wave Quantum
+    periods: calendar
+    enabled: false
+    categories: [quantum-computing]
+    template: quantum
+    allow_thousands: true
+    metrics:
+      revenue: Consolidated three-month revenue only. Use usd_k for tables in thousands.
+      rpo: Period-end remaining performance obligations, separate from bookings and backlog.
+
+  RGTI:
+    name: Rigetti Computing
+    periods: calendar
+    enabled: false
+    categories: [quantum-computing]
+    template: quantum
+    allow_thousands: true
+    metrics:
+      revenue: Consolidated three-month revenue only. Use usd_k for tables in thousands.
+      rpo: Period-end remaining performance obligations, separate from bookings and backlog.
+
+  QUBT:
+    name: Quantum Computing Inc.
+    periods: calendar
+    enabled: false
+    categories: [quantum-computing]
+    template: quantum
+    allow_thousands: true
+    metrics:
+      revenue: Consolidated three-month revenue only. Use usd_k for tables in thousands.
+      rpo: Period-end remaining performance obligations, separate from bookings and backlog.
