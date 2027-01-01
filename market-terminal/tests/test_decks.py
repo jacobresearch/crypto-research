@@ -71,3 +71,10 @@ def test_powerpoint_slides_are_read_in_order(tmp_path):
         z.writestr("ppt/slides/slide2.xml", "<a:p><a:t>Revenue</a:t><a:t>$92.3B</a:t></a:p><a:p><a:t>Azure &amp; cloud</a:t></a:p>")
         z.writestr("ppt/slides/slide1.xml", "<a:p><a:t>FY27 Q1</a:t></a:p>")
     assert decks.page_texts(path) == ["FY27 Q1", "Revenue $92.3B Azure & cloud", "Outlook"]
+
+
+def test_quarters_written_in_words():
+    assert decks.quarter_of("Fourth Quarter 2023", "calendar") == "2023-Q4"
+    assert decks.quarter_of("SECOND QUARTER 2020", "calendar") == "2020-Q2"
+    assert decks.quarter_of("Q2 Fiscal 2027", "fy_minus_1") == "2026-Q2"
+    assert decks.quarter_of("Second Quarter of Fiscal 2027", "fy_sept") == "2027-Q1"

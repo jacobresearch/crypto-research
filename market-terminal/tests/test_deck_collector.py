@@ -159,12 +159,16 @@ def test_microsoft_slides_through_the_viewer(tmp_path, monkeypatch):
         z.writestr("ppt/slides/slide1.xml", "<a:p><a:t>FY27 Q1</a:t></a:p>")
     pptx = buffer.getvalue()
     viewer = "https://view.officeapps.live.com/op/view.aspx?src=https://cdn/microsoftcorp/SlidesFY27q1.pptx"
-    found = [("https://aka.ms/slidesfy27q2", "", "2027 Q2"), ("https://aka.ms/slidesfy27q1", "", "2027 Q1")]
+    older = "https://view.officeapps.live.com/op/view.aspx?src=https://cdn/microsoftcorp/SlidesFY26q2"
+    found = [("https://aka.ms/slidesfy27q2", "", "2027 Q2"), ("https://aka.ms/slidesfy27q1", "", "2027 Q1"),
+             ("https://aka.ms/slidesfy26q2", "", "2026 Q2")]
     monkeypatch.setattr(dc, "find", lambda *_: (found, "addresses by quarter", True))
     http = FakeHttp({"https://aka.ms/slidesfy27q2": (b"<html>not yet</html>", "https://www.microsoft.com/investor"),
                      "https://aka.ms/slidesfy27q1": (b"<html>viewer</html>", viewer),
-                     "https://cdn/microsoftcorp/SlidesFY27q1.pptx": pptx})
+                     "https://cdn/microsoftcorp/SlidesFY27q1.pptx": pptx,
+                     "https://aka.ms/slidesfy26q2": (b"<html>viewer</html>", older),
+                     "https://cdn/microsoftcorp/SlidesFY26q2": pptx.replace(b"FY27 Q1", b"FY26 Q2")})
     result = dc.collect("MSFT", {}, http, 2023, tmp_path, dry_run=False)
-    assert result == {"found": 2, "how": "addresses by quarter", "downloaded": ["SlidesFY27q1.pptx"], "failed": []}
+    assert result == {"found": 3, "how": "addresses by quarter", "downloaded": ["SlidesFY27q1.pptx", "SlidesFY26q2.pptx"], "failed": []}
     manifest = json.loads((tmp_path / "MSFT" / dc.MANIFEST).read_text())
     assert manifest["SlidesFY27q1.pptx"]["file_url"] == "https://cdn/microsoftcorp/SlidesFY27q1.pptx"

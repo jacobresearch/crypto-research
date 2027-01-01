@@ -107,6 +107,10 @@ def quarter_of(period: str, style: str) -> Optional[str]:
     calendar: "Q3 2026", "Q3'26", "3Q26" -> 2026-Q3.
     """
     text = period.replace("’", "'").upper()
+    # Words to the Q form: "Fourth Quarter 2023" -> "Q4 2023", "Q2 Fiscal 2027" -> "Q2 FY2027".
+    for word, n in (("FIRST", 1), ("SECOND", 2), ("THIRD", 3), ("FOURTH", 4)):
+        text = re.sub(rf"\b{word}\s+(?:FISCAL\s+)?QUARTER\b(?:\s+OF)?(?:\s+FISCAL)?", f"Q{n}" + (" FY" if "FISCAL" in text else ""), text)
+    text = re.sub(r"\bFISCAL\s*(?:YEAR\s*)?", "FY", text)
     for pattern, (q_group, y_group) in QUARTER_FORMS:
         m = re.search(pattern, text)
         if m:

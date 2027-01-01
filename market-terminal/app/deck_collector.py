@@ -33,10 +33,12 @@ file already there is not kept. Only PDFs (and PowerPoint files) are saved.
 """
 import argparse
 import hashlib
+import io
 import json
 import re
 import sys
 import time
+import zipfile
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
@@ -199,15 +201,22 @@ def find(company: dict, http: requests.Session, start_year: int) -> tuple:
         found = [(url, "", period) for template in company["files"] for url, period in template_urls(template, start_year)]
         return found, "addresses by quarter", True
     if company.get("page_template"):
-        found = []
+        found, statuses = [], []
         for year, quarter in quarters(start_year):
             page = company["page_template"].format(year=year, quarter=quarter)
             try:
                 response = http.get(page, timeout=TIMEOUT_SECONDS)
-            except requests.RequestException:
+            except requests.RequestException as exc:
+                statuses.append(type(exc).__name__)
                 continue
+            statuses.append(str(response.status_code))
             if response.ok:
-                found += from_page(response.text, page, company.get("match"), documents, f"{year} Q{quarter}")
+                links = from_page(response.text, page, company.get("match"), documents, f"{year} Q{quarter}")
+                if not links:
+                    statuses[-1] += " no links"
+                found += links
+        if not found and statuses:
+            raise RuntimeError(f"no documents on the quarterly pages (answers: {', '.join(sorted(set(statuses)))})")
         return found, "results page per quarter", False
     ir = company["ir"].rstrip("/")
     if not company.get("pages"):
@@ -266,6 +275,16 @@ def viewer_source(url: str) -> Optional[str]:
     return None
 
 
+def is_pptx(data: bytes) -> bool:
+    if not data.startswith(b"PK"):
+        return False
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            return any(n.startswith("ppt/") for n in z.namelist())
+    except zipfile.BadZipFile:
+        return False
+
+
 def fetch(url: str, http: requests.Session) -> tuple:
     """(bytes, the address they finally came from)."""
     with http.get(url, timeout=TIMEOUT_SECONDS, stream=True) as response:
@@ -281,7 +300,7 @@ def fetch(url: str, http: requests.Session) -> tuple:
         return fetch(source, http)
     if data.startswith(b"%PDF"):
         return data, final
-    if data.startswith(b"PK") and urlparse(final).path.lower().endswith(".pptx"):
+    if is_pptx(data):  # Microsoft's older slide addresses carry no .pptx extension
         return data, final
     raise NotAFile("not a PDF")
 
@@ -320,6 +339,8 @@ def collect(ticker: str, company: dict, http: requests.Session, start_year: int,
             continue
         time.sleep(PAUSE_SECONDS)
         name = file_name(final) if missing_ok else name
+        if is_pptx(data) and not name.lower().endswith(".pptx"):
+            name = re.sub(r"\.pdf$", "", name) + ".pptx"
         have = hashes(folder) if have is None else have
         digest = sha256(data)
         entry = {"url": url, "period": period, "downloaded": date.today().isoformat(), "bytes": len(data), "sha256": digest}
