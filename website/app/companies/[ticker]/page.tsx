@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import QuarterlyLinesCard, { type QuarterView } from "@/components/QuarterlyLinesCard";
-import { dataCenter, deckName, figure, quarterName, series, yearBefore, type DeckCompany, type DeckMetricsData } from "@/lib/decks";
+import { dataCenter, figure, quarterName, series, yearBefore, type DeckCompany, type DeckMetricsData } from "@/lib/decks";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 import { PROFILES, profileFor } from "@/lib/profiles";
@@ -121,8 +121,6 @@ export default async function CompanyProfilePage({ params }: Params) {
       { name: "Outlook", color: "var(--ink-3)", dashed: true, data: series(c, "guide_revenue") },
     ],
   };
-  const decks = [...c.decks].sort((a, b) => b.quarter.localeCompare(a.quarter));
-  const figures = decks.reduce((n, d) => n + d.kept, 0);
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-10 lg:py-16">
@@ -217,36 +215,6 @@ export default async function CompanyProfilePage({ params }: Params) {
         </p>
       )}
 
-      <h2 className="text-2xl mb-1" style={serif}>
-        Sources
-      </h2>
-      <p className="text-sm text-ink-3 mb-4">
-        {figures} figures from {decks.length} quarterly presentations, each checked against the page it came from. The presentations are
-        published on{" "}
-        <a className="underline" href={p.irUrl}>
-          {p.name}&apos;s investor relations site
-        </a>
-        .
-      </p>
-      <ul className="divide-y divide-line border-y border-line text-sm">
-        {decks.map((d) => (
-          <li key={d.sha256} className="py-2 flex justify-between gap-4">
-            <span className="text-ink-2">{deckName(d.file)}</span>
-            <span className="text-ink-3 tabular-nums shrink-0 text-right">
-              {quarterName(d.quarter)}
-              {c.periods?.[d.quarter]?.label && c.periods[d.quarter].label !== quarterName(d.quarter)
-                ? ` (${c.periods[d.quarter].label}${c.periods[d.quarter].ends ? `, ended ${c.periods[d.quarter].ends}` : ""})`
-                : ""}{" "}
-              ·{" "}
-              {d.kept > 0 ? (
-                `${d.kept} figures`
-              ) : (
-                <span className="text-accent">extraction gap: no figures could be read (scanned or image-only)</span>
-              )}
-            </span>
-          </li>
-        ))}
-      </ul>
       {data?.as_of && <p className="text-xs text-ink-4 mt-4">Figures updated {data.as_of}.</p>}
     </div>
   );
