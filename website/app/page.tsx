@@ -163,7 +163,7 @@ export default async function Home() {
         className="hero-headlight relative overflow-hidden"
         style={{ color: "var(--hero-ink)" }}
       >
-        {/* Headlight palette: light beams over near-black, under a film grain. */}
+        {/* Light beams under a film grain, in the theme's palette (see globals.css). */}
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-beam" aria-hidden="true" />
         <div className="hero-beam hero-beam-2" aria-hidden="true" />
@@ -238,8 +238,7 @@ export default async function Home() {
               </Link>
               <Link
                 href="/dashboards"
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border transition-colors hover:bg-white/10"
-                style={{ borderColor: "rgb(244 241 234 / 0.3)" }}
+                className="hero-outline inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border transition-colors"
               >
                 Market intelligence
               </Link>
