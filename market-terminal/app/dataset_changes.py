@@ -148,6 +148,34 @@ def bank_incidents(m: dict) -> list:
                   history_label="months")]
 
 
+def chipmaker_decks(m: dict) -> list:
+    """Data centre revenue and next-quarter outlook from NVIDIA's and AMD's investor presentations."""
+    out = []
+    for ticker, c in (m.get("companies") or {}).items():
+        quarters = sorted(c["quarters"])
+
+        def dc(q):
+            row = c["quarters"][q]
+            if "data_center_revenue" in row:
+                return row["data_center_revenue"]["value"]
+            for a, b in (("dc_hyperscale", "dc_acie"), ("dc_compute", "dc_networking")):
+                if a in row and b in row:
+                    return row[a]["value"] + row[b]["value"]
+            return None
+        reported = [q for q in quarters if c["quarters"][q].get("revenue", {}).get("own") and dc(q) is not None]
+        if reported:
+            q = reported[-1]
+            out.append(_fact(f"{ticker.lower()}_dc_revenue", f"{c['name']} data centre revenue", dc(q), "usd_bn",
+                             f"Q{q[-1]} {q[:4]}", "/dashboards/ai/semiconductors#nvidia-and-amd-in-data-centres", "AI",
+                             [dc(x) for x in reported], history_label="quarters"))
+        guided = [q for q in quarters if "guide_revenue" in c["quarters"][q] and not c["quarters"][q].get("revenue", {}).get("own")]
+        if guided:
+            q = guided[-1]
+            out.append(_fact(f"{ticker.lower()}_revenue_outlook", f"{c['name']} revenue outlook", c["quarters"][q]["guide_revenue"]["value"],
+                             "usd_bn", f"Q{q[-1]} {q[:4]}", "/dashboards/ai/financials#guidance-against-results", "AI"))
+    return out
+
+
 READERS: dict = {
     "hyperscaler_free_cash_flow": hyperscaler_fcf,
     "us_data_center_construction": data_centre_construction,
@@ -160,6 +188,7 @@ READERS: dict = {
     "crypto_market": crypto_market,
     "crypto_inference_tokens": crypto_inference,
     "bank_incidents": bank_incidents,
+    "company_deck_metrics": chipmaker_decks,
 }
 
 

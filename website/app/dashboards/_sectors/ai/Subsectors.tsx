@@ -3,6 +3,7 @@ import AiEnergy from "./AiEnergy";
 import AlgorithmicProgress from "./AlgorithmicProgress";
 import ChipPerformance from "./ChipPerformance";
 import ChipShipments from "./ChipShipments";
+import { NvidiaCustomers, NvidiaVsAmd } from "./ChipmakerCharts";
 import DataCenterCapacity from "./DataCenterCapacity";
 import DataCenterConstruction from "./DataCenterConstruction";
 import EuAdoption from "./EuAdoption";
@@ -47,10 +48,16 @@ export function Models() {
 
 export function Semiconductors() {
   return (
-    <Section id="semiconductors">
-      <ChipPerformance />
-      <ChipShipments />
-    </Section>
+    <>
+      <Section id="semiconductors">
+        <ChipPerformance />
+        <ChipShipments />
+      </Section>
+      <Section id="chipmakers" title="Chipmakers">
+        <NvidiaCustomers />
+        <NvidiaVsAmd />
+      </Section>
+    </>
   );
 }
 

@@ -36,7 +36,11 @@ export const sectorContent: SectorContent[] = [
           { name: "SK hynix", ticker: "000660.KS", note: "High-bandwidth memory for AI accelerators" },
           { name: "Micron", ticker: "MU", note: "High-bandwidth memory and DRAM" },
         ],
-        charts: [c("ai", "AI accelerator shipments"), c("ai", "Developing better semiconductor architectures")],
+        charts: [
+          c("ai", "AI accelerator shipments"),
+          c("ai", "Who buys NVIDIA's data centre chips"),
+          c("ai", "NVIDIA and AMD in data centres"),
+        ],
       },
       {
         layer: "Physical infrastructure",
@@ -64,7 +68,7 @@ export const sectorContent: SectorContent[] = [
           { name: "Oracle", ticker: "ORCL", note: "Oracle Cloud Infrastructure, building capacity for model developers" },
           { name: "CoreWeave", ticker: "CRWV", note: "Specialist GPU cloud" },
         ],
-        charts: [c("ai", "Hyperscaler free cash flow"), c("ai", "Capex as a share of revenue")],
+        charts: [c("ai", "Hyperscaler free cash flow"), c("ai", "Where the AI capex goes"), c("ai", "Capex as a share of revenue")],
       },
       {
         layer: "Foundation models",

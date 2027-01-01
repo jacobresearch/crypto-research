@@ -7,6 +7,7 @@ import { categories } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
 import { sectorResearch } from "@/lib/sectors/research";
+import { profileHref } from "@/lib/profiles";
 import { AI_CHARTS, COMPANIES_VIEW, DIRECTORY_VIEW, MEDIA_VIEW, chartHref, dashboardViews, sectorViews } from "@/lib/sectors/views";
 import type { LibraryItem } from "@/lib/library";
 import { dashboardPages } from "../../_sectors/registry";
@@ -51,7 +52,13 @@ function Companies({ slug }: { slug: string }) {
             {layer.companies.map((co) => (
               <li key={co.name} className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-0.5">
                 <span className="sm:w-52 shrink-0 text-sm font-medium text-ink">
-                  {co.name}
+                  {profileHref(co.name, co.ticker) ? (
+                    <Link href={profileHref(co.name, co.ticker)!} className="text-accent hover:underline underline-offset-4">
+                      {co.name} →
+                    </Link>
+                  ) : (
+                    co.name
+                  )}
                   {co.ticker && <span className="ml-2 text-xs font-normal text-ink-4 tabular-nums">{co.ticker}</span>}
                 </span>
                 <span className="text-sm text-ink-2">{co.note}</span>
@@ -71,7 +78,9 @@ function Companies({ slug }: { slug: string }) {
           )}
         </div>
       ))}
-      <p className="text-xs text-ink-4">Company profiles with financials, earnings and news are coming.</p>
+      <p className="text-xs text-ink-4">
+        Companies with an arrow have a full profile. More profiles are added as their investor presentations are read.
+      </p>
     </>
   );
 }

@@ -7,10 +7,10 @@ export type SectorView = { id: string; name: string; description?: string };
 /** AI's dashboards are split into subsector pages; other sectors keep one page. */
 export const AI_VIEWS: SectorView[] = [
   { id: "models", name: "Models & Intelligence", description: "Training compute, algorithmic efficiency, training data and reasoning." },
-  { id: "semiconductors", name: "Semiconductors", description: "AI chip performance, memory, efficiency and shipments." },
+  { id: "semiconductors", name: "Semiconductors", description: "AI chip performance and shipments, NVIDIA's customers and NVIDIA against AMD." },
   { id: "data-centres", name: "Data Centres", description: "Frontier data centre capacity and US construction spending." },
   { id: "energy", name: "Energy", description: "The power drawn by the AI chips shipped so far." },
-  { id: "financials", name: "Corporate Financials", description: "Hyperscaler capex, guidance, margins and free cash flow." },
+  { id: "financials", name: "Corporate Financials", description: "Hyperscaler capex, margins and free cash flow, where the spending goes, and chipmakers' guidance." },
   { id: "adoption", name: "Adoption", description: "Enterprise AI use across Europe, by company size and country." },
   { id: "agentic-economy", name: "Agentic Economy", description: "Automation, MCP servers, on-chain agents and paid API calls." },
 ];
@@ -61,7 +61,12 @@ export const AI_CHARTS: Record<string, string[]> = {
     "Training on more data per parameter",
     "Allocating additional compute to reasoning",
   ],
-  semiconductors: ["Developing better semiconductor architectures", "AI accelerator shipments"],
+  semiconductors: [
+    "Developing better semiconductor architectures",
+    "AI accelerator shipments",
+    "Who buys NVIDIA's data centre chips",
+    "NVIDIA and AMD in data centres",
+  ],
   "data-centres": ["Increasing data-centre capacity", "US data centre construction spending"],
   energy: ["Energy needed for AI"],
   financials: [
@@ -70,6 +75,8 @@ export const AI_CHARTS: Record<string, string[]> = {
     "How capex guidance moved",
     "Capex guidance against what was spent",
     "Hyperscaler free cash flow",
+    "Where the AI capex goes",
+    "Guidance against results",
   ],
   adoption: ["Enterprise AI adoption in Europe", "AI adoption by country"],
   "agentic-economy": [
