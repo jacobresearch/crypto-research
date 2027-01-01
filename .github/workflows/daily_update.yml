@@ -110,6 +110,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.akash_network
 
+      # Price indices: every observation is kept, so price changes and withdrawn offers stay in the history.
+      - name: Record GPU rental prices
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.gpu_prices
+
+      - name: Record inference prices
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.inference_prices
+
       # Deglobalisation and the dollar, on the Macro dashboard.
       - name: Record stablecoin supply by currency
         if: ${{ !cancelled() }}

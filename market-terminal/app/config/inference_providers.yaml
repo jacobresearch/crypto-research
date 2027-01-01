@@ -1,0 +1,9 @@
+# Inference providers on OpenRouter that run on decentralised (crypto-native) networks,
+# for the inference price index. A provider is added here only once its own site or
+# docs confirm it; every other provider counts as traditional.
+#
+# name as OpenRouter shows it (provider_name): what it is, and where that was checked.
+
+crypto_native: {}
+# To confirm and add: Chutes (reported as Bittensor subnet 64), and any provider serving
+# through Akash, io.net or other decentralised GPU networks.
