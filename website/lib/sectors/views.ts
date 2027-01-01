@@ -14,6 +14,7 @@ export const AI_VIEWS: SectorView[] = [
   { id: "credit", name: "Credit", description: "The bonds that pay for AI data centres: what they cost, who pays the rent and when they fall due." },
   { id: "adoption", name: "Adoption", description: "Enterprise AI use across Europe, by company size and country." },
   { id: "agentic-economy", name: "Agentic Economy", description: "Automation, MCP servers, on-chain agents and paid API calls." },
+  { id: "decentralised-compute", name: "Decentralised Compute", description: "Decentralised GPU markets against the clouds: capacity, leases, spending and price per GPU-hour." },
 ];
 
 /** The page listing a sector's dashboards, for sectors split into several. */
@@ -79,6 +80,7 @@ export const AI_CHARTS: Record<string, string[]> = {
     "Where the AI capex goes",
     "Guidance against results",
   ],
+  "decentralised-compute": ["GPUs offered and leased on Akash", "What customers pay Akash", "What a GPU-hour costs"],
   credit: ["What it cost to borrow against a data centre", "Who pays the rent sets the price", "When the money falls due"],
   adoption: ["Enterprise AI adoption in Europe", "AI adoption by country"],
   "agentic-economy": [
