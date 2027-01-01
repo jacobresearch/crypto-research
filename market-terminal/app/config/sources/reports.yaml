@@ -3,6 +3,8 @@
 # Each: name, feed (RSS listing new publications), categories, and optionally
 # enabled: false. The PDF is taken from the feed entry, or from the first PDF
 # link on its public landing page. Only freely published reports are fetched.
+# Up to five findings, in the agent's own words, are shown on the website with a
+# link to the report (the /library API); quotes and the PDF text stay private.
 #
 # Checked 31 December 2026. Not included because they block automated readers
 # or offer no feed: IMF, World Economic Forum, Epoch AI, Stanford HAI, and most

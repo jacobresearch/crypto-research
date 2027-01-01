@@ -16,7 +16,9 @@ Each run:
    summary is marked provisional; later runs redo provisional summaries with
    Claude Code, as the podcast pipeline does.
 
-Posts and summaries stay private, in the documents and items tables.
+Posts and quotes stay private, in the documents and items tables. For full free
+posts summarised by Claude, the website shows up to five summary points (the
+/library API in app/api/main.py); a paid post's preview is never shown.
 """
 import argparse
 import json

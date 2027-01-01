@@ -5,8 +5,10 @@
 # and optionally enabled: false.
 #
 # Only text the feed itself carries is used; websites are never fetched, so
-# paid posts are summarised from their public preview at most. Summaries are
-# private research notes and are never republished.
+# paid posts are summarised from their public preview at most. Post text and
+# quotes stay private. For full free posts summarised by Claude, up to five
+# summary points in the agent's own words are shown on the website with a link to
+# the post (the /library API); a paid post's preview is never shown.
 # Checked 31 December 2026: all active, most with full posts in the feed.
 
 newsletters:

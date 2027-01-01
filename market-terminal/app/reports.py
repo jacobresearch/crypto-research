@@ -17,7 +17,8 @@ Each run:
    forecast or an estimate. Code drops any statistic whose quote is not on its
    page (or the next or previous page).
 
-Summaries are private research notes; public use is a short, attributed quote.
+Quotes and the PDF text stay private; the website shows up to five findings in the
+agent's own words with a link to the report (the /library API in app/api/main.py).
 """
 import argparse
 import json

@@ -138,11 +138,20 @@ def signal_latest(signal_name: str):
 
 # --- Library: what the agents read, as public links ------------------------------
 #
-# Titles, sources, dates and links only. Transcripts, post text and summaries are
-# private research notes and never leave the database (see the source configs).
+# Titles, sources, dates and links, and for free sources up to five summary points
+# in the agents' own words. Transcripts, post text and quotes never leave the
+# database; nor does anything summarised by the local model, a paid post's
+# preview, or a news story (headline and link only). See the source configs.
 
 LIBRARY_KINDS = ("podcast_episode", "newsletter_post", "news_article", "report")
 NEWS_MIN_SCORE = 3
+SUMMARY_POINTS = 5
+# Which extracted items make a kind's public summary points, in order of preference.
+POINT_KINDS = {
+    "podcast_episode": ["insight", "data", "contrarian", "prediction"],
+    "newsletter_post": ["thesis", "insight", "prediction"],
+    "report": ["finding", "statistic"],
+}
 
 
 SOURCES_DIR = Path(__file__).resolve().parents[1] / "config" / "sources"
@@ -177,6 +186,8 @@ class LibraryItem(BaseModel):
     # True when the source itself covers the category (a listed AI podcast), false
     # when the episode or post was only tagged with it for what it discussed.
     source_match: bool = False
+    # Up to five summary points in the agent's own words; empty when none may be shown.
+    points: List[str] = Field(default_factory=list)
 
 
 def is_source_match(kind: str, source: str, category: str, categories: list, score_category: Optional[str]) -> bool:
@@ -188,7 +199,9 @@ def is_source_match(kind: str, source: str, category: str, categories: list, sco
 def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
     """SQL and parameters for one kind's latest items in a category."""
     sql = """
-        SELECT kind, source, title, url, published_at, categories, metadata->>'score_category'
+        SELECT kind, source, title, url, published_at, categories, metadata->>'score_category', id,
+               (metadata->'summary'->>'provider') = 'claude'
+               AND COALESCE((metadata->>'preview_only')::boolean, false) = false AS shareable
         FROM documents
         WHERE kind = %s
           AND url IS NOT NULL
@@ -208,6 +221,23 @@ def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
     return sql, params
 
 
+def summary_points(cur, kind: str, doc_ids: list) -> dict:
+    """{document id: up to SUMMARY_POINTS points}, from the items the agent extracted, quotes left out."""
+    kinds = POINT_KINDS.get(kind)
+    if not kinds or not doc_ids:
+        return {}
+    cur.execute("""
+        SELECT document_id, kind, text FROM items
+        WHERE document_id = ANY(%s) AND kind = ANY(%s) AND text <> ''
+        ORDER BY document_id, id;
+    """, (doc_ids, kinds))
+    by_doc: dict = {}
+    for doc_id, item_kind, text in cur.fetchall():
+        by_doc.setdefault(doc_id, []).append((kinds.index(item_kind), text.strip()))
+    return {doc_id: [t for _, t in sorted(entries, key=lambda e: e[0])][:SUMMARY_POINTS]
+            for doc_id, entries in by_doc.items()}
+
+
 @app.get("/library", response_model=List[LibraryItem])
 def library(
     category: str,
@@ -224,10 +254,12 @@ def library(
             for kind in wanted:
                 cur.execute(*library_query(category, kind, limit * 4, days))
                 rows = cur.fetchall()
+                points = summary_points(cur, kind, [row[7] for row in rows if row[8]])
                 found = [
                     LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
-                                source_match=is_source_match(k, src, category, c or [], sc))
-                    for k, src, t, u, p, c, sc in rows
+                                source_match=is_source_match(k, src, category, c or [], sc),
+                                points=points.get(doc_id, []))
+                    for k, src, t, u, p, c, sc, doc_id, _ in rows
                 ]
                 # Sources that cover the category first, then items only tagged with it.
                 items += sorted(found, key=lambda i: not i.source_match)[:limit]

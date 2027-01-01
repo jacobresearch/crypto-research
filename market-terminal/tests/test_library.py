@@ -20,8 +20,8 @@ def test_other_kinds_filter_by_categories():
 def test_never_selects_private_text():
     for kind in LIBRARY_KINDS:
         sql, _ = library_query("ai", kind, 5, 30)
-        select = sql.split("FROM")[0].replace("categories", "").replace("metadata->>'score_category'", "")
-        for private in ("text", "summary", "metadata"):
+        select = sql.split("FROM documents")[0]
+        for private in (" text", "quote", "documents.summary", " summary,"):
             assert private not in select
 
 
@@ -31,3 +31,19 @@ def test_source_match_uses_the_source_configs():
     assert not is_source_match("podcast_episode", "Bankless", "quantum-computing", ["quantum-computing"], None)
     assert is_source_match("news_article", "Fed", "macro", ["macro"], "macro")
     assert not is_source_match("news_article", "Fed", "ai", ["macro"], "macro")
+
+
+def test_summary_points_leave_out_quotes_and_keep_order():
+    from app.api.main import summary_points
+
+    class Cur:
+        def execute(self, sql, params):
+            self.sql, self.params = sql, params
+        def fetchall(self):
+            return [(1, "insight", "First point."), (1, "prediction", "A forecast."), (1, "insight", "Second point."),
+                    (2, "data", "A figure.")]
+    cur = Cur()
+    points = summary_points(cur, "podcast_episode", [1, 2])
+    assert "quote" not in cur.sql
+    assert points == {1: ["First point.", "Second point.", "A forecast."], 2: ["A figure."]}
+    assert summary_points(cur, "news_article", [1]) == {}

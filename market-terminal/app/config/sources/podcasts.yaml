@@ -7,8 +7,9 @@
 #                    whose titles match are never processed.
 # Categories: macro, ai, robotics, crypto, stablecoins, tokenization, fintech,
 #             payments, cybersecurity, technology
-# Transcripts and summaries are kept privately for research. They are never
-# published; any public use is a short, attributed quote.
+# Transcripts and quotes are kept privately for research. Up to five summary
+# points in the agent's own words (Claude summaries only, never the local
+# model's) are shown on the website with a link to the episode (the /library API).
 
 podcasts:
   - name: "0xResearch"
