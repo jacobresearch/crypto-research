@@ -190,10 +190,13 @@ class LibraryItem(BaseModel):
     points: List[str] = Field(default_factory=list)
 
 
-def is_source_match(kind: str, source: str, category: str, categories: list, score_category: Optional[str]) -> bool:
+def is_source_match(kind: str, source: str, category: str, categories: list, score_category: Optional[str],
+                    listed: Optional[list] = None) -> bool:
     if kind == "news_article":
         return score_category == category or (not score_category and category in categories)
-    return category in SOURCE_CATEGORIES.get(kind, {}).get(source, set())
+    # A Substack added by its profile link gets its name on the Mac, so the config can't
+    # match it by name: the categories it was listed under travel with the post instead.
+    return category in SOURCE_CATEGORIES.get(kind, {}).get(source, set(listed or []))
 
 
 MAX_CATEGORIES_FOR_OTHERS = 2
@@ -203,6 +206,7 @@ def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
     """SQL and parameters for one kind's latest items in a category."""
     sql = """
         SELECT kind, source, title, url, published_at, categories, metadata->>'score_category', id,
+               metadata->'listed_categories',
                (metadata->'summary'->>'provider') = 'claude'
                AND COALESCE((metadata->>'preview_only')::boolean, false) = false AS shareable
         FROM documents
@@ -257,12 +261,12 @@ def library(
             for kind in wanted:
                 cur.execute(*library_query(category, kind, limit * 4, days))
                 rows = cur.fetchall()
-                points = summary_points(cur, kind, [row[7] for row in rows if row[8]])
+                points = summary_points(cur, kind, [row[7] for row in rows if row[9]])
                 found = [
                     LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
-                                source_match=is_source_match(k, src, category, c or [], sc),
+                                source_match=is_source_match(k, src, category, c or [], sc, listed),
                                 points=points.get(doc_id, []))
-                    for k, src, t, u, p, c, sc, doc_id, _ in rows
+                    for k, src, t, u, p, c, sc, doc_id, listed, _ in rows
                 ]
                 # Sources that cover the category first, then items only tagged with it. An item from
                 # elsewhere counts only if it is about few sectors: one tagged with many (a healthcare-AI

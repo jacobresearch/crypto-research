@@ -37,19 +37,93 @@ from app.podcasts import CATEGORIES, locate
 
 KIND = "newsletter_post"
 SOURCES_PATH = Path(__file__).resolve().parent / "config/sources/newsletters.yaml"
+# Substacks listed by profile link (substack: "@handle") or publication (substack: "pub/name")
+# are turned into a feed once, on the Mac, and remembered here. Substack refuses GitHub's
+# servers, so this only works where the news run happens.
+RESOLVED_PATH = Path(__file__).resolve().parents[1] / "data/substack_feeds.json"
+RESOLVE_AGAIN_DAYS = 30
 USER_AGENT = "Mozilla/5.0 (compatible; research-briefing/0.1)"
 LOOKBACK_DAYS = 3
 FULL_POST_WORDS = 300
 MAX_TEXT_CHARS = 60000
-RUN_BUDGET_MINUTES = 30
+RUN_BUDGET_MINUTES = 60
 REDO_PER_RUN = 3
 
 
 # --- Discovery ----------------------------------------------------------------
 
-def load_newsletters(path: Path = SOURCES_PATH) -> list:
+def load_config(path: Path = SOURCES_PATH) -> list:
     import yaml
     return [n for n in yaml.safe_load(path.read_text())["newsletters"] if n.get("enabled", True)]
+
+
+def substack_host(publication: dict) -> str:
+    if publication.get("custom_domain") and not publication.get("custom_domain_optional"):
+        return publication["custom_domain"]
+    return f"{publication['subdomain']}.substack.com"
+
+
+def lookup_substack(key: str, get=requests.get) -> dict:
+    """{"feed", "name"} for "@handle" (a writer's main publication) or "pub/name"."""
+    import feedparser
+    headers = {"User-Agent": USER_AGENT}
+    if key.startswith("@"):
+        r = get(f"https://substack.com/api/v1/user/{key[1:]}/public_profile", headers=headers, timeout=30)
+        r.raise_for_status()
+        profile = r.json()
+        publication = profile.get("primaryPublication") or next(
+            (u["publication"] for u in profile.get("publicationUsers") or []
+             if u.get("role") == "admin" and (u.get("publication") or {}).get("subdomain")), None)
+        if not publication:
+            raise ValueError(f"{key} has no publication of their own")
+        return {"feed": f"https://{substack_host(publication)}/feed", "name": publication.get("name") or profile.get("name") or key}
+    if key.startswith("pub/"):
+        feed = f"https://{key[4:]}.substack.com/feed"
+        r = get(feed, headers=headers, timeout=30)
+        r.raise_for_status()
+        return {"feed": feed, "name": feedparser.parse(r.content).feed.get("title") or key[4:]}
+    raise ValueError(f"substack must be '@handle' or 'pub/name', not {key!r}")
+
+
+def resolve(entries: list, cache_path: Path = RESOLVED_PATH, lookup=lookup_substack, today=None) -> tuple:
+    """Entries with feed and name filled in, duplicates of one feed dropped, and the ones not found."""
+    today = today or datetime.now(timezone.utc).date()
+    try:
+        cache = json.loads(cache_path.read_text())
+    except (OSError, ValueError):
+        cache = {}
+    out, missing, seen, changed = [], [], set(), False
+    for entry in entries:
+        entry = dict(entry)
+        key = entry.get("substack")
+        if key and not entry.get("feed"):
+            known = cache.get(key)
+            stale = not known or (today - datetime.fromisoformat(known["resolved"]).date()).days > RESOLVE_AGAIN_DAYS
+            if stale:
+                try:
+                    known = {**lookup(key), "resolved": today.isoformat()}
+                    cache[key] = known
+                    changed = True
+                    time.sleep(0.5)
+                except Exception as exc:  # noqa: BLE001 - keep the last good answer, report the rest
+                    if not known:
+                        missing.append({"newsletter": key, "error": f"{type(exc).__name__}: {exc}"[:200]})
+                        continue
+            entry["feed"] = known["feed"]
+            entry.setdefault("name", known["name"])
+        feed = entry["feed"].rstrip("/").lower()
+        if feed in seen:
+            continue
+        seen.add(feed)
+        out.append(entry)
+    if changed:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(cache, indent=1, sort_keys=True))
+    return out, missing
+
+
+def load_newsletters(path: Path = SOURCES_PATH) -> list:
+    return resolve(load_config(path))[0]
 
 
 def post_text(entry) -> str:
@@ -100,7 +174,8 @@ def discover(conn, newsletters: list, since: datetime) -> dict:
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (dedupe_key) DO NOTHING;
                 """, (KIND, post["source"], post["title"], post["url"], post["published_at"],
                       documents.dedupe_key(KIND, guid=post["url"]), post["categories"], post["text"],
-                      json.dumps({"words": post["words"], "preview_only": post["preview_only"], "author": post["author"]})))
+                      json.dumps({"words": post["words"], "preview_only": post["preview_only"], "author": post["author"],
+                                  "listed_categories": post["categories"]})))
                 added += cur.rowcount
     conn.commit()
     failures = [{"newsletter": n["name"], "error": e} for n, (_, e) in zip(newsletters, results) if e]
@@ -244,15 +319,18 @@ def main(argv: Optional[list] = None) -> None:
     from app.podcasts import ClaudeUnavailable, record_failure
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--limit", type=int, default=60)
     args = parser.parse_args(argv)
 
     started = time.monotonic()
     conn = connect()
     try:
         documents.ensure_schema(conn)
-        found = discover(conn, load_newsletters(), datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS))
-        print(f"Discovery: {found['added']} new posts.")
+        newsletters, unresolved = resolve(load_config())
+        for failure in unresolved:
+            print(f"Warning: could not find the feed for Substack {failure['newsletter']}: {failure['error']}", file=sys.stderr)
+        found = discover(conn, newsletters, datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS))
+        print(f"Discovery: {found['added']} new posts from {len(newsletters)} newsletters.")
         for failure in found["feed_failures"]:
             print(f"Warning: feed failed for {failure['newsletter']}: {failure['error']}", file=sys.stderr)
 

@@ -2,7 +2,9 @@
 #
 # A STARTER LIST drafted on 31 December 2026 from the sectors covered; replace
 # or extend it with the newsletters you read. Each: name, feed, categories,
-# and optionally enabled: false.
+# and optionally enabled: false. A Substack can instead be listed by its link,
+# substack: "@handle" (the writer's own publication) or substack: "pub/name",
+# and the news run finds its feed and name.
 #
 # Only text the feed itself carries is used; websites are never fetched, so
 # paid posts are summarised from their public preview at most. Post text and
@@ -56,3 +58,386 @@ newsletters:
   - name: Kyla Scanlon
     feed: https://kyla.substack.com/feed
     categories: [macro]
+
+  # --- Added 1 January 2027 from Substack links. The news run on the Mac finds each feed
+  # and the publication's name the first time (data/substack_feeds.json). Categories are a
+  # first pass from the writer's usual subject; an empty list leaves it to the per-post tags.
+  # Duplicates of feeds above (Apricitas, Kyla Scanlon) are dropped when loaded.
+  - substack: "@yhamiltonblog"
+    categories: []
+  - substack: "@defieducation"
+    categories: [crypto]
+  - substack: "@samboboev"
+    categories: [fintech, payments]
+  - substack: "@s4mmyeth"
+    categories: [crypto]
+  - substack: "pub/a16z"
+    categories: [technology, ai]
+  - substack: "@a16zfrontier"
+    categories: [ai, technology]
+  - substack: "@aisupremacy"
+    categories: [ai]
+  - substack: "@alearesearch"
+    categories: [crypto]
+  - substack: "@anthonylin999"
+    categories: []
+  - substack: "@apifirst"
+    categories: [fintech]
+  - substack: "@josephpolitano"
+    categories: [macro]
+  - substack: "@arbitrageandy"
+    categories: [crypto]
+  - substack: "@peteris"
+    categories: [crypto]
+  - substack: "@degensensei"
+    categories: [crypto]
+  - substack: "@asxn"
+    categories: [crypto]
+  - substack: "@ilblackdragon"
+    categories: [ai, crypto]
+  - substack: "@autismo"
+    categories: [crypto]
+  - substack: "@balajis"
+    categories: [technology, crypto]
+  - substack: "@banyanlanecapital"
+    categories: []
+  - substack: "@bewaterltd"
+    categories: [crypto]
+  - substack: "@bestanchorstocks"
+    categories: []
+  - substack: "@renaudcuny"
+    categories: []
+  - substack: "@bitdigest"
+    categories: [crypto]
+  - substack: "pub/blockchainaudits"
+    categories: [crypto, cybersecurity]
+  - substack: "@blockwareintelligence"
+    categories: [crypto]
+  - substack: "@naly"
+    categories: [crypto]
+  - substack: "@bowtiedbiotech"
+    categories: [biotech]
+  - substack: "@broganlaw"
+    categories: [crypto]
+  - substack: "@buffalu"
+    categories: [crypto]
+  - substack: "@campbellramble"
+    categories: [macro]
+  - substack: "@capitalflows"
+    categories: [macro]
+  - substack: "@capitalwars"
+    categories: [macro]
+  - substack: "@richturrin"
+    categories: [fintech, payments]
+  - substack: "@castlelabs"
+    categories: [crypto]
+  - substack: "pub/cefiwire"
+    categories: [crypto, fintech]
+  - substack: "@centuryofbio"
+    categories: [biotech]
+  - substack: "@caprioleio"
+    categories: [crypto]
+  - substack: "@chipsandcheese"
+    categories: [ai, technology]
+  - substack: "@chipstrat"
+    categories: [ai, technology]
+  - substack: "@christinedkim"
+    categories: [crypto]
+  - substack: "@citrini"
+    categories: [macro]
+  - substack: "@cloudedjudgement"
+    categories: [technology]
+  - substack: "@dlcoo7"
+    categories: [crypto]
+  - substack: "@coinstack"
+    categories: [crypto]
+  - substack: "@thecompoundcomeback"
+    categories: []
+  - substack: "@marvinvista"
+    categories: []
+  - substack: "@londoncryptoclub"
+    categories: [crypto, macro]
+  - substack: "@contraryrsch"
+    categories: [technology]
+  - substack: "@figue"
+    categories: [crypto]
+  - substack: "@ivangbi"
+    categories: [crypto]
+  - substack: "@ozeco"
+    categories: [crypto]
+  - substack: "@thecreditstrategist"
+    categories: [macro]
+  - substack: "@ethanyish"
+    categories: [crypto]
+  - substack: "@meltemdemirors"
+    categories: [crypto]
+  - substack: "@curve"
+    categories: [crypto]
+  - substack: "pub/cryptoinamerica"
+    categories: [crypto]
+  - substack: "@noelleacheson"
+    categories: [crypto, macro]
+  - substack: "@cryptonarratives"
+    categories: [crypto]
+  - substack: "@cryptostory"
+    categories: [crypto]
+  - substack: "pub/digitaltreasury"
+    categories: [crypto, tokenization]
+  - substack: "@stonecoldpat"
+    categories: [crypto]
+  - substack: "@cryptointegrated"
+    categories: [crypto]
+  - substack: "@thedailydegen"
+    categories: [crypto]
+  - substack: "@marcuschua"
+    categories: [crypto]
+  - substack: "@0xsidjain"
+    categories: [crypto]
+  - substack: "@deeplearningweekly"
+    categories: [ai]
+  - substack: "@deepphenotype"
+    categories: [biotech]
+  - substack: "@demishassabis"
+    categories: [ai]
+  - substack: "@rainandcoffee"
+    categories: []
+  - substack: "@dirtroads"
+    categories: []
+  - substack: "@0xkowloon"
+    categories: [crypto]
+  - substack: "@ecoinometrics"
+    categories: [crypto]
+  - substack: "@eladgil194665"
+    categories: [ai, technology]
+  - substack: "@elastichub"
+    categories: [crypto]
+  - substack: "@electriccapital"
+    categories: [crypto]
+  - substack: "@inprobabilities"
+    categories: []
+  - substack: "@evanss6"
+    categories: [crypto]
+  - substack: "@emilyman"
+    categories: [crypto]
+  - substack: "pub/finsignals"
+    categories: [fintech]
+  - substack: "@fintechnize"
+    categories: [fintech]
+  - substack: "@afoxinweb3"
+    categories: [crypto]
+  - substack: "pub/frontiersglobal"
+    categories: []
+  - substack: "@defiignas"
+    categories: [crypto]
+  - substack: "@warrenmuppets"
+    categories: []
+  - substack: "@lifiprotocol"
+    categories: [crypto]
+  - substack: "@irrationalanalysis"
+    categories: [ai, technology]
+  - substack: "@janusthewatcher"
+    categories: [crypto]
+  - substack: "@visserlabs"
+    categories: [crypto]
+  - substack: "@josephayoub"
+    categories: []
+  - substack: "@kaigolden"
+    categories: [crypto]
+  - substack: "@kairosres"
+    categories: [crypto]
+  - substack: "@kermankohli"
+    categories: [crypto]
+  - substack: "@knower"
+    categories: [crypto]
+  - substack: "@kyla"
+    categories: [macro]
+  - substack: "@thelastbearstanding"
+    categories: []
+  - substack: "@quinnthompson"
+    categories: [crypto]
+  - substack: "@paulpodolsky"
+    categories: []
+  - substack: "@zeneca"
+    categories: [crypto]
+  - substack: "pub/lightninglabs"
+    categories: [crypto, payments]
+  - substack: "@linns"
+    categories: []
+  - substack: "@hbucher"
+    categories: []
+  - substack: "@m31capital"
+    categories: [crypto]
+  - substack: "@themacrocompass"
+    categories: [macro]
+  - substack: "@macrocosmosai"
+    categories: [ai, crypto]
+  - substack: "@cryptocomresearch"
+    categories: [crypto]
+  - substack: "@maven11"
+    categories: [crypto]
+  - substack: "@maverickequityresearch"
+    categories: []
+  - substack: "@maybeltr"
+    categories: []
+  - substack: "@metaversus"
+    categories: [technology]
+  - substack: "@mladenpavla"
+    categories: []
+  - substack: "pub/modeleconomy"
+    categories: [ai]
+  - substack: "pub/murmurationstwo"
+    categories: []
+  - substack: "@wangarian"
+    categories: [crypto]
+  - substack: "@benlang"
+    categories: [technology]
+  - substack: "@1varadongre"
+    categories: []
+  - substack: "@norebates"
+    categories: []
+  - substack: "@nosleep"
+    categories: [crypto]
+  - substack: "@oldcoinbad"
+    categories: [crypto]
+  - substack: "@oliverjaros"
+    categories: []
+  - substack: "@attermannd"
+    categories: []
+  - substack: "@rekordag"
+    categories: []
+  - substack: "@kellycfa"
+    categories: []
+  - substack: "@outperformingthemarket"
+    categories: []
+  - substack: "@pequityresearchchina"
+    categories: [technology]
+  - substack: "@page1"
+    categories: []
+  - substack: "pub/hereabouts"
+    categories: []
+  - substack: "pub/parallelresearch"
+    categories: [crypto]
+  - substack: "@pineanalytics1"
+    categories: [crypto]
+  - substack: "@platformaeronaut"
+    categories: []
+  - substack: "@platforms"
+    categories: [technology]
+  - substack: "@pomp"
+    categories: [crypto, macro]
+  - substack: "@yavuzhanyilancioglu"
+    categories: []
+  - substack: "@harrycrane"
+    categories: []
+  - substack: "@prometheusresearch"
+    categories: [crypto]
+  - substack: "@chingtseng"
+    categories: []
+  - substack: "@badquant1"
+    categories: []
+  - substack: "@jeffpark1"
+    categories: [macro, crypto]
+  - substack: "@financier20"
+    categories: []
+  - substack: "@leshrub"
+    categories: []
+  - substack: "@obviously"
+    categories: []
+  - substack: "@convexityres"
+    categories: [macro]
+  - substack: "@robonomics"
+    categories: [robotics, crypto]
+  - substack: "@robotsandstartups"
+    categories: [robotics]
+  - substack: "@sadat"
+    categories: [crypto]
+  - substack: "pub/thedefisaint"
+    categories: [crypto]
+  - substack: "@samikassab"
+    categories: []
+  - substack: "@sceniuscapital"
+    categories: [crypto]
+  - substack: "@thiccythot"
+    categories: [crypto]
+  - substack: "@semidoped"
+    categories: [ai, technology]
+  - substack: "@0xsmac"
+    categories: [crypto]
+  - substack: "@zaddycoin"
+    categories: [crypto]
+  - substack: "@showerthoughts"
+    categories: []
+  - substack: "@vinibarbosa"
+    categories: []
+  - substack: "@duonine"
+    categories: [crypto]
+  - substack: "@wublock"
+    categories: [crypto]
+  - substack: "@wrongalot"
+    categories: []
+  - substack: "@cocokee"
+    categories: [crypto]
+  - substack: "@weekinethereum"
+    categories: [crypto]
+  - substack: "@cyrilxbt"
+    categories: [crypto]
+  - substack: "@vikramskr"
+    categories: []
+  - substack: "@veradiverdict"
+    categories: []
+  - substack: "pub/thevccorner"
+    categories: [technology]
+  - substack: "@timothyblee"
+    categories: [ai]
+  - substack: "@dotmartin"
+    categories: []
+  - substack: "@tsoh"
+    categories: [technology]
+  - substack: "@scstrategist"
+    categories: [macro]
+  - substack: "@tradeideasflow"
+    categories: []
+  - substack: "@dkkim"
+    categories: [crypto]
+  - substack: "@tickertrends"
+    categories: []
+  - substack: "@threadingontheedge"
+    categories: []
+  - substack: "@leoniscapital"
+    categories: []
+  - substack: "@temporos"
+    categories: []
+  - substack: "@technicalyspeaking"
+    categories: []
+  - substack: "@apoorv03"
+    categories: [crypto, ai]
+  - substack: "@syntopia23"
+    categories: []
+  - substack: "@auren"
+    categories: [technology]
+  - substack: "@edgeventures"
+    categories: []
+  - substack: "@kylelibra"
+    categories: [crypto]
+  - substack: "@stoicsmusings"
+    categories: []
+  - substack: "@aes2"
+    categories: []
+  - substack: "pub/stacymuur"
+    categories: [crypto]
+  - substack: "@stablesora"
+    categories: [stablecoins]
+  - substack: "@chukoxyz"
+    categories: [crypto]
+  - substack: "@stablesense"
+    categories: [stablecoins]
+  - substack: "@speedrun"
+    categories: [technology]
+  - substack: "@sovereignsignal"
+    categories: [crypto, macro]
+  - substack: "@soonparted"
+    categories: []
+  - substack: "@thesnapshot"
+    categories: []
+  - substack: "@ens0"
+    categories: [crypto]

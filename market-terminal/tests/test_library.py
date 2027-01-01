@@ -47,3 +47,8 @@ def test_summary_points_leave_out_quotes_and_keep_order():
     assert "quote" not in cur.sql
     assert points == {1: ["First point.", "Second point.", "A forecast."], 2: ["A figure."]}
     assert summary_points(cur, "news_article", [1]) == {}
+
+
+def test_substack_added_by_link_matches_by_its_listed_categories():
+    assert is_source_match("newsletter_post", "Chipstrat", "ai", ["ai"], None, ["ai", "technology"])
+    assert not is_source_match("newsletter_post", "Chipstrat", "crypto", ["crypto"], None, ["ai"])
