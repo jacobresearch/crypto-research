@@ -1,0 +1,48 @@
+# Where the deck collector (app.deck_collector) finds each company's quarterly
+# investor presentations. PDFs are saved to market-terminal/data/investor_pdfs/<TICKER>/,
+# where the deck agent (app.decks) reads them.
+#
+# Each company:
+#   ir:      the investor relations site. The collector first tries the site's Q4
+#            platform feed (most US investor sites run on Q4); if there is none, it
+#            reads the pages listed under `pages`, or the ir page itself.
+#   pages:   listing pages with links to the PDFs (for sites not on Q4)
+#   match:   optional pattern a PDF link must match (case ignored), when the
+#            default (presentation, slides, deck) picks the wrong files
+#   enabled: false to skip a company
+#
+# Checked 1 January 2027: NVIDIA, Coinbase, PayPal and Meta answer on the Q4 feed;
+# AMD lists its slides on its financial results page. Robinhood refused an automated
+# browser, so its decks may still need to be saved by hand.
+
+start_year: 2023
+
+companies:
+  NVDA:
+    ir: https://investor.nvidia.com
+  AMD:
+    ir: https://ir.amd.com
+    pages: [https://ir.amd.com/financial-information/financial-results]
+    match: /presentation/
+  COIN:
+    ir: https://investor.coinbase.com
+  PYPL:
+    ir: https://investor.pypl.com
+  META:
+    ir: https://investor.atmeta.com
+  HOOD:
+    ir: https://investors.robinhood.com
+  IBKR:
+    ir: https://investors.interactivebrokers.com
+  MU:
+    ir: https://investors.micron.com
+  SCHW:
+    ir: https://www.aboutschwab.com/investor-relations
+  NU:
+    ir: https://www.investidores.nu/en
+  ETOR:
+    ir: https://investors.etoro.com
+  BLSH:
+    ir: https://investors.bullish.com
+  GEMI:
+    ir: https://investors.gemini.com

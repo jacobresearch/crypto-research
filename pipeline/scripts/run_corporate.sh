@@ -1,6 +1,6 @@
 #!/bin/zsh
-# Archives new SEC filings, extracts guidance from new earnings releases, then reads
-# new investor presentations dropped into market-terminal/data/investor_pdfs/.
+# Archives new SEC filings, extracts guidance from new earnings releases, downloads new
+# investor presentations into market-terminal/data/investor_pdfs/, then reads them.
 # Run by launchd (net.jacobjoseph.corporate) each morning; safe to run by hand.
 cd "$(dirname "$0")/../../market-terminal" || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin"
@@ -11,7 +11,10 @@ filed=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') guidance ==="
 ./venv/bin/python -m app.run app.guidance
 guided=$?
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') download decks ==="
+./venv/bin/python -m app.run app.deck_collector
+collected=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') investor decks ==="
 ./venv/bin/python -m app.run app.decks
 decked=$?
-[ $filed -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ]
+[ $filed -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ]
