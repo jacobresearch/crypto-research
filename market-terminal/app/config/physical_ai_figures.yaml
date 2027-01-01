@@ -1,0 +1,53 @@
+# Headline physical-AI adoption figures from the organisations that publish them, entered by
+# hand with the page each came from. Read by app.ingestion.physical_ai_adoption.
+#
+# Each figure:
+#   series:   what is counted (see SERIES in the importer)
+#   region:   World, a country, or a company
+#   period:   the year (or month, YYYY-MM) the figure is for
+#   value:    as published; `approximate: true` where the source says "almost", "more than" or
+#             rounds ("5 million"), with its words in `stated`
+#   kind:     reported, or forecast (a forecast is never mixed with reported figures)
+#   class:    A official statistics; B company-reported; F forecast
+#   source, url, published
+#
+# Only add a figure with its page. Never fill a missing year.
+
+figures:
+  # --- IFR World Robotics: industrial robots -------------------------------------------------
+  - {series: robot_installations, region: World, period: "2024", value: 542076, kind: reported, class: A,
+     source: "IFR World Robotics 2025, executive summary", url: "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2025_Industrial_Robots.pdf", published: "2025-09-25"}
+  - {series: robot_installations, region: World, period: "2025", value: 600000, approximate: true, stated: "more than 600,000 (+11%)", kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_installations, region: World, period: "2026", value: 655000, kind: forecast, class: F,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_stock, region: World, period: "2024", value: 4663698, kind: reported, class: A,
+     source: "IFR World Robotics 2025, executive summary", url: "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2025_Industrial_Robots.pdf", published: "2025-09-25"}
+  - {series: robot_stock, region: World, period: "2025", value: 5000000, approximate: true, stated: "5 million (+9%)", kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+
+  - {series: robot_installations, region: China, period: "2024", value: 295000, kind: reported, class: A,
+     source: "IFR World Robotics 2025 press release", url: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years", published: "2025-09-25"}
+  - {series: robot_installations, region: China, period: "2025", value: 354000, kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_installations, region: United States, period: "2024", value: 34200, kind: reported, class: A,
+     source: "IFR World Robotics 2025 press release", url: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years", published: "2025-09-25"}
+  - {series: robot_installations, region: United States, period: "2025", value: 38500, approximate: true, stated: "almost 38,500 (+12%)", kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_installations, region: Japan, period: "2024", value: 44500, kind: reported, class: A,
+     source: "IFR World Robotics 2025 press release", url: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years", published: "2025-09-25"}
+  - {series: robot_installations, region: Japan, period: "2025", value: 36219, kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_installations, region: South Korea, period: "2024", value: 30600, kind: reported, class: A,
+     source: "IFR World Robotics 2025 press release", url: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years", published: "2025-09-25"}
+  - {series: robot_installations, region: South Korea, period: "2025", value: 30000, kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_installations, region: India, period: "2024", value: 9100, kind: reported, class: A,
+     source: "IFR World Robotics 2025 press release", url: "https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years", published: "2025-09-25"}
+  - {series: robot_installations, region: India, period: "2025", value: 10500, approximate: true, stated: "almost 10,500 (+15%)", kind: reported, class: A,
+     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+
+  # --- Company fleets ------------------------------------------------------------------------
+  - {series: company_robot_fleet, region: Amazon, period: "2025-07", value: 1000000, kind: reported, class: B,
+     stated: "deployed its one millionth robot",
+     source: "Amazon, company announcement", url: "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model", published: "2025-06-30"}

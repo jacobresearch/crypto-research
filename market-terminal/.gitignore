@@ -27,3 +27,5 @@ data/knowledge_base/
 
 # DePIN project posts collected by app.depin_disclosures: third-party text, kept private.
 data/depin_disclosures/
+# Humanoid companies' news posts (app.depin_disclosures --set humanoids): private too.
+data/humanoid_disclosures/

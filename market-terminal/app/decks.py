@@ -57,6 +57,13 @@ SIGNAL = "company_deck_metrics"
 KIND = "investor_deck"
 MAX_CHARS_FOR_MODEL = 90_000
 UNITS = ("usd_bn", "usd_m", "pct")
+# Companies reporting in another currency (company `currency: JPY`) give figures in that
+# currency, never converted: jpy_bn for "billions of yen", jpy_m for "millions of yen".
+
+
+def units_for(company: dict) -> tuple:
+    cur = str(company.get("currency") or "USD").lower()
+    return UNITS if cur == "usd" else (f"{cur}_bn", f"{cur}_m", "pct")
 
 
 TEMPLATES_PATH = ROOT / "app" / "config" / "sector_templates.yaml"
@@ -137,6 +144,7 @@ FISCAL = {
     "fy_minus_1": {1: (-1, 1), 2: (-1, 2), 3: (-1, 3), 4: (-1, 4)},  # year ends late January (NVIDIA)
     "fy_june": {1: (-1, 3), 2: (-1, 4), 3: (0, 1), 4: (0, 2)},       # year ends June (Microsoft)
     "fy_sept": {1: (-1, 4), 2: (0, 1), 3: (0, 2), 4: (0, 3)},        # year ends around 1 September (Micron)
+    "fy_april": {1: (0, 2), 2: (0, 3), 3: (0, 4), 4: (1, 1)},        # year starts April, named by its start (FANUC's FY2026)
 }
 QUARTER_FORMS = (
     (r"FY\s*'?(\d{4}|\d{2})\s*-?\s*Q([1-4])\b", (2, 1)),                   # FY27 Q1
@@ -195,7 +203,7 @@ def check(answer: dict, pages: list, company: dict) -> tuple:
         if f.get("metric") not in metrics:
             dropped.append(f"{label}: not a listed metric")
             continue
-        if f.get("unit") not in UNITS:
+        if f.get("unit") not in units_for(company):
             dropped.append(f"{label}: unknown unit {f.get('unit')}")
             continue
         quarter = quarter_of(str(f.get("period", "")), company["periods"])
@@ -254,7 +262,7 @@ def schema(company: dict) -> dict:
                     "metric": {"type": "string", "enum": list(company["metrics"])},
                     "period": {"type": "string"}, "value": {"type": "number"},
                     "low": {"type": "number"}, "high": {"type": "number"},
-                    "unit": {"type": "string", "enum": list(UNITS)},
+                    "unit": {"type": "string", "enum": list(units_for(company))},
                     "page": {"type": "integer"}, "quote": {"type": "string"}}}},
         },
     }
@@ -264,6 +272,10 @@ def prompt(ticker: str, company: dict, pages: list) -> str:
     from app.llm import untrusted
     lines = [f"Company: {company['name']} ({ticker}). Metrics to extract:"]
     lines += [f"- {key}: {definition}" for key, definition in company["metrics"].items()]
+    if str(company.get("currency") or "USD").upper() != "USD":
+        cur = company["currency"].lower()
+        lines += ["", f"This company reports in {company['currency'].upper()}. Give money figures in that currency, "
+                      f"never converted: {cur}_bn for billions, {cur}_m for millions."]
     text, total = [], 0
     for n, page in enumerate(pages, 1):
         chunk = f"\n[p. {n}] {page}"
@@ -316,12 +328,13 @@ def basis_of(metric: str) -> str:
 
 
 def to_stored(figure: dict) -> dict:
-    """A figure in US$ billions or percent, with where it came from."""
+    """A figure in billions of its reporting currency (US$ unless stated) or percent, with where it came from."""
+    cur = "pct" if figure["unit"] == "pct" else figure["unit"].split("_")[0]
     def scale(v):
-        return None if v is None else (float(v) / 1000 if figure["unit"] == "usd_m" else float(v))
-    out = {"value": scale(figure["value"]), "unit": "pct" if figure["unit"] == "pct" else "usd_bn",
+        return None if v is None else (float(v) / 1000 if figure["unit"].endswith("_m") else float(v))
+    out = {"value": scale(figure["value"]), "unit": "pct" if cur == "pct" else f"{cur}_bn",
            "page": figure["page"], "quote": figure["quote"], "file": figure["file"], "own": figure["own"],
-           "period": figure.get("period"), "currency": "USD", "kind": kind_of(figure["metric"]),
+           "period": figure.get("period"), "currency": "USD" if cur == "pct" else cur.upper(), "kind": kind_of(figure["metric"]),
            "basis": basis_of(figure["metric"]), "accounting": accounting_of(figure["metric"]),
            "validation": "quote-checked"}
     for k in ("low", "high"):

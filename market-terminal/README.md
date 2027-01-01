@@ -43,7 +43,10 @@ new comparison. Progress is measured in companies with checked history, not PDFs
 **Order:** done: NVIDIA, AMD. Batch 1 (sampling): Microsoft, Alphabet, Amazon, Meta (AI financials).
 Batch 2 (sampling from 2 Jan): Micron; TSMC waits on its results pages, which returned no
 documents to the collector. Batch 3 (sampling from 2 Jan): Coinbase, Robinhood (fintech;
-Robinhood from its SEC earnings releases).
+Robinhood from its SEC earnings releases). Batch 4, robotics (sampling from 2 Jan): Tesla
+(update letters), Mobileye, FANUC (yen, fiscal year from April; `fy_april`, `currency: JPY`);
+ABB (robotics division being sold to SoftBank) and Keyence wait on their investor pages.
+Agility Robotics (Nasdaq: AGLT since November 2026), Tesla and Mobileye also get SEC facts.
 
 **Programme to 7 February 2027 (100+ validated public companies):**
 
@@ -68,6 +71,12 @@ Every figure carries a confidence class: A on-chain, B first-party API, C offici
 announcement, D independently confirmed, E our calculation, F target or unsupported claim.
 Missing periods stay blank. Signal: `depin_disclosures`. Projects: Helium, GEODNET, NATIX,
 Grass, Kled AI, io.net, Silencio, Auki; Akash, OVR and Slash wait on their sources.
+The same collector reads humanoid makers' newsrooms (`--set humanoids`,
+`app/config/humanoid_sources.yaml`, signal `humanoid_disclosures`): Figure AI, Agility
+Robotics, Boston Dynamics; units built, shipped, on order and deployed, as each states them.
+
+**Physical AI adoption.** IFR headline figures and company fleet counts, entered by hand with
+their source pages in `app/config/physical_ai_figures.yaml` (`app.ingestion.physical_ai_adoption`).
 
 **Before switching a batch on, check:**
 

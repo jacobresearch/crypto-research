@@ -139,8 +139,16 @@ companies:
     listing: Nasdaq
     fiscal_year_end: "1231"
     categories: [robotics, ai]
-    datasets: []
-    ir_url: ""
+    datasets: [sec_financials]
+    ir_url: "https://ir.tesla.com"
+  - ticker: MBLY
+    name: Mobileye
+    cik: "0001910139"
+    listing: Nasdaq
+    fiscal_year_end: ""
+    categories: [robotics, ai]
+    datasets: [sec_financials]
+    ir_url: "https://ir.mobileye.com"
   - ticker: V
     name: Visa
     cik: "0001403161"
@@ -373,11 +381,51 @@ companies:
     categories: [fintech, payments]
     datasets: []
     ir_url: ""
+  - ticker: AGLT
+    name: Agility Robotics
+    cik: "0002074973"
+    listing: Nasdaq (from November 2026, after its merger with Churchill Capital Corp XI)
+    fiscal_year_end: ""
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
   - ticker: fanuc
     name: Fanuc
     cik: ""
     listing: Tokyo Stock Exchange (6954)
+    fiscal_year_end: "0331"
+    categories: [robotics]
+    datasets: []
+    ir_url: "https://www.fanuc.co.jp/en/ir/"
+  - ticker: abb
+    name: ABB
+    cik: ""
+    listing: SIX Swiss Exchange (ABBN)
+    fiscal_year_end: "1231"
+    categories: [robotics]
+    datasets: []
+    ir_url: "https://www.abb.com/global/en/company/investors/reporting/quarterly-results"
+  - ticker: keyence
+    name: Keyence
+    cik: ""
+    listing: Tokyo Stock Exchange (6861)
     fiscal_year_end: ""
+    categories: [robotics]
+    datasets: []
+    ir_url: ""
+  - ticker: unitree
+    name: Unitree Robotics
+    cik: ""
+    listing: Shanghai Stock Exchange STAR Market
+    fiscal_year_end: ""
+    categories: [robotics]
+    datasets: []
+    ir_url: ""
+  - ticker: hyundai
+    name: Hyundai Motor (owner of Boston Dynamics)
+    cik: ""
+    listing: Korea Exchange (005380)
+    fiscal_year_end: "1231"
     categories: [robotics]
     datasets: []
     ir_url: ""

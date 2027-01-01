@@ -78,3 +78,28 @@ companies:
   GEMI:
     ir: https://investors.gemini.com
     enabled: false
+
+  # Batch 4, robotics (checked 1 January 2027).
+  TSLA:
+    ir: https://ir.tesla.com
+    # Tesla's quarterly update letters sit at a fixed address per quarter: on assets-ir
+    # from Q3 2025, on digitalassets before (Q1 2025 and Q3 2023 use odd names; missed).
+    files:
+      - https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q{quarter}-{year}-Update.pdf
+      - https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q{quarter}-{year}-Update.pdf
+  MBLY:
+    ir: https://ir.mobileye.com
+  FANUC:
+    ir: https://www.fanuc.co.jp/en/ir/
+    pages: [https://www.fanuc.co.jp/en/ir/announce/index.html]
+    # The "Reference Material" deck for each quarter, from 2023.
+    match: /pdf/202[3-9]/reference\d{6}_e\.pdf
+  ABB:
+    ir: https://www.abb.com/global/en/company/investors/reporting/quarterly-results
+    # ABB's PDFs are download links without a .pdf address, which the collector skips,
+    # and its Robotics division was agreed to be sold to SoftBank (closing mid-to-late 2026).
+    enabled: false
+  KEYENCE:
+    # Investor page still to be confirmed (keyence.com/about/ir/library/ is not found).
+    enabled: false
+

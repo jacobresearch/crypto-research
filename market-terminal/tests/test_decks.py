@@ -126,3 +126,19 @@ def test_accounting_and_templates(tmp_path):
     loaded = decks.load_config(cfg)["V"]
     assert loaded["metrics"]["revenue"] == "Net revenue, Visa's definition."
     assert "payment_volume" in loaded["metrics"] and loaded["note"] == ""
+
+
+def test_fanuc_fiscal_quarters_start_in_april():
+    from app.decks import quarter_of
+    assert quarter_of("Q2 FY2026", "fy_april") == "2026-Q3"
+    assert quarter_of("Q4 FY2025", "fy_april") == "2026-Q1"
+
+
+def test_yen_figures_stay_in_yen():
+    from app.decks import to_stored, units_for
+    assert units_for({"currency": "JPY"}) == ("jpy_bn", "jpy_m", "pct")
+    f = {"metric": "robot_sales", "value": 98.2, "unit": "jpy_bn", "page": 26, "quote": "98.2", "file": "x.pdf", "own": True}
+    s = to_stored(f)
+    assert s["value"] == 98.2 and s["unit"] == "jpy_bn" and s["currency"] == "JPY"
+    assert to_stored(dict(f, value=12345, unit="jpy_m"))["value"] == 12.345
+    assert to_stored(dict(f, unit="usd_bn"))["currency"] == "USD"

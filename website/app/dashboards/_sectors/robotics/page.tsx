@@ -5,6 +5,11 @@ import RoboticsMargins from "./RoboticsMargins";
 import { FeesAgainstRewards, GeodnetMonthly, type DepinData } from "./DecentralisedRobotics";
 import { formatCount } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
+import type { DepinMarketsData } from "../crypto/Depin";
+import type { HeliumNetworkData } from "../crypto/Helium";
+import { PhysicalAiMonitor, type AkashSpendData } from "./PhysicalAiMonitor";
+import { AdoptionStats, InstallationsByCountry, type PhysicalAiAdoptionData } from "./Adoption";
+import { HumanoidClaims, type HumanoidDisclosuresData } from "./Humanoids";
 import { chartNotes } from "@/lib/notes";
 import {
   quarterMonth,
@@ -223,14 +228,28 @@ function RobotTrade({ data }: { data: RobotTradeData | null }) {
 }
 
 export default async function RoboticsPage() {
-  const [jara, trade, depin] = await Promise.all([
+  const [jara, trade, depin, markets, helium, akash, adoption, humanoids] = await Promise.all([
     fetchSignalMetadata<JaraData>("jara_robot_statistics"),
     fetchSignalMetadata<RobotTradeData>("robot_trade"),
     fetchSignalMetadata<DepinData>("depin_robotics"),
+    fetchSignalMetadata<DepinMarketsData>("depin_markets"),
+    fetchSignalMetadata<HeliumNetworkData>("helium_network"),
+    fetchSignalMetadata<AkashSpendData>("akash_gpu_network"),
+    fetchSignalMetadata<PhysicalAiAdoptionData>("physical_ai_adoption"),
+    fetchSignalMetadata<HumanoidDisclosuresData>("humanoid_disclosures"),
   ]);
 
   return (
     <section>
+
+      <h2 id="adoption" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Adoption
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <AdoptionStats data={adoption} />
+        <InstallationsByCountry data={adoption} />
+        <HumanoidClaims data={humanoids} />
+      </div>
 
       <h2 id="production" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Production
@@ -252,6 +271,17 @@ export default async function RoboticsPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <RoboticsMargins />
+      </div>
+
+      <h2 id="physical-ai-depin" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        DePIN for Physical AI
+      </h2>
+      <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
+        Crypto networks are more likely to supply robot makers than to compete with them: real-world data, positioning,
+        compute and connectivity. The test is whether paying customers show up.
+      </p>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <PhysicalAiMonitor markets={markets} robotics={depin} helium={helium} akash={akash} />
       </div>
 
       <h2 id="decentralised-robotics" className="text-2xl mb-4 scroll-mt-32" style={serif}>

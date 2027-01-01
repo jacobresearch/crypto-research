@@ -1,0 +1,39 @@
+# Humanoid robot companies' newsrooms, read by the disclosure collector
+# (python -m app.depin_disclosures --set humanoids). Same format as depin_sources.yaml.
+#
+# What each company says it has built, shipped, sold and deployed. These are the company's
+# own claims (class C); targets and production plans are class F. Nothing is filled in.
+#
+# Checked 1 January 2027: the three sitemaps below answer and list news posts.
+# Agility listed on Nasdaq (AGLT) in November 2026, so its SEC filings can follow.
+# Tesla (Optimus) publishes no newsroom posts with figures: its update letters come through
+# the company collector. Unitree, 1X, Apptronik and UBTech wait until their sites are checked.
+
+start: "2024-01-01"
+
+metrics: &humanoid_metrics
+  units_produced: Humanoid robots the company says it has built, for a stated period or to date.
+  units_shipped: Humanoid robots shipped or delivered to customers, for a stated period or to date.
+  units_deployed: Humanoid robots working at customer sites at a date.
+  units_ordered: Humanoid robots on order, in a signed agreement or backlog at a date.
+  paying_customers: Customers paying for the company's humanoid robots or robot services.
+  production_capacity: Humanoid robots a year the company says it can, or plans to, make.
+  operating_hours: Hours worked by the company's robots at customer sites, to date.
+  revenue_usd: Revenue, US dollars, for a stated period.
+
+projects:
+  FIGURE:
+    name: Figure AI
+    sitemaps: [https://www.figure.ai/sitemap.xml]
+    include: [/news/]
+    metrics: *humanoid_metrics
+  AGLT:
+    name: Agility Robotics
+    sitemaps: [https://www.agilityrobotics.com/sitemap.xml]
+    include: [/content/]
+    metrics: *humanoid_metrics
+  BOSTON:
+    name: Boston Dynamics
+    sitemaps: [https://bostondynamics.com/blog-sitemap.xml, https://bostondynamics.com/news-sitemap.xml]
+    include: [/blog/, /news/]
+    metrics: *humanoid_metrics

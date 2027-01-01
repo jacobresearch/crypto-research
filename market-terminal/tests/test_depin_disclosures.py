@@ -61,3 +61,15 @@ def test_merge_keeps_history_by_date():
              [dict(fig, value=200000, as_of="2026-01", quote="200K registered drivers")], [])
     rows = meta["projects"]["NATIX"]["metrics"]["registered_drivers"]
     assert [r["value"] for r in rows] == [200000, 270000] and rows[1]["confidence"] == "C"
+
+
+def test_humanoid_set_uses_its_own_config_archive_and_signal():
+    from app import depin_disclosures as d
+    h = d.SETS["humanoids"]
+    config = d.load_config(h["config"])
+    assert {"FIGURE", "AGLT", "BOSTON"} <= set(config["projects"])
+    assert "units_deployed" in config["projects"]["AGLT"]["metrics"]
+    assert h["signal"] == "humanoid_disclosures" and h["archive"].name == "humanoid_disclosures"
+    assert "humanoid robot company" in d.SYSTEM.format(subject=h["subject"])
+    assert d.wanted("https://www.agilityrobotics.com/content/agility-unveils-digit-5", config["projects"]["AGLT"])
+    assert not d.wanted("https://www.agilityrobotics.com/careers", config["projects"]["AGLT"])

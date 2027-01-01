@@ -23,10 +23,15 @@ Every figure carries a confidence class:
 so the website can show how much each figure rests on. Figures are never interpolated:
 a period with no disclosure stays blank.
 
+The same two steps read humanoid robot companies' newsrooms (--set humanoids, config
+app/config/humanoid_sources.yaml, signal humanoid_disclosures): units built, shipped, on
+order and deployed, as each company states them. Those are class C at best: no one checks them.
+
 Runs on the Mac (Claude Code) after the company collector:
     ./venv/bin/python -m app.depin_disclosures                 # collect and extract
     ./venv/bin/python -m app.depin_disclosures --collect-only
     ./venv/bin/python -m app.depin_disclosures --project GEOD --max-posts 5
+    ./venv/bin/python -m app.depin_disclosures --set humanoids
 """
 import argparse
 import hashlib
@@ -51,6 +56,12 @@ CONFIG_PATH = ROOT / "app/config/depin_sources.yaml"
 ARCHIVE = ROOT / "data/depin_disclosures"
 SIGNAL = "depin_disclosures"
 KIND = "depin_disclosure"
+# Each set: its config, private archive, signal and how the model should see the writer.
+SETS = {
+    "depin": {"config": CONFIG_PATH, "archive": ARCHIVE, "signal": SIGNAL, "subject": "a DePIN project"},
+    "humanoids": {"config": ROOT / "app/config/humanoid_sources.yaml", "archive": ROOT / "data/humanoid_disclosures",
+                  "signal": "humanoid_disclosures", "subject": "a humanoid robot company"},
+}
 TIMEOUT_SECONDS = 60
 PAUSE_SECONDS = 1.0
 MAX_NEW_POSTS = 60        # per project per run, so a first backfill is spread over a few mornings
@@ -243,11 +254,12 @@ def collect(ticker: str, project: dict, http: requests.Session, start: str, root
 
 # --- Step 2: extract ---------------------------------------------------------------------
 
-SYSTEM = """You extract operating and financial figures from a DePIN project's own blog post or
-update, the way an analyst reads an earnings release.
+SYSTEM = """You extract operating and financial figures from {subject}'s own blog post, news
+release or update, the way an analyst reads an earnings release.
 
 Rules:
-- Extract only the metrics listed, and only figures the post states about this project itself.
+- Extract only the metrics listed, and only figures the post states about this company or project
+  itself (a customer's own fleet counts only if the post says the units are this company's).
   Ignore figures about the market, competitors or the wider industry.
 - The quote must be copied exactly from the post: one sentence or table cell containing the figure.
 - value is the number as a plain figure: "1.2 million" is 1200000, "$7.3M" is 7300000, "45%" is 45.
@@ -338,7 +350,8 @@ def has_figures(text: str) -> bool:
     return len(text) >= MIN_CHARS and bool(FIGURE.search(text))
 
 
-def extract(ticker: str, project: dict, metadata: dict, budget: int, root: Path = ARCHIVE) -> tuple:
+def extract(ticker: str, project: dict, metadata: dict, budget: int, root: Path = ARCHIVE,
+            subject: str = "a DePIN project") -> tuple:
     """Reads this project's unread posts, newest first. Returns (posts read, figures kept)."""
     from app.llm import generate
     folder = root / ticker
@@ -354,7 +367,8 @@ def extract(ticker: str, project: dict, metadata: dict, budget: int, root: Path 
             continue
         if read >= budget:
             break
-        result = generate(prompt(project, text), system=SYSTEM, task=f"{ticker} disclosure extraction", schema=schema(project))
+        result = generate(prompt(project, text), system=SYSTEM.format(subject=subject),
+                          task=f"{ticker} disclosure extraction", schema=schema(project))
         if result.provider != "claude":
             raise RuntimeError(f"Claude Code unavailable ({result.fallback_reason}); disclosure figures are only taken from Claude")
         kept, dropped = check(result.data or {}, text, project)
@@ -366,7 +380,7 @@ def extract(ticker: str, project: dict, metadata: dict, budget: int, root: Path 
     return read, figures
 
 
-def store(conn, metadata: dict) -> None:
+def store(conn, metadata: dict, signal: str = SIGNAL) -> None:
     from psycopg2.extras import Json
     metadata["as_of"] = date.today().isoformat()
     metadata["classes"] = CLASSES
@@ -375,22 +389,24 @@ def store(conn, metadata: dict) -> None:
         cur.execute("""
             INSERT INTO signals (signal_name, date, value, metadata) VALUES (%s, %s, %s, %s)
             ON CONFLICT (signal_name, date) DO UPDATE SET value = EXCLUDED.value, metadata = EXCLUDED.metadata;
-        """, (SIGNAL, date.today(), total, Json(metadata)))
+        """, (signal, date.today(), total, Json(metadata)))
     conn.commit()
 
 
 def main(argv: Optional[list] = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--set", default="depin", choices=sorted(SETS), help="which sources to read")
     parser.add_argument("--project", help="one project, by ticker")
     parser.add_argument("--collect-only", action="store_true")
     parser.add_argument("--max-posts", type=int, default=MAX_EXTRACTIONS, help="posts to read with the model this run")
     args = parser.parse_args(argv)
-    config = load_config()
+    chosen = SETS[args.set]
+    config = load_config(chosen["config"])
     projects = {k: v for k, v in config["projects"].items() if not args.project or k == args.project.upper()}
     start, http, failures = config.get("start", "2023-01-01"), session(), []
     for ticker, project in projects.items():
         try:
-            counts = collect(ticker, project, http, start)
+            counts = collect(ticker, project, http, start, chosen["archive"])
             print(f"{ticker}: {counts['listed']} posts listed, {counts['new']} new, {counts['saved']} saved, "
                   f"{counts['before_start']} before {start}, {counts['failed']} failed, {counts['left_for_later']} left for later runs")
         except (requests.RequestException, ET.ParseError) as exc:
@@ -401,16 +417,16 @@ def main(argv: Optional[list] = None) -> None:
     from app.ingestion.agentic import connect, latest_metadata
     conn = connect()
     try:
-        metadata = latest_metadata(conn, SIGNAL) or {"projects": {}}
+        metadata = latest_metadata(conn, chosen["signal"]) or {"projects": {}}
         budget = args.max_posts
         for ticker, project in projects.items():
             if budget <= 0:
                 break
-            read, figures = extract(ticker, project, metadata, budget)
+            read, figures = extract(ticker, project, metadata, budget, chosen["archive"], chosen["subject"])
             budget -= read
             print(f"{ticker}: {read} posts read, {figures} figures kept")
         metadata["last_run_failures"] = failures
-        store(conn, metadata)
+        store(conn, metadata, chosen["signal"])
     finally:
         conn.close()
 

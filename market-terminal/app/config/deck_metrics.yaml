@@ -10,7 +10,10 @@
 #                  Q3 2026 (Microsoft)
 #     fy_sept   - "FQ1-27": fiscal year ends around 1 September, so fiscal Q1 FY27
 #                  (September to November 2026) is filed as Q4 2026 (Micron)
+#     fy_april  - "Q2 FY2026": fiscal year starts in April and is named by the year it
+#                 starts, so fiscal Q2 FY2026 is calendar Q3 2026 (FANUC)
 #     TSMC's "3Q26" is read as calendar Q3 2026.
+#   currency: reporting currency when not US$ (JPY): figures are kept in it, never converted
 #   note: shown with the data
 #   categories: website sectors the company's documents belong to (default ai)
 #   enabled: false keeps the definitions without extracting anything yet; sample reads only
@@ -229,3 +232,55 @@ companies:
       adjusted_ebitda: Adjusted EBITDA.
       total_platform_assets: Total platform assets at quarter end.
       net_deposits: Net deposits for the quarter.
+
+  # --- Batch 4: robotics and physical AI. -----------------------------------------------
+  TSLA:
+    name: Tesla
+    periods: calendar
+    enabled: sample
+    categories: [robotics, ai]
+    note: >-
+      Tesla reports calendar quarters in a quarterly update letter. Optimus (its humanoid)
+      appears only as narrative unless the letter gives a number.
+    metrics:
+      revenue: Total revenues for the quarter.
+      automotive_revenue: Total automotive revenues.
+      energy_revenue: Energy generation and storage revenue.
+      services_revenue: Services and other revenue.
+      gross_margin_gaap: Total GAAP gross margin, percent.
+      operating_income_gaap: Income from operations (GAAP).
+      net_income_gaap: GAAP net income attributable to common stockholders.
+      free_cash_flow: Free cash flow for the quarter.
+      capex: Capital expenditures for the quarter.
+  MBLY:
+    name: Mobileye
+    periods: calendar
+    enabled: sample
+    categories: [robotics, ai]
+    note: Mobileye reports calendar quarters.
+    metrics:
+      revenue: Revenue for the quarter.
+      gross_margin_gaap: GAAP gross margin, percent.
+      gross_margin_non_gaap: Adjusted (non-GAAP) gross margin, percent.
+      operating_income_gaap: GAAP operating income (a loss is negative).
+      operating_income_non_gaap: Adjusted operating income.
+      guide_revenue: Revenue outlook for the full year (midpoint), with the range.
+  FANUC:
+    name: FANUC
+    periods: fy_april
+    currency: JPY
+    enabled: sample
+    categories: [robotics]
+    note: >-
+      FANUC's fiscal year starts in April and is named by that year, so fiscal Q2 FY2026 is
+      July to September 2026 (shown as Q3 2026). Figures are in yen, not converted.
+    metrics:
+      revenue: Consolidated net sales for the quarter.
+      robot_sales: Robot division consolidated sales for the quarter.
+      fa_sales: FA (factory automation) division consolidated sales for the quarter.
+      robomachine_sales: Robomachine division consolidated sales for the quarter.
+      service_sales: Service division consolidated sales for the quarter.
+      orders: Consolidated orders received for the quarter.
+      robot_orders_yoy: Robot division orders, change on the same quarter a year earlier, percent.
+      operating_margin: Operating income as a share of net sales for the quarter, percent.
+
