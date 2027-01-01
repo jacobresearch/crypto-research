@@ -29,5 +29,6 @@ data/knowledge_base/
 data/depin_disclosures/
 # Humanoid companies' news posts (app.depin_disclosures --set humanoids): private too.
 data/humanoid_disclosures/
+data/desci_disclosures/
 # Substack feeds the news run found from profile links (app.newsletters): state, not config.
 data/substack_feeds.json

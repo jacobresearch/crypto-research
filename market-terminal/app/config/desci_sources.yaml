@@ -1,0 +1,38 @@
+# Decentralised science (DeSci) projects' own blogs, read by the disclosure collector
+# (python -m app.depin_disclosures --set desci). Same format as depin_sources.yaml.
+#
+# The test for DeSci is money reaching research: funds raised, funds actually deployed into
+# projects, intellectual property put on chain, and peer review done. Each figure is the
+# project's own statement (class C); targets are class F. Nothing is filled in.
+# Sitemaps checked 1 January 2027.
+
+start: "2024-01-01"
+
+metrics: &desci_metrics
+  funds_raised_usd: Money raised for research (by the project or its bioDAOs), US dollars, to date or for a period.
+  funds_deployed_usd: Money actually paid out to research projects or labs, US dollars, to date or for a period.
+  projects_funded: Research projects funded, to date or for a period.
+  biodaos: Research DAOs (bioDAOs) launched or supported, at a date.
+  ip_tokenized_usd: Value of intellectual property (patents, licences, IP-NFTs) put on chain, US dollars.
+  peer_reviews: Peer reviews completed, for a period or to date.
+  researchers: Researchers or scientists funded or active on the platform, at a date.
+  treasury_usd: The project's or DAO's treasury, US dollars, at a date.
+
+projects:
+  BIO:
+    name: BIO Protocol
+    sitemaps: [https://www.bio.xyz/sitemap.xml]
+    include: [/blog/]
+    exclude: [/blog/author/, /blog/category/, /blog/tag/]
+    metrics: *desci_metrics
+  VITA:
+    name: VitaDAO
+    sitemaps: [https://www.vitadao.com/sitemap.xml]
+    include: [/blog/]
+    metrics: *desci_metrics
+  RSC:
+    name: ResearchHub
+    sitemaps: [https://blog.researchhub.foundation/sitemap.xml]
+    include: [/]
+    exclude: [/tag/, /author/, /page/]
+    metrics: *desci_metrics

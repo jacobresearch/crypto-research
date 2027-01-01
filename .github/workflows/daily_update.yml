@@ -191,6 +191,29 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.physical_ai_adoption
 
+      # Biotech: research funding, the cost of new drugs, AI-designed drugs in trials,
+      # patent expiries, pharma buying power and DeSci.
+      - name: NIH research grants (USAspending)
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.nih_funding
+      - name: FDA novel drug approvals and big pharma R&D
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.drug_approvals
+      - name: Big pharma cash and debt (SEC)
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.pharma_balance_sheets
+      - name: AI drug discovery trials (ClinicalTrials.gov)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: python -m app.run app.ingestion.ai_drug_trials
+      - name: Patent cliff (FDA Orange Book)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: python -m app.run app.ingestion.patent_cliff
+      - name: DeSci tokens (CoinGecko)
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.desci_markets
+
       # Payment volume and take rates from earnings releases on SEC EDGAR, on the
       # Payments dashboard. Only new releases are read.
       - name: Record payment volume and take rates

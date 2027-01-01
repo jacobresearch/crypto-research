@@ -27,7 +27,10 @@ disclosed=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') humanoid disclosures ==="
 ./venv/bin/python -m app.run app.depin_disclosures --set humanoids
 humanoids=$?
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') DeSci disclosures ==="
+./venv/bin/python -m app.run app.depin_disclosures --set desci
+desci=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') knowledge base ==="
 ./venv/bin/python -m app.run app.knowledge_base
 known=$?
-[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $known -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ] && [ $disclosed -eq 0 ] && [ $humanoids -eq 0 ]
+[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $known -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ] && [ $disclosed -eq 0 ] && [ $humanoids -eq 0 ] && [ $desci -eq 0 ]

@@ -32,6 +32,7 @@ Runs on the Mac (Claude Code) after the company collector:
     ./venv/bin/python -m app.depin_disclosures --collect-only
     ./venv/bin/python -m app.depin_disclosures --project GEOD --max-posts 5
     ./venv/bin/python -m app.depin_disclosures --set humanoids
+    ./venv/bin/python -m app.depin_disclosures --set desci     # BIO, VitaDAO, ResearchHub
 """
 import argparse
 import hashlib
@@ -61,6 +62,8 @@ SETS = {
     "depin": {"config": CONFIG_PATH, "archive": ARCHIVE, "signal": SIGNAL, "subject": "a DePIN project"},
     "humanoids": {"config": ROOT / "app/config/humanoid_sources.yaml", "archive": ROOT / "data/humanoid_disclosures",
                   "signal": "humanoid_disclosures", "subject": "a humanoid robot company"},
+    "desci": {"config": ROOT / "app/config/desci_sources.yaml", "archive": ROOT / "data/desci_disclosures",
+              "signal": "desci_disclosures", "subject": "a decentralised science (DeSci) project"},
 }
 TIMEOUT_SECONDS = 60
 PAUSE_SECONDS = 1.0
