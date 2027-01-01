@@ -55,6 +55,18 @@ PRIORITY_SECTORS = "AI, Robotics, Payments, Fintech, Tokenization, Crypto, Stabl
 CATEGORIES_FOR_NEWS = ["macro", "ai", "robotics", "crypto", "stablecoins", "tokenization", "fintech", "payments",
                        "regulation", "cybersecurity", "technology", "quantum-computing", "space-economy", "biotech",
                        "energy", "other"]
+# The website's dashboard categories (website/lib/categories.ts). Each entry the briefing picks is
+# tagged with one, by its subject, and the tag links to that category's dashboards.
+SITE_CATEGORIES = {
+    "Macro": "macro", "AI": "ai", "Robotics": "robotics", "Crypto": "crypto", "Stablecoins": "stablecoins",
+    "Tokenization": "tokenization", "Fintech": "fintech", "Payments": "payments",
+    "Quantum Computing": "quantum-computing", "Cybersecurity": "cybersecurity", "Space Economy": "space-economy",
+    "Biotech": "biotech", "Energy": "energy",
+}
+SITE = "https://jacobjoseph.net"
+CATEGORY_FIELD = {"type": "string", "enum": list(SITE_CATEGORIES) + ["Other"],
+                  "description": "The website category this belongs to, judged by its subject rather than the "
+                                 "source's usual beat (a crypto site's story on inflation is Macro). Other if none fits."}
 # The briefing reads stories the news agent stored if it succeeded this recently; otherwise it fetches the feeds.
 NEWS_AGENT_FRESH_HOURS = 6
 
@@ -431,28 +443,29 @@ RESPONSE_SCHEMA = {
         "news": {
             "type": "array", "maxItems": 10,
             "description": "The most significant news items, most important first.",
-            "items": {"type": "object", "additionalProperties": False, "required": ["id", "why_it_matters"],
-                      "properties": {"id": {"type": "string"}, "why_it_matters": {"type": "string"}}},
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "why_it_matters", "category"],
+                      "properties": {"id": {"type": "string"}, "why_it_matters": {"type": "string"},
+                                     "category": CATEGORY_FIELD}},
         },
         "podcasts": {
             "type": "array", "maxItems": 5,
             "description": "The podcast episodes most worth the analyst's time, best first.",
-            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
-                      "properties": {"id": {"type": "string"},
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway", "category"],
+                      "properties": {"id": {"type": "string"}, "category": CATEGORY_FIELD,
                                      "takeaway": {"type": "string", "description": "One or two sentences: why listen."}}},
         },
         "newsletters": {
             "type": "array", "maxItems": 5,
             "description": "The newsletter posts most worth the analyst's time, best first.",
-            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
-                      "properties": {"id": {"type": "string"},
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway", "category"],
+                      "properties": {"id": {"type": "string"}, "category": CATEGORY_FIELD,
                                      "takeaway": {"type": "string", "description": "One or two sentences: the argument and why it matters."}}},
         },
         "reports": {
             "type": "array", "maxItems": 3,
             "description": "The new research reports most worth reading, best first.",
-            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway"],
-                      "properties": {"id": {"type": "string"},
+            "items": {"type": "object", "additionalProperties": False, "required": ["id", "takeaway", "category"],
+                      "properties": {"id": {"type": "string"}, "category": CATEGORY_FIELD,
                                      "takeaway": {"type": "string", "description": "One or two sentences: the finding and why it matters."}}},
         },
         "moves": {
@@ -595,6 +608,20 @@ def md(text: str) -> str:
     return re.sub(r"([\[\]<>])", r"\\\1", text.strip())
 
 
+def category_tag(entry: dict, fallback: str = "") -> str:
+    """The entry's website category as a link to its dashboards, or plain text where it has no page."""
+    name = entry.get("category") or ""
+    if name in SITE_CATEGORIES:
+        return f"[{name}]({SITE}/dashboards/{SITE_CATEGORIES[name]})"
+    if name:
+        return ""  # "Other": no tag
+    # Older answers carry no category: fall back to the feed's label, matched to a site category where possible.
+    for label, slug in SITE_CATEGORIES.items():
+        if fallback and fallback.lower() in (slug, label.lower()):
+            return f"[{label}]({SITE}/dashboards/{slug})"
+    return md(fallback.replace("-", " ").capitalize()) if fallback and fallback != "other" else ""
+
+
 def render(today: date, answer: dict, news: list, moves: list, health: dict, failures: list,
            written_by: str, dropped: list, podcasts: Optional[list] = None) -> str:
     from app.podcasts import timestamp
@@ -628,7 +655,8 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
         for n, entry in enumerate(answer["news"], 1):
             item = items[entry["id"]]
             others = f" Also: {md(', '.join(item['also_reported_by']))}." if item["also_reported_by"] else ""
-            out.append(f"{n}. **[{md(item['title'])}]({item['link']})** — {md(item['source'])}, {item['category']}.{others}  ")
+            tag = category_tag(entry, item["category"])
+            out.append(f"{n}. **[{md(item['title'])}]({item['link']})** — {md(item['source'])}{f' · {tag}' if tag else ''}.{others}  ")
             out.append(f"   {md(entry['why_it_matters'])}")
     else:
         out.append("Nothing significant in the feeds since the last briefing.")
@@ -643,7 +671,8 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
         for entry in chosen:
             episode = group[entry["id"]]
             note = " *(summary by the local model; Claude will redo it)*" if episode.get("provisional") else ""
-            out.append(f"- **{md(episode['source'])}** — [{md(episode['title'])}]({episode['link']}){note}  ")
+            tag = category_tag(entry)
+            out.append(f"- **{md(episode['source'])}**{f' · {tag}' if tag else ''} — [{md(episode['title'])}]({episode['link']}){note}  ")
             out.append(f"  {md(entry['takeaway'])}")
             for insight in episode["insights"][:PODCAST_INSIGHTS_SHOWN]:
                 where = insight["seconds"] or ""

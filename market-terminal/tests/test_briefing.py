@@ -92,7 +92,7 @@ class SourceCheck(unittest.TestCase):
                    "published": datetime(2026, 12, 31), "summary": "A guest says supply in profit is 40.8%.",
                    "insights": [{"kind": "prediction", "text": "He expects consensus by Q1.", "quote": "q", "seconds": "1976.7"}]}
         answer = {"headline": "", "priority": [], "news": [], "moves": [], "research_ideas": [], "chart_idea": None,
-                  "podcasts": [{"id": "p1", "takeaway": "Supply in profit is at 40.8%."},
+                  "podcasts": [{"id": "p1", "takeaway": "Supply in profit is at 40.8%.", "category": "Crypto"},
                                {"id": "p1", "takeaway": "duplicate"},
                                {"id": "p2", "takeaway": "unknown"}]}
         clean, dropped = briefing.check_answer(answer, self.news, self.moves, [episode])
@@ -103,6 +103,7 @@ class SourceCheck(unittest.TestCase):
         self.assertIn("## From podcasts", text)
         self.assertIn("[Bitcoin bottom?](https://ep)", text)
         self.assertIn("(at 32:56)", text)
+        self.assertIn("**Milk Road** · [Crypto](https://jacobjoseph.net/dashboards/crypto) — [Bitcoin bottom?]", text)
 
     def test_render_links_and_escapes(self):
         clean, _ = briefing.check_answer({"headline": "Quiet [day]", "priority": [], "news": [
@@ -114,6 +115,18 @@ class SourceCheck(unittest.TestCase):
         self.assertIn("Quiet \\[day\\]", text)
         self.assertIn("\\<b\\>", text)
         self.assertIn("Thursday 31 December 2026", text)
+
+
+    def test_news_tagged_with_site_category(self):
+        clean, _ = briefing.check_answer({"headline": "", "priority": [], "news": [
+            {"id": "n1", "why_it_matters": "Matters.", "category": "Fintech"}], "moves": [], "research_ideas": [],
+            "chart_idea": None}, self.news, self.moves)
+        health = {"failed_runs": [], "stopped_signals": [], "current_signals": 3}
+        text = briefing.render(date(2026, 12, 31), clean, self.news, self.moves, health, [], "w", [])
+        self.assertIn("· [Fintech](https://jacobjoseph.net/dashboards/fintech).", text)
+        self.assertEqual(briefing.category_tag({"category": "Other"}, "crypto"), "")
+        self.assertEqual(briefing.category_tag({}, "quantum-computing"),
+                         "[Quantum Computing](https://jacobjoseph.net/dashboards/quantum-computing)")
 
 
 if __name__ == "__main__":
