@@ -35,3 +35,10 @@ def test_inference_observations():
     assert rows[2]["output_usd_per_m"] is None
     s = ip.summarise(rows)["deepseek/deepseek-chat-v3-0324"]
     assert s["providers"] == 2 and s["cheapest_output"] == 0.8 and s["crypto_native"] == {"Chutes": [0.2, 0.8]}
+
+
+def test_ionet_snapshot():
+    from app.ingestion import ionet_network as io
+    answer = {"status": "succeeded", "data": [{"id": 1, "name": "io.net", "active_gpu": 1706, "active_cpu": 6, "total_gpu": 1061267,
+                                               "total_cpu": 142290, "verified_gpu": 327085, "verified_cpu": 77696}]}
+    assert io.snapshot(answer)["active_gpu"] == 1706 and io.snapshot(answer)["total_gpu"] == 1061267

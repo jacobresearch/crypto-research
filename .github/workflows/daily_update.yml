@@ -110,6 +110,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.akash_network
 
+      - name: Record io.net GPU counts
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.ionet_network
+
       # Price indices: every observation is kept, so price changes and withdrawn offers stay in the history.
       - name: Record GPU rental prices
         if: ${{ !cancelled() }}
