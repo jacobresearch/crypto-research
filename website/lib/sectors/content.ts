@@ -212,7 +212,17 @@ export const sectorContent: SectorContent[] = [
         companies: [
           { name: "NVIDIA", ticker: "NVDA", note: "Jetson robot computers and Isaac simulation software" },
           { name: "Google DeepMind", ticker: "GOOGL", note: "Gemini Robotics models, part of Alphabet" },
-          { name: "Physical Intelligence", note: "General-purpose robot models; private" },
+          { name: "Physical Intelligence", note: "General-purpose robot models, including π1; private" },
+          { name: "OpenAI", note: "GPT models that independent testers have run on real robot arms; private" },
+        ],
+      },
+      {
+        layer: "Training data and simulation",
+        text: "World models, simulators and human-behaviour data used to train robots before they touch the real world.",
+        companies: [
+          { name: "NVIDIA", ticker: "NVDA", note: "Isaac simulation and Cosmos world models" },
+          { name: "World Labs", note: "World models; AMD agreed to buy it for about $8.2B in September 2026" },
+          { name: "Figure AI", note: "Trains its Helix models on a dataset of recorded human behaviour; private" },
         ],
       },
       {
@@ -254,9 +264,14 @@ export const sectorContent: SectorContent[] = [
         companies: [
           { name: "Tesla", ticker: "TSLA", note: "Optimus humanoid and self-driving software" },
           { name: "Figure AI", note: "Humanoid robots; private" },
-          { name: "Unitree", note: "Chinese maker of legged and humanoid robots; private" },
+          { name: "Unitree", note: "Chinese maker of legged and humanoid robots; listed in Shanghai since August 2026" },
+          { name: "AGIBOT", note: "The largest humanoid shipper in Q3 2026, by Counterpoint's count; private" },
           { name: "UBTech", ticker: "9880.HK", note: "Chinese humanoid maker" },
+          { name: "Agility Robotics", ticker: "AGLT", note: "Digit humanoids; listed on Nasdaq since November 2026" },
+          { name: "Boston Dynamics", note: "Atlas humanoid; owned by Hyundai Motor Group" },
           { name: "Waymo", ticker: "GOOGL", note: "Driverless taxis, part of Alphabet" },
+          { name: "Baidu Apollo Go", ticker: "BIDU", note: "Driverless taxis in China and abroad" },
+          { name: "Anduril", note: "Autonomous defence systems; private" },
         ],
       },
       {

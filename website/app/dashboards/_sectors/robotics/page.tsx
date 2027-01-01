@@ -10,6 +10,9 @@ import type { HeliumNetworkData } from "../crypto/Helium";
 import { PhysicalAiMonitor, type AkashSpendData } from "./PhysicalAiMonitor";
 import { AdoptionStats, InstallationsByCountry, type PhysicalAiAdoptionData } from "./Adoption";
 import { HumanoidClaims, type HumanoidDisclosuresData } from "./Humanoids";
+import { DeploymentScoreboard, WaymoRides } from "./Deployment";
+import { RobotEconomics, ReliabilityNines } from "./Economics";
+import { RobotTestResults, RoundsAndExits, type RoboticsEvidenceData } from "./Evidence";
 import { chartNotes } from "@/lib/notes";
 import {
   quarterMonth,
@@ -228,7 +231,7 @@ function RobotTrade({ data }: { data: RobotTradeData | null }) {
 }
 
 export default async function RoboticsPage() {
-  const [jara, trade, depin, markets, helium, akash, adoption, humanoids] = await Promise.all([
+  const [jara, trade, depin, markets, helium, akash, adoption, humanoids, evidence] = await Promise.all([
     fetchSignalMetadata<JaraData>("jara_robot_statistics"),
     fetchSignalMetadata<RobotTradeData>("robot_trade"),
     fetchSignalMetadata<DepinData>("depin_robotics"),
@@ -237,6 +240,7 @@ export default async function RoboticsPage() {
     fetchSignalMetadata<AkashSpendData>("akash_gpu_network"),
     fetchSignalMetadata<PhysicalAiAdoptionData>("physical_ai_adoption"),
     fetchSignalMetadata<HumanoidDisclosuresData>("humanoid_disclosures"),
+    fetchSignalMetadata<RoboticsEvidenceData>("robotics_evidence"),
   ]);
 
   return (
@@ -248,7 +252,35 @@ export default async function RoboticsPage() {
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <AdoptionStats data={adoption} />
         <InstallationsByCountry data={adoption} />
+        <DeploymentScoreboard data={adoption} />
+        <WaymoRides data={adoption} />
         <HumanoidClaims data={humanoids} />
+      </div>
+
+      <h2 id="reliability" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Reliability
+      </h2>
+      <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
+        Demonstrations show what a robot can do once. Deployment depends on how often it succeeds, how often a person has to
+        step in, and who measured it.
+      </p>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <RobotTestResults data={evidence} />
+      </div>
+
+      <h2 id="economics" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Economics
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <RobotEconomics />
+        <ReliabilityNines />
+      </div>
+
+      <h2 id="funding" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Funding and Exits
+      </h2>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <RoundsAndExits data={evidence} />
       </div>
 
       <h2 id="production" className="text-2xl mb-4 scroll-mt-32" style={serif}>

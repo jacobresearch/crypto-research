@@ -191,6 +191,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.physical_ai_adoption
 
+      # Robot test results and the largest announced robotics deals, entered by hand with
+      # their sources in app/config/robotics_evidence.yaml.
+      - name: Record robotics test results and deals
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.robotics_evidence
+
       # Biotech: research funding, the cost of new drugs, AI-designed drugs in trials,
       # patent expiries, pharma buying power and DeSci.
       - name: NIH research grants (USAspending)

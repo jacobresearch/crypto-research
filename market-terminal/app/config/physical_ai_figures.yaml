@@ -17,8 +17,8 @@ figures:
   # --- IFR World Robotics: industrial robots -------------------------------------------------
   - {series: robot_installations, region: World, period: "2024", value: 542076, kind: reported, class: A,
      source: "IFR World Robotics 2025, executive summary", url: "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2025_Industrial_Robots.pdf", published: "2025-09-25"}
-  - {series: robot_installations, region: World, period: "2025", value: 600000, approximate: true, stated: "more than 600,000 (+11%)", kind: reported, class: A,
-     source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
+  - {series: robot_installations, region: World, period: "2025", value: 603307, stated: "603,307 units (+11%)", kind: reported, class: A,
+     source: "IFR World Robotics 2026, executive summary", url: "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf", published: "2026-09-24"}
   - {series: robot_installations, region: World, period: "2026", value: 655000, kind: forecast, class: F,
      source: "IFR World Robotics 2026 press release", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally", published: "2026-09-24"}
   - {series: robot_stock, region: World, period: "2024", value: 4663698, kind: reported, class: A,
@@ -51,3 +51,35 @@ figures:
   - {series: company_robot_fleet, region: Amazon, period: "2025-07", value: 1000000, kind: reported, class: B,
      stated: "deployed its one millionth robot",
      source: "Amazon, company announcement", url: "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model", published: "2025-06-30"}
+
+  # --- Robotaxis: rides, fleets and cities, as the operators report them ---------------------
+  - {series: robotaxi_weekly_rides, region: Waymo, period: "2025-04", value: 250000, approximate: true, stated: "more than 250,000 paid rides a week", kind: reported, class: B,
+     source: "Alphabet Q1 2025 results, reported by Reuters", url: "https://www.nbcsandiego.com/news/business/money-report/waymo-reports-250000-paid-robotaxi-rides-per-week-in-u-s/3811293/", published: "2025-04-24"}
+  - {series: robotaxi_weekly_rides, region: Waymo, period: "2026-03", value: 500000, stated: "500,000 paid rides every week, across 10 US cities", kind: reported, class: B,
+     source: "Waymo, reported by TechCrunch", url: "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/", published: "2026-03-27"}
+  - {series: robotaxi_weekly_rides, region: Waymo, period: "2026-12", value: 925000, approximate: true, stated: "more than 925,000 rides in the week before 22 December", kind: reported, class: B,
+     source: "Waymo, 2026 year in review", url: "https://waymo.com/blog/2026/12/2026-year-in-review/", published: "2026-12-22"}
+  - {series: robotaxi_fleet, region: Waymo, period: "2026-12", value: 7000, approximate: true, stated: "over 7,000 vehicles", kind: reported, class: B,
+     source: "Waymo, 2026 year in review", url: "https://waymo.com/blog/2026/12/2026-year-in-review/", published: "2026-12-22"}
+  - {series: robotaxi_cities, region: Waymo, period: "2026-01", value: 5, stated: "five US cities at the start of 2026", kind: reported, class: B,
+     source: "Waymo, 2026 year in review", url: "https://waymo.com/blog/2026/12/2026-year-in-review/", published: "2026-12-22"}
+  - {series: robotaxi_cities, region: Waymo, period: "2026-12", value: 15, stated: "15 US cities", kind: reported, class: B,
+     source: "Waymo, 2026 year in review", url: "https://waymo.com/blog/2026/12/2026-year-in-review/", published: "2026-12-22"}
+  - {series: robotaxi_cities, region: Apollo Go, period: "2026-08", value: 28, stated: "global footprint has reached 28 cities", kind: reported, class: B,
+     source: "Baidu Q2 2026 results", url: "https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results", published: "2026-08-18"}
+  - {series: robotaxi_cities, region: Apollo Go, period: "2026-10", value: 30, stated: "global footprint has reached 30 cities (October 2026)", kind: reported, class: B,
+     source: "Baidu Q3 2026 results", url: "https://www.webull.com/news/15932631375528960", published: "2026-11-16"}
+  - {series: driverless_rides_quarter, region: Apollo Go, period: "2026-03", value: 3200000, stated: "3.2 million fully driverless operational rides in Q1 2026, weekly rides peaking at over 350,000 in March", kind: reported, class: B,
+     source: "Baidu Q1 2026 results", url: "https://www.barchart.com/story/news/1989890/baidu-announces-first-quarter-2026-results", published: "2026-05-18"}
+
+  # --- Humanoid shipments: research-firm headline counts (class C), with attribution ----------
+  - {series: humanoid_shipments_ytd, region: World, period: "2026-06", value: 22000, approximate: true, stated: "topped 22,000 units in H1 2026, nearly 300% more than a year earlier", kind: reported, class: C,
+     source: "Counterpoint Research press release", url: "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026", published: "2026-08-20"}
+  - {series: humanoid_shipments_ytd, region: World, period: "2026-09", value: 38000, approximate: true, stated: "past 38,000 units in the first nine months of 2026 (more than 16,000 in Q3)", kind: reported, class: C,
+     source: "Counterpoint Research press release", url: "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service", published: "2026-12-03"}
+  - {series: humanoid_shipments, region: World, period: "2026", value: 50000, approximate: true, stated: "projected to exceed 50,000 units in 2026", kind: forecast, class: F,
+     source: "Counterpoint Research press release", url: "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026", published: "2026-08-20"}
+
+  # --- Company robot sales ---------------------------------------------------------------------
+  - {series: company_robot_sales_ytd, region: FF EAI Robotics (FFR), period: "2026-11", value: 1597, stated: "1,597 robots sold so far this year (429 in November), against a target of about 2,000", kind: reported, class: B,
+     source: "Faraday Future investor update", url: "https://www.streetinsider.com/dr/news.php?id=27441141", published: "2026-12-07"}

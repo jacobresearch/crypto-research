@@ -66,6 +66,9 @@ export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
   ],
   robotics: [
     { id: "adoption", name: "Adoption" },
+    { id: "reliability", name: "Reliability" },
+    { id: "economics", name: "Economics" },
+    { id: "funding", name: "Funding and Exits" },
     { id: "production", name: "Production" },
     { id: "demand", name: "Demand" },
     { id: "companies", name: "Companies" },

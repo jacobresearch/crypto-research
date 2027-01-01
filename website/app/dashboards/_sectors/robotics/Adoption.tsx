@@ -114,7 +114,7 @@ export function InstallationsByCountry({ data }: { data: PhysicalAiAdoptionData 
         ],
         ["Watch next September's IFR release: whether the US keeps second place and whether Japan's fall continues."],
         [
-          "IFR World Robotics press releases (the headline figures only; the full report is paid). Figures marked ~ are given by IFR as 'almost' a number. The world share is China's figure divided by IFR's world figure of more than 600,000, so it is approximate.",
+          "IFR World Robotics press releases (the headline figures only; the full report is paid). Figures marked ~ are given by IFR as 'almost' a number. The world share is China's figure divided by IFR's world total of 603,307.",
         ],
       )}
       source={{ label: "International Federation of Robotics", href: IFR }}

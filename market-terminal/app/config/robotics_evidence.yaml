@@ -1,0 +1,81 @@
+# Robotics evidence: how well robots work, and the largest disclosed deals, entered by hand with
+# the page each came from. Read by app.ingestion.robotics_evidence.
+#
+# results: a test of a robot or robot model.
+#   system, developer, test, what (the task in plain words), result (as published, in words),
+#   value + unit (the headline number, where there is one), compared (what it was set against,
+#   optional), tested_by: company (the developer tested its own system), independent (a third
+#   party ran the test), or paper (a research paper by the developers), tester, date, source, url
+#
+# rounds: the largest disclosed funding rounds, from the company's own announcement only (a round
+#   known only from press reports is left out). company, amount_usd, valuation_usd (post-money,
+#   where given), round, leads, date, what, source, url
+#
+# exits: listings and acquisitions. company, kind (ipo, listing, acquisition), venue or buyer,
+#   amount (in words), date, what, source, url
+#
+# Never total these: rounds are a list of the largest, not a count of the sector.
+
+results:
+  - {system: "Helix 2.5 on Figure 03", developer: Figure, tested_by: company, tester: Figure, date: "2026-09-17",
+     test: "30 Bay Area homes it had never seen",
+     what: "Making beds, folding towels and tidying living rooms, with no data collected in those homes",
+     result: "56% of attempts succeeded", value: 56, unit: "%",
+     compared: "9% for the same policy trained without Figure's human-behaviour pretraining",
+     source: "Figure, reported by TechRepublic", url: "https://www.techrepublic.com/article/news-figure-helix-2-5-30-homes-56-percent/"}
+  - {system: "Atlas", developer: "Boston Dynamics (Hyundai)", tested_by: company, tester: "Boston Dynamics", date: "2026-12-16",
+     test: "One-week parts-sequencing trial at Hyundai's Georgia plant",
+     what: "Picking car trim parts, scanning them and placing them in the right slot, 10 to 20 parts per job",
+     result: "98% of sequences completed, counting those finished with help; a person stepped in about every 20 minutes (9.5% intervention rate), working at about half the speed production needs", value: 98, unit: "%",
+     source: "Boston Dynamics, reported by The Robot Report", url: "https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/"}
+  - {system: "GPT-6.2 Astra (run through Codex)", developer: OpenAI, tested_by: independent, tester: Robocurve, date: "2026-11-24",
+     test: "RoboDojo-RC Tier 1, 120 real robot-arm trials",
+     what: "Tabletop tasks with two real robot arms, the hardest being capping a pen",
+     result: "97%, the highest score Robocurve has recorded", value: 97, unit: "%",
+     compared: "66% for the same model through Robocurve's own harness",
+     source: "Robocurve, reported by Cryptopolitan", url: "https://www.cryptopolitan.com/codex-gpt-6-2-astra-97-robot-arms/"}
+  - {system: "GPT-6.2 Astra", developer: OpenAI, tested_by: independent, tester: "Artificial Analysis", date: "2026-10-14",
+     test: "AA-Robotics v0.1, eight tasks on a 6-axis robot arm",
+     what: "Language models controlling a real robot arm",
+     result: "Average score 79 of 100, first place; six of eight tasks finished", value: 79, unit: "/100",
+     compared: "78 for GPT-6.2 Sol and 75 for Claude Fable 5.2",
+     source: "Artificial Analysis, reported by Crypto Briefing", url: "https://cryptobriefing.com/gpt-6-2-astra-tops-aa-robotics-benchmark-2/"}
+  - {system: "MolmoBot", developer: "Research team (arXiv 2603.16861)", tested_by: paper, tester: "The authors", date: "2026-03-18",
+     test: "Real-world pick and place in four settings, trained only in simulation",
+     what: "Tabletop manipulation with no real-world training data",
+     result: "79.2% success", value: 79.2, unit: "%",
+     compared: "39.2% for the π0.5 robot model",
+     source: "arXiv paper", url: "https://arxiv.org/abs/2603.16861"}
+  - {system: "π1", developer: "Physical Intelligence", tested_by: company, tester: "Physical Intelligence", date: "2026-12-16",
+     test: "Multi-step household tasks",
+     what: "How long a robot keeps working on a task without human help",
+     result: "Works on a task for nearly seven minutes",
+     source: "Physical Intelligence, reported by The Next Web", url: "https://thenextweb.com/news/physical-intelligence-1-5bn-20-6bn-valuation-pi1"}
+  - {system: "Humanoid robots, Beijing half-marathon", developer: "Honor (winner)", tested_by: independent, tester: "Race organisers, Beijing E-Town", date: "2026-04-19",
+     test: "21.1 km road race for humanoid robots",
+     what: "Running a half-marathon course, with remote-controlled robots' times weighted",
+     result: "Winning time 50 minutes 26 seconds, by a robot navigating on its own",
+     compared: "2 hours 40 minutes 42 seconds in the first race, in 2025",
+     source: "Beijing municipal government", url: "https://english.beijing.gov.cn/latest/news/202604/t20260419_4593508.html"}
+
+rounds:
+  - {company: Waymo, amount_usd: 16000000000, valuation_usd: 126000000000, round: "Investment round", leads: "Dragoneer, DST Global, Sequoia",
+     date: "2026-02-02", what: "Driverless taxis; part of Alphabet",
+     source: "Waymo", url: "https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round"}
+  - {company: Prometheus, amount_usd: 12000000000, valuation_usd: 41000000000, round: "Series B", leads: "Investors include JPMorgan, BlackRock, Goldman Sachs and Jeff Bezos",
+     date: "2026-06-11", what: "AI for designing and making physical products",
+     source: "Prometheus, reported by TechCrunch", url: "https://techcrunch.com/2026/06/11/jeff-bezos's-prometheus-raises-12b-to-build-an-artificial-general-engineer-for-the-physical-world/"}
+  - {company: Anduril, amount_usd: 5000000000, valuation_usd: 61000000000, round: "Series H", leads: "Thrive Capital, Andreessen Horowitz",
+     date: "2026-05-13", what: "Autonomous defence systems",
+     source: "Anduril, reported by TechCrunch", url: "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"}
+
+exits:
+  - {company: "Unitree Robotics", kind: ipo, venue: "Shanghai STAR Market", amount: "raised about 6.1 billion yuan (about $904 million)",
+     date: "2026-08-19", what: "Maker of legged and humanoid robots; its shares rose as much as 629% on the first day",
+     source: "Associated Press", url: "https://abcnews.com/Business/wireStory/shares-chinese-humanoid-robot-maker-unitree-soar-shanghai-135761870"}
+  - {company: "Agility Robotics", kind: listing, venue: "Nasdaq (AGLT)", amount: "about $465 million gross through its merger with Churchill Capital Corp XI",
+     date: "2026-11-05", what: "Digit humanoid maker; the first US-listed company built only around humanoids",
+     source: "Agility, SEC filing", url: "https://www.sec.gov/Archives/edgar/data/0002074973/000121390026116898/ea031120401ex99-2.htm"}
+  - {company: "World Labs", kind: acquisition, venue: "AMD", amount: "about $8.2 billion, all in AMD stock",
+     date: "2026-09-28", what: "Maker of world models for spatial and physical AI; agreed, expected to close by the end of 2026",
+     source: "AMD and World Labs, reported by TechCrunch", url: "https://techcrunch.com/?p=3170932"}

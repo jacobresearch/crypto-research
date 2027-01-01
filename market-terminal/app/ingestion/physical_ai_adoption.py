@@ -23,6 +23,13 @@ SERIES = {
     "robot_installations": "Industrial robots installed in the year (IFR)",
     "robot_stock": "Industrial robots in operation at year end (IFR)",
     "company_robot_fleet": "Robots a company says it operates",
+    "robotaxi_weekly_rides": "Robotaxi rides in a week, as the operator reports them",
+    "robotaxi_fleet": "Robotaxis in an operator's fleet",
+    "robotaxi_cities": "Cities an operator serves",
+    "driverless_rides_quarter": "Fully driverless rides in the quarter ending that month",
+    "humanoid_shipments_ytd": "Humanoid robots shipped worldwide in the year to that month (Counterpoint)",
+    "humanoid_shipments": "Humanoid robots shipped worldwide in the year",
+    "company_robot_sales_ytd": "Robots a company says it sold in the year to that month",
 }
 REQUIRED = ("series", "region", "period", "value", "kind", "class", "source", "url", "published")
 KINDS = ("reported", "forecast")

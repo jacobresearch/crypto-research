@@ -18,3 +18,11 @@ def test_bad_figures_are_caught():
             "source": "x", "url": "https://x", "published": "2026"}]
     found = " ".join(p.problems_in(bad))
     assert "forecast must be class F" in found and "https" in found and "unknown series" in found and "YYYY" in found
+
+
+def test_deployment_series_are_stored():
+    _, m = p.build(date(2027, 1, 1), None, None)
+    assert m["series"]["robot_installations"]["World"]["2025"]["value"] == 603307
+    assert m["series"]["robotaxi_weekly_rides"]["Waymo"]["2026-12"]["approximate"] is True
+    assert m["series"]["humanoid_shipments"]["World"]["2026"]["kind"] == "forecast"
+    assert m["series"]["humanoid_shipments_ytd"]["World"]["2026-09"]["class"] == "C"
