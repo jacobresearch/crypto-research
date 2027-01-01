@@ -182,14 +182,73 @@ function Prices({ data }: { data: AkashData }) {
   );
 }
 
+type IoNetCounts = { active_gpu: number | null; verified_gpu: number | null; total_gpu: number | null };
+type IoNetData = { as_of: string; source: string; daily: Record<string, IoNetCounts>; latest: IoNetCounts };
+
+const count = (v: number) => v.toLocaleString("en-US");
+const share = (part: number, whole: number) => {
+  const p = (part / whole) * 100;
+  return `${p < 1 ? p.toFixed(2) : p.toFixed(1)}%`;
+};
+
+/** io.net's GPUs: registered, verified and working, set against Akash's listed and leased. */
+function IoNet({ data, akash }: { data: IoNetData; akash: AkashData | null }) {
+  const l = data.latest;
+  if (!l.total_gpu || !l.verified_gpu || l.active_gpu === null) return null;
+  const a = akash?.latest;
+  const days = Object.keys(data.daily).sort();
+  const first = data.daily[days[0]];
+  const trend =
+    days.length >= 7 && first.active_gpu
+      ? ` Active GPUs have ${l.active_gpu >= first.active_gpu ? "risen" : "fallen"} ${Math.abs((l.active_gpu / first.active_gpu - 1) * 100).toFixed(0)}% since ${day(days[0])}.`
+      : "";
+  return (
+    <RankedBarsCard
+      title="io.net: GPUs registered, verified and working"
+      what={
+        <>
+          io.net counted {count(l.active_gpu)} active GPUs on {day(data.as_of)}: {share(l.active_gpu, l.total_gpu)} of the{" "}
+          {count(l.total_gpu)} ever registered and {share(l.active_gpu, l.verified_gpu)} of the {count(l.verified_gpu)} verified.
+          {a?.leased_gpus && a.capacity_gpus ? ` Akash, far smaller, had ${a.leased_gpus} of ${a.capacity_gpus} listed GPUs in leases.` : ""}
+          {trend}
+        </>
+      }
+      unitLabel="GPUs on io.net, as its explorer counts them"
+      rows={[
+        { name: "Ever registered", value: l.total_gpu, label: count(l.total_gpu), color: "var(--ink-4)" },
+        { name: "Verified", value: l.verified_gpu, label: count(l.verified_gpu), color: "var(--ink-3)" },
+        { name: "Active", value: l.active_gpu, label: count(l.active_gpu), color: DECENTRAL, details: [["Share of registered", share(l.active_gpu, l.total_gpu)]] },
+      ]}
+      notes={chartNotes(
+        [
+          "Headline GPU counts for decentralised networks usually mean devices ever registered. What buyers can use is the active figure, which for io.net is a small fraction: registration is not supply, and it is not demand either.",
+          "The gap is the clearest test of the question this page asks: a network growing on token incentives can register hardware that is rarely switched on or rented.",
+        ],
+        [
+          "Watch active GPUs over the coming weeks against registered ones: active rising faster would show real use catching up with sign-ups.",
+          "io.net does not publish what customers pay; a spending figure like Akash's would be the stronger proof of demand.",
+        ],
+        [
+          `io.net's public explorer endpoint (network/info): total, verified and active GPU counts, recorded once a day from ${day(days[0])}; the endpoint keeps no history.`,
+          "io.net does not define \"active\" on that endpoint; it is read as GPUs online and working. It is not the same measure as Akash's leased GPUs, which are rented by a customer, so the two are set side by side in words, not on one scale.",
+        ],
+      )}
+      source={{ label: "io.net explorer", href: data.source }}
+    />
+  );
+}
+
 export default async function DecentralisedCompute() {
-  const data = await fetchSignalMetadata<AkashData>("akash_gpu_network");
+  const [data, ionet] = await Promise.all([
+    fetchSignalMetadata<AkashData>("akash_gpu_network"),
+    fetchSignalMetadata<IoNetData>("ionet_network"),
+  ]);
   return (
     <>
       <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
         Is crypto capturing real demand for AI computing, or mainly speculative capital? This page sets decentralised GPU
-        markets against the clouds they compete with, starting with Akash: what is offered, what is leased, what customers
-        pay and what it costs per hour.
+        markets against the clouds they compete with: Akash (what is offered, what is leased, what customers pay and what it
+        costs per hour) and io.net (how many of its GPUs are actually working).
       </p>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         {data ? (
@@ -201,6 +260,7 @@ export default async function DecentralisedCompute() {
         ) : (
           <Unavailable />
         )}
+        {ionet && <IoNet data={ionet} akash={data} />}
       </div>
     </>
   );
