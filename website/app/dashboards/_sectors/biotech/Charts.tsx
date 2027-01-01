@@ -357,17 +357,17 @@ export function DesciTokens({ data }: { data: DesciData | null }) {
     <RankedBarsCard
       title="DeSci: tokens funding biology research"
       what={`The ${bio.length} decentralised-science tokens that fund biology research are worth ${musd(bioTotal)} together, ${top.name} the largest at ${musd(top.market_cap_usd!)}.${
-        thin.length ? ` ${thin.join(" and ")} ${thin.length === 1 ? "trades" : "trade"} less than 0.1% of ${thin.length === 1 ? "its" : "their"} value in a day.` : ""
+        thin.length ? ` ${thin.length > 1 ? `${thin.slice(0, -1).join(", ")} and ${thin.at(-1)}` : thin[0]} ${thin.length === 1 ? "trades" : "trade"} less than 0.1% of ${thin.length === 1 ? "its" : "their"} value in a day.` : ""
       }`}
-      unitLabel="Market value, US$ (what each funds, fully diluted value, daily trading and 1-year change in the tooltip)"
+      unitLabel="Market value, US$ (what each does, fully diluted value, daily trading and 1-year change in the tooltip)"
       rows={bio.map((t) => ({
         name: t.name ?? t.symbol,
         value: t.market_cap_usd!,
         label: musd(t.market_cap_usd!),
         details: [
-          ["Funds", t.does ?? "—"],
+          ["What it does", t.does ?? "—"],
           ["Fully diluted", t.fdv_usd ? musd(t.fdv_usd) : "—"],
-          ["Traded (24h)", t.volume_24h_usd ? musd(t.volume_24h_usd) : "—"],
+          ["Traded (24h)", t.volume_24h_usd ? (t.volume_24h_usd < 1000 ? "under $1K" : musd(t.volume_24h_usd)) : "—"],
           ["1 year", t.change_1y_pct !== null ? pct(t.change_1y_pct) : "—"],
         ] as [string, string][],
       }))}
