@@ -1,0 +1,315 @@
+{
+  "quarters": [
+    {
+      "q": "2023-Q1",
+      "gwh": 42463,
+      "factor": 92.8,
+      "refuel": 86,
+      "other": 9,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827523000030/ceg-20230504991.htm",
+      "production": 4.5,
+      "sales": 9.7,
+      "cameco": "https://www.cameco.com/sites/default/files/2024-03/CCO-2023-Q1-MDA-FS-and-Notes.pdf#page=23"
+    },
+    {
+      "q": "2023-Q2",
+      "gwh": 41895,
+      "factor": 92.4,
+      "refuel": 94,
+      "other": 25,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827523000060/ceg-20230803991.htm",
+      "production": 4.4,
+      "sales": 5.5,
+      "cameco": "https://www.cameco.com/sites/default/files/2024-03/CCO-2023-Q2-MDA-FS-and-Notes_1.pdf#page=23"
+    },
+    {
+      "q": "2023-Q3",
+      "gwh": 44125,
+      "factor": 97.2,
+      "refuel": 20,
+      "other": 10,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827523000078/ceg-20231106991.htm",
+      "production": 3.0,
+      "sales": 7.0,
+      "cameco": "https://www.cameco.com/sites/default/files/2024-03/CCO-2023-Q3-MDA-FS-Notes_2.pdf#page=23"
+    },
+    {
+      "q": "2023-Q4",
+      "gwh": 45563,
+      "factor": 95.1,
+      "refuel": 56,
+      "other": 7,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827524000010/ceg-20240227991.htm",
+      "production": 5.7,
+      "sales": 9.8,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO-2023-Q4-MDA-FS-Notes.pdf#page=67"
+    },
+    {
+      "q": "2024-Q1",
+      "gwh": 45391,
+      "factor": 93.3,
+      "refuel": 78,
+      "other": 10,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827524000023/ceg-20240509991.htm",
+      "production": 5.8,
+      "sales": 7.3,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO-2024-Q1-MDA-FS-Notes.pdf#page=22"
+    },
+    {
+      "q": "2024-Q2",
+      "gwh": 45314,
+      "factor": 95.4,
+      "refuel": 49,
+      "other": 3,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827524000051/ceg-20240806991.htm",
+      "production": 7.1,
+      "sales": 6.2,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO-2024-Q2-MDA-FS-Notes_0.pdf#page=23"
+    },
+    {
+      "q": "2024-Q3",
+      "gwh": 45510,
+      "factor": 95.0,
+      "refuel": 37,
+      "other": 20,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827524000066/ceg-20241104991.htm",
+      "production": 4.3,
+      "sales": 7.3,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO%202024%20Q3%20MDA%20FS%20Notes.pdf#page=24"
+    },
+    {
+      "q": "2024-Q4",
+      "gwh": 45494,
+      "factor": 94.8,
+      "refuel": 66,
+      "other": 3,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000020/ceg-20250218991.htm",
+      "production": 6.1,
+      "sales": 12.8,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO%202024%20Q4%20MDA%20FS%20Notes.pdf#page=62"
+    },
+    {
+      "q": "2025-Q1",
+      "gwh": 45582,
+      "factor": 94.1,
+      "refuel": 88,
+      "other": 0,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000040/ceg-20250506991.htm",
+      "production": 6.0,
+      "sales": 6.9,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO-2025-Q1-MDA-FS-Notes_0.pdf#page=22"
+    },
+    {
+      "q": "2025-Q2",
+      "gwh": 45170,
+      "factor": 94.8,
+      "refuel": 41,
+      "other": 22,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000070/ceg-20250807991.htm",
+      "production": 4.6,
+      "sales": 8.7,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/2025-Q2-MD%26A-FS.pdf#page=24"
+    },
+    {
+      "q": "2025-Q3",
+      "gwh": 46477,
+      "factor": 96.8,
+      "refuel": 23,
+      "other": 5,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000089/ceg-20251107991.htm",
+      "production": 4.4,
+      "sales": 6.1,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/2025%20Q3%20MDA%20FS%20and%20Notes.pdf#page=26"
+    },
+    {
+      "q": "2025-Q4",
+      "gwh": 45459,
+      "factor": 93.1,
+      "refuel": 63,
+      "other": 30,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000029/ceg-20260224991.htm",
+      "production": 6.0,
+      "sales": 11.2,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/CCO-2025-Q4-MDA-FS-Notes.pdf#page=63"
+    },
+    {
+      "q": "2026-Q1",
+      "gwh": 44666,
+      "factor": 92.3,
+      "refuel": 99,
+      "other": 0,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000063/ceg-20260511991.htm",
+      "production": 6.2,
+      "sales": 7.8,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/2026-Q1-MD%26A-FS-Notes.pdf#page=24"
+    },
+    {
+      "q": "2026-Q2",
+      "gwh": 44160,
+      "factor": 93.0,
+      "refuel": 86,
+      "other": 20,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000097/ceg-20260806991.htm",
+      "production": 3.9,
+      "sales": 7.1,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/2026-Q2-MDA-FS-Notes_0.pdf#page=25"
+    },
+    {
+      "q": "2026-Q3",
+      "gwh": 46677,
+      "factor": 97.2,
+      "refuel": 20,
+      "other": 6,
+      "constellation": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000116/ceg-20261109991.htm",
+      "production": 3.5,
+      "sales": 5.6,
+      "cameco": "https://www.cameco.com/sites/default/files/documents/2026%20Q3%20MD%26A%2C%20FS%20%26%20Notes.pdf#page=27"
+    }
+  ],
+  "ireland": [
+    {
+      "year": 2015,
+      "centre_gwh": 1240,
+      "other_gwh": 23360,
+      "total_gwh": 24600,
+      "share_pct": 5,
+      "quarter_gwh": [
+        291,
+        304,
+        316,
+        329
+      ]
+    },
+    {
+      "year": 2016,
+      "centre_gwh": 1482,
+      "other_gwh": 23874,
+      "total_gwh": 25356,
+      "share_pct": 6,
+      "quarter_gwh": [
+        341,
+        361,
+        386,
+        395
+      ]
+    },
+    {
+      "year": 2017,
+      "centre_gwh": 1762,
+      "other_gwh": 23963,
+      "total_gwh": 25725,
+      "share_pct": 7,
+      "quarter_gwh": [
+        407,
+        433,
+        450,
+        472
+      ]
+    },
+    {
+      "year": 2018,
+      "centre_gwh": 2182,
+      "other_gwh": 24548,
+      "total_gwh": 26730,
+      "share_pct": 8,
+      "quarter_gwh": [
+        491,
+        527,
+        574,
+        591
+      ]
+    },
+    {
+      "year": 2019,
+      "centre_gwh": 2490,
+      "other_gwh": 24015,
+      "total_gwh": 26505,
+      "share_pct": 9,
+      "quarter_gwh": [
+        578,
+        601,
+        638,
+        672
+      ]
+    },
+    {
+      "year": 2020,
+      "centre_gwh": 3030,
+      "other_gwh": 24025,
+      "total_gwh": 27056,
+      "share_pct": 11,
+      "quarter_gwh": [
+        691,
+        722,
+        766,
+        852
+      ]
+    },
+    {
+      "year": 2021,
+      "centre_gwh": 4012,
+      "other_gwh": 24493,
+      "total_gwh": 28506,
+      "share_pct": 14,
+      "quarter_gwh": [
+        922,
+        987,
+        1035,
+        1069
+      ]
+    },
+    {
+      "year": 2022,
+      "centre_gwh": 5273,
+      "other_gwh": 24551,
+      "total_gwh": 29824,
+      "share_pct": 18,
+      "quarter_gwh": [
+        1194,
+        1287,
+        1336,
+        1457
+      ]
+    },
+    {
+      "year": 2023,
+      "centre_gwh": 6339,
+      "other_gwh": 24242,
+      "total_gwh": 30581,
+      "share_pct": 21,
+      "quarter_gwh": [
+        1497,
+        1554,
+        1625,
+        1663
+      ]
+    },
+    {
+      "year": 2024,
+      "centre_gwh": 6973,
+      "other_gwh": 24930,
+      "total_gwh": 31903,
+      "share_pct": 22,
+      "quarter_gwh": [
+        1659,
+        1692,
+        1793,
+        1830
+      ]
+    },
+    {
+      "year": 2025,
+      "centre_gwh": 7663,
+      "other_gwh": 25324,
+      "total_gwh": 32986,
+      "share_pct": 23,
+      "quarter_gwh": [
+        1821,
+        1894,
+        1956,
+        1991
+      ]
+    }
+  ],
+  "cso": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/"
+}

@@ -14,7 +14,7 @@ export type QuarterSeries = {
   strong?: boolean;
   /** Drawn dashed, to tell it from a line of similar colour. */
   dashed?: boolean;
-  /** Calendar quarter ends (YYYY-MM-DD) and percentages. */
+  /** Quarter ends (YYYY-MM-DD) and values in the selected unit. */
   data: { quarter: string; value: number }[];
 };
 
@@ -27,19 +27,41 @@ export type QuarterView = {
   series: QuarterSeries[];
   /** A dashed level across the chart, such as 100% of revenue. */
   reference?: { y: number; label: string };
-  /** What the values are: percent (the default) or US$ in millions or billions. */
+  /** What the values are: percent (the default), US dollars, power or energy. */
   unit?: Unit;
   /** Label short histories by quarter and preserve gaps between observations. */
   quarterlyDetail?: boolean;
+  /** Preserve the selected view and its reporting unit in CSV exports. */
+  exportUnit?: string;
+  /** Optional scale for tightly clustered measures such as capacity factor. */
+  ticks?: number[];
 };
 
-type Unit = "percent" | "usdBillions" | "usdMillions";
-const formatValue = (v: number, unit: Unit = "percent") =>
-  unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
-  unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(1)}B` : `${v.toFixed(1)}%`;
+type Unit = "percent" | "usdBillions" | "usdMillions" | "GW" | "GWh" | "TWh" | "M lb" | "days" | "M" | "k" | "usd";
+const formatValue = (v: number, unit: Unit = "percent") => {
+  const rounded = Number(v.toFixed(3));
+  switch (unit) {
+    case "usd": return `$${v.toFixed(2)}`;
+    case "usdMillions": return `$${rounded}M`;
+    case "usdBillions": return `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(1)}B`;
+    case "percent": return `${v.toFixed(1)}%`;
+    case "M": case "k": return `${rounded}${unit}`;
+    default: return `${rounded} ${unit}`;
+  }
+};
 const formatAxis = (v: number, unit: Unit = "percent") =>
-  unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
-  unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v)}B` : `${v}%`;
+  unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v)}B` :
+  unit === "percent" ? `${v}%` : unit === "usd" ? `$${v}` : formatValue(v, unit);
+
+// Use the actual closing month for fiscal periods that end off the calendar cycle.
+function periodLabel(time: number, short = false) {
+  const date = new Date(time);
+  const month = date.getUTCMonth() + 1;
+  if (month % 3) return date.toLocaleDateString("en-GB", {
+    month: "short", year: short ? "2-digit" : "numeric", day: short ? undefined : "numeric", timeZone: "UTC",
+  });
+  return short ? "Q" + month / 3 + " ’" + String(date.getUTCFullYear()).slice(-2) : quarterLabel(date.toISOString().slice(0,10));
+}
 
 type Row = { time: number; quarter: string } & Record<string, number | string>;
 
@@ -65,8 +87,6 @@ function QuarterTooltip({
   payload?: { payload: Row }[];
   series: QuarterSeries[];
   unit?: Unit;
-  /** Label short histories by quarter and preserve gaps between observations. */
-  quarterlyDetail?: boolean;
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
@@ -75,7 +95,7 @@ function QuarterTooltip({
     .sort((a, b) => (row[b.name] as number) - (row[a.name] as number));
   return (
     <div className="rounded border border-line bg-surface px-3 py-2 text-xs min-w-44">
-      <p className="font-medium text-ink mb-1.5">{quarterLabel(row.quarter)}</p>
+      <p className="font-medium text-ink mb-1.5">{periodLabel(row.time)}</p>
       <dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-0.5">
         {present.map((s) => (
           <div key={s.name} className="contents">
@@ -145,7 +165,7 @@ export default function QuarterlyLinesCard({
   const step = ticks[1] - ticks[0];
   const negativeTicks =
     low < 0 ? Array.from({ length: Math.ceil(-low / step) }, (_, i) => -(i + 1) * step).reverse() : [];
-  const allTicks = [...negativeTicks, ...ticks];
+  const allTicks = view.ticks ?? [...negativeTicks, ...ticks];
   const firstYear = new Date(rows[0].time).getUTCFullYear();
   const lastYear = new Date(rows[rows.length - 1].time).getUTCFullYear();
   const yearTicks = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => Date.UTC(firstYear + i, 0, 1)).filter(
@@ -157,7 +177,10 @@ export default function QuarterlyLinesCard({
   const quarterTicks = rows.filter((_, i) => i % tickStep === 0 || i === rows.length - 1).map(r => r.time);
   return (
     <CardFrame
-      table={rows}
+      table={view.exportUnit ? rows.map(row => ({
+        quarter: row.quarter, measure: view.metric, group: view.group, unit: view.exportUnit,
+        ...Object.fromEntries(view.series.map(s => [s.name, row[s.name]])),
+      })) : rows}
       {...text}
       unitLabel={view.unitLabel}
       legend={
@@ -178,7 +201,7 @@ export default function QuarterlyLinesCard({
               ticks={byQuarter ? quarterTicks : yearTicks}
               tickFormatter={(t: number) => {
                 const date = new Date(t);
-                return byQuarter ? "Q" + (date.getUTCMonth() + 1) / 3 + " ’" + String(date.getUTCFullYear()).slice(-2) : String(date.getUTCFullYear());
+                return byQuarter ? periodLabel(t, true) : String(date.getUTCFullYear());
               }}
               tick={{ fontSize: 10, fill: "var(--ink-3)" }}
               axisLine={{ stroke: "var(--line)" }}
@@ -188,7 +211,7 @@ export default function QuarterlyLinesCard({
               type="number"
               domain={[allTicks[0], allTicks[allTicks.length - 1]]}
               ticks={allTicks}
-              width={view.unit === "usdMillions" ? 64 : view.unit === "usdBillions" ? 52 : 40}
+              width={!view.unit || view.unit === "percent" ? 40 : view.unit === "usdBillions" ? 52 : 64}
               tickFormatter={(v: number) => formatAxis(v, view.unit)}
               tick={{ fontSize: 11, fill: "var(--ink-3)" }}
               axisLine={false}
@@ -205,7 +228,7 @@ export default function QuarterlyLinesCard({
               />
             )}
             {view.series.map((s) => {
-              const faded = focus.name !== null && focus.name !== s.name;
+              const faded = focus.name !== null && focus.name !== s.name && view.series.some(item => item.name === focus.name);
               return (
                 <Line
                   key={s.name}

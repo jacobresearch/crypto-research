@@ -736,8 +736,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Launch",
         text: "Getting payloads to orbit.",
+        charts: [c("space-economy", "Who uses Falcon?"), c("space-economy", "SpaceX launch activity")],
         companies: [
-          { name: "SpaceX", note: "Falcon 9, Starship and most launches worldwide; private" },
+          { name: "SpaceX", ticker: "SPCX", note: "Falcon, Starship and the Starlink network" },
           { name: "Rocket Lab", ticker: "RKLB", note: "Electron and Neutron rockets and spacecraft" },
           { name: "Blue Origin", note: "New Glenn rocket; private" },
         ],
@@ -745,7 +746,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Satellites and manufacturing",
         text: "Building spacecraft.",
+        charts: [c("space-economy", "Rocket Lab order book")],
         companies: [
+          { name: "Rocket Lab", ticker: "RKLB", note: "Spacecraft and satellite components" },
           { name: "Airbus", ticker: "AIR.PA", note: "Satellites and space systems" },
           { name: "Lockheed Martin", ticker: "LMT", note: "Military and government spacecraft" },
         ],
@@ -753,7 +756,9 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Connectivity",
         text: "Internet and phone service from orbit.",
+        charts: [c("space-economy", "Starlink subscriptions"), c("space-economy", "Iridium connected devices")],
         companies: [
+          { name: "Iridium", ticker: "IRDM", note: "Satellite voice, broadband and connected devices" },
           { name: "Starlink", note: "SpaceX's satellite internet, the largest constellation" },
           { name: "AST SpaceMobile", ticker: "ASTS", note: "Satellite service direct to ordinary phones" },
           { name: "Eutelsat", ticker: "ETL.PA", note: "OneWeb low-orbit internet" },
@@ -762,6 +767,7 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Earth observation",
         text: "Images and data from orbit.",
+        charts: [c("space-economy", "Planet contracted work"), c("space-economy", "Recurring contract value")],
         companies: [{ name: "Planet Labs", ticker: "PL", note: "Daily satellite images of the Earth" }],
       },
     ],
@@ -870,11 +876,12 @@ export const sectorContent: SectorContent[] = [
           { name: "Constellation Energy", ticker: "CEG", note: "Largest US nuclear fleet" },
           { name: "Vistra", ticker: "VST", note: "Gas and nuclear power" },
         ],
-        charts: [c("ai", "Energy needed for AI")],
+        charts: [c("energy", "Turbine orders and sales"), c("energy", "Nuclear generation and utilisation"), c("ai", "Energy needed for AI")],
       },
       {
         layer: "Fuels",
         text: "Oil, gas and uranium.",
+        charts: [c("energy", "Uranium production and sales")],
         companies: [
           { name: "ExxonMobil", ticker: "XOM", note: "Oil and gas" },
           { name: "Chevron", ticker: "CVX", note: "Oil and gas" },
@@ -884,6 +891,7 @@ export const sectorContent: SectorContent[] = [
       {
         layer: "Grid equipment",
         text: "Turbines, transformers and electrical gear.",
+        charts: [c("energy", "Grid equipment demand")],
         companies: [
           { name: "GE Vernova", ticker: "GEV", note: "Gas turbines, wind and grid equipment" },
           { name: "Siemens Energy", ticker: "ENR.DE", note: "Turbines and grid technology" },
@@ -891,9 +899,22 @@ export const sectorContent: SectorContent[] = [
         ],
       },
       {
+        layer: "Data centre operators",
+        text: "Large buyers of electricity through long-term power contracts.",
+        charts: [c("energy", "Metered data centre demand"), c("energy", "Nuclear power agreements")],
+        companies: [
+          { name: "Microsoft", ticker: "MSFT", note: "Crane restart agreement" },
+          { name: "Meta", ticker: "META", note: "Clinton power purchase agreement" },
+          { name: "Amazon", ticker: "AMZN", note: "Calvert Cliffs expansion" },
+          { name: "Alphabet", ticker: "GOOGL", note: "Google’s nuclear capacity agreement with Constellation" },
+        ],
+      },
+      {
         layer: "Storage and new nuclear",
         text: "Batteries and small reactors.",
+        charts: [c("energy", "Battery storage deployments"), c("energy", "Megapack factory capacity")],
         companies: [
+          { name: "Tesla", ticker: "TSLA", note: "Megapack for utility storage and Powerwall for homes" },
           { name: "Fluence", ticker: "FLNC", note: "Grid battery storage" },
           { name: "CATL", ticker: "300750.SZ", note: "The largest battery maker" },
           { name: "Oklo", ticker: "OKLO", note: "Small nuclear reactors in development" },

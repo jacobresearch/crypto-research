@@ -5,6 +5,8 @@ import LegacyAnchorRedirect from "@/components/sector/LegacyAnchorRedirect";
 import LibraryList from "@/components/sector/LibraryList";
 import { categories } from "@/lib/categories";
 import { fetchLibrary } from "@/lib/library";
+import { sectorIndicators as energyIndicators } from "@/lib/energy";
+import { spaceIndicators } from "@/lib/space";
 import { fetchOverviewSignals, narratives } from "@/lib/overview";
 import { contentFor } from "@/lib/sectors/content";
 import type { SectorLink } from "@/lib/sectors/types";
@@ -66,6 +68,8 @@ export default async function SectorOverviewPage({ params }: Params) {
 
   const [signals, library] = await Promise.all([fetchOverviewSignals(), fetchLibrary(slug, 8, 30)]);
   const mine = signals.filter((s) => s.sectors.includes(slug));
+  if (slug === "space-economy") mine.push(...spaceIndicators);
+  if (slug === "energy") mine.push(...energyIndicators);
   const related = narratives.filter((n) => n.dashboards.some((d) => d.href === `/dashboards/${slug}`));
   const views = dashboardViews(slug);
   const newest = (items: typeof library) =>

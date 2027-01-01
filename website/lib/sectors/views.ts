@@ -38,6 +38,16 @@ const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   payments: SINGLE,
   cybersecurity: SINGLE,
   biotech: SINGLE,
+  "space-economy": [
+    { id: "launch", name: "Launch & spacecraft", description: "How much launch capacity goes to outside customers, and what is on order at Rocket Lab?" },
+    { id: "connectivity", name: "Connectivity", description: "Starlink subscriptions, revenue mix and Iridium’s connected devices." },
+    { id: "earth-observation", name: "Earth observation", description: "How much of Planet’s imagery business is recurring, and when could contracted work become revenue?" },
+  ],
+  energy: [
+    { id: "charts", name: "Power infrastructure", description: "Turbine orders, grid equipment demand and battery deployment at GE Vernova and Tesla." },
+    { id: "nuclear", name: "Nuclear & uranium", description: "Constellation’s nuclear output and outage days alongside Cameco’s uranium production and sales." },
+    { id: "data-centres", name: "Data centre demand", description: "Metered electricity use in Ireland, global projections and nuclear power agreements with technology companies." },
+  ],
 };
 
 /** The sections of single-page sectors' dashboards, shown as a row of links under Dashboards. */
@@ -168,8 +178,22 @@ const AI_SECTIONS: Record<string, string> = {
   "hyperscaler-capex": "financials",
 };
 
+export const SPACE_CHARTS = {
+  launch: ["Rocket Lab order book", "Who uses Falcon?", "SpaceX launch activity"],
+  connectivity: ["Starlink subscriptions", "SpaceX connectivity revenue", "Iridium connected devices"],
+  "earth-observation": ["Planet contracted work", "Recurring contract value", "When could Planet recognise revenue?"],
+};
+
+export const ENERGY_CHARTS = {
+  charts: ["Turbine orders and sales", "Grid equipment demand", "Battery storage deployments", "Megapack factory capacity"],
+  nuclear: ["Nuclear generation and utilisation", "Nuclear outage days", "Uranium production and sales"],
+  "data-centres": ["Metered data centre demand", "Ireland’s electricity mix by customer", "Nuclear power agreements", "Global data centre outlook"],
+};
+
 const directories: Record<string, Record<string, string[]>> = {
   ai: AI_CHARTS,
+  energy: ENERGY_CHARTS,
+  "space-economy": SPACE_CHARTS,
   "quantum-computing": QUANTUM_CHARTS,
 };
 
@@ -200,6 +224,7 @@ export function legacyHref(slug: string, anchor: string): string | null {
   if (directories[slug]) {
     const view = viewForChart(slug, anchor);
     if (view) return `/dashboards/${slug}/${view}#${anchor}`;
+    if (slug === "energy" && ["generation", "grid", "storage", "sources"].includes(anchor)) return sectionHref(slug, anchor);
     if (slug === "ai" && AI_SECTIONS[anchor]) return `/dashboards/ai/${AI_SECTIONS[anchor]}`;
     return null;
   }

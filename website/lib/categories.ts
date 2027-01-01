@@ -121,8 +121,9 @@ export const categories: Category[] = [
   {
     slug: "space-economy",
     name: "Space Economy",
-    summary: "Launches, satellites and the businesses built on access to orbit.",
-    live: false,
+    summary: "Launch capacity, satellite connectivity and the market for Earth observation data.",
+    live: true,
+    liveLabel: "Quarterly data",
   },
   {
     slug: "biotech",
@@ -134,7 +135,8 @@ export const categories: Category[] = [
   {
     slug: "energy",
     name: "Energy",
-    summary: "Power generation, fuels, grids and the shift to low-carbon supply.",
-    live: false,
+    summary: "Power infrastructure, nuclear generation, uranium supply and electricity demand from data centres.",
+    live: true,
+    liveLabel: "Quarterly data",
   },
 ];
