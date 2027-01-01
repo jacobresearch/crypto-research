@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LibraryList from "@/components/sector/LibraryList";
+import Landscape from "@/components/sector/Landscape";
+import { landscapeFor } from "@/lib/landscapes";
 import Subscribe from "@/components/Subscribe";
 import { categories, type Category } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
@@ -13,6 +15,7 @@ import {
   chartTitles,
   COMPANIES_VIEW,
   DIRECTORY_VIEW,
+  LANDSCAPE_VIEW,
   MEDIA_VIEW,
   SECTOR_SECTIONS,
   chartHref,
@@ -40,6 +43,7 @@ function describe({ slug, name, summary }: Category, v: SectorView): string {
     const who = content.directoryLabel?.toLowerCase() ?? "companies";
     return metaDescription(`${name}: the main ${who}, layer by layer, covering ${nameList(content.valueChain.map((l) => l.layer))}.`);
   }
+  if (v.id === LANDSCAPE_VIEW.id) return metaDescription(`${name}: who is building the sector, the main companies grouped by what they do.`);
   if (v.id === MEDIA_VIEW.id) {
     return `${name}: the latest podcasts, news, newsletters and institutional reports, with short summaries and links to the originals.`;
   }
@@ -211,6 +215,11 @@ export default async function SectorViewPage({ params }: Params) {
   const { category: slug, view } = await params;
   const category = categories.find((c) => c.slug === slug);
   if (!category) notFound();
+  if (view === LANDSCAPE_VIEW.id) {
+    const data = landscapeFor(slug);
+    if (!data) notFound();
+    return <Landscape data={data} sectorName={category.name} />;
+  }
   if (view === COMPANIES_VIEW.id) return <Companies slug={slug} />;
   if (view === MEDIA_VIEW.id) return <Media slug={slug} name={category.name} />;
   if (view === DIRECTORY_VIEW.id) return <Directory slug={slug} />;

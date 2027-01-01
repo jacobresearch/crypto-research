@@ -1,6 +1,7 @@
 // Which pages each sector has, shared by the sidebar, the sector tabs and the
 // routes. Pure data, so client components can import it.
 import { chartId } from "../share";
+import { landscapeFor } from "../landscapes";
 
 export type SectorView = { id: string; name: string; description?: string };
 
@@ -109,11 +110,18 @@ export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
 
 export const COMPANIES_VIEW: SectorView = { id: "companies", name: "Companies" };
 export const MEDIA_VIEW: SectorView = { id: "media", name: "Research & Media" };
+export const LANDSCAPE_VIEW: SectorView = {
+  id: "landscape",
+  name: "Landscape",
+  description: "Who is building the sector: the main companies, grouped by what they do.",
+};
+export const hasLandscape = (slug: string): boolean => Boolean(landscapeFor(slug));
 
 export const dashboardViews = (slug: string): SectorView[] => DASHBOARD_VIEWS[slug] ?? [];
 
 /** Every page under a sector after its overview, in tab order. */
 export const sectorViews = (slug: string): SectorView[] => [
+  ...(hasLandscape(slug) ? [LANDSCAPE_VIEW] : []),
   ...(dashboardViews(slug).length > 1 ? [DIRECTORY_VIEW] : []),
   ...dashboardViews(slug),
   COMPANIES_VIEW,
