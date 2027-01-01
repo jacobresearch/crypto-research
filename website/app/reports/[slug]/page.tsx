@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { metaDescription } from "@/lib/seo";
 import {
   allReports,
   makeSlug,
@@ -30,10 +31,15 @@ export async function generateMetadata({
   );
   if (monthly) {
     const { label } = seriesMeta[monthly.series];
-    return { title: `${label} — ${monthly.month} ${monthly.year} — Jacob Joseph` };
+    return {
+      title: `${label} — ${monthly.month} ${monthly.year} — Jacob Joseph`,
+      description: metaDescription(`${label}, ${monthly.month} ${monthly.year}: ${monthly.insight}`),
+    };
   }
   const protocol = protocolResearch.find((r) => r.slug === slug);
-  if (protocol) return { title: `${protocol.title} — Jacob Joseph` };
+  if (protocol) {
+    return { title: `${protocol.title} — Jacob Joseph`, description: metaDescription(protocol.description[0]) };
+  }
   return {};
 }
 

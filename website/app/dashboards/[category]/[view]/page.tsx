@@ -3,12 +3,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import LibraryList from "@/components/sector/LibraryList";
 import Subscribe from "@/components/Subscribe";
-import { categories } from "@/lib/categories";
+import { categories, type Category } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
 import { sectorResearch } from "@/lib/sectors/research";
 import { profileHref } from "@/lib/profiles";
-import { chartTitles, COMPANIES_VIEW, DIRECTORY_VIEW, MEDIA_VIEW, chartHref, dashboardViews, sectorViews } from "@/lib/sectors/views";
+import { metaDescription, nameList } from "@/lib/seo";
+import {
+  chartTitles,
+  COMPANIES_VIEW,
+  DIRECTORY_VIEW,
+  MEDIA_VIEW,
+  SECTOR_SECTIONS,
+  chartHref,
+  dashboardViews,
+  sectorViews,
+  type SectorView,
+} from "@/lib/sectors/views";
 import type { LibraryItem } from "@/lib/library";
 import { dashboardPages } from "../../_sectors/registry";
 
@@ -21,13 +32,28 @@ export function generateStaticParams() {
 
 type Params = { params: Promise<{ category: string; view: string }> };
 
+function describe({ slug, name, summary }: Category, v: SectorView): string {
+  if (v.description) return metaDescription(v.description);
+  if (v.id === COMPANIES_VIEW.id) {
+    const content = contentFor(slug);
+    if (!content) return summary;
+    const who = content.directoryLabel?.toLowerCase() ?? "companies";
+    return metaDescription(`${name}: the main ${who}, layer by layer, covering ${nameList(content.valueChain.map((l) => l.layer))}.`);
+  }
+  if (v.id === MEDIA_VIEW.id) {
+    return `${name}: the latest podcasts, news, newsletters and institutional reports, with short summaries and links to the originals.`;
+  }
+  const parts = v.id === DIRECTORY_VIEW.id ? dashboardViews(slug) : (SECTOR_SECTIONS[slug] ?? []);
+  return parts.length > 0 ? metaDescription(`${summary} Dashboards: ${nameList(parts.map((p) => p.name))}.`, 260) : summary;
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { category: slug, view } = await params;
   const category = categories.find((c) => c.slug === slug);
   const v = sectorViews(slug).find((x) => x.id === view);
   if (!category || !v) return {};
   const name = v.id === COMPANIES_VIEW.id ? (contentFor(slug)?.directoryLabel ?? v.name) : v.name;
-  return { title: `${category.name}: ${name} — Market Intelligence — Jacob Joseph`, description: category.summary };
+  return { title: `${category.name}: ${name} — Market Intelligence — Jacob Joseph`, description: describe(category, v) };
 }
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };

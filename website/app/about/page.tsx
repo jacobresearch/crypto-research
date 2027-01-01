@@ -3,6 +3,8 @@ import { CONTACT_EMAIL, LINKEDIN_URL, SUBSTACK_URL, X_URL } from "@/lib/contact"
 
 export const metadata: Metadata = {
   title: "About — Jacob Joseph",
+  description:
+    "Jacob Joseph is a Senior Research Analyst at CoinDesk, leading monthly reports on centralized exchanges, stablecoins and on-chain data. Experience, education and contact.",
 };
 
 const experience = [

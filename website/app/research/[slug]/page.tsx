@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Article } from "../data";
 import { allArticles, isPublished } from "@/lib/published";
+import { metaDescription } from "@/lib/seo";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
+
+const linkedSummary = (a: Article) => a.description ?? `Thought piece on ${a.topics}.`;
 
 export function generateStaticParams() {
   return allArticles().map((a) => ({ slug: a.slug }));
@@ -17,7 +21,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = allArticles().find((a) => a.slug === slug);
   if (!article) return {};
-  return { title: `${article.title} — Jacob Joseph` };
+  return {
+    title: `${article.title} — Jacob Joseph`,
+    description: metaDescription(isPublished(article) ? article.standfirst : linkedSummary(article)),
+  };
 }
 
 export default async function ArticlePage({
@@ -69,7 +76,7 @@ export default async function ArticlePage({
       <p className="text-xs text-ink-4 mb-10">{article.date}</p>
 
       <p className="text-ink-2 leading-relaxed max-w-xl mb-12">
-        {article.description ?? `Thought piece on ${article.topics}.`}
+        {linkedSummary(article)}
       </p>
 
       <hr className="border-line mb-10" />

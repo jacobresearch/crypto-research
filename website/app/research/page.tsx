@@ -4,6 +4,7 @@ import { allArticles } from "@/lib/published";
 
 export const metadata: Metadata = {
   title: "Research — Jacob Joseph",
+  description: "Original research, newsletters and market commentary by Jacob Joseph, newest first.",
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };

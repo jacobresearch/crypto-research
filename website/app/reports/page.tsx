@@ -15,6 +15,8 @@ import {
 
 export const metadata: Metadata = {
   title: "Reports — Jacob Joseph",
+  description:
+    "Monthly reports on centralized exchanges, stablecoins and institutional adoption of digital assets, and in-depth protocol and market research.",
 };
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
