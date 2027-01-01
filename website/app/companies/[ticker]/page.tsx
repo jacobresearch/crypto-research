@@ -5,6 +5,7 @@ import QuarterlyLinesCard, { type QuarterView } from "@/components/QuarterlyLine
 import { dataCenter, figure, quarterName, series, yearBefore, type DeckCompany, type DeckMetricsData } from "@/lib/decks";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
+import { analysisFor } from "@/lib/analysis";
 import { PROFILES, profileFor } from "@/lib/profiles";
 import { sectorContent } from "@/lib/sectors/content";
 import { chartHref } from "@/lib/sectors/views";
@@ -143,6 +144,13 @@ export default async function CompanyProfilePage({ params }: Params) {
           </Link>
         ))}
       </div>
+      {analysisFor(p.ticker) && (
+        <p className="mb-6">
+          <Link href={`/companies/${p.ticker.toLowerCase()}/analysis`} className="text-sm text-accent hover:underline underline-offset-4">
+            Long-term analysis: business, moat, valuation and scenarios →
+          </Link>
+        </p>
+      )}
       {roles.length > 0 && (
         <ul className="text-sm text-ink-2 leading-relaxed mb-8 space-y-1">
           {roles.map((r) => (
