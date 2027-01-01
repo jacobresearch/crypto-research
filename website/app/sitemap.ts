@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/share";
 // Dates are given only where the content has a real one.
 export default function sitemap(): MetadataRoute.Sitemap {
   const daily = briefings();
-  const fixed = ["", "/dashboards", "/companies", "/research", "/reports", "/media", "/about"];
+  const fixed = ["", "/dashboards", "/terminal", "/companies", "/research", "/reports", "/media", "/about"];
   const paths = [
     ...fixed,
     ...categories

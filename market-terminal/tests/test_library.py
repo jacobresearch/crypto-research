@@ -52,3 +52,21 @@ def test_summary_points_leave_out_quotes_and_keep_order():
 def test_substack_added_by_link_matches_by_its_listed_categories():
     assert is_source_match("newsletter_post", "Chipstrat", "ai", ["ai"], None, ["ai", "technology"])
     assert not is_source_match("newsletter_post", "Chipstrat", "crypto", ["crypto"], None, ["ai"])
+
+
+def test_search_across_sectors_matches_every_word():
+    from app.api.main import search_words
+    words = search_words("NVIDIA  capex 100% a")
+    assert words == ["nvidia", "capex", "100"]
+    sql, params = library_query(None, "podcast_episode", 5, 90, words)
+    assert "ANY(categories)" not in sql.split("EXISTS")[0].split("WHERE")[1]
+    assert params.count("%nvidia%") == 3 and params[-1] == 5
+    # Summary text is searched only where it may be shown, and never selected.
+    assert "'claude'" in sql.split("EXISTS")[0].split("WHERE")[1]
+    assert " text" not in sql.split("FROM documents")[0]
+
+
+def test_news_search_keeps_the_score_floor_without_a_category():
+    sql, params = library_query(None, "news_article", 5, 30, ["fed"])
+    assert "score_category" not in sql.split("WHERE")[1]
+    assert params[:3] == ["news_article", 30, 3] and "%fed%" in params

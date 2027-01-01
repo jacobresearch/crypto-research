@@ -1,0 +1,438 @@
+[
+ {
+  "slug": "ai",
+  "title": "How much of the work Claude does on its own"
+ },
+ {
+  "slug": "ai",
+  "title": "MCP servers in the official registry"
+ },
+ {
+  "slug": "ai",
+  "title": "AI agents registered on-chain"
+ },
+ {
+  "slug": "ai",
+  "title": "Paid APIs for agents: x402 calls"
+ },
+ {
+  "slug": "ai",
+  "title": "Energy needed for AI"
+ },
+ {
+  "slug": "ai",
+  "title": "Improving algorithms and data quality"
+ },
+ {
+  "slug": "ai",
+  "title": "How capex guidance moved"
+ },
+ {
+  "slug": "ai",
+  "title": "Capex guidance against what was spent"
+ },
+ {
+  "slug": "ai",
+  "title": "Capex as a share of revenue"
+ },
+ {
+  "slug": "ai",
+  "title": "Developing better semiconductor architectures"
+ },
+ {
+  "slug": "ai",
+  "title": "AI accelerator shipments"
+ },
+ {
+  "slug": "ai",
+  "title": "Where the AI capex goes"
+ },
+ {
+  "slug": "ai",
+  "title": "Who buys NVIDIA's data centre chips"
+ },
+ {
+  "slug": "ai",
+  "title": "NVIDIA and AMD in data centres"
+ },
+ {
+  "slug": "ai",
+  "title": "Guidance against results"
+ },
+ {
+  "slug": "ai",
+  "title": "AWS and Google Cloud revenue"
+ },
+ {
+  "slug": "ai",
+  "title": "What it cost to borrow against a data centre"
+ },
+ {
+  "slug": "ai",
+  "title": "Who pays the rent sets the price"
+ },
+ {
+  "slug": "ai",
+  "title": "When the money falls due"
+ },
+ {
+  "slug": "ai",
+  "title": "Increasing data-centre capacity"
+ },
+ {
+  "slug": "ai",
+  "title": "US data centre construction spending"
+ },
+ {
+  "slug": "ai",
+  "title": "GPUs offered and leased on Akash"
+ },
+ {
+  "slug": "ai",
+  "title": "What customers pay Akash"
+ },
+ {
+  "slug": "ai",
+  "title": "What a GPU-hour costs"
+ },
+ {
+  "slug": "ai",
+  "title": "io.net: GPUs registered, verified and working"
+ },
+ {
+  "slug": "ai",
+  "title": "Enterprise AI adoption in Europe"
+ },
+ {
+  "slug": "ai",
+  "title": "AI adoption by country"
+ },
+ {
+  "slug": "ai",
+  "title": "Hyperscaler free cash flow"
+ },
+ {
+  "slug": "ai",
+  "title": "Training larger and more capable models"
+ },
+ {
+  "slug": "ai",
+  "title": "Allocating additional compute to reasoning"
+ },
+ {
+  "slug": "ai",
+  "title": "Model Training"
+ },
+ {
+  "slug": "ai",
+  "title": "Algorithms & Data"
+ },
+ {
+  "slug": "ai",
+  "title": "Reasoning"
+ },
+ {
+  "slug": "ai",
+  "title": "Chipmakers"
+ },
+ {
+  "slug": "ai",
+  "title": "Training on more data per parameter"
+ },
+ {
+  "slug": "ai",
+  "title": "Margins across the AI value chain"
+ },
+ {
+  "slug": "biotech",
+  "title": "NIH research grants by fiscal year"
+ },
+ {
+  "slug": "biotech",
+  "title": "New drugs approved by the FDA each year"
+ },
+ {
+  "slug": "biotech",
+  "title": "Big pharma R&D spending for each new drug approved"
+ },
+ {
+  "slug": "biotech",
+  "title": "Big pharma R&D spending"
+ },
+ {
+  "slug": "biotech",
+  "title": "AI drug discovery companies' clinical trials"
+ },
+ {
+  "slug": "biotech",
+  "title": "AI-designed drugs furthest along, and what changed"
+ },
+ {
+  "slug": "biotech",
+  "title": "The patent cliff: brand-name drugs losing their last protection"
+ },
+ {
+  "slug": "biotech",
+  "title": "Big pharma's cash and short-term investments"
+ },
+ {
+  "slug": "biotech",
+  "title": "DeSci: tokens funding biology research"
+ },
+ {
+  "slug": "biotech",
+  "title": "AI Drug Pipeline"
+ },
+ {
+  "slug": "biotech",
+  "title": "The Cost of New Drugs"
+ },
+ {
+  "slug": "biotech",
+  "title": "Research Funding"
+ },
+ {
+  "slug": "biotech",
+  "title": "Patent Cliff and Buying Power"
+ },
+ {
+  "slug": "crypto",
+  "title": "Crypto AI inference: tokens served each day"
+ },
+ {
+  "slug": "crypto",
+  "title": "Venice: annualized revenue milestones"
+ },
+ {
+  "slug": "crypto",
+  "title": "DePIN tokens: value today and supply still to come"
+ },
+ {
+  "slug": "crypto",
+  "title": "DePIN token prices over the past year"
+ },
+ {
+  "slug": "crypto",
+  "title": "Helium Mobile: what payers spend on data against what hotspots earn for it"
+ },
+ {
+  "slug": "crypto",
+  "title": "Helium Mobile: data carried by hotspots each month"
+ },
+ {
+  "slug": "crypto",
+  "title": "Bitcoin mining difficulty, year by year"
+ },
+ {
+  "slug": "crypto",
+  "title": "Bitcoin mining difficulty"
+ },
+ {
+  "slug": "crypto",
+  "title": "Bitcoin transactions"
+ },
+ {
+  "slug": "crypto",
+  "title": "Fees as a share of what miners earn"
+ },
+ {
+  "slug": "crypto",
+  "title": "Where protocol fees go"
+ },
+ {
+  "slug": "crypto",
+  "title": "Hyperliquid's buybacks for HYPE holders"
+ },
+ {
+  "slug": "crypto",
+  "title": "Hyperliquid volume by who listed the market"
+ },
+ {
+  "slug": "crypto",
+  "title": "Strategy's paper gains and losses on bitcoin"
+ },
+ {
+  "slug": "crypto",
+  "title": "Bitcoin and the market"
+ },
+ {
+  "slug": "crypto",
+  "title": "Where crypto trades"
+ },
+ {
+  "slug": "crypto",
+  "title": "The largest exchanges"
+ },
+ {
+  "slug": "crypto",
+  "title": "The largest on-chain exchanges"
+ },
+ {
+  "slug": "crypto",
+  "title": "Derivatives open interest"
+ },
+ {
+  "slug": "cybersecurity",
+  "title": "Cyber incidents at banks"
+ },
+ {
+  "slug": "energy",
+  "title": "Where is electricity demand growing?"
+ },
+ {
+  "slug": "energy",
+  "title": "How much power did the fleet deliver?"
+ },
+ {
+  "slug": "fintech",
+  "title": "Who attracted more new money?"
+ },
+ {
+  "slug": "fintech",
+  "title": "How much does Robinhood earn from trading?"
+ },
+ {
+  "slug": "fintech",
+  "title": "Revenue growth: brokers and crypto exchanges"
+ },
+ {
+  "slug": "fintech",
+  "title": "Where did trading pick up?"
+ },
+ {
+  "slug": "fintech",
+  "title": "Was the crypto slowdown specific to the app?"
+ },
+ {
+  "slug": "macro",
+  "title": "Fewer workers, more retirees"
+ },
+ {
+  "slug": "macro",
+  "title": "World trade as a share of GDP"
+ },
+ {
+  "slug": "macro",
+  "title": "US spending on building factories"
+ },
+ {
+  "slug": "macro",
+  "title": "Which currencies central banks hold"
+ },
+ {
+  "slug": "macro",
+  "title": "Dollar stablecoins"
+ },
+ {
+  "slug": "macro",
+  "title": "Governments are spending more on health"
+ },
+ {
+  "slug": "macro",
+  "title": "Pensions are taking a bigger share of GDP"
+ },
+ {
+  "slug": "payments",
+  "title": "How fast payment volume is growing"
+ },
+ {
+  "slug": "payments",
+  "title": "Payment volume by company"
+ },
+ {
+  "slug": "payments",
+  "title": "Take rates: revenue per dollar processed"
+ },
+ {
+  "slug": "payments",
+  "title": "Take rates over time"
+ },
+ {
+  "slug": "robotics",
+  "title": "Do customers pay for the token rewards?"
+ },
+ {
+  "slug": "robotics",
+  "title": "GEODNET: fees and rewards each month"
+ },
+ {
+  "slug": "robotics",
+  "title": "Waymo rides a week"
+ },
+ {
+  "slug": "robotics",
+  "title": "Robot test results"
+ },
+ {
+  "slug": "robotics",
+  "title": "Largest announced rounds and exits"
+ },
+ {
+  "slug": "robotics",
+  "title": "Humanoid robots: what the companies say"
+ },
+ {
+  "slug": "robotics",
+  "title": "DePIN in the physical AI stack: who pays, and how much"
+ },
+ {
+  "slug": "robotics",
+  "title": "Margins at US robotics companies"
+ },
+ {
+  "slug": "robotics",
+  "title": "Japanese robot orders and production"
+ },
+ {
+  "slug": "robotics",
+  "title": "What Japanese robots are used for"
+ },
+ {
+  "slug": "robotics",
+  "title": "Who exports industrial robots"
+ },
+ {
+  "slug": "space-economy",
+  "title": "Who pays for connectivity from orbit?"
+ },
+ {
+  "slug": "space-economy",
+  "title": "How much of Planet’s backlog is cancellable?"
+ },
+ {
+  "slug": "space-economy",
+  "title": "What drove Rocket Lab’s order book past $3 billion?"
+ },
+ {
+  "slug": "stablecoins",
+  "title": "Stablecoins in circulation"
+ },
+ {
+  "slug": "stablecoins",
+  "title": "Who issues the supply"
+ },
+ {
+  "slug": "stablecoins",
+  "title": "The largest stablecoins"
+ },
+ {
+  "slug": "stablecoins",
+  "title": "How stablecoins are backed"
+ },
+ {
+  "slug": "stablecoins",
+  "title": "Where stablecoins live"
+ },
+ {
+  "slug": "tokenization",
+  "title": "Tokenized assets on-chain"
+ },
+ {
+  "slug": "tokenization",
+  "title": "What is being tokenized"
+ },
+ {
+  "slug": "tokenization",
+  "title": "The largest tokenized assets"
+ }
+]

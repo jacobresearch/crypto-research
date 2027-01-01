@@ -202,13 +202,23 @@ def is_source_match(kind: str, source: str, category: str, categories: list, sco
 MAX_CATEGORIES_FOR_OTHERS = 2
 
 
-def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
-    """SQL and parameters for one kind's latest items in a category."""
+SHAREABLE_SQL = """(metadata->'summary'->>'provider') = 'claude'
+               AND COALESCE((metadata->>'preview_only')::boolean, false) = false"""
+MAX_SEARCH_WORDS = 8
+
+
+def search_words(q: str) -> list:
+    """The words of a search, lower-cased, without LIKE wildcards, at most MAX_SEARCH_WORDS."""
+    words = [w.strip().lower().replace("%", "").replace("_", "").replace("\\", "") for w in q.split()]
+    return [w for w in words if len(w) >= 2][:MAX_SEARCH_WORDS]
+
+
+def library_query(category: Optional[str], kind: str, limit: int, days: int, words: Optional[list] = None) -> tuple:
+    """SQL and parameters for one kind's latest items, in a category or across all, matching every word."""
     sql = """
         SELECT kind, source, title, url, published_at, categories, metadata->>'score_category', id,
                metadata->'listed_categories',
-               (metadata->'summary'->>'provider') = 'claude'
-               AND COALESCE((metadata->>'preview_only')::boolean, false) = false AS shareable
+               """ + SHAREABLE_SQL + """ AS shareable
         FROM documents
         WHERE kind = %s
           AND url IS NOT NULL
@@ -218,11 +228,25 @@ def library_query(category: str, kind: str, limit: int, days: int) -> tuple:
     params: list = [kind, days]
     if kind == "news_article":
         # Stories the news agent scored as significant, in the category it chose.
-        sql += " AND (metadata->>'score')::int >= %s AND (metadata->>'score_category' = %s OR %s = ANY(categories))"
-        params += [NEWS_MIN_SCORE, category, category]
-    else:
+        sql += " AND (metadata->>'score')::int >= %s"
+        params.append(NEWS_MIN_SCORE)
+        if category:
+            sql += " AND (metadata->>'score_category' = %s OR %s = ANY(categories))"
+            params += [category, category]
+    elif category:
         sql += " AND %s = ANY(categories)"
         params.append(category)
+    point_kinds = POINT_KINDS.get(kind, [])
+    for word in words or []:
+        # Each word in the title or source, or in a summary point that may be shown.
+        like = f"%{word}%"
+        sql += " AND (title ILIKE %s OR source ILIKE %s"
+        params += [like, like]
+        if point_kinds:
+            sql += f""" OR (({SHAREABLE_SQL}) AND EXISTS (
+                SELECT 1 FROM items i WHERE i.document_id = documents.id AND i.kind = ANY(%s) AND i.text ILIKE %s))"""
+            params += [point_kinds, like]
+        sql += ")"
     sql += " ORDER BY published_at DESC LIMIT %s;"
     params.append(limit)
     return sql, params
@@ -273,4 +297,31 @@ def library(
                 # episode also tagged fintech, say) is too loosely related to list under each.
                 found = [i for i in found if i.source_match or len(i.categories) <= MAX_CATEGORIES_FOR_OTHERS]
                 items += sorted(found, key=lambda i: not i.source_match)[:limit]
+    return items
+
+
+@app.get("/library/search", response_model=List[LibraryItem])
+def library_search(
+    q: str = "",
+    kinds: str = ",".join(LIBRARY_KINDS),
+    limit: int = Query(10, ge=1, le=50),
+    days: int = Query(120, ge=1, le=365),
+):
+    """Across every sector: the latest items of each kind, or those matching every word of q."""
+    wanted = [k for k in kinds.split(",") if k in LIBRARY_KINDS]
+    if not wanted:
+        raise HTTPException(status_code=400, detail=f"kinds must be among {', '.join(LIBRARY_KINDS)}")
+    words = search_words(q)
+    items: List[LibraryItem] = []
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            for kind in wanted:
+                cur.execute(*library_query(None, kind, limit, days, words))
+                rows = cur.fetchall()
+                points = summary_points(cur, kind, [row[7] for row in rows if row[9]])
+                items += [
+                    LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
+                                source_match=True, points=points.get(doc_id, []))
+                    for k, src, t, u, p, c, sc, doc_id, listed, _ in rows
+                ]
     return items
