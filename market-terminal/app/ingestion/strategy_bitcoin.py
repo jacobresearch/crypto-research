@@ -82,18 +82,33 @@ def latest_filed(rows: list) -> dict:
 
 
 def quarters(rows: list) -> list:
+    """Quarterly figures: a filed three-month value where there is one; otherwise the
+    year-to-date figure less the year-to-date figure one quarter earlier (marked calculated)."""
     by_period = latest_filed([r for r in rows if r.get("start") and r["start"] >= FIRST_PERIOD])
     out = {}
     for (start, end), r in by_period.items():
         if 80 <= days(start, end) <= 100:
             out[quarter_of(end)] = {"quarter": quarter_of(end), "end": end, "usd_bn": round(r["val"] / 1e9, 3), "calculated": False, "form": r.get("form")}
-    for (start, end), r in by_period.items():
+    # Year to date: periods starting 1 January and ending at a quarter end.
+    ytd = {end: r["val"] for (start, end), r in by_period.items() if start.endswith("-01-01") and start[:4] == end[:4]}
+    for end, val in sorted(ytd.items()):
         q = quarter_of(end)
-        if days(start, end) > 350 and q not in out:
-            nine = next((v for (s, e), v in by_period.items() if s == start and 260 <= days(s, e) <= 280), None)
-            if nine:
-                out[q] = {"quarter": q, "end": end, "usd_bn": round((r["val"] - nine["val"]) / 1e9, 3), "calculated": True,
-                          "formula": "full year less nine months", "form": r.get("form")}
+        if q in out or end.endswith("-03-31"):
+            continue
+        prev_end = {"06-30": "03-31", "09-30": "06-30", "12-31": "09-30"}[end[5:]]
+        prev = ytd.get(f"{end[:4]}-{prev_end}")
+        if prev is None:
+            continue
+        out[q] = {"quarter": q, "end": end, "usd_bn": round((val - prev) / 1e9, 3), "calculated": True,
+                  "formula": f"year to {end} less year to {end[:4]}-{prev_end}", "form": by_period[(f"{end[:4]}-01-01", end)].get("form")}
+    # A first quarter missing its own figure: the half year less the second quarter.
+    for end, val in ytd.items():
+        if end.endswith("-06-30"):
+            q1 = f"{end[:4]}-Q1"
+            q2 = out.get(f"{end[:4]}-Q2")
+            if q1 not in out and q2 and not q2["calculated"]:
+                out[q1] = {"quarter": q1, "end": f"{end[:4]}-03-31", "usd_bn": round(val / 1e9 - q2["usd_bn"], 3), "calculated": True,
+                           "formula": "half year less the second quarter", "form": by_period[(f"{end[:4]}-01-01", end)].get("form")}
     return sorted(out.values(), key=lambda q: q["end"])
 
 
