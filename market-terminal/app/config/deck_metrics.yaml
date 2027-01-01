@@ -6,7 +6,14 @@
 #     calendar  - "Q3 2026", "Q3'26": calendar quarters
 #     fy_minus_1 - "Q3 FY27": fiscal year ends in January, so fiscal Q3 FY27 is
 #                  reported as calendar Q3 2026 (NVIDIA)
+#     fy_june   - "FY27 Q1": fiscal year ends in June, so fiscal Q1 FY27 is calendar
+#                  Q3 2026 (Microsoft)
+#     fy_sept   - "FQ1-27": fiscal year ends around 1 September, so fiscal Q1 FY27
+#                  (September to November 2026) is filed as Q4 2026 (Micron)
+#     TSMC's "3Q26" is read as calendar Q3 2026.
 #   note: shown with the data
+#   categories: website sectors the company's documents belong to (default ai)
+#   enabled: false keeps the definitions without extracting anything yet
 #   metrics: key -> definition given to the model. Units: usd_bn, usd_m or pct.
 #   A metric starting guide_ is the company's outlook for a later quarter.
 
@@ -50,3 +57,171 @@ companies:
       net_income_gaap: GAAP net income.
       guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
       guide_gross_margin_non_gaap: Non-GAAP gross margin outlook for the next quarter.
+
+  # --- Batch 1: hyperscalers. Definitions ready, extraction not switched on. -----------
+  MSFT:
+    name: Microsoft
+    periods: fy_june
+    enabled: false
+    categories: [ai]
+    note: >-
+      Microsoft's fiscal year ends in June: fiscal Q1 FY27 (July to September 2026) is shown as
+      Q3 2026. From FY27 it reports two segments, Agents and Infra and Devices and Consumer, and
+      recast earlier quarters; before that it reported three.
+    metrics:
+      revenue: Total revenue for the quarter.
+      agents_infra_revenue: Agents and Infra segment revenue (from FY27, with recast comparisons).
+      devices_consumer_revenue: Devices and Consumer segment revenue (from FY27, with recast comparisons).
+      intelligent_cloud_revenue: Intelligent Cloud segment revenue (reported until FY26).
+      productivity_revenue: Productivity and Business Processes segment revenue (reported until FY26).
+      more_personal_computing_revenue: More Personal Computing segment revenue (reported until FY26).
+      microsoft_cloud_revenue: Microsoft Cloud revenue.
+      azure_growth: Azure (and other cloud services) revenue growth year on year, percent, as reported (not constant currency).
+      commercial_rpo: Commercial remaining performance obligation, the balance at quarter end.
+      gross_margin: Gross margin percentage.
+      operating_income: Operating income (GAAP).
+      net_income_gaap: Net income, GAAP.
+      capex_incl_finance_leases: Capital expenditures including finance leases for the quarter.
+      cash_paid_for_ppe: Cash paid for property and equipment for the quarter.
+      free_cash_flow: Free cash flow for the quarter, as Microsoft reports it.
+  GOOGL:
+    name: Alphabet
+    periods: calendar
+    enabled: false
+    categories: [ai]
+    note: Alphabet reports calendar quarters. Quarters without earnings slides are read from the earnings release.
+    metrics:
+      revenue: Total revenues for the quarter.
+      google_services_revenue: Google Services segment revenue.
+      google_cloud_revenue: Google Cloud segment revenue.
+      google_cloud_operating_income: Google Cloud segment operating income.
+      search_revenue: Google Search & other revenue.
+      youtube_ads_revenue: YouTube ads revenue.
+      operating_income: Total operating income.
+      operating_margin: Operating margin, percent.
+      net_income_gaap: Net income.
+      capex: Purchases of property and equipment (capital expenditures) for the quarter.
+      free_cash_flow: Free cash flow for the quarter.
+  AMZN:
+    name: Amazon
+    periods: calendar
+    enabled: false
+    categories: [ai]
+    note: >-
+      Amazon reports calendar quarters. Its slides give free cash flow and capital spending for
+      the trailing twelve months, stored as such, not as quarterly figures.
+    metrics:
+      revenue: Net sales for the quarter.
+      aws_revenue: AWS segment net sales.
+      aws_operating_income: AWS segment operating income.
+      north_america_revenue: North America segment net sales.
+      international_revenue: International segment net sales.
+      advertising_revenue: Advertising services net sales.
+      operating_income: Operating income.
+      net_income_gaap: Net income.
+      capex_ttm: Purchases of property and equipment, net of proceeds from sales and incentives, trailing twelve months.
+      free_cash_flow_ttm: Free cash flow, trailing twelve months, as Amazon defines it.
+      guide_revenue: Net sales guidance for the next quarter (midpoint), with the range.
+      guide_operating_income: Operating income guidance for the next quarter (midpoint), with the range.
+  META:
+    name: Meta
+    periods: calendar
+    enabled: false
+    categories: [ai]
+    note: Meta reports calendar quarters.
+    metrics:
+      revenue: Total revenue for the quarter.
+      family_of_apps_revenue: Family of Apps segment revenue.
+      reality_labs_revenue: Reality Labs segment revenue.
+      family_of_apps_operating_income: Family of Apps segment operating income.
+      reality_labs_operating_income: Reality Labs segment operating income (a loss is negative).
+      operating_income: Total income from operations.
+      operating_margin: Operating margin, percent.
+      net_income_gaap: Net income.
+      capex: Capital expenditures, including principal payments on finance leases, for the quarter.
+      free_cash_flow: Free cash flow for the quarter.
+      guide_revenue: Revenue outlook for the next quarter (midpoint), with the range.
+
+  # --- Batch 2: semiconductor supply chain. -------------------------------------------
+  TSM:
+    name: TSMC
+    periods: calendar
+    enabled: false
+    categories: [ai]
+    note: >-
+      TSMC reports calendar quarters in New Taiwan dollars and gives revenue and capital
+      spending in US dollars too; only the US dollar figures and percentages are kept.
+    metrics:
+      revenue_usd: Net revenue in US dollars.
+      hpc_share: High Performance Computing share of net revenue by platform, percent.
+      smartphone_share: Smartphone share of net revenue by platform, percent.
+      node_3nm_share: 3-nanometre share of wafer revenue, percent.
+      node_5nm_share: 5-nanometre share of wafer revenue, percent.
+      node_7nm_share: 7-nanometre share of wafer revenue, percent.
+      advanced_nodes_share: Share of wafer revenue from 7-nanometre and more advanced technologies, percent.
+      gross_margin: Gross margin, percent.
+      operating_margin: Operating margin, percent.
+      capex_usd: Capital expenditures for the quarter in US dollars.
+      guide_revenue: Revenue guidance for the next quarter in US dollars (midpoint), with the range.
+      guide_gross_margin: Gross margin guidance for the next quarter (midpoint), with the range.
+      guide_operating_margin: Operating margin guidance for the next quarter (midpoint), with the range.
+  MU:
+    name: Micron
+    periods: fy_sept
+    enabled: false
+    categories: [ai]
+    note: >-
+      Micron's fiscal year ends around 1 September: fiscal Q1 FY27 (September to November 2026)
+      is shown as Q4 2026. Its business units were reorganised in fiscal 2026.
+    metrics:
+      revenue: Revenue for the quarter.
+      dram_revenue: DRAM revenue.
+      nand_revenue: NAND revenue.
+      cloud_memory_revenue: Cloud Memory Business Unit revenue (from fiscal 2026).
+      compute_networking_revenue: Compute and Networking Business Unit revenue (until fiscal 2025).
+      gross_margin_non_gaap: Non-GAAP gross margin, percent.
+      operating_income_non_gaap: Non-GAAP operating income.
+      net_income_gaap: GAAP net income.
+      capex_net: Net capital expenditures for the quarter, as Micron reports them.
+      free_cash_flow: Adjusted free cash flow for the quarter.
+      guide_revenue: Revenue guidance for the next quarter (midpoint), with the range.
+      guide_gross_margin_non_gaap: Non-GAAP gross margin guidance for the next quarter (midpoint), with the range.
+
+  # --- Batch 3: fintech. ---------------------------------------------------------------
+  COIN:
+    name: Coinbase
+    periods: calendar
+    enabled: false
+    categories: [fintech, crypto]
+    note: Coinbase reports calendar quarters. Earlier quarters come from its shareholder letters.
+    metrics:
+      revenue: Total revenue for the quarter.
+      transaction_revenue: Transaction revenue.
+      consumer_transaction_revenue: Consumer transaction revenue.
+      institutional_transaction_revenue: Institutional transaction revenue.
+      subscription_services_revenue: Subscription and services revenue.
+      stablecoin_revenue: Stablecoin revenue.
+      total_trading_volume: Total trading volume for the quarter.
+      assets_on_platform: Assets on platform at quarter end.
+      net_income_gaap: Net income (a loss is negative).
+      adjusted_ebitda: Adjusted EBITDA.
+      total_operating_expenses: Total operating expenses.
+      guide_subscription_services_revenue: Subscription and services revenue outlook for the next quarter (midpoint), with the range.
+  HOOD:
+    name: Robinhood
+    periods: calendar
+    enabled: false
+    categories: [fintech]
+    note: Robinhood reports calendar quarters.
+    metrics:
+      revenue: Total net revenues for the quarter.
+      transaction_revenue: Transaction-based revenues.
+      options_revenue: Options transaction revenue.
+      equities_revenue: Equities transaction revenue.
+      crypto_revenue: Cryptocurrencies transaction revenue.
+      net_interest_revenue: Net interest revenues.
+      other_revenue: Other revenues.
+      net_income_gaap: Net income (a loss is negative).
+      adjusted_ebitda: Adjusted EBITDA.
+      total_platform_assets: Total platform assets at quarter end.
+      net_deposits: Net deposits for the quarter.

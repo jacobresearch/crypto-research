@@ -9,13 +9,23 @@
 #   pages:   listing pages with links to the PDFs (for sites not on Q4)
 #   match:   optional pattern a PDF link must match (case ignored), when the
 #            default (presentation, slides, deck) picks the wrong files
+#   page_template: a results page per quarter, with {year} and {quarter} (TSMC)
+#   files:   document addresses per quarter, with {yy} (two-digit year) and {quarter}
+#            (Microsoft's slides, by fiscal year)
+#   documents: extra kinds to keep besides the presentation: release (earnings
+#            release, kept in releases/) and transcript (kept in transcripts/, private).
+#            A quarter with no presentation always gets its release, in the main folder.
 #   enabled: false to skip a company
 #
-# Checked 1 January 2027: NVIDIA, Coinbase, PayPal and Meta answer on the Q4 feed;
-# AMD lists its slides on its financial results page. Robinhood refused an automated
-# browser, so its decks may still need to be saved by hand.
+# Checked 1 January 2027: NVIDIA, Coinbase, PayPal, Meta, Alphabet, Amazon and Micron
+# answer on the Q4 feed; AMD lists its slides on its financial results page; TSMC has
+# a page per quarter; Microsoft's slides are PowerPoint files behind aka.ms links.
+# Robinhood refused an automated browser, so its decks may need to be saved by hand.
 
 start_year: 2023
+
+# Only the ten companies being onboarded are switched on; the rest wait until a
+# dashboard needs them (enabled: false).
 
 companies:
   NVDA:
@@ -28,21 +38,42 @@ companies:
     ir: https://investor.coinbase.com
   PYPL:
     ir: https://investor.pypl.com
+    enabled: false
+  MSFT:
+    ir: https://www.microsoft.com/en-us/investor
+    files:
+      - https://aka.ms/slidesfy{yy}q{quarter}
+  GOOGL:
+    ir: https://abc.xyz
+    documents: [release]
+  AMZN:
+    ir: https://ir.aboutamazon.com
+    documents: [release]
   META:
     ir: https://investor.atmeta.com
+    documents: [release]
+  TSM:
+    ir: https://investor.tsmc.com/english
+    page_template: https://investor.tsmc.com/english/quarterly-results/{year}/q{quarter}
   HOOD:
     ir: https://investors.robinhood.com
   IBKR:
     ir: https://investors.interactivebrokers.com
+    enabled: false
   MU:
     ir: https://investors.micron.com
   SCHW:
     ir: https://www.aboutschwab.com/investor-relations
+    enabled: false
   NU:
     ir: https://www.investidores.nu/en
+    enabled: false
   ETOR:
     ir: https://investors.etoro.com
+    enabled: false
   BLSH:
     ir: https://investors.bullish.com
+    enabled: false
   GEMI:
     ir: https://investors.gemini.com
+    enabled: false

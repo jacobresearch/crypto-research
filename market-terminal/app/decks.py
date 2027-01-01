@@ -6,8 +6,10 @@
                                                  # check pre-written answers, write the result to a file
     python -m app.decks --load metrics.json      # store a checked result in the database
 
-Reads the PDFs in market-terminal/data/investor_pdfs/<TICKER>/ for the companies in
-app/config/deck_metrics.yaml. For each deck it has not read (by SHA-256):
+Reads the PDFs (and PowerPoint files, for Microsoft) in
+market-terminal/data/investor_pdfs/<TICKER>/ for the companies in
+app/config/deck_metrics.yaml (a company marked enabled: false is skipped).
+For each deck it has not read (by SHA-256):
 1. extracts the text of each page;
 2. asks Claude Code for the figures listed for that company, each with the period
    it covers, the page and an exact quote from the page;
@@ -27,6 +29,8 @@ import hashlib
 import json
 import re
 import sys
+import time
+import zipfile
 from datetime import date
 from pathlib import Path
 from typing import Optional
@@ -48,9 +52,25 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
 # --- Reading a deck ------------------------------------------------------------------
 
 def page_texts(path: Path) -> list:
+    if path.suffix.lower() == ".pptx":
+        return slide_texts(path)
     import pdfplumber
     with pdfplumber.open(path) as pdf:
         return [re.sub(r"\s+", " ", page.extract_text() or "").strip() for page in pdf.pages]
+
+
+def slide_texts(path: Path) -> list:
+    """The text of each slide of a PowerPoint file, in order (a .pptx is a zip of XML)."""
+    import html
+    with zipfile.ZipFile(path) as z:
+        names = sorted((n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)),
+                       key=lambda n: int(re.search(r"(\d+)", n.rsplit("/", 1)[-1]).group(1)))
+        slides = []
+        for name in names:
+            xml = z.read(name).decode("utf-8", "replace")
+            paragraphs = [" ".join(re.findall(r"<a:t>([^<]*)</a:t>", p)) for p in re.split(r"</a:p>", xml)]
+            slides.append(re.sub(r"\s+", " ", html.unescape(" ".join(t for t in paragraphs if t))).strip())
+        return slides
 
 
 def sha256_of(path: Path) -> str:
@@ -64,23 +84,36 @@ def normalise(text: str) -> str:
 
 # --- Periods -------------------------------------------------------------------------
 
+# How each style's fiscal quarters map to calendar quarters: fiscal (year, quarter) ->
+# (years to add, calendar quarter). Fiscal quarters that end a month or two from a
+# calendar quarter are filed under the nearest one (NVIDIA's October quarter is Q3).
+FISCAL = {
+    "calendar": {1: (0, 1), 2: (0, 2), 3: (0, 3), 4: (0, 4)},
+    "fy_minus_1": {1: (-1, 1), 2: (-1, 2), 3: (-1, 3), 4: (-1, 4)},  # year ends late January (NVIDIA)
+    "fy_june": {1: (-1, 3), 2: (-1, 4), 3: (0, 1), 4: (0, 2)},       # year ends June (Microsoft)
+    "fy_sept": {1: (-1, 4), 2: (0, 1), 3: (0, 2), 4: (0, 3)},        # year ends around 1 September (Micron)
+}
+QUARTER_FORMS = (
+    (r"FY\s*'?(\d{4}|\d{2})\s*-?\s*Q([1-4])\b", (2, 1)),                   # FY27 Q1
+    (r"\bF?Q([1-4])\s*[-']?\s*(?:FY\s*)?'?\s*(\d{4}|\d{2})\b", (1, 2)),     # Q3 FY27, Q3'26, Q3 2026, FQ1-27
+    (r"\b([1-4])Q\s*'?(\d{4}|\d{2})\b", (1, 2)),                            # 3Q26 (TSMC)
+)
+
+
 def quarter_of(period: str, style: str) -> Optional[str]:
     """A deck's name for a quarter as a calendar quarter, "2026-Q3"; None if it can't be read.
 
-    fy_minus_1: "Q3 FY27", "Q3 FY 2027" -> 2026-Q3.  calendar: "Q3 2026", "Q3'26", "Q3’26" -> 2026-Q3.
+    fy_minus_1: "Q3 FY27" -> 2026-Q3.  fy_june: "FY27 Q1" -> 2026-Q3.  fy_sept: "FQ1-27" -> 2026-Q4.
+    calendar: "Q3 2026", "Q3'26", "3Q26" -> 2026-Q3.
     """
     text = period.replace("’", "'").upper()
-    if style == "fy_minus_1":
-        m = re.search(r"Q([1-4])\s*FY\s*'?(\d{4}|\d{2})\b", text)
-        if not m:
-            return None
-        year = int(m.group(2)) + (2000 if len(m.group(2)) == 2 else 0) - 1
-        return f"{year}-Q{m.group(1)}"
-    m = re.search(r"Q([1-4])\s*'?\s*(\d{4}|\d{2})\b", text)
-    if not m:
-        return None
-    year = int(m.group(2)) + (2000 if len(m.group(2)) == 2 else 0)
-    return f"{year}-Q{m.group(1)}"
+    for pattern, (q_group, y_group) in QUARTER_FORMS:
+        m = re.search(pattern, text)
+        if m:
+            year = int(m.group(y_group)) + (2000 if len(m.group(y_group)) == 2 else 0)
+            add, quarter = FISCAL[style][int(m.group(q_group))]
+            return f"{year + add}-Q{quarter}"
+    return None
 
 
 # --- Checking an answer ----------------------------------------------------------------
@@ -140,11 +173,13 @@ def check(answer: dict, pages: list, company: dict) -> tuple:
 
 # --- The model's part -------------------------------------------------------------------
 
-SYSTEM = """You extract figures from a company's quarterly investor presentation for an
-independent market analyst. Copy numbers exactly as the deck writes them.
+SYSTEM = """You extract figures from a company's quarterly investor presentation (or, where it
+publishes none, its earnings release) for an independent market analyst. Copy numbers
+exactly as the document writes them.
 
 Rules:
-- Extract only the metrics listed. Skip a metric the deck does not state.
+- Extract only the metrics listed. Skip a metric the deck does not state; never work one out
+  from other figures, convert currencies or estimate.
 - For each figure give the period exactly as the deck names it (for example "Q3 FY27" or
   "Q3'26"), the value in the deck's own unit (usd_bn for "$ in billions" or "$57.0B",
   usd_m for "$ in millions" tables, pct for percentages), the page from the [p. N] markers,
@@ -239,13 +274,14 @@ def process_deck(path: Path, ticker: str, company: dict, answer: dict) -> dict:
     if not quarter:
         raise ValueError(f"{path.name}: deck period {answer.get('deck_period')!r} not understood")
     return {"file": f"{ticker}/{path.name}", "sha256": sha256_of(path), "quarter": quarter,
-            "figures": kept, "kept": len(kept), "dropped": dropped}
+            "figures": kept, "kept": len(kept), "dropped": dropped, "chars": sum(len(p) for p in pages)}
 
 
 def decks_for(ticker: str, root: Path = DECKS_DIR) -> list:
-    """The company's PDFs, one per distinct file content."""
+    """The company's PDFs and PowerPoint files, one per distinct file content."""
     seen, out = set(), []
-    for path in sorted((root / ticker).glob("*.pdf")):
+    folder = root / ticker
+    for path in sorted([*folder.glob("*.pdf"), *folder.glob("*.pptx")]):
         digest = sha256_of(path)
         if digest not in seen:
             seen.add(digest)
@@ -273,8 +309,8 @@ def store(conn, metadata: dict, decks: list) -> None:
                 INSERT INTO documents (kind, source, title, published_at, dedupe_key, categories, status, metadata)
                 VALUES (%s, %s, %s, NULL, %s, %s, 'summarised', %s)
                 ON CONFLICT (dedupe_key) DO UPDATE SET status = 'summarised', metadata = EXCLUDED.metadata, updated_at = NOW();
-            """, (KIND, ticker, deck["file"], documents.dedupe_key(KIND, guid=deck["sha256"]), ["ai"],
-                  Json({k: deck[k] for k in ("file", "sha256", "quarter", "kept", "dropped")})))
+            """, (KIND, ticker, deck["file"], documents.dedupe_key(KIND, guid=deck["sha256"]), deck.get("categories") or ["ai"],
+                  Json({k: deck[k] for k in ("file", "sha256", "quarter", "kept", "dropped", "chars", "seconds") if k in deck})))
         metadata["as_of"] = date.today().isoformat()
         quarters = sum(len(c["quarters"]) for c in metadata.get("companies", {}).values())
         cur.execute("""
@@ -324,12 +360,13 @@ def main(argv: Optional[list] = None) -> None:
 
     processed, failures = [], []
     for ticker, company in config.items():
-        if args.ticker and ticker != args.ticker:
+        if (args.ticker and ticker != args.ticker) or company.get("enabled") is False:
             continue
         for path in decks_for(ticker, args.root):
             digest = sha256_of(path)
             if digest in done:
                 continue
+            started = time.monotonic()
             try:
                 if args.answers:
                     answer_path = args.answers / f"{ticker}__{path.stem}.json"
@@ -342,9 +379,12 @@ def main(argv: Optional[list] = None) -> None:
             except Exception as exc:  # noqa: BLE001 - one bad deck must not stop the rest
                 failures.append(f"{ticker}/{path.name}: {exc}")
                 continue
+            deck["seconds"] = round(time.monotonic() - started, 1)
+            deck["categories"] = company.get("categories") or ["ai"]
             merge(metadata, ticker, company, deck)
             processed.append(deck)
-            print(f"{deck['file']}: {deck['quarter']}, {deck['kept']} figures kept, {len(deck['dropped'])} dropped")
+            print(f"{deck['file']}: {deck['quarter']}, {deck['kept']} figures kept, {len(deck['dropped'])} dropped"
+                  f" ({deck['seconds']}s, {deck['chars']:,} characters read)")
             for reason in deck["dropped"]:
                 print(f"  dropped {reason}")
 
@@ -356,6 +396,10 @@ def main(argv: Optional[list] = None) -> None:
                 store(conn, metadata, processed)
         finally:
             conn.close()
+    if processed:
+        seconds = sum(d["seconds"] for d in processed)
+        print(f"Read {len(processed)} documents in {seconds / 60:.1f} minutes "
+              f"({seconds / len(processed):.0f}s each, {sum(d['chars'] for d in processed):,} characters).")
     print(describe(metadata))
     for failure in failures:
         print(f"Failed: {failure}", file=sys.stderr)

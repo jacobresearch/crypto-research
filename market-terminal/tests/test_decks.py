@@ -52,3 +52,22 @@ def test_own_quarter_beats_comparison_columns_and_millions_become_billions():
     slot = meta["companies"]["AMD"]["quarters"]["2024-Q4"]["data_center_revenue"]
     assert slot["value"] == 3.86 and slot["own"] and slot["file"] == "AMD/q4-24.pdf"
     assert len(meta["companies"]["AMD"]["decks"]) == 2
+
+
+def test_fiscal_styles_and_other_quarter_forms():
+    assert decks.quarter_of("FY27 Q1", "fy_june") == "2026-Q3"      # Microsoft, July-September 2026
+    assert decks.quarter_of("Q3 FY26", "fy_june") == "2026-Q1"
+    assert decks.quarter_of("FQ1-27", "fy_sept") == "2026-Q4"       # Micron, September-November 2026
+    assert decks.quarter_of("Q4 FY26", "fy_sept") == "2026-Q3"
+    assert decks.quarter_of("3Q26", "calendar") == "2026-Q3"        # TSMC
+    assert decks.quarter_of("Q3 2026", "calendar") == "2026-Q3"
+
+
+def test_powerpoint_slides_are_read_in_order(tmp_path):
+    import zipfile
+    path = tmp_path / "SlidesFY27q1.pptx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("ppt/slides/slide10.xml", "<a:p><a:t>Outlook</a:t></a:p>")
+        z.writestr("ppt/slides/slide2.xml", "<a:p><a:t>Revenue</a:t><a:t>$92.3B</a:t></a:p><a:p><a:t>Azure &amp; cloud</a:t></a:p>")
+        z.writestr("ppt/slides/slide1.xml", "<a:p><a:t>FY27 Q1</a:t></a:p>")
+    assert decks.page_texts(path) == ["FY27 Q1", "Revenue $92.3B Azure & cloud", "Outlook"]

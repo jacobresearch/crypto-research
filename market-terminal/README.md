@@ -1,0 +1,37 @@
+# Market terminal
+
+Imports, signals and agents behind jacobjoseph.net's dashboards. The API runs on
+Railway; the agents run on the Mac mini (pipeline/scripts) and in GitHub Actions.
+
+## Company onboarding
+
+Company figures come from quarterly investor documents, in two steps that run each
+morning in `pipeline/scripts/run_corporate.sh`:
+
+1. `app.deck_collector` downloads presentations (and, where a quarter has none, the
+   earnings release) into `data/investor_pdfs/<TICKER>/`, per
+   `app/config/deck_sources.yaml`.
+2. `app.decks` extracts the figures defined in `app/config/deck_metrics.yaml`, keeping
+   only figures whose quote is on the page, into the `company_deck_metrics` signal.
+
+A company's definitions can sit in `deck_metrics.yaml` with `enabled: false` while its
+documents are collected; nothing is extracted until it is switched on.
+
+**Rule:** a company is onboarded only if it improves an existing dashboard or enables a
+new comparison. Progress is measured in companies with checked history, not PDFs.
+
+**Order:** done: NVIDIA, AMD. Batch 1: Microsoft, Alphabet, Amazon, Meta (AI financials).
+Batch 2: TSMC, Micron (chip supply chain). Batch 3: Coinbase, Robinhood (fintech).
+
+**Before switching a batch on, check:**
+
+- every quarter since 2023 has a document (`.sources.json` in each folder lists each
+  file's address and reporting period); fill gaps by hand;
+- no duplicates (the collector keeps one copy per content hash);
+- fiscal periods map to the right calendar quarter (`periods` in deck_metrics.yaml);
+- after extraction, spot-check figures against the pages quoted, at least two quarters
+  per company; missing figures stay blank, never estimated;
+- note the time per document that `app.decks` prints, to plan the next batches.
+
+Run one company by hand: `./venv/bin/python -m app.decks --ticker MSFT` after setting
+its `enabled` to true.
