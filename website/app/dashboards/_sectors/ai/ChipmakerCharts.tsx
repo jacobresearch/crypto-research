@@ -78,9 +78,9 @@ export async function CapexGoes() {
   return (
     <QuarterlyLinesCard
       title="Where the AI capex goes"
-      what={`In ${quarterName(common.q)} Microsoft, Amazon, Alphabet, Meta and Oracle spent ${usd(h.capex)} on capex and were left with ${usd(
-        h.fcf,
-      )} of free cash flow. NVIDIA, which sells them much of the hardware, had ${dc !== undefined ? `${usd(dc)} of data centre revenue and ` : ""}${usd(
+      what={`In ${quarterName(common.q)} Microsoft, Amazon, Alphabet, Meta and Oracle spent ${usd(h.capex)} on capex, leaving ${
+        h.fcf < 0 ? `a free cash flow deficit of ${usd(-h.fcf)}` : `${usd(h.fcf)} of free cash flow`
+      }. NVIDIA, which sells them much of the hardware, had ${dc !== undefined ? `${usd(dc)} of data centre revenue and ` : ""}${usd(
         common.value,
       )} of free cash flow.`}
       views={views}
