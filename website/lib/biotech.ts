@@ -58,6 +58,7 @@ export type PharmaSheetsData = {
     ticker: string;
     name: string;
     as_of: string;
+    cash_includes_restricted?: boolean;
     cash_and_investments_bn: number | null;
     debt_bn: number | null;
     net_cash_bn: number | null;
@@ -76,8 +77,13 @@ export type DesciData = {
     fdv_usd: number | null;
     volume_24h_usd: number | null;
     change_1y_pct: number | null;
+    bio?: boolean;
+    does?: string | null;
+    turnover?: number | null;
   }[];
   total_market_cap_usd: number;
+  bio_market_cap_usd?: number;
+  bio_tokens?: number;
   small_cap_share_of_tokens: number | null;
   median_turnover: number | null;
   source: string;

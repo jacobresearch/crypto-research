@@ -21,6 +21,13 @@ SIGNAL_NAME = "desci_markets"
 CATEGORY = "decentralized-science-desci"
 SOURCE = "https://www.coingecko.com/en/categories/decentralized-science-desci"
 SMALL_CAP_USD = 30e6
+# CoinGecko's category also counts data, storage and compute networks (OriginTrail, Silencio,
+# Gridcoin). These are the ones funding biology and drug research, shown on the Biotech page.
+BIO_IDS = {"bio-protocol": "Launches and funds research DAOs (bioDAOs)",
+           "vitadao": "Funds longevity research",
+           "researchcoin": "Pays for peer review and open research (ResearchHub)",
+           "hairdao": "Funds hair-loss research",
+           "nova-3": "Bittensor subnet for drug discovery (NOVA)"}
 MIN_CAP_USD = 1e6  # below this a token is too thin to say anything about
 
 
@@ -40,6 +47,7 @@ def row(c: dict) -> dict:
             "turnover": round(vol / cap, 4) if cap else None,
             "change_30d_pct": c.get("price_change_percentage_30d_in_currency"),
             "change_1y_pct": c.get("price_change_percentage_1y_in_currency"),
+            "bio": c["id"] in BIO_IDS, "does": BIO_IDS.get(c["id"]),
             "circulating_share": round(c["circulating_supply"] / c["total_supply"], 4)
             if c.get("circulating_supply") and c.get("total_supply") else None}
 
@@ -50,12 +58,14 @@ def build(today: date, stored: Optional[dict], conn, fetch=get) -> tuple:
     tokens = [row(c) for c in coins if (c.get("market_cap") or 0) >= MIN_CAP_USD]
     tokens.sort(key=lambda r: -(r["market_cap_usd"] or 0))
     total = sum(t["market_cap_usd"] or 0 for t in tokens)
+    bio = [t for t in tokens if t["bio"]]
     small = [t for t in tokens if (t["market_cap_usd"] or 0) < SMALL_CAP_USD]
     history = dict((stored or {}).get("history_market_cap_musd") or {})
     history[today.isoformat()] = round(total / 1e6, 1)
     metadata = {
         "as_of": today.isoformat(), "tokens": tokens,
-        "total_market_cap_usd": round(total), "total_fdv_usd": round(sum(t["fdv_usd"] or 0 for t in tokens)),
+        "total_market_cap_usd": round(total), "bio_market_cap_usd": round(sum(t["market_cap_usd"] or 0 for t in bio)),
+        "bio_tokens": len(bio), "total_fdv_usd": round(sum(t["fdv_usd"] or 0 for t in tokens)),
         "small_cap_share_of_tokens": round(len(small) / len(tokens), 3) if tokens else None,
         "median_turnover": median([t["turnover"] for t in tokens if t["turnover"] is not None]),
         "history_market_cap_musd": dict(sorted(history.items())[-730:]),

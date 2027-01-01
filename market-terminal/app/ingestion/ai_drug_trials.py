@@ -25,11 +25,11 @@ SIGNAL_NAME = "ai_drug_trials"
 API = "https://clinicaltrials.gov/api/v2/studies"
 SOURCE = "https://clinicaltrials.gov/"
 FIELDS = "NCTId,BriefTitle,OverallStatus,StartDate,Phase,LeadSponsorName,Condition,LastUpdatePostDate"
-# (display name, text searched, words the lead sponsor's name must contain)
+# (display name, sponsor names searched, words the lead sponsor's name must contain). Each trial
+# counts once: Exscientia, bought by Recursion in November 2024, is counted with Recursion.
 COMPANIES = [
     ("Insilico Medicine", "Insilico Medicine", ("insilico",)),
-    ("Recursion", "Recursion Pharmaceuticals", ("recursion",)),
-    ("Exscientia", "Exscientia", ("exscientia",)),
+    ("Recursion", ("Recursion Pharmaceuticals", "Exscientia"), ("recursion", "exscientia")),
     ("Schrödinger", "Schrodinger", ("schr",)),
     ("Relay Therapeutics", "Relay Therapeutics", ("relay therapeutics",)),
     ("BenevolentAI", "BenevolentAI", ("benevolent",)),
@@ -106,14 +106,15 @@ def build(today: date, stored: Optional[dict], conn, get=requests.get) -> tuple:
     companies, failures = {}, []
     for name, search, must in COMPANIES:
         try:
-            found = [trial(s) for s in studies(search, get)]
+            found = [trial(s) for term in ((search,) if isinstance(search, str) else search) for s in studies(term, get)]
         except Exception as exc:  # noqa: BLE001
             failures.append(f"{name}: {type(exc).__name__}"[:120])
             if name in (stored.get("companies") or {}):
                 companies[name] = stored["companies"][name]
             continue
         mine = {t["nct"]: t for t in found if t["nct"] and any(w in (t["sponsor"] or "").lower() for w in must)}
-        before = {t["nct"]: t for t in ((stored.get("companies") or {}).get(name) or {}).get("trials", [])}
+        # Every trial seen last time, whichever company it was listed under, so regrouping isn't news.
+        before = {t["nct"]: t for c in (stored.get("companies") or {}).values() for t in c.get("trials", [])}
         if not first_run:
             events += changes(before, mine, name, today.isoformat())
         trials = sorted(mine.values(), key=lambda t: (-t["phase"], t["start"] or ""))

@@ -318,7 +318,7 @@ export function PharmaCash({ data }: { data: PharmaSheetsData | null }) {
   return (
     <RankedBarsCard
       title="Big pharma's cash and short-term investments"
-      what={`Ten of the largest drug makers hold ${bn(data.total_cash_and_investments_bn)} in cash and short-term investments. ${
+      what={`${rows.length} of the largest drug makers hold ${bn(data.total_cash_and_investments_bn)} in cash and short-term investments. ${
         netCash.length ? `${netCash.join(" and ")} ${netCash.length === 1 ? "holds" : "hold"} more cash than debt;` : "All carry more debt than cash;"
       } the rest would borrow to buy.`}
       unitLabel="Cash and short-term investments at the latest balance-sheet date, US$ billions (debt and net cash in the tooltip)"
@@ -327,7 +327,7 @@ export function PharmaCash({ data }: { data: PharmaSheetsData | null }) {
         value: r.cash_and_investments_bn!,
         label: bn(r.cash_and_investments_bn!),
         details: [
-          ["As of", day(r.as_of)],
+          ["As of", day(r.as_of) + (r.cash_includes_restricted ? " (includes restricted cash)" : "")],
           ["Debt", r.debt_bn !== null ? bn(r.debt_bn) : "not tagged"],
           ["Net cash", r.net_cash_bn !== null ? `${r.net_cash_bn < 0 ? "−" : ""}${bn(Math.abs(r.net_cash_bn))}` : "—"],
         ] as [string, string][],
@@ -348,22 +348,24 @@ export function PharmaCash({ data }: { data: PharmaSheetsData | null }) {
 // --- DeSci ------------------------------------------------------------------------------------
 
 export function DesciTokens({ data }: { data: DesciData | null }) {
-  const tokens = data ? data.tokens.filter((t) => t.market_cap_usd).slice(0, 12) : [];
-  if (!data || tokens.length < 4) return <Unavailable what="DeSci token data" />;
-  const top = tokens[0];
-  const share = data.small_cap_share_of_tokens;
+  const bio = data ? data.tokens.filter((t) => t.bio && t.market_cap_usd) : [];
+  if (!data || bio.length < 3) return <Unavailable what="DeSci token data" />;
+  const bioTotal = bio.reduce((s, t) => s + (t.market_cap_usd ?? 0), 0);
+  const top = bio[0];
+  const thin = bio.filter((t) => (t.turnover ?? 0) < 0.001).map((t) => t.name);
   return (
     <RankedBarsCard
-      title="DeSci tokens by market value"
-      what={`${data.tokens.length} decentralised-science tokens are worth ${musd(data.total_market_cap_usd)} together; ${top.name} alone is ${Math.round((top.market_cap_usd! / data.total_market_cap_usd) * 100)}%.${
-        share !== null ? ` ${Math.round(share * 100)}% of them are worth under $30M` : ""
-      }${data.median_turnover !== null ? `, and the typical token trades ${(data.median_turnover * 100).toFixed(1)}% of its value a day.` : "."}`}
-      unitLabel="Market value, US$ (fully diluted value, daily trading and price change in the tooltip)"
-      rows={tokens.map((t) => ({
+      title="DeSci: tokens funding biology research"
+      what={`The ${bio.length} decentralised-science tokens that fund biology research are worth ${musd(bioTotal)} together, ${top.name} the largest at ${musd(top.market_cap_usd!)}.${
+        thin.length ? ` ${thin.join(" and ")} ${thin.length === 1 ? "trades" : "trade"} less than 0.1% of ${thin.length === 1 ? "its" : "their"} value in a day.` : ""
+      }`}
+      unitLabel="Market value, US$ (what each funds, fully diluted value, daily trading and 1-year change in the tooltip)"
+      rows={bio.map((t) => ({
         name: t.name ?? t.symbol,
         value: t.market_cap_usd!,
         label: musd(t.market_cap_usd!),
         details: [
+          ["Funds", t.does ?? "—"],
           ["Fully diluted", t.fdv_usd ? musd(t.fdv_usd) : "—"],
           ["Traded (24h)", t.volume_24h_usd ? musd(t.volume_24h_usd) : "—"],
           ["1 year", t.change_1y_pct !== null ? pct(t.change_1y_pct) : "—"],
@@ -375,7 +377,9 @@ export function DesciTokens({ data }: { data: DesciData | null }) {
           "Token prices are not the test. The test is money reaching research and results a drug maker will pay for; the projects' own reports of funds deployed are being collected and will appear here.",
         ],
         ["Watch for a DeSci-funded asset being licensed to or bought by a drug maker: the exit the sector has not yet shown."],
-        ["CoinGecko's Decentralized Science category, tokens worth at least US$1M."],
+        [
+          `CoinGecko's Decentralized Science category, the tokens funding biology research. The full category, ${data.tokens.length} tokens worth ${musd(data.total_market_cap_usd)}, also counts data, storage and computing networks.`,
+        ],
       )}
       source={{ label: "CoinGecko", href: data.source }}
     />

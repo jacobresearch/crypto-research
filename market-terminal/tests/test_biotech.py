@@ -107,8 +107,8 @@ def test_balance_sheet_uses_one_date():
         "LongTermDebtNoncurrent": usd([{"form": "10-Q", "end": "2026-09-30", "val": 20e9}]),
         "LongTermDebtCurrent": usd([{"form": "10-Q", "end": "2026-09-30", "val": 2e9}]),
     }}}
-    b = sheets.balance(f)
-    assert b == {"as_of": "2026-09-30", "cash_bn": 5.0, "short_term_investments_bn": 1.0,
+    b = sheets.balance(f, date(2026, 12, 1))
+    assert b == {"as_of": "2026-09-30", "cash_includes_restricted": False, "cash_bn": 5.0, "short_term_investments_bn": 1.0,
                  "cash_and_investments_bn": 6.0, "debt_bn": 22.0, "net_cash_bn": -16.0}
 
 
@@ -177,3 +177,12 @@ def test_desci_disclosure_set():
     assert {"BIO", "VITA", "RSC"} <= set(config["projects"])
     assert d.wanted("https://www.bio.xyz/blog/2026-in-the-biosphere-bio-s-year-in-review", config["projects"]["BIO"])
     assert not d.wanted("https://www.bio.xyz/blog/tag/desci", config["projects"]["BIO"])
+
+
+def test_stale_cash_uses_fallback_or_is_left_out():
+    usd = lambda rows: {"units": {"USD": rows}}  # noqa: E731
+    old = {"CashAndCashEquivalentsAtCarryingValue": usd([{"form": "10-K", "end": "2022-12-31", "val": 5e9}])}
+    assert sheets.balance({"facts": {"us-gaap": old}}, date(2027, 1, 1)) == {}
+    newer = dict(old, CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents=usd([{"form": "10-Q", "end": "2026-09-30", "val": 7e9}]))
+    b = sheets.balance({"facts": {"us-gaap": newer}}, date(2027, 1, 1))
+    assert b["as_of"] == "2026-09-30" and b["cash_bn"] == 7.0 and b["cash_includes_restricted"]
