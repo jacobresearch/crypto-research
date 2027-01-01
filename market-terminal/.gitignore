@@ -24,3 +24,6 @@ data/investor_pdfs/*/.sources.json
 
 # The private knowledge base: reports dropped by sector, read by app.knowledge_base. Often copyrighted.
 data/knowledge_base/
+
+# DePIN project posts collected by app.depin_disclosures: third-party text, kept private.
+data/depin_disclosures/

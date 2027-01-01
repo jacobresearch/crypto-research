@@ -1,0 +1,114 @@
+# Where the DePIN disclosure collector (app.depin_disclosures) finds each project's posts,
+# and the figures it looks for in them. Blog posts, monthly updates and reports are the
+# DePIN equivalent of investor presentations and earnings releases.
+#
+# Each project:
+#   sitemaps: sitemap addresses; sitemap indexes are followed to their child sitemaps
+#   include:  a post's address must contain one of these
+#   exclude:  and none of these (pagination, categories, other languages)
+#   metrics:  the figures to extract, each with a definition for the model
+#   start:    earliest publication date kept (default 2023-01-01)
+#
+# Checked 1 January 2027: every sitemap below answers, listing the posts under the
+# include paths. Akash (sitemap not reachable), OVR and "Slash" (not yet identified) wait.
+# Sitemaps without dates (Helium, Kled) get the date from the post itself.
+
+start: "2023-01-01"
+
+projects:
+  HNT:
+    name: Helium
+    sitemaps: [https://www.helium.com/sitemap.xml]
+    include: [/blog/]
+    exclude: [/es-MX/, /pt-BR/]
+    metrics:
+      subscribers: Helium Mobile subscribers (paying customers) at a date.
+      daily_users: Daily active users or devices connecting to the network.
+      offloaded_data_tb: Carrier offload or mobile data carried, terabytes, for a stated period.
+      data_credits_usd: Data Credits burned or settled, US dollars, for a stated period (network revenue).
+      hotspots: Hotspots or access points live on the network.
+      venues: Venues (hotels, stadiums, campuses) live on the network.
+      carrier_partners: Carrier or operator partners named as live.
+  GEOD:
+    name: GEODNET
+    sitemaps: [https://geodnet.com/sitemap.xml]
+    include: [/news/, /articles/, /stories/]
+    metrics:
+      stations: GNSS reference stations (miners) in the network.
+      countries: Countries covered.
+      enterprise_customers: Enterprise or B2B customers.
+      revenue_usd: Revenue or annualised revenue, US dollars, for a stated period.
+      buyback_usd: GEOD bought back or burned, US dollars, for a stated period.
+      data_delivered_gb: RTK correction data delivered, gigabytes.
+      devices_connected: End devices or users connected.
+  NATIX:
+    name: NATIX
+    sitemaps: [https://www.natix.network/sitemap.xml]
+    include: [/blog/]
+    exclude: [/blog/page/, /blog/category/, /blog/tag/]
+    metrics:
+      registered_drivers: Registered drivers or app users.
+      km_mapped: Kilometres mapped or driven, cumulative.
+      camera_hours: Hours of driving video or multi-camera footage collected.
+      detections: Map detections or events detected.
+      countries: Countries covered.
+      enterprise_customers: Enterprise customers or data buyers.
+      revenue_usd: Revenue, US dollars, for a stated period.
+      tokens_burned: NATIX tokens burned, for a stated period or cumulative.
+  GRASS:
+    name: Grass
+    sitemaps: [https://grass.io/sitemap.xml]
+    include: [/learn/]
+    metrics:
+      active_nodes: Active nodes or devices.
+      users: Registered users or contributors.
+      data_scraped_tb: Web data scraped or collected, terabytes, per day or for a stated period.
+      countries: Countries covered.
+      enterprise_customers: Paying customers or data buyers.
+      revenue_usd: Revenue, US dollars, for a stated period.
+  KLED:
+    name: Kled AI
+    sitemaps: [https://www.kled.ai/sitemap.xml]
+    include: [/blog/]
+    metrics:
+      contributors: Contributors or users who upload data.
+      files_uploaded: Files, photos or videos uploaded.
+      payouts_usd: Payouts to contributors, US dollars.
+      datasets_licensed: Datasets licensed or sold.
+      enterprise_customers: Enterprise buyers or contracts.
+      revenue_usd: Revenue, US dollars, for a stated period.
+      buyback_usd: KLED bought back, US dollars.
+  IO:
+    name: io.net
+    sitemaps: [https://io.net/sitemap.xml]
+    include: [/blog/]
+    metrics:
+      gpus_verified: GPUs verified or available on the network.
+      gpus_hired: GPUs hired or in use.
+      compute_hours: Compute or GPU hours delivered, for a stated period.
+      customer_spend_usd: Customer spending or bookings, US dollars, for a stated period.
+      revenue_usd: Revenue or annualised revenue, US dollars.
+      customers: Paying customers.
+  SLC:
+    name: Silencio
+    sitemaps: [https://silencio.beehiiv.com/sitemap.xml]
+    include: [/p/]
+    metrics:
+      users: Users or contributors.
+      devices: Devices or sensors on the network.
+      data_points: Data points or measurements collected, cumulative.
+      countries: Countries covered.
+      enterprise_customers: Data customers or partners buying data.
+      revenue_usd: Revenue, US dollars.
+      tokens_burned: SLC tokens burned.
+  AUKI:
+    name: Auki
+    sitemaps: [https://www.auki.com/sitemap.xml]
+    include: [/community/news/]
+    exclude: [/jp/, /cn/]
+    metrics:
+      nodes: Nodes or devices on the network.
+      domains: Spatial domains or mapped spaces.
+      customers: Paying customers or retail deployments.
+      revenue_usd: Revenue, US dollars.
+      tokens_burned: AUKI burned for network credits.

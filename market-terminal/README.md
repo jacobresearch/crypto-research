@@ -59,6 +59,16 @@ Core financials (revenue, operating and net income, cash flow, capex, balances) 
 SEC company facts (`app.sec_facts`, signal `company_sec_financials`); decks are read for
 segments, KPIs and guidance, and their figures are checked against the SEC's.
 
+**DePIN disclosures.** Project blogs and updates are read like earnings releases by
+`app.depin_disclosures` (after the company steps in `run_corporate.sh`): posts listed in each
+project's sitemap (`app/config/depin_sources.yaml`) are archived privately in
+`data/depin_disclosures/<PROJECT>/` with their publication date, then Claude extracts the
+project's metrics, each kept only if its quote is in the post and its value in the quote.
+Every figure carries a confidence class: A on-chain, B first-party API, C official
+announcement, D independently confirmed, E our calculation, F target or unsupported claim.
+Missing periods stay blank. Signal: `depin_disclosures`. Projects: Helium, GEODNET, NATIX,
+Grass, Kled AI, io.net, Silencio, Auki; Akash, OVR and Slash wait on their sources.
+
 **Before switching a batch on, check:**
 
 - every quarter since 2023 has a document (`.sources.json` in each folder lists each
