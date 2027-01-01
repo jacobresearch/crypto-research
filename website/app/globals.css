@@ -350,3 +350,16 @@ body::before {
     linear-gradient(155deg, transparent 50%, rgb(67 111 226 / 0.14) 64%, transparent 80%),
     var(--bg);
 }
+
+/* ─── Chart sharing and export ───────────────────────────────────────────── */
+
+/* A chart reached by its share link gets a brief outline. */
+.chart-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Shown only in a downloaded PNG. */
+.export-only { display: none; }
+[data-exporting] .export-only { display: block; }
+[data-exporting] [data-export-hide] { display: none; }

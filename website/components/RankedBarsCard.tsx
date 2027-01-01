@@ -22,7 +22,8 @@ export default function RankedBarsCard({ rows, ...text }: CardText & { rows: Ran
   const at = (v: number) => `${(v / top) * 100}%`;
 
   return (
-    <CardFrame {...text} legend={null}>
+    <CardFrame
+      table={rows.map((r) => ({ name: r.name, value: r.value, shown_as: r.label }))} {...text} legend={null}>
       <div className="grid grid-cols-[minmax(6rem,10rem)_1fr_4.5rem] gap-x-2 text-xs">
         {rows.map((r) => {
           const isHovered = hovered === r.name;

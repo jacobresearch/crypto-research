@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Subscribe from "@/components/Subscribe";
 import BriefingArticle from "@/components/BriefingArticle";
 import { briefings, longDate } from "@/lib/briefings";
 
@@ -24,6 +25,7 @@ export default function BriefingPage() {
           <p className="text-sm text-ink-3">The first briefing will appear here soon.</p>
         </>
       )}
+      <Subscribe className="mt-12" />
       {earlier.length > 0 && (
         <div className="mt-16 pt-10 border-t border-line">
           <h2 className="text-2xl mb-6" style={serif}>

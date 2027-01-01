@@ -75,6 +75,7 @@ export default function DailyStackedBarsCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       legend={<SeriesLegend focus={focus} items={series.map((s) => ({ ...s, value: legendValues?.[s.name] }))} />}
     >

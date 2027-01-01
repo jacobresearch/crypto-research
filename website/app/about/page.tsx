@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL, LINKEDIN_URL, SUBSTACK_URL, X_URL } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "About — Jacob Joseph",
@@ -152,25 +153,48 @@ export default function AboutPage() {
       <hr className="border-line mb-16" />
 
       {/* CONTACT */}
-      <section>
+      <section id="contact" className="scroll-mt-32">
         <h2
           className="text-2xl mb-8"
           style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
         >
           Contact
         </h2>
+        <p className="text-ink-2 leading-relaxed mb-6">
+          For research enquiries, speaking opportunities and collaborations, email{" "}
+          <a className="underline hover:text-accent" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
         <div className="flex flex-col gap-4 text-sm">
           <a
-            href="https://twitter.com/jacobjoseph97"
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="flex items-center gap-3 text-ink-2 hover:text-accent transition-colors"
+          >
+            <span className="w-20 text-ink-4">Email</span>
+            <span>{CONTACT_EMAIL}</span>
+          </a>
+          <a
+            href={SUBSTACK_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 text-ink-2 hover:text-accent transition-colors"
           >
-            <span className="w-20 text-ink-4">Twitter</span>
+            <span className="w-20 text-ink-4">Newsletter</span>
+            <span>jacobjoseph.substack.com</span>
+          </a>
+          <a
+            href={X_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-ink-2 hover:text-accent transition-colors"
+          >
+            <span className="w-20 text-ink-4">X</span>
             <span>@jacobjoseph97</span>
           </a>
           <a
-            href="https://linkedin.com/in/jacobjoseph97"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 text-ink-2 hover:text-accent transition-colors"

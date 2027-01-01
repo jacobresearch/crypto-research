@@ -148,6 +148,7 @@ export default function QuarterlyLinesCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       unitLabel={view.unitLabel}
       legend={

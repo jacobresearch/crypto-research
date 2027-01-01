@@ -153,6 +153,7 @@ export default function ScatterCard<T extends Item>({
 
   return (
     <CardFrame
+      table={items.map((item) => ({ name: item.name, developer: item.org, date: item.date, ...Object.fromEntries(metrics.map((m) => [m.label, m.value(item)])) }))}
       {...text}
       unitLabel={metric.unitLabel}
       legend={

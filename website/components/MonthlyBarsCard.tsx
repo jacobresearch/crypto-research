@@ -55,7 +55,8 @@ export default function MonthlyBarsCard({
   const labelled = rows.length <= 18;
 
   return (
-    <CardFrame {...text} legend={null}>
+    <CardFrame
+      table={rows} {...text} legend={null}>
       <div className="h-80 sm:h-96">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 20, right: 12, bottom: 0, left: 0 }} barCategoryGap="22%">

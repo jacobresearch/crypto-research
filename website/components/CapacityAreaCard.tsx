@@ -87,6 +87,7 @@ export default function CapacityAreaCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       legend={
         <SeriesLegend

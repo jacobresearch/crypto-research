@@ -71,6 +71,7 @@ export default function StackedShareCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       legend={
         <SeriesLegend focus={focus} items={Object.entries(colors).map(([name, color]) => ({ name, color }))} />

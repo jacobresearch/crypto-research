@@ -5,6 +5,8 @@ import Nav from "@/components/nav";
 import MarketStrip from "@/components/MarketStrip";
 import CategorySidebar from "@/components/CategorySidebar";
 import { briefings } from "@/lib/briefings";
+import { SITE_URL } from "@/lib/share";
+import { CONTACT_EMAIL, LINKEDIN_URL, SUBSCRIBE_URL, X_URL } from "@/lib/contact";
 
 const dmSerifDisplay = DM_Serif_Display({
   variable: "--font-dm-serif",
@@ -19,6 +21,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  // Large preview images when a page is shared on X (images come from opengraph-image files).
+  twitter: { card: "summary_large_image" },
   title: "Jacob Joseph — Research Analyst",
   description:
     "Data-driven research on the technologies, companies and economic forces reshaping markets, from digital assets and macro to AI, robotics and fintech.",
@@ -58,9 +63,20 @@ export default function RootLayout({
             <p className="text-xs text-ink-4">
               © {new Date().getFullYear()} Jacob Joseph. All rights reserved.
             </p>
-            <p className="text-xs text-ink-4">
-              Live data from the market-terminal API, refreshed hourly.
-            </p>
+            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-3" aria-label="Contact">
+              <a className="hover:text-accent" href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
+                Newsletter
+              </a>
+              <a className="hover:text-accent" href={`mailto:${CONTACT_EMAIL}`}>
+                Contact
+              </a>
+              <a className="hover:text-accent" href={X_URL} target="_blank" rel="noopener noreferrer">
+                X
+              </a>
+              <a className="hover:text-accent" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </nav>
           </div>
         </footer>
       </body>

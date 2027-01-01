@@ -42,7 +42,7 @@ export default function ChartNotes({
       </div>
       {legend}
 
-      <div className="flex flex-wrap gap-2 mt-5">
+      <div className="flex flex-wrap gap-2 mt-5" data-export-hide>
         {notes.map((note, i) => (
           <button
             key={note.label}
@@ -60,7 +60,7 @@ export default function ChartNotes({
           </button>
         ))}
       </div>
-      <div id={panelId}>
+      <div id={panelId} data-export-hide>
         {open !== null && (
           <ul className="list-disc pl-5 mt-4 space-y-2 text-sm text-ink-2 leading-relaxed">
             {notes[open].points.map((point) => (

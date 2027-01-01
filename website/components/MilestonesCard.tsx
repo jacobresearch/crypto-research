@@ -21,7 +21,8 @@ export default function MilestonesCard({ milestones, ...text }: CardText & { mil
   const at = (d: string) => (daysBetween(first, d) / span) * 100;
 
   return (
-    <CardFrame {...text} legend={null}>
+    <CardFrame
+      table={milestones.map((m) => ({ date: m.date, milestone: m.label, disclosed_by: m.note, link: m.href }))} {...text} legend={null}>
       <div className="px-2 pt-10 pb-4">
         <div className="relative h-px bg-line">
           {milestones.slice(1).map((m, i) => (

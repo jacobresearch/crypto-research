@@ -1,4 +1,6 @@
+import CardActions from "./CardActions";
 import ChartNotes, { type ChartNote } from "./ChartNotes";
+import { chartId, type TableRow } from "@/lib/share";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
@@ -21,13 +23,25 @@ export default function CardFrame({
   notes,
   source,
   legend,
+  table,
   children,
-}: CardText & { legend: React.ReactNode; children: React.ReactNode }) {
+}: CardText & {
+  legend: React.ReactNode;
+  /** The chart's data, offered as a CSV download. */
+  table?: TableRow[];
+  children: React.ReactNode;
+}) {
+  const id = chartId(title);
   return (
-    <article className="card p-5 sm:p-6 lg:last:odd:col-span-2">
-      <h3 className="text-lg mb-1" style={serif}>
-        {title}
-      </h3>
+    <article id={id} className="card chart-card p-5 sm:p-6 lg:last:odd:col-span-2 scroll-mt-32">
+      <div className="flex items-start justify-between gap-3 mb-1">
+        <h3 className="text-lg" style={serif}>
+          <a href={`#${id}`} className="hover:text-accent transition-colors">
+            {title}
+          </a>
+        </h3>
+        <CardActions id={id} title={title} table={table} />
+      </div>
       <p className="text-sm text-ink-2 leading-relaxed mb-4">{what}</p>
 
       <p className="text-xs text-ink-3 mb-2">{unitLabel}</p>
@@ -41,6 +55,7 @@ export default function CardFrame({
           {source.label}
         </a>
       </p>
+      <p className="export-only text-xs text-ink-3 mt-2">jacobjoseph.net · Jacob Joseph, Market Intelligence</p>
     </article>
   );
 }

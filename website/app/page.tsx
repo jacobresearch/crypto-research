@@ -18,6 +18,7 @@ import { briefings, longDate } from "@/lib/briefings";
 import Sparkline from "@/components/Sparkline";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
+import Subscribe from "@/components/Subscribe";
 
 export const revalidate = 3600;
 
@@ -357,6 +358,12 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-6 pb-20">
+        <Reveal>
+          <Subscribe />
+        </Reveal>
       </section>
     </>
   );

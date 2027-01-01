@@ -37,6 +37,7 @@ export default function EffortStripCard({
 
   return (
     <CardFrame
+      table={rows.flatMap((m) => BANDS.flatMap((b) => { const s = m.scores[benchmark.key]?.[b]; return s ? [{ model: m.name, developer: m.org, released: m.date, band: bandName(b), setting: s[0], score: s[1] }] : []; }))}
       {...text}
       unitLabel={benchmark.unitLabel}
       legend={

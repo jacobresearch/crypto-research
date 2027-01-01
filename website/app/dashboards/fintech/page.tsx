@@ -1,5 +1,7 @@
 import Link from "next/link";
+import CardActions from "@/components/CardActions";
 import ChartNotes from "@/components/ChartNotes";
+import { chartId } from "@/lib/share";
 import MonthlyLinesCard, { type MonthSeries } from "@/components/MonthlyLinesCard";
 import SignalChart from "@/components/SignalChart";
 import { fetchSignalHistory } from "@/lib/market";
@@ -153,8 +155,11 @@ export default async function FintechPage() {
     <p className="text-xs uppercase tracking-widest text-ink-3">Retail Risk · Robinhood · November 2025 – November 2026</p>
     <h2 className="text-3xl my-4" style={serif}>Event trading doubled while crypto slowed</h2>
     <p className="text-ink-2">Compare changes in average daily volume across products. Contract counts and dollar volumes measure different things, so the charts compare growth rates. They cannot tell us whether the same traders switched products.</p>
-    {charts.map(chart => <article key={chart.title} className="border-t border-line mt-9 pt-6">
-      <h3 className="text-xl mb-4" style={serif}>{chart.title}</h3>
+    {charts.map(chart => <article key={chart.title} id={chartId(chart.title)} className="chart-card border-t border-line mt-9 pt-6 scroll-mt-32">
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <h3 className="text-xl" style={serif}><a href={`#${chartId(chart.title)}`} className="hover:text-accent transition-colors">{chart.title}</a></h3>
+        <CardActions id={chartId(chart.title)} title={chart.title} table={chart.lines.flatMap(line => line.data.map(p => ({ series: line.label, month: p.date, change_since_nov_2025_pct: p.value, monthly_change_pct: p.altValue })))} />
+      </div>
       <p className="text-sm leading-relaxed mb-5 text-ink-2">{chart.what}</p>
       <ChartNotes notes={chart.notes}>
         <SignalChart series={chart.lines} unit="%" altUnit="%" primaryModeLabel="Since Nov 2025" altModeLabel="Monthly change" altChartType="bar" enableBrush />

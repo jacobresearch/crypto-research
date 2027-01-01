@@ -65,6 +65,7 @@ export default function ChipShipmentsCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       legend={
         <SeriesLegend

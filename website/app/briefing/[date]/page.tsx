@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Subscribe from "@/components/Subscribe";
 import { notFound } from "next/navigation";
 import BriefingArticle from "@/components/BriefingArticle";
 import { briefings } from "@/lib/briefings";
@@ -27,6 +28,7 @@ export default async function BriefingByDatePage({ params }: Props) {
         ← Latest briefing
       </Link>
       <BriefingArticle briefing={briefing} />
+      <Subscribe className="mt-12" />
     </section>
   );
 }

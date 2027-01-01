@@ -90,6 +90,7 @@ export default function FrontierCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       legend={
         <SeriesLegend

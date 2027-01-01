@@ -121,6 +121,7 @@ export default function MonthlyLinesCard({
 
   return (
     <CardFrame
+      table={rows}
       {...text}
       legend={<SeriesLegend focus={focus} items={series.map((s) => ({ name: s.name, color: s.color }))} />}
     >

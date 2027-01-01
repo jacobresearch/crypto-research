@@ -32,6 +32,7 @@ export default function CountryBarsCard({
 
   return (
     <CardFrame
+      table={rows.map((r) => ({ country: r.name, [latestYear]: r.value, [earlierYear]: r.earlier }))}
       {...text}
       unitLabel={`Share of enterprises using AI in ${latestYear}, with a tick at ${earlierYear}`}
       legend={

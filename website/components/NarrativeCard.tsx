@@ -54,6 +54,7 @@ export default function NarrativeCard({
 
   return (
     <CardFrame
+      table={data}
       title={title}
       what={what}
       unitLabel={unitLabel}
