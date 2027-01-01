@@ -1,0 +1,6777 @@
+{
+ "metadata": {
+  "companies": {
+   "NVDA": {
+    "name": "NVIDIA",
+    "note": "NVIDIA's fiscal year ends in late January, so its fiscal quarters end in late April, July, October and January. Fiscal Q3 FY27 (to October 2026) is shown as Q3 2026.",
+    "quarters": {
+     "2023-Q1": {
+      "revenue": {
+       "value": 7.192,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$7,192 -13% +19% $7,192 -13% +19%",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 2.14,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$2,140 +15% +70% $3,052 -23% +37%",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      },
+      "net_income_gaap": {
+       "value": 2.043,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$2,043 +26% +44% $2,713 -21% +25%",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 64.6,
+       "unit": "pct",
+       "page": 6,
+       "quote": "64.6% -0.9 pts +1.3 pts 66.8%",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 66.8,
+       "unit": "pct",
+       "page": 6,
+       "quote": "64.6% -0.9 pts +1.3 pts 66.8%",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      },
+      "data_center_revenue": {
+       "value": 4.28,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 14% Y/Y to $4.28B",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      },
+      "gaming_revenue": {
+       "value": 2.24,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming down 38% Y/Y to $2.24B",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q1"
+      }
+     },
+     "2023-Q2": {
+      "guide_revenue": {
+       "value": 11.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q2 FY24 Outlook $11.0 billion, plus or minus 2%",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "low": 10.78,
+       "high": 11.22,
+       "from_quarter": "2023-Q1"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 70.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "68.6% GAAP and 70.0% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+       "own": true,
+       "low": 69.5,
+       "high": 70.5,
+       "from_quarter": "2023-Q1"
+      },
+      "revenue": {
+       "value": 13.507,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$13,507 +101% +88% $13,507 +101% +88%",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      },
+      "operating_income_gaap": {
+       "value": 6.8,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$6,800 +1,263% +218% $7,776 +487% +155%",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      },
+      "net_income_gaap": {
+       "value": 6.188,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$6,188 +843% +203% $6,740 +422% +148%",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 70.1,
+       "unit": "pct",
+       "page": 6,
+       "quote": "70.1% +26.6 pts +5.5 pts 71.2%",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 71.2,
+       "unit": "pct",
+       "page": 6,
+       "quote": "70.1% +26.6 pts +5.5 pts 71.2%",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      },
+      "data_center_revenue": {
+       "value": 10.32,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 171% Y/Y to $10.32B",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      },
+      "gaming_revenue": {
+       "value": 2.49,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 22% Y/Y to $2.49B",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2023-Q2"
+      }
+     },
+     "2023-Q3": {
+      "guide_revenue": {
+       "value": 16.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q3 FY24 Out look $16.0 billion, plus or minus 2%",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "low": 15.68,
+       "high": 16.32,
+       "from_quarter": "2023-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 72.5,
+       "unit": "pct",
+       "page": 12,
+       "quote": "71.5% GAAP and 72.5% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+       "own": true,
+       "low": 72.0,
+       "high": 73.0,
+       "from_quarter": "2023-Q2"
+      },
+      "revenue": {
+       "value": 18.12,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$18,120 +206% +34% $18,120 +206% +34%",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 10.417,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$10,417 +1,633% +53% $11,557 +652% +49%",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      },
+      "net_income_gaap": {
+       "value": 9.243,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$9,243 +1,259% +49% $10,020 +588% +49%",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 74.0,
+       "unit": "pct",
+       "page": 6,
+       "quote": "74.0% +20.4 pts +3.9 pts 75.0%",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 6,
+       "quote": "74.0% +20.4 pts +3.9 pts 75.0%",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      },
+      "data_center_revenue": {
+       "value": 14.51,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 279% Y/Y to $14.51B",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      },
+      "gaming_revenue": {
+       "value": 2.86,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 81% Y/Y to $2.86B",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "from_quarter": "2023-Q3"
+      }
+     },
+     "2023-Q4": {
+      "revenue": {
+       "value": 22.103,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$22,103 +265% +22% $22,103 +265% +22%",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "operating_income_gaap": {
+       "value": 13.615,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$13,615 +983% +31% $14,749 +563% +28%",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "net_income_gaap": {
+       "value": 12.285,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$12,285 +769% +33% $12,839 +491% +28%",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "gross_margin_gaap": {
+       "value": 76.0,
+       "unit": "pct",
+       "page": 6,
+       "quote": "76.0% +12.7 pts +2.0 pts 76.7%",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "gross_margin_non_gaap": {
+       "value": 76.7,
+       "unit": "pct",
+       "page": 6,
+       "quote": "76.0% +12.7 pts +2.0 pts 76.7%",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "data_center_revenue": {
+       "value": 18.4,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 409% Y/Y to $18.40B",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "gaming_revenue": {
+       "value": 2.87,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 56% Y/Y to $2.87B",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2023-Q4"
+      },
+      "guide_revenue": {
+       "value": 20.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q4 FY24 Outlook $20.0 billion, plus or minus 2%",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "low": 19.6,
+       "high": 20.4,
+       "from_quarter": "2023-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 75.5,
+       "unit": "pct",
+       "page": 12,
+       "quote": "74.5% GAAP and 75.5% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+       "own": true,
+       "low": 75.0,
+       "high": 76.0,
+       "from_quarter": "2023-Q3"
+      }
+     },
+     "2024-Q1": {
+      "revenue": {
+       "value": 26.044,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$26,044 +262% +18% $26,044 +262% +18%",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 16.909,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$16,909 +690% +24% $18,059 +492% +22%",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "net_income_gaap": {
+       "value": 14.881,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$14,881 +628% +21% $15,238 +462% +19%",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 78.4,
+       "unit": "pct",
+       "page": 6,
+       "quote": "78.4% +13.8 pts +2.4 pts 78.9%",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 78.9,
+       "unit": "pct",
+       "page": 6,
+       "quote": "78.4% +13.8 pts +2.4 pts 78.9%",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "data_center_revenue": {
+       "value": 22.6,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 427% Y/Y to $22.6B",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "gaming_revenue": {
+       "value": 2.6,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 18% Y/Y to $2.6B",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "dc_compute": {
+       "value": 19.4,
+       "unit": "usd_bn",
+       "page": 7,
+       "quote": "Compute revenue was $19.4B",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "dc_networking": {
+       "value": 3.2,
+       "unit": "usd_bn",
+       "page": 7,
+       "quote": "Networking revenue was $3.2B",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "guide_revenue": {
+       "value": 24.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q1 FY25 Out look $24.0 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 23.52,
+       "high": 24.48,
+       "from_quarter": "2023-Q4"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 77.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "76.3% GAAP and 77.0% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 76.5,
+       "high": 77.5,
+       "from_quarter": "2023-Q4"
+      }
+     },
+     "2024-Q2": {
+      "guide_revenue": {
+       "value": 28.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q2 FY25 Outlook $28.0 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 27.44,
+       "high": 28.56,
+       "from_quarter": "2024-Q1"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 75.5,
+       "unit": "pct",
+       "page": 12,
+       "quote": "74.8% GAAP and 75.5% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 75.0,
+       "high": 76.0,
+       "from_quarter": "2024-Q1"
+      },
+      "revenue": {
+       "value": 30.04,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$30,040 +122% +15% $30,040 +122% +15%",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "operating_income_gaap": {
+       "value": 18.642,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$18,642 +174% +10% $19,937 +156% +10%",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "net_income_gaap": {
+       "value": 16.599,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$16,599 +168% +12% $16,952 +152% +11%",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 75.1,
+       "unit": "pct",
+       "page": 6,
+       "quote": "75.1% +5.0 pts -3.3 pts 75.7%",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 75.7,
+       "unit": "pct",
+       "page": 6,
+       "quote": "75.1% +5.0 pts -3.3 pts 75.7%",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "data_center_revenue": {
+       "value": 26.3,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 154% Y/Y to $26.3B",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "gaming_revenue": {
+       "value": 2.9,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 16% Y/Y to $2.9B",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      }
+     },
+     "2024-Q3": {
+      "guide_revenue": {
+       "value": 32.5,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q3 FY25 Outlook $32.5 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 31.85,
+       "high": 33.15,
+       "from_quarter": "2024-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "74.4% GAAP and 75.0% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 74.5,
+       "high": 75.5,
+       "from_quarter": "2024-Q2"
+      },
+      "revenue": {
+       "value": 35.082,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$35,082 +94% +17% $35,082 +94% +17%",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 21.869,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$21,869 +110% +17% $23,276 +101% +17%",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "net_income_gaap": {
+       "value": 19.309,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$19,309 +109% +16% $20,010 +100% +18%",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 74.6,
+       "unit": "pct",
+       "page": 6,
+       "quote": "74.6% +0.6 pts -0.5 pts 75.0%",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 6,
+       "quote": "74.6% +0.6 pts -0.5 pts 75.0%",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "data_center_revenue": {
+       "value": 30.8,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 112% Y/Y to $30.8B",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "gaming_revenue": {
+       "value": 3.3,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 15% Y/Y to $3.3B",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "free_cash_flow": {
+       "value": 16.787,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q3 FY 2025 $16,787 813 29 $17,629",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2025-Q3"
+      },
+      "dc_compute": {
+       "value": 27.6,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$27.6B",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2025-Q3"
+      },
+      "dc_networking": {
+       "value": 3.1,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$3.1B",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2025-Q3"
+      }
+     },
+     "2024-Q4": {
+      "guide_revenue": {
+       "value": 37.5,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q4 FY25 Outlook $37.5 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 36.75,
+       "high": 38.25,
+       "from_quarter": "2024-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 73.5,
+       "unit": "pct",
+       "page": 12,
+       "quote": "73.0% GAAP and 73.5% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 73.0,
+       "high": 74.0,
+       "from_quarter": "2024-Q3"
+      },
+      "revenue": {
+       "value": 39.331,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$39,331 +78% +12% $39,331 +78% +12%",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "operating_income_gaap": {
+       "value": 24.034,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$24,034 +77% +10% $25,516 +73% +10%",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "net_income_gaap": {
+       "value": 22.091,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$22,091 +80% +14% $22,066 +72% +10%",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "gross_margin_gaap": {
+       "value": 73.0,
+       "unit": "pct",
+       "page": 6,
+       "quote": "73.0% -3.0 pts -1.6 pts 73.5%",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "gross_margin_non_gaap": {
+       "value": 73.5,
+       "unit": "pct",
+       "page": 6,
+       "quote": "73.0% -3.0 pts -1.6 pts 73.5%",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "data_center_revenue": {
+       "value": 35.6,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 93% Y/Y to $35.6B",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "gaming_revenue": {
+       "value": 2.5,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming down 11% Y/Y to $2.5B",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2024-Q4"
+      },
+      "free_cash_flow": {
+       "value": 15.519,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q4 FY 2025 $15,519 1,077 32 $16,628",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      },
+      "dc_compute": {
+       "value": 32.6,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$32.6B",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      },
+      "dc_networking": {
+       "value": 3.0,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$3.0B",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      }
+     },
+     "2025-Q1": {
+      "revenue": {
+       "value": 44.062,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$44,062 +69% +12% $44,062 +69% +12%",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 21.638,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$21,638 +28% -10% $23,275 +29% -9%",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "net_income_gaap": {
+       "value": 18.775,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$18,775 +26% -15% $19,894 +31% -10%",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 60.5,
+       "unit": "pct",
+       "page": 6,
+       "quote": "60.5% -17.9 pts -12.5 pts 61.0%",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 61.0,
+       "unit": "pct",
+       "page": 6,
+       "quote": "60.5% -17.9 pts -12.5 pts 61.0%",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "data_center_revenue": {
+       "value": 39.1,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 73% Y/Y to $39.1B",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "gaming_revenue": {
+       "value": 3.8,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 42% Y/Y to $3.8B",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "free_cash_flow": {
+       "value": 26.135,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q1 FY 2026 $26,135 (1,227) (52) $27,414",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": false,
+       "from_quarter": "2026-Q1"
+      },
+      "dc_hyperscale": {
+       "value": 17.6,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$17.6B",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": false,
+       "from_quarter": "2026-Q1"
+      },
+      "dc_acie": {
+       "value": 21.5,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$21.5B",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": false,
+       "from_quarter": "2026-Q1"
+      },
+      "guide_revenue": {
+       "value": 43.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q1 FY26 Outlook $43.0 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 42.14,
+       "high": 43.86,
+       "from_quarter": "2024-Q4"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 71.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "70.6% GAAP and 71.0% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 70.5,
+       "high": 71.5,
+       "from_quarter": "2024-Q4"
+      }
+     },
+     "2025-Q2": {
+      "guide_revenue": {
+       "value": 45.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q2 FY26 Outlook $45.0 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 44.1,
+       "high": 45.9,
+       "from_quarter": "2025-Q1"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 72.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "71.8% GAAP and 72.0% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 71.5,
+       "high": 72.5,
+       "from_quarter": "2025-Q1"
+      },
+      "revenue": {
+       "value": 46.743,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$46,743 +56% +6% $46,743 +56% +6%",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "operating_income_gaap": {
+       "value": 28.44,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$28,440 +53% +31% $30,165 +51% +30%",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "net_income_gaap": {
+       "value": 26.422,
+       "unit": "usd_bn",
+       "page": 6,
+       "quote": "$26,422 +59% +41% $25,783 +52% +30%",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 72.4,
+       "unit": "pct",
+       "page": 6,
+       "quote": "72.4% -2.7 pts +11.9 pts 72.7%",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 72.7,
+       "unit": "pct",
+       "page": 6,
+       "quote": "72.4% -2.7 pts +11.9 pts 72.7%",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "data_center_revenue": {
+       "value": 41.1,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Data Center up 56% Y/Y to $41.1B",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "gaming_revenue": {
+       "value": 4.3,
+       "unit": "usd_bn",
+       "page": 5,
+       "quote": "Gaming up 49% Y/Y to $4.3B",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "free_cash_flow": {
+       "value": 13.45,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q2 FY 2026 $13,450 (1,894) (21) $15,365",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": false,
+       "from_quarter": "2026-Q2"
+      },
+      "dc_hyperscale": {
+       "value": 24.2,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$24.2B",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": false,
+       "from_quarter": "2026-Q2"
+      },
+      "dc_acie": {
+       "value": 16.9,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$16.9B",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": false,
+       "from_quarter": "2026-Q2"
+      }
+     },
+     "2025-Q3": {
+      "guide_revenue": {
+       "value": 54.0,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Q3 FY26 Outlook $54.0 billion, plus or minus 2%",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 52.92,
+       "high": 55.08,
+       "from_quarter": "2025-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 73.5,
+       "unit": "pct",
+       "page": 12,
+       "quote": "73.3% GAAP and 73.5% non-GAAP, plus or minus 50 basis points",
+       "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 73.0,
+       "high": 74.0,
+       "from_quarter": "2025-Q2"
+      },
+      "revenue": {
+       "value": 57.0,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Revenue $57.0 62% $35.1",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 36.0,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Operating Income $36.0 65% $21.9",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "net_income_gaap": {
+       "value": 31.9,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Net Income $31.9 65% $19.3",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 73.4,
+       "unit": "pct",
+       "page": 9,
+       "quote": "Gross Margin % 73.4% -120 bps 74.6%",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 73.6,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin % 73.6% -140 bps",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "free_cash_flow": {
+       "value": 22.089,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q3 FY 2026 $22,089 1,637 24 $23,750",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "dc_compute": {
+       "value": 43.0,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$43.0B",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "dc_networking": {
+       "value": 8.2,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$8.2B",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "dc_hyperscale": {
+       "value": 35.1,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$35.1B",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2026-Q3"
+      },
+      "dc_acie": {
+       "value": 16.1,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$16.1B",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": false,
+       "from_quarter": "2026-Q3"
+      }
+     },
+     "2025-Q4": {
+      "guide_revenue": {
+       "value": 65.0,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $65.0 billion + / - 2%",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "low": 63.7,
+       "high": 66.3,
+       "from_quarter": "2025-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin % 75.0% + / - 50 bps",
+       "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "low": 74.5,
+       "high": 75.5,
+       "from_quarter": "2025-Q3"
+      },
+      "revenue": {
+       "value": 68.1,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Revenue $68.1 73% $39.3",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "operating_income_gaap": {
+       "value": 44.3,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Operating Income $44.3 84% $24.0",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "net_income_gaap": {
+       "value": 43.0,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Net Income $43.0 94% $22.1",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "gross_margin_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 9,
+       "quote": "Gross Margin % 75.0% +2.0 pts 73.0%",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "gross_margin_non_gaap": {
+       "value": 75.2,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin % 75.2% +1.7 pts",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "free_cash_flow": {
+       "value": 34.902,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q4 FY 2026 $34,902 1,284 4 $36,190",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "dc_compute": {
+       "value": 51.3,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$51.3B",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "dc_networking": {
+       "value": 11.0,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$11.0B",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      }
+     },
+     "2026-Q1": {
+      "revenue": {
+       "value": 81.6,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Revenue $81.6 85% $44.1",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 53.5,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Operating Income $53.5 147% $21.6",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "net_income_gaap": {
+       "value": 58.3,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Net Income $58.3 211% $18.8",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 74.9,
+       "unit": "pct",
+       "page": 9,
+       "quote": "Gross Margin % 74.9% +14.4 pts 60.5%",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin % 75.0% +14.2 pts",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "free_cash_flow": {
+       "value": 48.554,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q1 FY2027 $48,554 (1,757) (33) $50,344",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "dc_hyperscale": {
+       "value": 37.9,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$37.9B",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "dc_acie": {
+       "value": 37.4,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$37.4B",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "guide_revenue": {
+       "value": 78.0,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $78.0 billion* + / - 2%",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "low": 76.44,
+       "high": 79.56,
+       "from_quarter": "2025-Q4"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin % 75.0% + / - 50 bps",
+       "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+       "own": true,
+       "low": 74.5,
+       "high": 75.5,
+       "from_quarter": "2025-Q4"
+      }
+     },
+     "2026-Q2": {
+      "guide_revenue": {
+       "value": 91.0,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $91.0 billion* + / - 2%",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 89.18,
+       "high": 92.82,
+       "from_quarter": "2026-Q1"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin % 75.0% + / - 50 bps",
+       "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+       "own": true,
+       "low": 74.5,
+       "high": 75.5,
+       "from_quarter": "2026-Q1"
+      },
+      "revenue": {
+       "value": 96.2,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Revenue $96.2 106% $46.7",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "operating_income_gaap": {
+       "value": 63.7,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Operating Income $63.7 124% $28.4",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "net_income_gaap": {
+       "value": 59.7,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Net Income $59.7 126% $26.4",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 9,
+       "quote": "Gross Margin % 75.0% +2.6 pts 72.4%",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 75.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin % 75.0% +2.5 pts",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "free_cash_flow": {
+       "value": 21.341,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q2 FY2027 $21,341 (2,677) (59) $24,077",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "dc_hyperscale": {
+       "value": 48.7,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$48.7B",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "dc_acie": {
+       "value": 40.3,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$40.3B",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      }
+     },
+     "2026-Q3": {
+      "guide_revenue": {
+       "value": 108.0,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $108.0 billion* + / - 2%",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "low": 105.84,
+       "high": 110.16,
+       "from_quarter": "2026-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 74.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin % 74.0% + / - 50 bps",
+       "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+       "own": true,
+       "low": 73.5,
+       "high": 74.5,
+       "from_quarter": "2026-Q2"
+      },
+      "revenue": {
+       "value": 115.8,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Revenue $115.8 103% $57.0",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 77.5,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Operating Income $77.5 115% $36.0",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "net_income_gaap": {
+       "value": 65.3,
+       "unit": "usd_bn",
+       "page": 9,
+       "quote": "Net Income $65.3 105% $31.9",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 74.8,
+       "unit": "pct",
+       "page": 9,
+       "quote": "Gross Margin % 74.8% +1.4 pts 73.4%",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 74.9,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin % 74.9% +1.4 pts",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "free_cash_flow": {
+       "value": 43.777,
+       "unit": "usd_bn",
+       "page": 16,
+       "quote": "Q3 FY2027 $43,777 (4,422) (54) $48,253",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "dc_hyperscale": {
+       "value": 60.1,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$60.1B",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "dc_acie": {
+       "value": 47.5,
+       "unit": "usd_bn",
+       "page": 4,
+       "quote": "$47.5B",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      }
+     },
+     "2026-Q4": {
+      "guide_revenue": {
+       "value": 130.0,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $130.0 billion* + / - 3%",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "low": 126.1,
+       "high": 133.9,
+       "from_quarter": "2026-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 71.5,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin % 71.0% - 72.0%",
+       "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+       "own": true,
+       "low": 71.0,
+       "high": 72.0,
+       "from_quarter": "2026-Q3"
+      }
+     }
+    },
+    "decks": [
+     {
+      "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "9fa084622c51f286025fa589b24b4b9cd59a5274f02f0e820da81e33f156df96",
+      "quarter": "2024-Q1",
+      "kept": 11,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "0387401647e4fe2345b56b0b0c65db143c921b71bc5e5981268d282f1806f72c",
+      "quarter": "2025-Q1",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "1a5e03959643eebe566a996a68e71e66d527bde8029e18cc8dcfc00c9be047e3",
+      "quarter": "2026-Q1",
+      "kept": 17,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "721cb1ab76e986206c3602b775dfb5013e8e69f17346077ff5bfcb6974e98ffd",
+      "quarter": "2024-Q2",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "85b6bef64af28f938c9fa3dfe23ffad00b817437a3e32dbf382645c9ba161762",
+      "quarter": "2025-Q2",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+      "sha256": "09ab4748a56475e25b20ad3decdd5e50d46531449f5778b508a7663bc4ed212e",
+      "quarter": "2026-Q2",
+      "kept": 17,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "cefd6e1afaf301c023fa9a6f31ae19b61c50c2e647e3b5f1ef7774ff918f9276",
+      "quarter": "2024-Q3",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+      "sha256": "4eb8cc20423be7df0c02c69e85eb7a50607b441a3d44a0da82e77acfd1d9d1dd",
+      "quarter": "2025-Q3",
+      "kept": 17,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+      "sha256": "7688f8881a6226dce3212253076e7feb8cd63ed952f9aeea8e9a77c6bc939261",
+      "quarter": "2026-Q3",
+      "kept": 17,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "b194a19b08a74d6eef744a11f31fa115b064e4dd712b9de54baef346cb3eae5e",
+      "quarter": "2023-Q4",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+      "sha256": "3e2fa7a29ba8ef0e7b405cfbaee98c972b6f0248b68c56e1edd8c698fbd9fcc7",
+      "quarter": "2024-Q4",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+      "sha256": "65a04e9c3325e9ff03619e3cfd5e2873e4f7cd297555a0eabf0628c35af0d585",
+      "quarter": "2025-Q4",
+      "kept": 17,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+      "sha256": "b515d0505edc1c39291de8536d678342308fd2b1c1c64e178edc1aaf550045fd",
+      "quarter": "2023-Q1",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+      "sha256": "542e3f1b4f3ac2d1bb00eb226defd1543aea95e185cd4546fb2e3a21483583f5",
+      "quarter": "2023-Q2",
+      "kept": 9,
+      "dropped": []
+     },
+     {
+      "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+      "sha256": "235fe67cf0df5b3d5dfffdf34653cfae0c06243c69e8bb8ee4d9c896672c249c",
+      "quarter": "2023-Q3",
+      "kept": 9,
+      "dropped": []
+     }
+    ]
+   },
+   "AMD": {
+    "name": "AMD",
+    "note": "AMD reports calendar quarters. From 2025 its Client and Gaming segments are reported together.",
+    "quarters": {
+     "2023-Q1": {
+      "revenue": {
+       "value": 5.353,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $5,473 $5,353 Up 2% $6,168",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "data_center_revenue": {
+       "value": 1.295,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "dc_operating_income": {
+       "value": 0.148,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282 Up 2% Operating Income $541 $148",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "client_revenue": {
+       "value": 0.739,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Client Net Revenue $1,368 $739 Up 85% $1,461",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "gaming_revenue": {
+       "value": 1.757,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Gaming Net Revenue $922 $1,757 Down 48% $1,368",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "embedded_revenue": {
+       "value": 1.562,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Embedded Net Revenue $846 $1,562 Down 46% $1,057",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      }
+     },
+     "2023-Q2": {
+      "revenue": {
+       "value": 5.359,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Revenue $5,835 $5,359 Up 9% $5,473",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q2"
+      },
+      "data_center_revenue": {
+       "value": 1.321,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q2"
+      },
+      "dc_operating_income": {
+       "value": 0.147,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337 Up 21% Operating Income $743 $147",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q2"
+      },
+      "client_revenue": {
+       "value": 0.998,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Client Net Revenue $1,492 $998 Up 49% $1,368",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q2"
+      },
+      "gaming_revenue": {
+       "value": 1.581,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Gaming Net Revenue $648 $1,581 Down 59% $922",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q2"
+      },
+      "embedded_revenue": {
+       "value": 1.459,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Embedded Net Revenue $861 $1,459 Down 41% $846",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q2"
+      }
+     },
+     "2023-Q3": {
+      "revenue": {
+       "value": 5.8,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Revenue $6,819 $5,800 Up 18% $5,835",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q3"
+      },
+      "data_center_revenue": {
+       "value": 1.598,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q3"
+      },
+      "dc_operating_income": {
+       "value": 0.306,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834 Up 25% Operating Income $1,041 $306",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q3"
+      },
+      "client_revenue": {
+       "value": 1.453,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Client Net Revenue $1,881 $1,453 Up 29% $1,492",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q3"
+      },
+      "gaming_revenue": {
+       "value": 1.506,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Gaming Net Revenue $462 $1,506 Down 69% $648",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q3"
+      },
+      "embedded_revenue": {
+       "value": 1.243,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Embedded Net Revenue $927 $1,243 Down 25% $861",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q3"
+      }
+     },
+     "2023-Q4": {
+      "revenue": {
+       "value": 6.168,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $5,473 $5,353 Up 2% $6,168",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "data_center_revenue": {
+       "value": 2.282,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "client_revenue": {
+       "value": 1.461,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Client Net Revenue $1,368 $739 Up 85% $1,461",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "gaming_revenue": {
+       "value": 1.368,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Gaming Net Revenue $922 $1,757 Down 48% $1,368",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      },
+      "embedded_revenue": {
+       "value": 1.057,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Embedded Net Revenue $846 $1,562 Down 46% $1,057",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2024-Q1"
+      }
+     },
+     "2024-Q1": {
+      "revenue": {
+       "value": 5.473,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $5,473 $5,353 Up 2% $6,168",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 47.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 47% 44%",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 0.036,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Operating Income (Loss) $36",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "net_income_gaap": {
+       "value": 0.123,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Net Income (Loss) $123",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 52.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "Gross Margin 52%",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "data_center_revenue": {
+       "value": 2.337,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "dc_operating_income": {
+       "value": 0.541,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282 Up 2% Operating Income $541 $148",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "client_revenue": {
+       "value": 1.368,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Client Net Revenue $1,368 $739 Up 85% $1,461",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "gaming_revenue": {
+       "value": 0.922,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Gaming Net Revenue $922 $1,757 Down 48% $1,368",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "embedded_revenue": {
+       "value": 0.846,
+       "unit": "usd_bn",
+       "page": 14,
+       "quote": "Embedded Net Revenue $846 $1,562 Down 46% $1,057",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "client_gaming_revenue": {
+       "value": 2.29,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Client & Gaming Net Revenue $2,941 $2,290 Up 28% $2,876",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": false,
+       "from_quarter": "2025-Q1"
+      }
+     },
+     "2024-Q2": {
+      "guide_revenue": {
+       "value": 5.7,
+       "unit": "usd_bn",
+       "page": 19,
+       "quote": "~$5.7 Billion, Revenue +/- $300 Million",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "low": 5.4,
+       "high": 6.0,
+       "from_quarter": "2024-Q1"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 53.0,
+       "unit": "pct",
+       "page": 19,
+       "quote": "Gross Margin ~53%",
+       "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q1"
+      },
+      "revenue": {
+       "value": 5.835,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Revenue $5,835 $5,359 Up 9% $5,473",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 49.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "Gross Margin 49% 46%",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "operating_income_gaap": {
+       "value": 0.269,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Operating Income (Loss) $269",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "net_income_gaap": {
+       "value": 0.265,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Net Income $265",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 53.0,
+       "unit": "pct",
+       "page": 13,
+       "quote": "Gross Margin 53%",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "data_center_revenue": {
+       "value": 2.834,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "dc_operating_income": {
+       "value": 0.743,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337 Up 21% Operating Income $743 $147",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "client_revenue": {
+       "value": 1.492,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Client Net Revenue $1,492 $998 Up 49% $1,368",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "gaming_revenue": {
+       "value": 0.648,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Gaming Net Revenue $648 $1,581 Down 59% $922",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "embedded_revenue": {
+       "value": 0.861,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Embedded Net Revenue $861 $1,459 Down 41% $846",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "client_gaming_revenue": {
+       "value": 2.14,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Client & Gaming Net Revenue $3,621 $2,140 Up 69% $2,941",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": false,
+       "from_quarter": "2025-Q2"
+      }
+     },
+     "2024-Q3": {
+      "guide_revenue": {
+       "value": 6.7,
+       "unit": "usd_bn",
+       "page": 20,
+       "quote": "~$6.7 Billion, Revenue +/- $300 Million",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "low": 6.4,
+       "high": 7.0,
+       "from_quarter": "2024-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 53.5,
+       "unit": "pct",
+       "page": 20,
+       "quote": "Gross Margin ~53.5%",
+       "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q2"
+      },
+      "revenue": {
+       "value": 6.819,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Revenue $6,819 $5,800 Up 18% $5,835",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 50.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "Gross Margin 50% 47%",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 0.724,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Operating Income $724",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "net_income_gaap": {
+       "value": 0.771,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Net Income $771",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 13,
+       "quote": "Gross Margin 54%",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "data_center_revenue": {
+       "value": 3.549,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "dc_operating_income": {
+       "value": 1.041,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834 Up 25% Operating Income $1,041 $306",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "client_revenue": {
+       "value": 1.881,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Client Net Revenue $1,881 $1,453 Up 29% $1,492",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "gaming_revenue": {
+       "value": 0.462,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Gaming Net Revenue $462 $1,506 Down 69% $648",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "embedded_revenue": {
+       "value": 0.927,
+       "unit": "usd_bn",
+       "page": 15,
+       "quote": "Embedded Net Revenue $927 $1,243 Down 25% $861",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "client_gaming_revenue": {
+       "value": 2.343,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue $4,048 $2,343 Up 73% $3,621",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": false,
+       "from_quarter": "2025-Q3"
+      }
+     },
+     "2024-Q4": {
+      "revenue": {
+       "value": 7.658,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Revenue $10,270 $7,658 Up 34% $9,246",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      },
+      "data_center_revenue": {
+       "value": 3.859,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      },
+      "client_gaming_revenue": {
+       "value": 2.876,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue 3,940 2,876 Up 37% 4,048",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      },
+      "guide_revenue": {
+       "value": 7.5,
+       "unit": "usd_bn",
+       "page": 20,
+       "quote": "~$7.5 Billion, Revenue +/- $300 Million",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "low": 7.2,
+       "high": 7.8,
+       "from_quarter": "2024-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 20,
+       "quote": "Gross Margin ~54.0%",
+       "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2024-Q3"
+      },
+      "dc_operating_income": {
+       "value": 1.157,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341 Up 24% Operating Income 1,752 1,157",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      },
+      "embedded_revenue": {
+       "value": 0.923,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue 950 923 Up 3% 857",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": false,
+       "from_quarter": "2025-Q4"
+      }
+     },
+     "2025-Q1": {
+      "revenue": {
+       "value": 7.438,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $7,438 $5,473 Up 36% $7,658",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 50.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 50% 47%",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 0.806,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Operating Income $806",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "net_income_gaap": {
+       "value": 0.709,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Net Income $709",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "Gross Margin 54%",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "data_center_revenue": {
+       "value": 3.674,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "dc_operating_income": {
+       "value": 0.932,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859 Down 5% Operating Income $932 $541",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "client_gaming_revenue": {
+       "value": 2.941,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Client & Gaming Net Revenue $2,941 $2,290 Up 28% $2,876",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "from_quarter": "2025-Q1"
+      },
+      "embedded_revenue": {
+       "value": 0.823,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue 873 823 Up 6% 950",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": false,
+       "from_quarter": "2026-Q1"
+      }
+     },
+     "2025-Q2": {
+      "guide_revenue": {
+       "value": 7.4,
+       "unit": "usd_bn",
+       "page": 18,
+       "quote": "~$7.4 Billion, Revenue +/- $300 Million",
+       "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+       "own": true,
+       "low": 7.1,
+       "high": 7.7,
+       "from_quarter": "2025-Q1"
+      },
+      "revenue": {
+       "value": 7.685,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Revenue $7,685 $5,835 Up 32% $7,438",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "data_center_revenue": {
+       "value": 3.24,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "dc_operating_income": {
+       "value": -0.155,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674 Down 12% Operating Income (Loss) $(155) $743",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "client_gaming_revenue": {
+       "value": 3.621,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Client & Gaming Net Revenue $3,621 $2,140 Up 69% $2,941",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "embedded_revenue": {
+       "value": 0.824,
+       "unit": "usd_bn",
+       "page": 13,
+       "quote": "Embedded Net Revenue $824 $861 Down 4% $823",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 40.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 40% 49%",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "operating_income_gaap": {
+       "value": -0.134,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Operating Income (Loss) $(134)",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "net_income_gaap": {
+       "value": 0.872,
+       "unit": "usd_bn",
+       "page": 11,
+       "quote": "Net Income $872",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 43.0,
+       "unit": "pct",
+       "page": 12,
+       "quote": "Gross Margin 43%",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      }
+     },
+     "2025-Q3": {
+      "guide_revenue": {
+       "value": 8.7,
+       "unit": "usd_bn",
+       "page": 18,
+       "quote": "~$8.7 Billion, Revenue +/- $300 Million",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "low": 8.4,
+       "high": 9.0,
+       "from_quarter": "2025-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 18,
+       "quote": "Gross Margin ~54%",
+       "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q2"
+      },
+      "revenue": {
+       "value": 9.246,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Revenue $9,246 $6,819 Up 36% $7,685",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 52.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin 52% 50%",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 1.27,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Operating Income (Loss) $1,270",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "net_income_gaap": {
+       "value": 1.243,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Net Income $1,243",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 54%",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "data_center_revenue": {
+       "value": 4.341,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "dc_operating_income": {
+       "value": 1.074,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240 Up 34% Operating Income (Loss) $1,074 $1,041",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "client_gaming_revenue": {
+       "value": 4.048,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue $4,048 $2,343 Up 73% $3,621",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "embedded_revenue": {
+       "value": 0.857,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue $857 $927 Down 8% $824",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      }
+     },
+     "2025-Q4": {
+      "revenue": {
+       "value": 10.27,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Revenue $10,270 $7,658 Up 34% $9,246",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "data_center_revenue": {
+       "value": 5.38,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "client_gaming_revenue": {
+       "value": 3.94,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue 3,940 2,876 Up 37% 4,048",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "embedded_revenue": {
+       "value": 0.95,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue 950 923 Up 3% 857",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "guide_revenue": {
+       "value": 9.6,
+       "unit": "usd_bn",
+       "page": 17,
+       "quote": "~$9.6 Billion, Revenue +/- $300 Million",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "low": 9.3,
+       "high": 9.9,
+       "from_quarter": "2025-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 54.5,
+       "unit": "pct",
+       "page": 17,
+       "quote": "Gross Margin ~54.5%",
+       "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+       "own": true,
+       "from_quarter": "2025-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin 54% 51%",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "operating_income_gaap": {
+       "value": 1.752,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Operating Income $1,752",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "net_income_gaap": {
+       "value": 1.511,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Net Income $1,511",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "gross_margin_non_gaap": {
+       "value": 57.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 57%",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      },
+      "dc_operating_income": {
+       "value": 1.752,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341 Up 24% Operating Income 1,752 1,157",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      }
+     },
+     "2026-Q1": {
+      "revenue": {
+       "value": 10.253,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Revenue $10,253 $7,438 Up 38% $10,270",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "gross_margin_gaap": {
+       "value": 53.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin 53% 50%",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "operating_income_gaap": {
+       "value": 1.476,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Operating Income $1,476",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "net_income_gaap": {
+       "value": 1.383,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Net Income $1,383",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "gross_margin_non_gaap": {
+       "value": 55.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 55%",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "data_center_revenue": {
+       "value": 5.775,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "dc_operating_income": {
+       "value": 1.599,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380 Up 7% Operating Income 1,599 932",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "client_gaming_revenue": {
+       "value": 3.605,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue 3,605 2,941 Up 23% 3,940",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "embedded_revenue": {
+       "value": 0.873,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue 873 823 Up 6% 950",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "guide_revenue": {
+       "value": 9.8,
+       "unit": "usd_bn",
+       "page": 24,
+       "quote": "~$9.8 Billion, +/- $300 Million",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "low": 9.5,
+       "high": 10.1,
+       "from_quarter": "2025-Q4"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 55.0,
+       "unit": "pct",
+       "page": 24,
+       "quote": "Gross Margin ~55%",
+       "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2025-Q4"
+      }
+     },
+     "2026-Q2": {
+      "guide_revenue": {
+       "value": 11.2,
+       "unit": "usd_bn",
+       "page": 17,
+       "quote": "~$11.2 Billion Revenue +/- $300 Million",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "low": 10.9,
+       "high": 11.5,
+       "from_quarter": "2026-Q1"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 56.0,
+       "unit": "pct",
+       "page": 17,
+       "quote": "Gross Margin ~56%",
+       "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+       "own": true,
+       "from_quarter": "2026-Q1"
+      },
+      "revenue": {
+       "value": 11.536,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Revenue $11,536 $7,685 Up 50% $10,253",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "gross_margin_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin 54% 40%",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "operating_income_gaap": {
+       "value": 1.99,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Operating Income (Loss) $1,990",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "net_income_gaap": {
+       "value": 2.297,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Net Income $2,297",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "gross_margin_non_gaap": {
+       "value": 56.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 56%",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "data_center_revenue": {
+       "value": 6.718,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "dc_operating_income": {
+       "value": 2.103,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775 Up 16% Operating Income (Loss) 2,103 (155)",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "client_gaming_revenue": {
+       "value": 3.841,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue 3,841 3,621 Up 6% 3,605",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "embedded_revenue": {
+       "value": 0.977,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue 977 824 Up 19% 873",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      }
+     },
+     "2026-Q3": {
+      "guide_revenue": {
+       "value": 13.0,
+       "unit": "usd_bn",
+       "page": 17,
+       "quote": "~$13 Billion Revenue +/- $300 Million",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "low": 12.7,
+       "high": 13.3,
+       "from_quarter": "2026-Q2"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 56.0,
+       "unit": "pct",
+       "page": 17,
+       "quote": "Gross Margin ~56%",
+       "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q2"
+      },
+      "revenue": {
+       "value": 13.377,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Revenue $13,377 $9,246 Up 45% $11,536",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "gross_margin_gaap": {
+       "value": 54.0,
+       "unit": "pct",
+       "page": 10,
+       "quote": "Gross Margin 54% 52%",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "operating_income_gaap": {
+       "value": 2.832,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Operating Income $2,832",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "net_income_gaap": {
+       "value": 2.428,
+       "unit": "usd_bn",
+       "page": 10,
+       "quote": "Net Income $2,428",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "gross_margin_non_gaap": {
+       "value": 56.0,
+       "unit": "pct",
+       "page": 11,
+       "quote": "Gross Margin 56%",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "data_center_revenue": {
+       "value": 8.546,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "dc_operating_income": {
+       "value": 2.882,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718 Up 27% Operating Income $2,882 $1,074",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "client_gaming_revenue": {
+       "value": 3.722,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Client & Gaming Net Revenue $3,722 $4,048 Down 8% $3,841",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      },
+      "embedded_revenue": {
+       "value": 1.109,
+       "unit": "usd_bn",
+       "page": 12,
+       "quote": "Embedded Net Revenue $1,109 $857 Up 29% $977",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      }
+     },
+     "2026-Q4": {
+      "guide_revenue": {
+       "value": 17.0,
+       "unit": "usd_bn",
+       "page": 17,
+       "quote": "~$17 Billion Revenue +/- 3%",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "low": 16.49,
+       "high": 17.51,
+       "from_quarter": "2026-Q3"
+      },
+      "guide_gross_margin_non_gaap": {
+       "value": 55.0,
+       "unit": "pct",
+       "page": 17,
+       "quote": "Gross Margin ~55%",
+       "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+       "own": true,
+       "from_quarter": "2026-Q3"
+      }
+     }
+    },
+    "decks": [
+     {
+      "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+      "sha256": "90945d42c23c6a161abaa7fc6965b59b714e0a658460f3a91c8619252157ff59",
+      "quarter": "2024-Q1",
+      "kept": 23,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+      "sha256": "66103a4150554120f76a7aa3540f9bdb3b82acb81ffdf7be4cb64b5d2dbd22c1",
+      "quarter": "2025-Q1",
+      "kept": 16,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+      "sha256": "d86617ed633f313d043a5b8c924dc72ec583c4d9d3b923e54fec28d95d3180ae",
+      "quarter": "2026-Q1",
+      "kept": 20,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+      "sha256": "03b4979e433ba82ce5c477df881c9767507b6bc738f59e5e9a7e7da5ba7c1739",
+      "quarter": "2026-Q2",
+      "kept": 20,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+      "sha256": "460eb2d7efcfa5907955417b73cebbbcfe725f70d8c3b15fe3f86ea26508e4b8",
+      "quarter": "2024-Q2",
+      "kept": 23,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+      "sha256": "5593ac91ef8115a931fe9129a87c77403c88cb78f92b4ccfbafbdd8bfa9387a5",
+      "quarter": "2025-Q2",
+      "kept": 20,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+      "sha256": "56df5df10fc8616a34ca57244915e142aa682a54faa9be96bfbb2b0d6d013ba4",
+      "quarter": "2024-Q3",
+      "kept": 23,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+      "sha256": "aa005704e11457208d1a77998fc099bd57878b80ec317f6e07cd8b433763de76",
+      "quarter": "2025-Q3",
+      "kept": 20,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+      "sha256": "1b497b8382fd1ca2ce42990828fc6f53cd605a48c512dfa5c56a97c92620edca",
+      "quarter": "2025-Q4",
+      "kept": 20,
+      "dropped": []
+     },
+     {
+      "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+      "sha256": "4a0bb9ca09f3fe374220dbc8a361b0655bea18dc9e0947fc233f999f3d32a77a",
+      "quarter": "2026-Q3",
+      "kept": 20,
+      "dropped": []
+     }
+    ]
+   }
+  }
+ },
+ "decks": [
+  {
+   "file": "NVDA/NVDA-F1Q25-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "9fa084622c51f286025fa589b24b4b9cd59a5274f02f0e820da81e33f156df96",
+   "quarter": "2024-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1 FY25",
+     "value": 26044.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$26,044 +262% +18% $26,044 +262% +18%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1 FY25",
+     "value": 16909.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$16,909 +690% +24% $18,059 +492% +22%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1 FY25",
+     "value": 14881.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$14,881 +628% +21% $15,238 +462% +19%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1 FY25",
+     "value": 78.4,
+     "unit": "pct",
+     "page": 6,
+     "quote": "78.4% +13.8 pts +2.4 pts 78.9%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1 FY25",
+     "value": 78.9,
+     "unit": "pct",
+     "page": 6,
+     "quote": "78.4% +13.8 pts +2.4 pts 78.9%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1 FY25",
+     "value": 22.6,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 427% Y/Y to $22.6B",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q1 FY25",
+     "value": 2.6,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 18% Y/Y to $2.6B",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "dc_compute",
+     "period": "Q1 FY25",
+     "value": 19.4,
+     "unit": "usd_bn",
+     "page": 7,
+     "quote": "Compute revenue was $19.4B",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "dc_networking",
+     "period": "Q1 FY25",
+     "value": 3.2,
+     "unit": "usd_bn",
+     "page": 7,
+     "quote": "Networking revenue was $3.2B",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2 FY25",
+     "value": 28.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q2 FY25 Outlook $28.0 billion, plus or minus 2%",
+     "low": 27.44,
+     "high": 28.56,
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q2 FY25",
+     "value": 75.5,
+     "unit": "pct",
+     "page": 12,
+     "quote": "74.8% GAAP and 75.5% non-GAAP, plus or minus 50 basis points",
+     "low": 75.0,
+     "high": 76.0,
+     "quarter": "2024-Q2"
+    }
+   ],
+   "kept": 11,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F1Q26-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "0387401647e4fe2345b56b0b0c65db143c921b71bc5e5981268d282f1806f72c",
+   "quarter": "2025-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1 FY26",
+     "value": 44062.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$44,062 +69% +12% $44,062 +69% +12%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1 FY26",
+     "value": 21638.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$21,638 +28% -10% $23,275 +29% -9%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1 FY26",
+     "value": 18775.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$18,775 +26% -15% $19,894 +31% -10%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1 FY26",
+     "value": 60.5,
+     "unit": "pct",
+     "page": 6,
+     "quote": "60.5% -17.9 pts -12.5 pts 61.0%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1 FY26",
+     "value": 61.0,
+     "unit": "pct",
+     "page": 6,
+     "quote": "60.5% -17.9 pts -12.5 pts 61.0%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1 FY26",
+     "value": 39.1,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 73% Y/Y to $39.1B",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q1 FY26",
+     "value": 3.8,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 42% Y/Y to $3.8B",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2 FY26",
+     "value": 45.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q2 FY26 Outlook $45.0 billion, plus or minus 2%",
+     "low": 44.1,
+     "high": 45.9,
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q2 FY26",
+     "value": 72.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "71.8% GAAP and 72.0% non-GAAP, plus or minus 50 basis points",
+     "low": 71.5,
+     "high": 72.5,
+     "quarter": "2025-Q2"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F1Q27-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "1a5e03959643eebe566a996a68e71e66d527bde8029e18cc8dcfc00c9be047e3",
+   "quarter": "2026-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1 FY27",
+     "value": 81.6,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $81.6 85% $44.1",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1 FY26",
+     "value": 44.1,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $81.6 85% $44.1",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1 FY27",
+     "value": 53.5,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $53.5 147% $21.6",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1 FY26",
+     "value": 21.6,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $53.5 147% $21.6",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1 FY27",
+     "value": 58.3,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $58.3 211% $18.8",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1 FY26",
+     "value": 18.8,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $58.3 211% $18.8",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1 FY27",
+     "value": 74.9,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 74.9% +14.4 pts 60.5%",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1 FY26",
+     "value": 60.5,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 74.9% +14.4 pts 60.5%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1 FY27",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin % 75.0% +14.2 pts",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q1 FY27",
+     "value": 48554.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q1 FY2027 $48,554 (1,757) (33) $50,344",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q1 FY26",
+     "value": 26135.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q1 FY 2026 $26,135 (1,227) (52) $27,414",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "dc_hyperscale",
+     "period": "Q1 FY27",
+     "value": 37.9,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$37.9B",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "dc_hyperscale",
+     "period": "Q1 FY26",
+     "value": 17.6,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$17.6B",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "dc_acie",
+     "period": "Q1 FY27",
+     "value": 37.4,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$37.4B",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "dc_acie",
+     "period": "Q1 FY26",
+     "value": 21.5,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$21.5B",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2 FY27",
+     "value": 91.0,
+     "unit": "usd_bn",
+     "page": 11,
+     "quote": "Revenue $91.0 billion* + / - 2%",
+     "low": 89.18,
+     "high": 92.82,
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q2 FY27",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin % 75.0% + / - 50 bps",
+     "low": 74.5,
+     "high": 75.5,
+     "quarter": "2026-Q2"
+    }
+   ],
+   "kept": 17,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F2Q25-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "721cb1ab76e986206c3602b775dfb5013e8e69f17346077ff5bfcb6974e98ffd",
+   "quarter": "2024-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2 FY25",
+     "value": 30040.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$30,040 +122% +15% $30,040 +122% +15%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2 FY25",
+     "value": 18642.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$18,642 +174% +10% $19,937 +156% +10%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2 FY25",
+     "value": 16599.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$16,599 +168% +12% $16,952 +152% +11%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2 FY25",
+     "value": 75.1,
+     "unit": "pct",
+     "page": 6,
+     "quote": "75.1% +5.0 pts -3.3 pts 75.7%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2 FY25",
+     "value": 75.7,
+     "unit": "pct",
+     "page": 6,
+     "quote": "75.1% +5.0 pts -3.3 pts 75.7%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2 FY25",
+     "value": 26.3,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 154% Y/Y to $26.3B",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q2 FY25",
+     "value": 2.9,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 16% Y/Y to $2.9B",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3 FY25",
+     "value": 32.5,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q3 FY25 Outlook $32.5 billion, plus or minus 2%",
+     "low": 31.85,
+     "high": 33.15,
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3 FY25",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "74.4% GAAP and 75.0% non-GAAP, plus or minus 50 basis points",
+     "low": 74.5,
+     "high": 75.5,
+     "quarter": "2024-Q3"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F2Q26-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "85b6bef64af28f938c9fa3dfe23ffad00b817437a3e32dbf382645c9ba161762",
+   "quarter": "2025-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2 FY26",
+     "value": 46743.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$46,743 +56% +6% $46,743 +56% +6%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2 FY26",
+     "value": 28440.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$28,440 +53% +31% $30,165 +51% +30%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2 FY26",
+     "value": 26422.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$26,422 +59% +41% $25,783 +52% +30%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2 FY26",
+     "value": 72.4,
+     "unit": "pct",
+     "page": 6,
+     "quote": "72.4% -2.7 pts +11.9 pts 72.7%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2 FY26",
+     "value": 72.7,
+     "unit": "pct",
+     "page": 6,
+     "quote": "72.4% -2.7 pts +11.9 pts 72.7%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2 FY26",
+     "value": 41.1,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 56% Y/Y to $41.1B",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q2 FY26",
+     "value": 4.3,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 49% Y/Y to $4.3B",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3 FY26",
+     "value": 54.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q3 FY26 Outlook $54.0 billion, plus or minus 2%",
+     "low": 52.92,
+     "high": 55.08,
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3 FY26",
+     "value": 73.5,
+     "unit": "pct",
+     "page": 12,
+     "quote": "73.3% GAAP and 73.5% non-GAAP, plus or minus 50 basis points",
+     "low": 73.0,
+     "high": 74.0,
+     "quarter": "2025-Q3"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F2Q27-Quarterly-Presentation-final-1.pdf",
+   "sha256": "09ab4748a56475e25b20ad3decdd5e50d46531449f5778b508a7663bc4ed212e",
+   "quarter": "2026-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2 FY27",
+     "value": 96.2,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $96.2 106% $46.7",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2 FY26",
+     "value": 46.7,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $96.2 106% $46.7",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2 FY27",
+     "value": 63.7,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $63.7 124% $28.4",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2 FY26",
+     "value": 28.4,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $63.7 124% $28.4",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2 FY27",
+     "value": 59.7,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $59.7 126% $26.4",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2 FY26",
+     "value": 26.4,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $59.7 126% $26.4",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2 FY27",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 75.0% +2.6 pts 72.4%",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2 FY26",
+     "value": 72.4,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 75.0% +2.6 pts 72.4%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2 FY27",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin % 75.0% +2.5 pts",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q2 FY27",
+     "value": 21341.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q2 FY2027 $21,341 (2,677) (59) $24,077",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q2 FY26",
+     "value": 13450.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q2 FY 2026 $13,450 (1,894) (21) $15,365",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "dc_hyperscale",
+     "period": "Q2 FY27",
+     "value": 48.7,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$48.7B",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "dc_hyperscale",
+     "period": "Q2 FY26",
+     "value": 24.2,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$24.2B",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "dc_acie",
+     "period": "Q2 FY27",
+     "value": 40.3,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$40.3B",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "dc_acie",
+     "period": "Q2 FY26",
+     "value": 16.9,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$16.9B",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3 FY27",
+     "value": 108.0,
+     "unit": "usd_bn",
+     "page": 11,
+     "quote": "Revenue $108.0 billion* + / - 2%",
+     "low": 105.84,
+     "high": 110.16,
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3 FY27",
+     "value": 74.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin % 74.0% + / - 50 bps",
+     "low": 73.5,
+     "high": 74.5,
+     "quarter": "2026-Q3"
+    }
+   ],
+   "kept": 17,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F3Q25-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "cefd6e1afaf301c023fa9a6f31ae19b61c50c2e647e3b5f1ef7774ff918f9276",
+   "quarter": "2024-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3 FY25",
+     "value": 35082.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$35,082 +94% +17% $35,082 +94% +17%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3 FY25",
+     "value": 21869.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$21,869 +110% +17% $23,276 +101% +17%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3 FY25",
+     "value": 19309.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$19,309 +109% +16% $20,010 +100% +18%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3 FY25",
+     "value": 74.6,
+     "unit": "pct",
+     "page": 6,
+     "quote": "74.6% +0.6 pts -0.5 pts 75.0%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3 FY25",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 6,
+     "quote": "74.6% +0.6 pts -0.5 pts 75.0%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3 FY25",
+     "value": 30.8,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 112% Y/Y to $30.8B",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q3 FY25",
+     "value": 3.3,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 15% Y/Y to $3.3B",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4 FY25",
+     "value": 37.5,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q4 FY25 Outlook $37.5 billion, plus or minus 2%",
+     "low": 36.75,
+     "high": 38.25,
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4 FY25",
+     "value": 73.5,
+     "unit": "pct",
+     "page": 12,
+     "quote": "73.0% GAAP and 73.5% non-GAAP, plus or minus 50 basis points",
+     "low": 73.0,
+     "high": 74.0,
+     "quarter": "2024-Q4"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F3Q26-Quarterly-Presentation.pdf",
+   "sha256": "4eb8cc20423be7df0c02c69e85eb7a50607b441a3d44a0da82e77acfd1d9d1dd",
+   "quarter": "2025-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3 FY26",
+     "value": 57.0,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $57.0 62% $35.1",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q3 FY25",
+     "value": 35.1,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $57.0 62% $35.1",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3 FY26",
+     "value": 36.0,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $36.0 65% $21.9",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3 FY25",
+     "value": 21.9,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $36.0 65% $21.9",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3 FY26",
+     "value": 31.9,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $31.9 65% $19.3",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3 FY25",
+     "value": 19.3,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $31.9 65% $19.3",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3 FY26",
+     "value": 73.4,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 73.4% -120 bps 74.6%",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3 FY25",
+     "value": 74.6,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 73.4% -120 bps 74.6%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3 FY26",
+     "value": 73.6,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin % 73.6% -140 bps",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q3 FY26",
+     "value": 22089.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q3 FY 2026 $22,089 1,637 24 $23,750",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q3 FY25",
+     "value": 16787.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q3 FY 2025 $16,787 813 29 $17,629",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "dc_compute",
+     "period": "Q3 FY26",
+     "value": 43.0,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$43.0B",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "dc_compute",
+     "period": "Q3 FY25",
+     "value": 27.6,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$27.6B",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "dc_networking",
+     "period": "Q3 FY26",
+     "value": 8.2,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$8.2B",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "dc_networking",
+     "period": "Q3 FY25",
+     "value": 3.1,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$3.1B",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4 FY26",
+     "value": 65.0,
+     "unit": "usd_bn",
+     "page": 11,
+     "quote": "Revenue $65.0 billion + / - 2%",
+     "low": 63.7,
+     "high": 66.3,
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4 FY26",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin % 75.0% + / - 50 bps",
+     "low": 74.5,
+     "high": 75.5,
+     "quarter": "2025-Q4"
+    }
+   ],
+   "kept": 17,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F3Q27-Quarterly-Presentation.pdf",
+   "sha256": "7688f8881a6226dce3212253076e7feb8cd63ed952f9aeea8e9a77c6bc939261",
+   "quarter": "2026-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3 FY27",
+     "value": 115.8,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $115.8 103% $57.0",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q3 FY26",
+     "value": 57.0,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $115.8 103% $57.0",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3 FY27",
+     "value": 77.5,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $77.5 115% $36.0",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3 FY26",
+     "value": 36.0,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $77.5 115% $36.0",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3 FY27",
+     "value": 65.3,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $65.3 105% $31.9",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3 FY26",
+     "value": 31.9,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $65.3 105% $31.9",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3 FY27",
+     "value": 74.8,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 74.8% +1.4 pts 73.4%",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3 FY26",
+     "value": 73.4,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 74.8% +1.4 pts 73.4%",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3 FY27",
+     "value": 74.9,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin % 74.9% +1.4 pts",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q3 FY27",
+     "value": 43777.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q3 FY2027 $43,777 (4,422) (54) $48,253",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q3 FY26",
+     "value": 22089.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q3 FY2026 $22,089 (1,637) (24) $23,750",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "dc_hyperscale",
+     "period": "Q3 FY27",
+     "value": 60.1,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$60.1B",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "dc_hyperscale",
+     "period": "Q3 FY26",
+     "value": 35.1,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$35.1B",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "dc_acie",
+     "period": "Q3 FY27",
+     "value": 47.5,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$47.5B",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "dc_acie",
+     "period": "Q3 FY26",
+     "value": 16.1,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$16.1B",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4 FY27",
+     "value": 130.0,
+     "unit": "usd_bn",
+     "page": 11,
+     "quote": "Revenue $130.0 billion* + / - 3%",
+     "low": 126.1,
+     "high": 133.9,
+     "quarter": "2026-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4 FY27",
+     "value": 71.5,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin % 71.0% - 72.0%",
+     "low": 71.0,
+     "high": 72.0,
+     "quarter": "2026-Q4"
+    }
+   ],
+   "kept": 17,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F4Q24-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "b194a19b08a74d6eef744a11f31fa115b064e4dd712b9de54baef346cb3eae5e",
+   "quarter": "2023-Q4",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q4 FY24",
+     "value": 22103.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$22,103 +265% +22% $22,103 +265% +22%",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q4 FY24",
+     "value": 13615.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$13,615 +983% +31% $14,749 +563% +28%",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q4 FY24",
+     "value": 12285.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$12,285 +769% +33% $12,839 +491% +28%",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q4 FY24",
+     "value": 76.0,
+     "unit": "pct",
+     "page": 6,
+     "quote": "76.0% +12.7 pts +2.0 pts 76.7%",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q4 FY24",
+     "value": 76.7,
+     "unit": "pct",
+     "page": 6,
+     "quote": "76.0% +12.7 pts +2.0 pts 76.7%",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4 FY24",
+     "value": 18.4,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 409% Y/Y to $18.40B",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q4 FY24",
+     "value": 2.87,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 56% Y/Y to $2.87B",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q1 FY25",
+     "value": 24.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q1 FY25 Out look $24.0 billion, plus or minus 2%",
+     "low": 23.52,
+     "high": 24.48,
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q1 FY25",
+     "value": 77.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "76.3% GAAP and 77.0% non-GAAP, plus or minus 50 basis points",
+     "low": 76.5,
+     "high": 77.5,
+     "quarter": "2024-Q1"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F4Q25-Quarterly-Presentation-FINAL.pdf",
+   "sha256": "3e2fa7a29ba8ef0e7b405cfbaee98c972b6f0248b68c56e1edd8c698fbd9fcc7",
+   "quarter": "2024-Q4",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q4 FY25",
+     "value": 39331.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$39,331 +78% +12% $39,331 +78% +12%",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q4 FY25",
+     "value": 24034.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$24,034 +77% +10% $25,516 +73% +10%",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q4 FY25",
+     "value": 22091.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$22,091 +80% +14% $22,066 +72% +10%",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q4 FY25",
+     "value": 73.0,
+     "unit": "pct",
+     "page": 6,
+     "quote": "73.0% -3.0 pts -1.6 pts 73.5%",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q4 FY25",
+     "value": 73.5,
+     "unit": "pct",
+     "page": 6,
+     "quote": "73.0% -3.0 pts -1.6 pts 73.5%",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4 FY25",
+     "value": 35.6,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 93% Y/Y to $35.6B",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q4 FY25",
+     "value": 2.5,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming down 11% Y/Y to $2.5B",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q1 FY26",
+     "value": 43.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q1 FY26 Outlook $43.0 billion, plus or minus 2%",
+     "low": 42.14,
+     "high": 43.86,
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q1 FY26",
+     "value": 71.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "70.6% GAAP and 71.0% non-GAAP, plus or minus 50 basis points",
+     "low": 70.5,
+     "high": 71.5,
+     "quarter": "2025-Q1"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/NVDA-F4Q26-Quarterly-Presentation.pdf",
+   "sha256": "65a04e9c3325e9ff03619e3cfd5e2873e4f7cd297555a0eabf0628c35af0d585",
+   "quarter": "2025-Q4",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q4 FY26",
+     "value": 68.1,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $68.1 73% $39.3",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q4 FY25",
+     "value": 39.3,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Revenue $68.1 73% $39.3",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q4 FY26",
+     "value": 44.3,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $44.3 84% $24.0",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q4 FY25",
+     "value": 24.0,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Operating Income $44.3 84% $24.0",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q4 FY26",
+     "value": 43.0,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $43.0 94% $22.1",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q4 FY25",
+     "value": 22.1,
+     "unit": "usd_bn",
+     "page": 9,
+     "quote": "Net Income $43.0 94% $22.1",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q4 FY26",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 75.0% +2.0 pts 73.0%",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q4 FY25",
+     "value": 73.0,
+     "unit": "pct",
+     "page": 9,
+     "quote": "Gross Margin % 75.0% +2.0 pts 73.0%",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q4 FY26",
+     "value": 75.2,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin % 75.2% +1.7 pts",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q4 FY26",
+     "value": 34902.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q4 FY 2026 $34,902 1,284 4 $36,190",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "Q4 FY25",
+     "value": 15519.0,
+     "unit": "usd_m",
+     "page": 16,
+     "quote": "Q4 FY 2025 $15,519 1,077 32 $16,628",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "dc_compute",
+     "period": "Q4 FY26",
+     "value": 51.3,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$51.3B",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "dc_compute",
+     "period": "Q4 FY25",
+     "value": 32.6,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$32.6B",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "dc_networking",
+     "period": "Q4 FY26",
+     "value": 11.0,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$11.0B",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "dc_networking",
+     "period": "Q4 FY25",
+     "value": 3.0,
+     "unit": "usd_bn",
+     "page": 4,
+     "quote": "$3.0B",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q1 FY27",
+     "value": 78.0,
+     "unit": "usd_bn",
+     "page": 11,
+     "quote": "Revenue $78.0 billion* + / - 2%",
+     "low": 76.44,
+     "high": 79.56,
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q1 FY27",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin % 75.0% + / - 50 bps",
+     "low": 74.5,
+     "high": 75.5,
+     "quarter": "2026-Q1"
+    }
+   ],
+   "kept": 17,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/nvda-f1q24-investor-presentation-final.pdf",
+   "sha256": "b515d0505edc1c39291de8536d678342308fd2b1c1c64e178edc1aaf550045fd",
+   "quarter": "2023-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1 FY24",
+     "value": 7192.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$7,192 -13% +19% $7,192 -13% +19%",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1 FY24",
+     "value": 2140.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$2,140 +15% +70% $3,052 -23% +37%",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1 FY24",
+     "value": 2043.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$2,043 +26% +44% $2,713 -21% +25%",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1 FY24",
+     "value": 64.6,
+     "unit": "pct",
+     "page": 6,
+     "quote": "64.6% -0.9 pts +1.3 pts 66.8%",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1 FY24",
+     "value": 66.8,
+     "unit": "pct",
+     "page": 6,
+     "quote": "64.6% -0.9 pts +1.3 pts 66.8%",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1 FY24",
+     "value": 4.28,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 14% Y/Y to $4.28B",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q1 FY24",
+     "value": 2.24,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming down 38% Y/Y to $2.24B",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2 FY24",
+     "value": 11.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q2 FY24 Outlook $11.0 billion, plus or minus 2%",
+     "low": 10.78,
+     "high": 11.22,
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q2 FY24",
+     "value": 70.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "68.6% GAAP and 70.0% non-GAAP, plus or minus 50 basis points",
+     "low": 69.5,
+     "high": 70.5,
+     "quarter": "2023-Q2"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/nvda-f2q24-investor-presentation-final-1.pdf",
+   "sha256": "542e3f1b4f3ac2d1bb00eb226defd1543aea95e185cd4546fb2e3a21483583f5",
+   "quarter": "2023-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2 FY24",
+     "value": 13507.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$13,507 +101% +88% $13,507 +101% +88%",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2 FY24",
+     "value": 6800.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$6,800 +1,263% +218% $7,776 +487% +155%",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2 FY24",
+     "value": 6188.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$6,188 +843% +203% $6,740 +422% +148%",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2 FY24",
+     "value": 70.1,
+     "unit": "pct",
+     "page": 6,
+     "quote": "70.1% +26.6 pts +5.5 pts 71.2%",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2 FY24",
+     "value": 71.2,
+     "unit": "pct",
+     "page": 6,
+     "quote": "70.1% +26.6 pts +5.5 pts 71.2%",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2 FY24",
+     "value": 10.32,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 171% Y/Y to $10.32B",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q2 FY24",
+     "value": 2.49,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 22% Y/Y to $2.49B",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3 FY24",
+     "value": 16.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q3 FY24 Out look $16.0 billion, plus or minus 2%",
+     "low": 15.68,
+     "high": 16.32,
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3 FY24",
+     "value": 72.5,
+     "unit": "pct",
+     "page": 12,
+     "quote": "71.5% GAAP and 72.5% non-GAAP, plus or minus 50 basis points",
+     "low": 72.0,
+     "high": 73.0,
+     "quarter": "2023-Q3"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "NVDA/nvda-f3q24-investor-presentation-final.pdf",
+   "sha256": "235fe67cf0df5b3d5dfffdf34653cfae0c06243c69e8bb8ee4d9c896672c249c",
+   "quarter": "2023-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3 FY24",
+     "value": 18120.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$18,120 +206% +34% $18,120 +206% +34%",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3 FY24",
+     "value": 10417.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$10,417 +1,633% +53% $11,557 +652% +49%",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3 FY24",
+     "value": 9243.0,
+     "unit": "usd_m",
+     "page": 6,
+     "quote": "$9,243 +1,259% +49% $10,020 +588% +49%",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3 FY24",
+     "value": 74.0,
+     "unit": "pct",
+     "page": 6,
+     "quote": "74.0% +20.4 pts +3.9 pts 75.0%",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3 FY24",
+     "value": 75.0,
+     "unit": "pct",
+     "page": 6,
+     "quote": "74.0% +20.4 pts +3.9 pts 75.0%",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3 FY24",
+     "value": 14.51,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Data Center up 279% Y/Y to $14.51B",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q3 FY24",
+     "value": 2.86,
+     "unit": "usd_bn",
+     "page": 5,
+     "quote": "Gaming up 81% Y/Y to $2.86B",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4 FY24",
+     "value": 20.0,
+     "unit": "usd_bn",
+     "page": 12,
+     "quote": "Q4 FY24 Outlook $20.0 billion, plus or minus 2%",
+     "low": 19.6,
+     "high": 20.4,
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4 FY24",
+     "value": 75.5,
+     "unit": "pct",
+     "page": 12,
+     "quote": "74.5% GAAP and 75.5% non-GAAP, plus or minus 50 basis points",
+     "low": 75.0,
+     "high": 76.0,
+     "quarter": "2023-Q4"
+    }
+   ],
+   "kept": 9,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q1'24 Earnings Slides.pdf",
+   "sha256": "90945d42c23c6a161abaa7fc6965b59b714e0a658460f3a91c8619252157ff59",
+   "quarter": "2024-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1\u201924",
+     "value": 5473.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $5,473 $5,353 Up 2% $6,168",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1\u201923",
+     "value": 5353.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $5,473 $5,353 Up 2% $6,168",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q4\u201923",
+     "value": 6168.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $5,473 $5,353 Up 2% $6,168",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1\u201924",
+     "value": 47.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 47% 44%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1\u201924",
+     "value": 36.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Operating Income (Loss) $36",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1\u201924",
+     "value": 123.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Net Income (Loss) $123",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1\u201924",
+     "value": 52.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "Gross Margin 52%",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1\u201924",
+     "value": 2337.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1\u201923",
+     "value": 1295.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4\u201923",
+     "value": 2282.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q1\u201924",
+     "value": 541.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282 Up 2% Operating Income $541 $148",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q1\u201923",
+     "value": 148.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Data Center Net Revenue $2,337 $1,295 Up 80% $2,282 Up 2% Operating Income $541 $148",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q1\u201924",
+     "value": 1368.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Client Net Revenue $1,368 $739 Up 85% $1,461",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q1\u201923",
+     "value": 739.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Client Net Revenue $1,368 $739 Up 85% $1,461",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q4\u201923",
+     "value": 1461.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Client Net Revenue $1,368 $739 Up 85% $1,461",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q1\u201924",
+     "value": 922.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Gaming Net Revenue $922 $1,757 Down 48% $1,368",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q1\u201923",
+     "value": 1757.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Gaming Net Revenue $922 $1,757 Down 48% $1,368",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q4\u201923",
+     "value": 1368.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Gaming Net Revenue $922 $1,757 Down 48% $1,368",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1\u201924",
+     "value": 846.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Embedded Net Revenue $846 $1,562 Down 46% $1,057",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1\u201923",
+     "value": 1562.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Embedded Net Revenue $846 $1,562 Down 46% $1,057",
+     "quarter": "2023-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q4\u201923",
+     "value": 1057.0,
+     "unit": "usd_m",
+     "page": 14,
+     "quote": "Embedded Net Revenue $846 $1,562 Down 46% $1,057",
+     "quarter": "2023-Q4"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2\u201924",
+     "value": 5.7,
+     "unit": "usd_bn",
+     "page": 19,
+     "quote": "~$5.7 Billion, Revenue +/- $300 Million",
+     "low": 5.4,
+     "high": 6.0,
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q2\u201924",
+     "value": 53.0,
+     "unit": "pct",
+     "page": 19,
+     "quote": "Gross Margin ~53%",
+     "quarter": "2024-Q2"
+    }
+   ],
+   "kept": 23,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q1'25 Earnings Slides.pdf",
+   "sha256": "66103a4150554120f76a7aa3540f9bdb3b82acb81ffdf7be4cb64b5d2dbd22c1",
+   "quarter": "2025-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1'25",
+     "value": 7438.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $7,438 $5,473 Up 36% $7,658",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1'24",
+     "value": 5473.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $7,438 $5,473 Up 36% $7,658",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q4'24",
+     "value": 7658.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $7,438 $5,473 Up 36% $7,658",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1'25",
+     "value": 50.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 50% 47%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1'25",
+     "value": 806.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Operating Income $806",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1'25",
+     "value": 709.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Net Income $709",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1'25",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "Gross Margin 54%",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1'25",
+     "value": 3674.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1'24",
+     "value": 2337.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4'24",
+     "value": 3859.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q1'25",
+     "value": 932.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859 Down 5% Operating Income $932 $541",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q1'24",
+     "value": 541.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,674 $2,337 Up 57% $3,859 Down 5% Operating Income $932 $541",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q1'25",
+     "value": 2941.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Client & Gaming Net Revenue $2,941 $2,290 Up 28% $2,876",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q1'24",
+     "value": 2290.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Client & Gaming Net Revenue $2,941 $2,290 Up 28% $2,876",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q4'24",
+     "value": 2876.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Client & Gaming Net Revenue $2,941 $2,290 Up 28% $2,876",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2\u201925",
+     "value": 7.4,
+     "unit": "usd_bn",
+     "page": 18,
+     "quote": "~$7.4 Billion, Revenue +/- $300 Million",
+     "low": 7.1,
+     "high": 7.7,
+     "quarter": "2025-Q2"
+    }
+   ],
+   "kept": 16,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q1'26 Earnings Slides Final.pdf",
+   "sha256": "d86617ed633f313d043a5b8c924dc72ec583c4d9d3b923e54fec28d95d3180ae",
+   "quarter": "2026-Q1",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q1\u201926",
+     "value": 10253.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $10,253 $7,438 Up 38% $10,270",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1\u201925",
+     "value": 7438.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $10,253 $7,438 Up 38% $10,270",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q4\u201925",
+     "value": 10270.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $10,253 $7,438 Up 38% $10,270",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q1\u201926",
+     "value": 53.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin 53% 50%",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q1\u201926",
+     "value": 1476.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Operating Income $1,476",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q1\u201926",
+     "value": 1383.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Net Income $1,383",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q1\u201926",
+     "value": 55.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 55%",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1\u201926",
+     "value": 5775.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1\u201925",
+     "value": 3674.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4\u201925",
+     "value": 5380.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q1\u201926",
+     "value": 1599.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380 Up 7% Operating Income 1,599 932",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q1\u201925",
+     "value": 932.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,775 3,674 Up 57% 5,380 Up 7% Operating Income 1,599 932",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q1\u201926",
+     "value": 3605.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,605 2,941 Up 23% 3,940",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q1\u201925",
+     "value": 2941.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,605 2,941 Up 23% 3,940",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q4\u201925",
+     "value": 3940.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,605 2,941 Up 23% 3,940",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1\u201926",
+     "value": 873.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 873 823 Up 6% 950",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1\u201925",
+     "value": 823.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 873 823 Up 6% 950",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q4\u201925",
+     "value": 950.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 873 823 Up 6% 950",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q2\u201926",
+     "value": 11.2,
+     "unit": "usd_bn",
+     "page": 17,
+     "quote": "~$11.2 Billion Revenue +/- $300 Million",
+     "low": 10.9,
+     "high": 11.5,
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q2\u201926",
+     "value": 56.0,
+     "unit": "pct",
+     "page": 17,
+     "quote": "Gross Margin ~56%",
+     "quarter": "2026-Q2"
+    }
+   ],
+   "kept": 20,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q2 2026 Earnings Slides FINAL.pdf",
+   "sha256": "03b4979e433ba82ce5c477df881c9767507b6bc738f59e5e9a7e7da5ba7c1739",
+   "quarter": "2026-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2\u201926",
+     "value": 11536.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $11,536 $7,685 Up 50% $10,253",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2\u201925",
+     "value": 7685.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $11,536 $7,685 Up 50% $10,253",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1\u201926",
+     "value": 10253.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $11,536 $7,685 Up 50% $10,253",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2\u201926",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin 54% 40%",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2\u201926",
+     "value": 1990.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Operating Income (Loss) $1,990",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2\u201926",
+     "value": 2297.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Net Income $2,297",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2\u201926",
+     "value": 56.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 56%",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201926",
+     "value": 6718.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201925",
+     "value": 3240.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1\u201926",
+     "value": 5775.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q2\u201926",
+     "value": 2103.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775 Up 16% Operating Income (Loss) 2,103 (155)",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q2\u201925",
+     "value": -155.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 6,718 3,240 Up 107% 5,775 Up 16% Operating Income (Loss) 2,103 (155)",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q2\u201926",
+     "value": 3841.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,841 3,621 Up 6% 3,605",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q2\u201925",
+     "value": 3621.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,841 3,621 Up 6% 3,605",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q1\u201926",
+     "value": 3605.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,841 3,621 Up 6% 3,605",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201926",
+     "value": 977.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 977 824 Up 19% 873",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201925",
+     "value": 824.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 977 824 Up 19% 873",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1\u201926",
+     "value": 873.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 977 824 Up 19% 873",
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3\u201926",
+     "value": 13.0,
+     "unit": "usd_bn",
+     "page": 17,
+     "quote": "~$13 Billion Revenue +/- $300 Million",
+     "low": 12.7,
+     "high": 13.3,
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3\u201926",
+     "value": 56.0,
+     "unit": "pct",
+     "page": 17,
+     "quote": "Gross Margin ~56%",
+     "quarter": "2026-Q3"
+    }
+   ],
+   "kept": 20,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q2'24 Earnings Slides.pdf",
+   "sha256": "460eb2d7efcfa5907955417b73cebbbcfe725f70d8c3b15fe3f86ea26508e4b8",
+   "quarter": "2024-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2\u201924",
+     "value": 5835.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Revenue $5,835 $5,359 Up 9% $5,473",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2\u201923",
+     "value": 5359.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Revenue $5,835 $5,359 Up 9% $5,473",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1\u201924",
+     "value": 5473.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Revenue $5,835 $5,359 Up 9% $5,473",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2\u201924",
+     "value": 49.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "Gross Margin 49% 46%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2\u201924",
+     "value": 269.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Operating Income (Loss) $269",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2\u201924",
+     "value": 265.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Net Income $265",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2\u201924",
+     "value": 53.0,
+     "unit": "pct",
+     "page": 13,
+     "quote": "Gross Margin 53%",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201924",
+     "value": 2834.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201923",
+     "value": 1321.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1\u201924",
+     "value": 2337.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q2\u201924",
+     "value": 743.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337 Up 21% Operating Income $743 $147",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q2\u201923",
+     "value": 147.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $2,834 $1,321 Up 115% $2,337 Up 21% Operating Income $743 $147",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q2\u201924",
+     "value": 1492.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Client Net Revenue $1,492 $998 Up 49% $1,368",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q2\u201923",
+     "value": 998.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Client Net Revenue $1,492 $998 Up 49% $1,368",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q1\u201924",
+     "value": 1368.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Client Net Revenue $1,492 $998 Up 49% $1,368",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q2\u201924",
+     "value": 648.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Gaming Net Revenue $648 $1,581 Down 59% $922",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q2\u201923",
+     "value": 1581.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Gaming Net Revenue $648 $1,581 Down 59% $922",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q1\u201924",
+     "value": 922.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Gaming Net Revenue $648 $1,581 Down 59% $922",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201924",
+     "value": 861.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Embedded Net Revenue $861 $1,459 Down 41% $846",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201923",
+     "value": 1459.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Embedded Net Revenue $861 $1,459 Down 41% $846",
+     "quarter": "2023-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1\u201924",
+     "value": 846.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Embedded Net Revenue $861 $1,459 Down 41% $846",
+     "quarter": "2024-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3\u201924",
+     "value": 6.7,
+     "unit": "usd_bn",
+     "page": 20,
+     "quote": "~$6.7 Billion, Revenue +/- $300 Million",
+     "low": 6.4,
+     "high": 7.0,
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3\u201924",
+     "value": 53.5,
+     "unit": "pct",
+     "page": 20,
+     "quote": "Gross Margin ~53.5%",
+     "quarter": "2024-Q3"
+    }
+   ],
+   "kept": 23,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q2'25 Earnings Slides FINAL 2.pdf",
+   "sha256": "5593ac91ef8115a931fe9129a87c77403c88cb78f92b4ccfbafbdd8bfa9387a5",
+   "quarter": "2025-Q2",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q2'25",
+     "value": 7685.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $7,685 $5,835 Up 32% $7,438",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2\u201924",
+     "value": 5835.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $7,685 $5,835 Up 32% $7,438",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q1'25",
+     "value": 7438.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Revenue $7,685 $5,835 Up 32% $7,438",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q2'25",
+     "value": 40.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 40% 49%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q2'25",
+     "value": -134.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Operating Income (Loss) $(134)",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q2'25",
+     "value": 872.0,
+     "unit": "usd_m",
+     "page": 11,
+     "quote": "Net Income $872",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q2'25",
+     "value": 43.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "Gross Margin 43%",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2'25",
+     "value": 3240.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201924",
+     "value": 2834.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q1'25",
+     "value": 3674.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q2'25",
+     "value": -155.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674 Down 12% Operating Income (Loss) $(155) $743",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q2\u201924",
+     "value": 743.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Data Center Net Revenue $3,240 $2,834 Up 14% $3,674 Down 12% Operating Income (Loss) $(155) $743",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q2'25",
+     "value": 3621.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Client & Gaming Net Revenue $3,621 $2,140 Up 69% $2,941",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q2\u201924",
+     "value": 2140.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Client & Gaming Net Revenue $3,621 $2,140 Up 69% $2,941",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q1'25",
+     "value": 2941.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Client & Gaming Net Revenue $3,621 $2,140 Up 69% $2,941",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2'25",
+     "value": 824.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Embedded Net Revenue $824 $861 Down 4% $823",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201924",
+     "value": 861.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Embedded Net Revenue $824 $861 Down 4% $823",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q1'25",
+     "value": 823.0,
+     "unit": "usd_m",
+     "page": 13,
+     "quote": "Embedded Net Revenue $824 $861 Down 4% $823",
+     "quarter": "2025-Q1"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q3\u201925",
+     "value": 8.7,
+     "unit": "usd_bn",
+     "page": 18,
+     "quote": "~$8.7 Billion, Revenue +/- $300 Million",
+     "low": 8.4,
+     "high": 9.0,
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q3\u201925",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 18,
+     "quote": "Gross Margin ~54%",
+     "quarter": "2025-Q3"
+    }
+   ],
+   "kept": 20,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q3'24 Earnings Slides.pdf",
+   "sha256": "56df5df10fc8616a34ca57244915e142aa682a54faa9be96bfbb2b0d6d013ba4",
+   "quarter": "2024-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3\u201924",
+     "value": 6819.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Revenue $6,819 $5,800 Up 18% $5,835",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q3\u201923",
+     "value": 5800.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Revenue $6,819 $5,800 Up 18% $5,835",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2\u201924",
+     "value": 5835.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Revenue $6,819 $5,800 Up 18% $5,835",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3\u201924",
+     "value": 50.0,
+     "unit": "pct",
+     "page": 12,
+     "quote": "Gross Margin 50% 47%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3\u201924",
+     "value": 724.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Operating Income $724",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3\u201924",
+     "value": 771.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Net Income $771",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3\u201924",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 13,
+     "quote": "Gross Margin 54%",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201924",
+     "value": 3549.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201923",
+     "value": 1598.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201924",
+     "value": 2834.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q3\u201924",
+     "value": 1041.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834 Up 25% Operating Income $1,041 $306",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q3\u201923",
+     "value": 306.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Data Center Net Revenue $3,549 $1,598 Up 122% $2,834 Up 25% Operating Income $1,041 $306",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q3\u201924",
+     "value": 1881.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Client Net Revenue $1,881 $1,453 Up 29% $1,492",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q3\u201923",
+     "value": 1453.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Client Net Revenue $1,881 $1,453 Up 29% $1,492",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "client_revenue",
+     "period": "Q2\u201924",
+     "value": 1492.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Client Net Revenue $1,881 $1,453 Up 29% $1,492",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q3\u201924",
+     "value": 462.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Gaming Net Revenue $462 $1,506 Down 69% $648",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q3\u201923",
+     "value": 1506.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Gaming Net Revenue $462 $1,506 Down 69% $648",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "gaming_revenue",
+     "period": "Q2\u201924",
+     "value": 648.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Gaming Net Revenue $462 $1,506 Down 69% $648",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201924",
+     "value": 927.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Embedded Net Revenue $927 $1,243 Down 25% $861",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201923",
+     "value": 1243.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Embedded Net Revenue $927 $1,243 Down 25% $861",
+     "quarter": "2023-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201924",
+     "value": 861.0,
+     "unit": "usd_m",
+     "page": 15,
+     "quote": "Embedded Net Revenue $927 $1,243 Down 25% $861",
+     "quarter": "2024-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4\u201924",
+     "value": 7.5,
+     "unit": "usd_bn",
+     "page": 20,
+     "quote": "~$7.5 Billion, Revenue +/- $300 Million",
+     "low": 7.2,
+     "high": 7.8,
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4\u201924",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 20,
+     "quote": "Gross Margin ~54.0%",
+     "quarter": "2024-Q4"
+    }
+   ],
+   "kept": 23,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q3'25 Earnings Slides Final V2.pdf",
+   "sha256": "aa005704e11457208d1a77998fc099bd57878b80ec317f6e07cd8b433763de76",
+   "quarter": "2025-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3\u201925",
+     "value": 9246.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $9,246 $6,819 Up 36% $7,685",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q3\u201924",
+     "value": 6819.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $9,246 $6,819 Up 36% $7,685",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2\u201925",
+     "value": 7685.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $9,246 $6,819 Up 36% $7,685",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3\u201925",
+     "value": 52.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin 52% 50%",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3\u201925",
+     "value": 1270.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Operating Income (Loss) $1,270",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3\u201925",
+     "value": 1243.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Net Income $1,243",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3\u201925",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 54%",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201925",
+     "value": 4341.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201924",
+     "value": 3549.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201925",
+     "value": 3240.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q3\u201925",
+     "value": 1074.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240 Up 34% Operating Income (Loss) $1,074 $1,041",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q3\u201924",
+     "value": 1041.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $4,341 $3,549 Up 22% $3,240 Up 34% Operating Income (Loss) $1,074 $1,041",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q3\u201925",
+     "value": 4048.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue $4,048 $2,343 Up 73% $3,621",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q3\u201924",
+     "value": 2343.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue $4,048 $2,343 Up 73% $3,621",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q2\u201925",
+     "value": 3621.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue $4,048 $2,343 Up 73% $3,621",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201925",
+     "value": 857.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue $857 $927 Down 8% $824",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201924",
+     "value": 927.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue $857 $927 Down 8% $824",
+     "quarter": "2024-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201925",
+     "value": 824.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue $857 $927 Down 8% $824",
+     "quarter": "2025-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4\u201925",
+     "value": 9.6,
+     "unit": "usd_bn",
+     "page": 17,
+     "quote": "~$9.6 Billion, Revenue +/- $300 Million",
+     "low": 9.3,
+     "high": 9.9,
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4\u201925",
+     "value": 54.5,
+     "unit": "pct",
+     "page": 17,
+     "quote": "Gross Margin ~54.5%",
+     "quarter": "2025-Q4"
+    }
+   ],
+   "kept": 20,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD Q4'25 Earnings Slides FINAL.pdf",
+   "sha256": "1b497b8382fd1ca2ce42990828fc6f53cd605a48c512dfa5c56a97c92620edca",
+   "quarter": "2025-Q4",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q4\u201925",
+     "value": 10270.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $10,270 $7,658 Up 34% $9,246",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q4\u201924",
+     "value": 7658.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $10,270 $7,658 Up 34% $9,246",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q3\u201925",
+     "value": 9246.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $10,270 $7,658 Up 34% $9,246",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q4\u201925",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin 54% 51%",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q4\u201925",
+     "value": 1752.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Operating Income $1,752",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q4\u201925",
+     "value": 1511.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Net Income $1,511",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q4\u201925",
+     "value": 57.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 57%",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4\u201925",
+     "value": 5380.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q4\u201924",
+     "value": 3859.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201925",
+     "value": 4341.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q4\u201925",
+     "value": 1752.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341 Up 24% Operating Income 1,752 1,157",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q4\u201924",
+     "value": 1157.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue 5,380 3,859 Up 39% 4,341 Up 24% Operating Income 1,752 1,157",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q4\u201925",
+     "value": 3940.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,940 2,876 Up 37% 4,048",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q4\u201924",
+     "value": 2876.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,940 2,876 Up 37% 4,048",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q3\u201925",
+     "value": 4048.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue 3,940 2,876 Up 37% 4,048",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q4\u201925",
+     "value": 950.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 950 923 Up 3% 857",
+     "quarter": "2025-Q4"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q4\u201924",
+     "value": 923.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 950 923 Up 3% 857",
+     "quarter": "2024-Q4"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201925",
+     "value": 857.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue 950 923 Up 3% 857",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q1\u201926",
+     "value": 9.8,
+     "unit": "usd_bn",
+     "page": 24,
+     "quote": "~$9.8 Billion, +/- $300 Million",
+     "low": 9.5,
+     "high": 10.1,
+     "quarter": "2026-Q1"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q1\u201926",
+     "value": 55.0,
+     "unit": "pct",
+     "page": 24,
+     "quote": "Gross Margin ~55%",
+     "quarter": "2026-Q1"
+    }
+   ],
+   "kept": 20,
+   "dropped": []
+  },
+  {
+   "file": "AMD/AMD_Q3_2026_Earnings_Slides_FINAL.pdf",
+   "sha256": "4a0bb9ca09f3fe374220dbc8a361b0655bea18dc9e0947fc233f999f3d32a77a",
+   "quarter": "2026-Q3",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "Q3\u201926",
+     "value": 13377.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $13,377 $9,246 Up 45% $11,536",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q3\u201925",
+     "value": 9246.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $13,377 $9,246 Up 45% $11,536",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "revenue",
+     "period": "Q2\u201926",
+     "value": 11536.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Revenue $13,377 $9,246 Up 45% $11,536",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "gross_margin_gaap",
+     "period": "Q3\u201926",
+     "value": 54.0,
+     "unit": "pct",
+     "page": 10,
+     "quote": "Gross Margin 54% 52%",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "operating_income_gaap",
+     "period": "Q3\u201926",
+     "value": 2832.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Operating Income $2,832",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "net_income_gaap",
+     "period": "Q3\u201926",
+     "value": 2428.0,
+     "unit": "usd_m",
+     "page": 10,
+     "quote": "Net Income $2,428",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "gross_margin_non_gaap",
+     "period": "Q3\u201926",
+     "value": 56.0,
+     "unit": "pct",
+     "page": 11,
+     "quote": "Gross Margin 56%",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201926",
+     "value": 8546.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q3\u201925",
+     "value": 4341.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "data_center_revenue",
+     "period": "Q2\u201926",
+     "value": 6718.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q3\u201926",
+     "value": 2882.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718 Up 27% Operating Income $2,882 $1,074",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "dc_operating_income",
+     "period": "Q3\u201925",
+     "value": 1074.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Data Center Net Revenue $8,546 $4,341 Up 97% $6,718 Up 27% Operating Income $2,882 $1,074",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q3\u201926",
+     "value": 3722.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue $3,722 $4,048 Down 8% $3,841",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q3\u201925",
+     "value": 4048.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue $3,722 $4,048 Down 8% $3,841",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "client_gaming_revenue",
+     "period": "Q2\u201926",
+     "value": 3841.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Client & Gaming Net Revenue $3,722 $4,048 Down 8% $3,841",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201926",
+     "value": 1109.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue $1,109 $857 Up 29% $977",
+     "quarter": "2026-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q3\u201925",
+     "value": 857.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue $1,109 $857 Up 29% $977",
+     "quarter": "2025-Q3"
+    },
+    {
+     "metric": "embedded_revenue",
+     "period": "Q2\u201926",
+     "value": 977.0,
+     "unit": "usd_m",
+     "page": 12,
+     "quote": "Embedded Net Revenue $1,109 $857 Up 29% $977",
+     "quarter": "2026-Q2"
+    },
+    {
+     "metric": "guide_revenue",
+     "period": "Q4\u201926",
+     "value": 17.0,
+     "unit": "usd_bn",
+     "page": 17,
+     "quote": "~$17 Billion Revenue +/- 3%",
+     "low": 16.49,
+     "high": 17.51,
+     "quarter": "2026-Q4"
+    },
+    {
+     "metric": "guide_gross_margin_non_gaap",
+     "period": "Q4\u201926",
+     "value": 55.0,
+     "unit": "pct",
+     "page": 17,
+     "quote": "Gross Margin ~55%",
+     "quarter": "2026-Q4"
+    }
+   ],
+   "kept": 20,
+   "dropped": []
+  }
+ ]
+}
