@@ -25,7 +25,7 @@ const DECENTRAL = "var(--chart-8)";
 const CENTRAL = "var(--chart-3)";
 const usd = (v: number) => `$${v.toFixed(2)}`;
 const UTILISATION =
-  "Utilisation: GPUs in active leases divided by GPUs providers list, each as Akash's API reports it for the day. Listed capacity is not all reachable at once, so this is an approximation.";
+  "Allocation rate: GPUs in active leases divided by GPUs providers list, each as Akash's API reports it for the day. It measures GPUs rented, not how hard they are used: an allocated GPU may sit idle. Listed capacity is not all reachable at once.";
 
 function Unavailable() {
   return (
@@ -63,7 +63,7 @@ function Utilisation({ data }: { data: AkashData }) {
       what={
         <>
           On {l.date}, {l.leased_gpus} of the {l.capacity_gpus} GPUs listed on Akash were in active leases
-          {share !== null ? ` (${share.toFixed(0)}% utilisation)` : ""}. Monthly averages since the GPU market opened.
+          {share !== null ? ` (an allocation rate of ${share.toFixed(0)}%)` : ""}. Monthly averages since the GPU market opened.
         </>
       }
       unitLabel="GPUs, monthly average"
@@ -95,8 +95,9 @@ function Spending({ data }: { data: AkashData }) {
       title="What customers pay Akash"
       what={
         <>
-          Customers paid ${(byMonth[last] / 1e3).toFixed(0)}k for computing on Akash in {last}, and $
-          {(lastYear / 1e6).toFixed(2)}M over the last twelve months.
+          Customers paid ${(byMonth[last] / 1e3).toFixed(0)}k for leases on Akash in {last}, and $
+          {(lastYear / 1e6).toFixed(2)}M over the last twelve months. That is customer spending, not protocol revenue: most of
+          it goes to the providers.
         </>
       }
       unitLabel="Customer spending, US$ thousands per month"
@@ -108,7 +109,9 @@ function Spending({ data }: { data: AkashData }) {
           "This is organic demand: what customers paid for leases, in USDC or AKT valued in dollars. It is the number to hold against the token's market value and against the rewards paid to providers.",
         ],
         ["A rising line with flat utilisation would mean higher prices, not more usage; read it with the chart beside it."],
-        ["Daily customer spending as Akash's API reports it (micro-dollars divided by a million), added up by calendar month. Token rewards to providers are not included."],
+        [
+          "Daily customer spending as Akash's API reports it (micro-dollars divided by a million), added up by calendar month. It covers every lease, CPU and storage as well as GPUs, and is paid to providers; the protocol keeps only a fee. Token rewards to providers are not included.",
+        ],
       )}
       source={SOURCE}
     />
@@ -137,14 +140,16 @@ function Prices({ data }: { data: AkashData }) {
   );
   const h100 = akash.find((a) => a.gpu === "H100");
   const cw = central.find((c) => c.gpu === "H100" && c.provider === "CoreWeave");
+  const spot = central.find((c) => c.gpu === "H100" && c.provider === "CoreWeave spot");
   return (
     <RankedBarsCard
       title="What a GPU-hour costs"
       what={
         h100 && cw ? (
           <>
-            An H100 on Akash listed at {usd(h100.price)} an hour on {data.as_of}, against {usd(cw.price)} on demand at
-            CoreWeave: {Math.round((1 - h100.price / cw.price) * 100)}% less, before the differences in what each includes.
+            An H100 on Akash listed at {usd(h100.price)} an hour on {data.as_of}: {Math.round((1 - h100.price / cw.price) * 100)}%
+            below CoreWeave on demand ({usd(cw.price)}), but close to CoreWeave&rsquo;s interruptible spot price
+            {spot ? ` (${usd(spot.price)})` : ""}. The discount is against premium capacity, not discounted capacity.
           </>
         ) : (
           "Price per GPU per hour on Akash against the clouds' published prices."
@@ -161,11 +166,11 @@ function Prices({ data }: { data: AkashData }) {
       notes={chartNotes(
         [
           "Decentralised GPUs are cheaper per hour, but the hour is not the same product: the clouds sell clusters joined by fast networking, with support and uptime commitments, which large training jobs need.",
-          "The discount is what makes the market; whether it holds as providers' own costs rise is the question.",
+          "Against CoreWeave's spot price the gap nearly disappears. Both are cheap because they can be interrupted or come without guarantees: decentralised compute competes with the clouds' discounted capacity more than with their premium offer.",
         ],
         ["Watch the gap on the newest chips. A discount that narrows on H200 and B200 would say the market's edge is in older hardware."],
         [
-          "Akash: each model's weighted average price across providers listing it, from the API on the date shown. CoreWeave: on-demand instance price divided by 8 GPUs. AWS: Capacity Blocks, reserved in advance, per accelerator. Published list prices, checked 1 January 2027; contract prices are usually lower.",
+          "Akash: each model's weighted average price across providers listing it, from the API on the date shown. CoreWeave: on-demand and spot instance prices divided by 8 GPUs; spot capacity can be interrupted. AWS: Capacity Blocks, reserved in advance, per accelerator. Published list prices, checked 1 January 2027; contract prices are usually lower.",
         ],
       )}
       source={{ label: "Akash Console API; CoreWeave and AWS published pricing", href: "https://console.akash.network" }}
