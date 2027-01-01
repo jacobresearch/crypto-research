@@ -99,7 +99,7 @@ export function GeodnetMonthly({ data }: { data: DepinData | null }) {
     <MonthlyLinesCard
       title="GEODNET: fees and rewards each month"
       what={`Customers paid GEODNET ${usd(g.monthly.fees[last] ?? 0)} in ${formatMonth(`${last}-01`)}, against ${usd(g.monthly.incentives[last] ?? 0)} of GEOD issued as station rewards.${
-        year.length === 12 ? ` Fees were above rewards in ${above} of the last 12 months.` : ""
+        year.length === 12 ? ` Fees were above rewards in ${above === 12 ? "every one" : above === 0 ? "none" : above} of the last 12 months.` : ""
       }`}
       unitLabel="US$ thousands per month"
       unit="count"
