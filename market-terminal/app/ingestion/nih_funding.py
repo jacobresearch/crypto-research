@@ -34,7 +34,8 @@ def fiscal_year(d: date) -> int:
 def query(group: str, start: date, end: date, post=requests.post) -> list:
     body = {"group": group, "filters": {
         "time_period": [{"start_date": start.isoformat(), "end_date": end.isoformat()}],
-        "agencies": [{"type": "awarding", "tier": "subtier", "name": "National Institutes of Health"}],
+        "agencies": [{"type": "awarding", "tier": "subtier", "name": "National Institutes of Health",
+                      "toptier_name": "Department of Health and Human Services"}],
         "award_type_codes": GRANTS}}
     r = post(API, json=body, timeout=90)
     r.raise_for_status()
@@ -68,7 +69,8 @@ def build(today: date, stored: Optional[dict], conn, post=requests.post) -> tupl
     # Check the month mapping: last fiscal year's months should add up to its yearly total.
     prev = str(current - 1)
     prev_months = [v for k, v in monthly.items() if fiscal_year(date(int(k[:4]), int(k[5:]), 1)) == current - 1]
-    month_check = round(sum(prev_months) / yearly[prev]["obligations_bn"], 3) if prev in yearly and len(prev_months) == 12 else None
+    month_check = (round(sum(prev_months) / yearly[prev]["obligations_bn"], 3)
+                   if prev in yearly and yearly[prev]["obligations_bn"] and len(prev_months) == 12 else None)
     metadata = {
         "as_of": today.isoformat(),
         "month_check": month_check,

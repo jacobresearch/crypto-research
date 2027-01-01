@@ -1,17 +1,13 @@
-"""New drugs approved by the FDA each year, and what big pharma spends on research to get them.
+"""New drugs approved by the FDA each year.
 
-Approvals: the FDA's Compilation of CDER New Molecular Entity and New Biologic Approvals
-(a CSV from 1985), and, for years it doesn't reach yet, the FDA's "Novel Drug Approvals"
-page for the year. These are CDER's novel drugs: new chemical entities and new therapeutic
-biologics. Vaccines and gene therapies reviewed by CBER are not included.
+From the FDA's Compilation of CDER New Molecular Entity and New Biologic Approvals (a CSV
+from 1985), and, for years it doesn't reach yet, the FDA's "Novel Drug Approvals" page for
+the year. These are CDER's novel drugs: new chemical entities and new therapeutic biologics.
+Vaccines and gene therapies reviewed by CBER are not included.
 
-R&D: research and development expense from the annual reports (10-K) of the largest US-listed
-drug makers, from SEC XBRL data. A fixed group, so the total is comparable year to year;
-a company missing a year leaves that year's total marked incomplete rather than estimated.
-
-R&D per approval (the group's R&D divided by all novel approvals) is a rough gauge of
-Eroom's law, the observation that new drugs keep getting more expensive to find. The group
-is not all of the industry and not all approvals come from it: it is a trend, not a price.
+The FDA's site refuses GitHub's servers, so this runs on the Mac with the corporate jobs
+(pipeline/scripts/run_corporate.sh). Big pharma R&D is app.ingestion.pharma_rd, and the
+website divides one by the other.
 
     python -m app.ingestion.drug_approvals                     # update the signal
     python -m app.ingestion.drug_approvals --preview out.json  # no database
@@ -26,7 +22,6 @@ from typing import Optional
 import requests
 
 from app.ingestion.agentic import run
-from app.ingestion.sec_common import fetch_company_facts
 
 SIGNAL_NAME = "drug_approvals"
 COMPILATION = "https://www.fda.gov/media/177921/download?attachment"
@@ -34,14 +29,6 @@ YEAR_PAGE = "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-appro
 SOURCE = "https://www.fda.gov/drugs/drug-approvals-and-databases/compilation-cder-new-molecular-entity-nme-drug-and-new-biologic-approvals"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
 FIRST_YEAR = 2000
-# The largest US-listed drug makers filing 10-Ks with US GAAP R&D expense.
-PHARMA = {
-    "LLY": ("Eli Lilly", "0000059478"), "PFE": ("Pfizer", "0000078003"), "MRK": ("Merck & Co.", "0000310158"),
-    "JNJ": ("Johnson & Johnson", "0000200406"), "ABBV": ("AbbVie", "0001551152"), "BMY": ("Bristol Myers Squibb", "0000014272"),
-    "AMGN": ("Amgen", "0000318154"), "GILD": ("Gilead", "0000882095"), "REGN": ("Regeneron", "0000872589"),
-    "VRTX": ("Vertex", "0000875320"),
-}
-RD_CONCEPTS = ("ResearchAndDevelopmentExpense", "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost")
 DATE_FORMATS = ("%m/%d/%Y", "%Y-%m-%d", "%d-%b-%y", "%b %d, %Y", "%m/%d/%y")
 
 
@@ -103,24 +90,7 @@ def from_year_page(html: str, year: int) -> Optional[dict]:
     return {"total": len(dates), "latest": max(dates).isoformat()}
 
 
-def annual_rd(facts: dict) -> dict:
-    """{fiscal year: R&D expense in US$} from 10-K full-year values."""
-    gaap = (facts.get("facts") or {}).get("us-gaap") or {}
-    out = {}
-    for concept in RD_CONCEPTS:
-        for v in ((gaap.get(concept) or {}).get("units") or {}).get("USD", []):
-            if v.get("form") != "10-K" or v.get("fp") != "FY" or not v.get("start") or not v.get("end"):
-                continue
-            start, end = date.fromisoformat(v["start"]), date.fromisoformat(v["end"])
-            if not 350 <= (end - start).days <= 380:
-                continue
-            out.setdefault(str(end.year), v["val"])  # first concept wins; later filings repeat the same year
-        if out:
-            break
-    return out
-
-
-def build(today: date, stored: Optional[dict], conn, get=requests.get, facts_for=fetch_company_facts) -> tuple:
+def build(today: date, stored: Optional[dict], conn, get=requests.get) -> tuple:
     failures = []
     approvals: dict = {}
     try:
@@ -144,39 +114,15 @@ def build(today: date, stored: Optional[dict], conn, get=requests.get, facts_for
     for y, v in approvals.items():
         v["complete"] = int(y) < today.year
 
-    rd: dict = {}
-    for ticker, (name, cik) in PHARMA.items():
-        try:
-            facts = facts_for(cik)
-            entity = (facts.get("entityName") or "").lower()
-            if name.split()[0].lower().strip(".,") not in entity:
-                failures.append(f"{ticker}: CIK {cik} belongs to {facts.get('entityName')}")
-                continue
-            rd[ticker] = annual_rd(facts)
-        except Exception as exc:  # noqa: BLE001
-            failures.append(f"{ticker} R&D: {type(exc).__name__}"[:200])
-    years = sorted({y for series in rd.values() for y in series})
-    group = {}
-    for y in years:
-        have = [t for t in PHARMA if y in rd.get(t, {})]
-        group[y] = {"rd_bn": round(sum(rd[t][y] for t in have) / 1e9, 2), "companies": len(have),
-                    "complete": len(have) == len(PHARMA)}
-    per_approval = {y: round(group[y]["rd_bn"] / approvals[y]["total"], 2)
-                    for y in group if group[y]["complete"] and approvals.get(y, {}).get("complete") and approvals[y]["total"]}
     full = sorted(y for y, v in approvals.items() if v["complete"])
     metadata = {
         "as_of": today.isoformat(),
         "approvals": dict(sorted(approvals.items())),
-        "rd_by_company": {t: {"name": PHARMA[t][0], "rd_bn": {y: round(v / 1e9, 2) for y, v in sorted(s.items())}} for t, s in rd.items()},
-        "rd_group": group,
-        "rd_per_approval_bn": per_approval,
         "latest_full_year": full[-1] if full else None,
         "failures": failures,
         "confidence": "A",
         "notes": {
             "approvals": "CDER novel drugs: new molecular entities and new therapeutic biologics (not CBER vaccines or gene therapies)",
-            "rd_group": "R&D expense of ten large US-listed drug makers, from their 10-K filings; a year missing a company is marked incomplete",
-            "rd_per_approval_bn": "group R&D divided by all novel approvals that year: a trend gauge, not the cost of a drug",
         },
         "source": SOURCE,
     }
@@ -191,8 +137,6 @@ def find_problems(metadata: dict, stored: Optional[dict]) -> list:
         problems.append("no approval years read")
     elif not 15 <= metadata["approvals"][y]["total"] <= 120:
         problems.append(f"{metadata['approvals'][y]['total']} approvals in {y} looks wrong")
-    if not any(v["complete"] for v in metadata["rd_group"].values()):
-        problems.append("no year with R&D for every company")
     if len(metadata["failures"]) > 3:
         problems.append("; ".join(metadata["failures"][:3]))
     return problems

@@ -2,6 +2,7 @@ import QuantumHardware from "./quantum/Hardware";
 import QuantumCommerce from "./quantum/Commerce";
 import type { ComponentType } from "react";
 import AiCredit from "./ai/Credit";
+import Biotech from "./biotech/page";
 import DecentralisedCompute from "./ai/DecentralisedCompute";
 import AiFinancials from "./ai/Financials";
 import { Adoption, Agentic, DataCentres, Energy, Models, Semiconductors } from "./ai/Subsectors";
@@ -36,4 +37,5 @@ export const dashboardPages: Record<string, Record<string, ComponentType>> = {
   fintech: { charts: Fintech },
   payments: { charts: Payments },
   cybersecurity: { charts: Cybersecurity },
+  biotech: { charts: Biotech },
 };

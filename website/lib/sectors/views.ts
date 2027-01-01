@@ -37,6 +37,7 @@ const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   fintech: SINGLE,
   payments: SINGLE,
   cybersecurity: SINGLE,
+  biotech: SINGLE,
 };
 
 /** The sections of single-page sectors' dashboards, shown as a row of links under Dashboards. */
@@ -45,6 +46,13 @@ export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
     { id: "aging-population", name: "Aging Population" },
     { id: "deglobalisation", name: "Deglobalisation & the Dollar" },
     { id: "yields", name: "Yields" },
+  ],
+  biotech: [
+    { id: "ai-drug-pipeline", name: "AI Drug Pipeline" },
+    { id: "cost-of-new-drugs", name: "Cost of New Drugs" },
+    { id: "research-funding", name: "Research Funding" },
+    { id: "patent-cliff", name: "Patent Cliff & Buying Power" },
+    { id: "desci", name: "DeSci" },
   ],
   robotics: [
     { id: "adoption", name: "Adoption" },

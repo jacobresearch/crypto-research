@@ -15,7 +15,7 @@ from datetime import date
 from typing import Optional
 
 from app.ingestion.agentic import run
-from app.ingestion.drug_approvals import PHARMA
+from app.ingestion.pharma_rd import PHARMA
 from app.ingestion.sec_common import fetch_company_facts
 
 SIGNAL_NAME = "pharma_balance_sheets"

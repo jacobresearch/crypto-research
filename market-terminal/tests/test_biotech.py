@@ -8,6 +8,7 @@ from app.ingestion import drug_approvals as approvals
 from app.ingestion import nih_funding as nih
 from app.ingestion import patent_cliff as cliff
 from app.ingestion import pharma_balance_sheets as sheets
+from app.ingestion import pharma_rd
 
 
 class R:
@@ -61,31 +62,37 @@ def test_compilation_and_year_page():
     assert approvals.from_year_page(html, 2026) == {"total": 2, "latest": "2026-02-12"}
 
 
-def test_annual_rd_keeps_full_years_from_10k():
+def test_annual_rd_keeps_full_years_and_merges_concepts():
     rows = [{"form": "10-K", "fp": "FY", "start": "2024-01-01", "end": "2024-12-31", "val": 11e9},
             {"form": "10-Q", "fp": "Q1", "start": "2024-01-01", "end": "2024-03-31", "val": 2e9},
-            {"form": "10-K", "fp": "FY", "start": "2024-10-01", "end": "2024-12-31", "val": 3e9}]
-    assert approvals.annual_rd(facts(rows)) == {"2024": 11e9}
+            {"form": "10-K", "fp": "FY", "start": "2024-10-01", "end": "2024-12-31", "val": 3e9},
+            {"form": "10-K", "fp": "FY", "start": "2022-01-03", "end": "2023-01-01", "val": 9e9}]   # 52-week year
+    f = facts(rows)
+    f["facts"]["us-gaap"]["ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"] = {"units": {"USD": [
+        {"form": "10-K", "start": "2023-01-02", "end": "2023-12-31", "val": 10e9}]}}
+    assert pharma_rd.annual_rd(f) == {"2024": 11e9, "2022": 9e9, "2023": 10e9}
 
 
-def test_approvals_build_with_group_rd(monkeypatch):
-    monkeypatch.setattr(approvals, "PHARMA", {"LLY": ("Eli Lilly", "1"), "PFE": ("Pfizer", "2")})
+def test_rd_group_uses_companies_in_every_year(monkeypatch):
+    monkeypatch.setattr(pharma_rd, "PHARMA", {k: (n, k) for k, n in [("A", "Alpha"), ("B", "Beta"), ("C", "Gamma")]})
+    monkeypatch.setattr(pharma_rd, "MIN_COMPANIES", 2)
+    yr = lambda y, v: {"form": "10-K", "start": f"{y}-01-01", "end": f"{y}-12-31", "val": v}  # noqa: E731
+    data = {"A": [yr(y, 1e9) for y in range(2019, 2026)], "B": [yr(y, 2e9) for y in range(2019, 2026)], "C": [yr(y, 5e9) for y in range(2023, 2026)]}
+    names = {"A": "ALPHA INC", "B": "BETA CORP", "C": "GAMMA PLC"}
+    _, m = pharma_rd.build(date(2026, 6, 1), None, None, facts_for=lambda k: facts(data[k], names[k]))
+    assert m["group_members"] == ["Alpha", "Beta"] and m["group_rd_bn"]["2019"] == 3.0 and len(m["group_rd_bn"]) == 7
+
+
+def test_approvals_build():
     pages = {approvals.COMPILATION: R(content=CSV)}
-
-    def get(url, headers, timeout):
-        return pages.get(url, R(text="<table></table>"))
-    rd = {"1": facts([{"form": "10-K", "fp": "FY", "start": "2024-01-01", "end": "2024-12-31", "val": 10e9}]),
-          "2": facts([{"form": "10-K", "fp": "FY", "start": "2024-01-01", "end": "2024-12-31", "val": 12e9}], "PFIZER INC")}
-    _, m = approvals.build(date(2026, 6, 1), None, None, get=get, facts_for=lambda cik: rd[cik])
-    assert m["rd_group"]["2024"] == {"rd_bn": 22.0, "companies": 2, "complete": True}
-    assert m["rd_per_approval_bn"]["2024"] == 11.0
+    _, m = approvals.build(date(2026, 6, 1), None, None, get=lambda url, headers, timeout: pages.get(url, R(text="<table></table>")))
+    assert m["approvals"]["2024"]["total"] == 2 and m["approvals"]["2024"]["complete"]
 
 
 def test_wrong_cik_is_caught(monkeypatch):
-    monkeypatch.setattr(approvals, "PHARMA", {"LLY": ("Eli Lilly", "1")})
-    _, m = approvals.build(date(2026, 6, 1), None, None, get=lambda *a, **k: R(content=CSV, text=""),
-                           facts_for=lambda cik: facts([], "SOMEONE ELSE INC"))
-    assert "belongs to SOMEONE ELSE" in m["failures"][0] and "LLY" not in m["rd_by_company"]
+    monkeypatch.setattr(pharma_rd, "PHARMA", {"LLY": ("Eli Lilly", "1")})
+    _, m = pharma_rd.build(date(2026, 6, 1), None, None, facts_for=lambda cik: facts([], "SOMEONE ELSE INC"))
+    assert "belongs to SOMEONE ELSE" in m["failures"][0] and "LLY" not in m["by_company"]
 
 
 # --- Balance sheets --------------------------------------------------------------------------

@@ -196,9 +196,10 @@ jobs:
       - name: NIH research grants (USAspending)
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.nih_funding
-      - name: FDA novel drug approvals and big pharma R&D
+      # FDA approvals and the patent cliff run on the Mac (run_corporate.sh): fda.gov refuses GitHub.
+      - name: Big pharma R&D (SEC)
         if: ${{ !cancelled() }}
-        run: python -m app.run app.ingestion.drug_approvals
+        run: python -m app.run app.ingestion.pharma_rd
       - name: Big pharma cash and debt (SEC)
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.pharma_balance_sheets
@@ -206,10 +207,6 @@ jobs:
         if: ${{ !cancelled() }}
         timeout-minutes: 15
         run: python -m app.run app.ingestion.ai_drug_trials
-      - name: Patent cliff (FDA Orange Book)
-        if: ${{ !cancelled() }}
-        timeout-minutes: 10
-        run: python -m app.run app.ingestion.patent_cliff
       - name: DeSci tokens (CoinGecko)
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.desci_markets

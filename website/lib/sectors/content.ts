@@ -795,6 +795,8 @@ export const sectorContent: SectorContent[] = [
           { name: "Recursion", ticker: "RXRX", note: "AI-driven drug discovery" },
           { name: "Isomorphic Labs", note: "AI drug design, part of Alphabet" },
           { name: "Schrödinger", ticker: "SDGR", note: "Software for molecular simulation" },
+          { name: "Insilico Medicine", note: "AI-designed drugs in clinical trials" },
+          { name: "Benchling", note: "Lab software used to record experiments (private)" },
         ],
       },
       {
@@ -824,11 +826,23 @@ export const sectorContent: SectorContent[] = [
           { name: "Lonza", ticker: "LONN.SW", note: "Contract drug manufacturing" },
         ],
       },
+      {
+        layer: "Decentralised science (DeSci)",
+        text: "Crypto networks that fund research and put its results on chain.",
+        companies: [
+          { name: "BIO Protocol", note: "Launches and funds research DAOs (bioDAOs)" },
+          { name: "VitaDAO", note: "Funds longevity research; Pfizer invested in 2023" },
+          { name: "ResearchHub", note: "Pays researchers for peer review and open research" },
+          { name: "Molecule", note: "Puts research intellectual property on chain (IP-NFTs)" },
+        ],
+      },
     ],
     watch: [
       "FDA approvals and late-stage trial results.",
       "Biotech funding and acquisitions by large pharma.",
       "Whether AI-designed drugs succeed in clinical trials.",
+      "The patent cliff: which big drugs lose protection, and who buys to replace them.",
+      "Whether DeSci money reaches research, and whether any of it is licensed to a drug maker.",
     ],
   },
   {
