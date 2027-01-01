@@ -505,7 +505,7 @@ export const sectorContent: SectorContent[] = [
           { name: "Charles Schwab", ticker: "SCHW", note: "The largest US retail broker" },
           { name: "eToro", ticker: "ETOR", note: "Social trading platform" },
         ],
-        charts: [c("fintech", "Where did trading pick up?"), c("fintech", "Revenue growth: brokers and crypto exchanges")],
+        charts: [c("fintech", "Who attracted more new money?"), c("fintech", "How much does Robinhood earn from trading?"), c("fintech", "Where did trading pick up?"), c("fintech", "Revenue growth: brokers and crypto exchanges")],
       },
       {
         layer: "Digital banks",
@@ -516,6 +516,7 @@ export const sectorContent: SectorContent[] = [
           { name: "Chime", ticker: "CHYM", note: "US digital banking app" },
           { name: "Revolut", note: "UK-based financial super-app; private" },
         ],
+        charts: [c("fintech", "Financial super app tracker")],
       },
       {
         layer: "Crypto exchanges",

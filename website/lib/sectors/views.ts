@@ -74,7 +74,12 @@ export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
     { id: "take-rates", name: "Take Rates" },
   ],
   cybersecurity: [{ id: "banks", name: "Banks" }],
-  fintech: [],
+  fintech: [
+    { id: "financial-super-app-tracker", name: "Super apps" },
+    { id: "customer-flows", name: "Customer flows & revenue mix" },
+    { id: "revenue-growth", name: "Revenue growth" },
+    { id: "trading", name: "Trading activity" },
+  ],
 };
 
 export const COMPANIES_VIEW: SectorView = { id: "companies", name: "Companies" };

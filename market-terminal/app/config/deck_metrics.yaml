@@ -212,6 +212,16 @@ companies:
       adjusted_ebitda: Adjusted EBITDA.
       total_operating_expenses: Total operating expenses.
       guide_subscription_services_revenue: Subscription and services revenue outlook for the next quarter (midpoint), with the range.
+  SCHW:
+    name: Charles Schwab
+    periods: calendar
+    enabled: false
+    filings: 'a[1-4]q[0-9]{2}exhibit991'
+    categories: [fintech]
+    note: Schwab reports calendar quarters. Use total flows, not core flows.
+    metrics:
+      total_client_assets: Total client assets at quarter end, in billions.
+      net_new_assets: Total net new assets for the quarter, excluding monthly and core series.
   HOOD:
     name: Robinhood
     periods: calendar

@@ -1,0 +1,117 @@
+{
+  "HOOD": {
+    "2024-Q4": {
+      "file": "HOOD/8-K_0001783879-25-000045_q42024robinhoodexhibit991.htm",
+      "net_deposits": 16.1,
+      "transaction_revenue": 0.672,
+      "net_interest_revenue": 0.296,
+      "other_revenue": 0.046,
+      "revenue": 1.014
+    },
+    "2025-Q1": {
+      "file": "HOOD/8-K_0001783879-25-000144_q12025robinhoodexhibit991.htm",
+      "net_deposits": 18.0,
+      "total_platform_assets": 221.0,
+      "transaction_revenue": 0.583,
+      "net_interest_revenue": 0.29,
+      "other_revenue": 0.054,
+      "revenue": 0.927
+    },
+    "2025-Q2": {
+      "file": "HOOD/8-K_0001783879-25-000250_q22025robinhoodexhibit991.htm",
+      "net_deposits": 13.8,
+      "total_platform_assets": 279.0,
+      "transaction_revenue": 0.539,
+      "net_interest_revenue": 0.357,
+      "other_revenue": 0.093,
+      "revenue": 0.989
+    },
+    "2025-Q3": {
+      "file": "HOOD/8-K_0001783879-25-000309_q32025robinhoodexhibit991.htm",
+      "net_deposits": 20.4,
+      "total_platform_assets": 333.0,
+      "transaction_revenue": 0.73,
+      "net_interest_revenue": 0.456,
+      "other_revenue": 0.088,
+      "revenue": 1.274
+    },
+    "2025-Q4": {
+      "file": "HOOD/8-K_0001783879-26-000013_q42025robinhoodexhibit991.htm",
+      "net_deposits": 15.9,
+      "total_platform_assets": 324.0,
+      "transaction_revenue": 0.776,
+      "net_interest_revenue": 0.411,
+      "other_revenue": 0.096,
+      "revenue": 1.283
+    },
+    "2026-Q1": {
+      "file": "HOOD/8-K_0001783879-26-000061_q12026robinhoodexhibit991.htm",
+      "net_deposits": 17.7,
+      "total_platform_assets": 307.0,
+      "transaction_revenue": 0.623,
+      "net_interest_revenue": 0.359,
+      "other_revenue": 0.085,
+      "revenue": 1.067
+    },
+    "2026-Q2": {
+      "file": "HOOD/8-K_0001783879-26-000113_q22026robinhoodexhibit991.htm",
+      "net_deposits": 21.7,
+      "total_platform_assets": 369.0,
+      "transaction_revenue": 0.776,
+      "net_interest_revenue": 0.389,
+      "other_revenue": 0.143,
+      "revenue": 1.308
+    },
+    "2026-Q3": {
+      "file": "HOOD/8-K_0001783879-26-000164_q32026robinhoodexhibit991.htm",
+      "net_deposits": 15.7,
+      "total_platform_assets": 396.0,
+      "transaction_revenue": 0.867,
+      "net_interest_revenue": 0.415,
+      "other_revenue": 0.142,
+      "revenue": 1.424
+    }
+  },
+  "SCHW": {
+    "2024-Q4": {
+      "file": "SCHW/8-K_0000316709-25-000005_a4q24exhibit991.htm",
+      "net_new_assets": 108.4,
+      "total_client_assets": 10101.3
+    },
+    "2025-Q1": {
+      "file": "SCHW/8-K_0000316709-25-000019_a1q25exhibit991.htm",
+      "net_new_assets": 132.4,
+      "total_client_assets": 9929.7
+    },
+    "2025-Q2": {
+      "file": "SCHW/8-K_0000316709-25-000033_a2q25exhibit991.htm",
+      "net_new_assets": 73.6,
+      "total_client_assets": 10757.3
+    },
+    "2025-Q3": {
+      "file": "SCHW/8-K_0000316709-25-000046_a3q25exhibit991.htm",
+      "net_new_assets": 134.4,
+      "total_client_assets": 11593.9
+    },
+    "2025-Q4": {
+      "file": "SCHW/8-K_0000316709-26-000004_a4q25exhibit991.htm",
+      "net_new_assets": 158.2,
+      "total_client_assets": 11903.0
+    },
+    "2026-Q1": {
+      "file": "SCHW/8-K_0000316709-26-000016_a1q26exhibit991.htm",
+      "net_new_assets": 139.9,
+      "total_client_assets": 11767.9
+    },
+    "2026-Q2": {
+      "file": "SCHW/8-K_0000316709-26-000027_a2q26exhibit991.htm",
+      "net_new_assets": 118.7,
+      "total_client_assets": 13084.9
+    },
+    "2026-Q3": {
+      "file": "SCHW/8-K_0000316709-26-000035_a3q26exhibit991.htm",
+      "net_new_assets": 192.4,
+      "total_client_assets": 13333.2
+    }
+  }
+}

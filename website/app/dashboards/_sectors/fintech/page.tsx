@@ -1,3 +1,5 @@
+import SuperApps from "./SuperApps";
+import Flows from "./Flows";
 import Link from "next/link";
 import CardActions from "@/components/CardActions";
 import ChartNotes from "@/components/ChartNotes";
@@ -148,9 +150,11 @@ async function RevenueGrowth() {
 
 export default async function FintechPage() {
   return <section>
-    <h2 className="text-2xl mb-4" style={serif}>Revenue Growth</h2>
+    <SuperApps />
+    <Flows />
+    <h2 id="revenue-growth" className="text-2xl mb-4 scroll-mt-36" style={serif}>Revenue Growth</h2>
     <div className="grid items-start gap-6 lg:grid-cols-2 mb-12"><RevenueGrowth /></div>
-    <p className="text-xs uppercase tracking-widest text-ink-3">Retail Risk · Robinhood · November 2025 – November 2026</p>
+    <p id="trading" className="scroll-mt-36 text-xs uppercase tracking-widest text-ink-3">Retail Risk · Robinhood · November 2025 – November 2026</p>
     <h2 className="text-3xl my-4" style={serif}>Event trading doubled while crypto slowed</h2>
     <p className="text-ink-2">Compare changes in average daily volume across products. Contract counts and dollar volumes measure different things, so the charts compare growth rates. They cannot tell us whether the same traders switched products.</p>
     {charts.map(chart => <article key={chart.title} id={chartId(chart.title)} className="chart-card border-t border-line mt-9 pt-6 scroll-mt-32">

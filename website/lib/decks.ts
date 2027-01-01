@@ -1,6 +1,8 @@
 /** The company_deck_metrics signal's metadata, written by market-terminal/app/decks.py. */
 
 export type DeckFigure = {
+  validation?: "quote-checked" | "spot-checked";
+  basis?: "quarter" | "balance" | "ttm";
   /** US$ billions, or percent for margins. */
   value: number;
   unit: "usd_bn" | "pct";
