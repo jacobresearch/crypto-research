@@ -3,13 +3,21 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { categories } from "@/lib/categories";
+import { contentFor } from "@/lib/sectors/content";
+import { COMPANIES_VIEW, sectorViews } from "@/lib/sectors/views";
 
 const items = [
   { href: "/dashboards", label: "Overview", sections: [] },
   ...categories.map((c) => ({
     href: `/dashboards/${c.slug}`,
     label: c.name,
-    sections: c.sections ?? [],
+    sections: [
+      { id: "", name: "Overview" },
+      ...sectorViews(c.slug).map((v) => ({
+        id: v.id,
+        name: v.id === COMPANIES_VIEW.id ? (contentFor(c.slug)?.directoryLabel ?? v.name) : v.name,
+      })),
+    ],
   })),
 ];
 
@@ -54,16 +62,20 @@ export default function CategorySidebar() {
               </Link>
               {active && sections.length > 0 && (
                 <ul className="hidden lg:block pb-2">
-                  {sections.map((section) => (
+                  {sections.map((section) => {
+                    const sectionHref = section.id ? `${href}/${section.id}` : href;
+                    return (
                     <li key={section.id}>
                       <Link
-                        href={`${href}#${section.id}`}
-                        className="block py-1 pl-8 pr-4 text-ink-3 hover:text-ink transition-colors"
+                        href={sectionHref}
+                        aria-current={pathname === sectionHref ? "page" : undefined}
+                        className={`block py-1 pl-8 pr-4 transition-colors ${pathname === sectionHref ? "text-ink font-medium" : "text-ink-3 hover:text-ink"}`}
                       >
                         {section.name}
                       </Link>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               )}
             </li>

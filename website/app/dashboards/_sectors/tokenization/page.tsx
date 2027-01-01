@@ -6,7 +6,7 @@ import { formatMonth } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 import type { TokenizationData } from "@/lib/tokenization";
-import { allReports, makeSlug, seriesMeta } from "../../reports/data";
+import { allReports, makeSlug, seriesMeta } from "@/app/reports/data";
 
 export const revalidate = 3600;
 
@@ -180,12 +180,6 @@ export default async function TokenizationPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Tokenization
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">
-        Tokenized funds, treasuries and other real-world assets moving on-chain.
-      </p>
 
       <h2 id="market-size" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Market Size

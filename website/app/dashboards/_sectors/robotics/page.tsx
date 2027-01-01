@@ -229,12 +229,6 @@ export default async function RoboticsPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Robotics
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">
-        Industrial automation, humanoids, autonomous vehicles and the components behind them.
-      </p>
 
       <h2 id="production" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Production

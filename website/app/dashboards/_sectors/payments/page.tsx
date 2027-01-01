@@ -254,10 +254,6 @@ export default async function PaymentsPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Payments
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">Payment volume and take rates across wallets, merchant acquiring, lending at checkout and cross-border payments.</p>
 
       <h2 id="volume" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Volume

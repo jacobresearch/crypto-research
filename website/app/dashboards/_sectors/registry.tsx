@@ -1,0 +1,32 @@
+import type { ComponentType } from "react";
+import AiFinancials from "./ai/Financials";
+import { Adoption, Agentic, DataCentres, Energy, Models, Semiconductors } from "./ai/Subsectors";
+import Crypto from "./crypto/page";
+import Cybersecurity from "./cybersecurity/page";
+import Fintech from "./fintech/page";
+import Macro from "./macro/page";
+import Payments from "./payments/page";
+import Robotics from "./robotics/page";
+import Stablecoins from "./stablecoins/page";
+import Tokenization from "./tokenization/page";
+
+// The component behind each dashboard page, by sector and view id (lib/sectors/views.ts).
+export const dashboardPages: Record<string, Record<string, ComponentType>> = {
+  ai: {
+    models: Models,
+    semiconductors: Semiconductors,
+    "data-centres": DataCentres,
+    energy: Energy,
+    financials: AiFinancials,
+    adoption: Adoption,
+    "agentic-economy": Agentic,
+  },
+  macro: { charts: Macro },
+  robotics: { charts: Robotics },
+  crypto: { charts: Crypto },
+  stablecoins: { charts: Stablecoins },
+  tokenization: { charts: Tokenization },
+  fintech: { charts: Fintech },
+  payments: { charts: Payments },
+  cybersecurity: { charts: Cybersecurity },
+};

@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import LegacyAnchorRedirect from "@/components/sector/LegacyAnchorRedirect";
+import LibraryList from "@/components/sector/LibraryList";
 import { categories } from "@/lib/categories";
-import { allReports, makeSlug, seriesMeta, type SeriesKey } from "../../reports/data";
+import { fetchLibrary } from "@/lib/library";
+import { fetchOverviewSignals, narratives } from "@/lib/overview";
+import { contentFor } from "@/lib/sectors/content";
+import type { SectorLink } from "@/lib/sectors/types";
+import { dashboardViews } from "@/lib/sectors/views";
 
-const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
-
-// Categories that already have a dashboard use their own folder instead.
+export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return categories.filter((c) => !c.live).map((c) => ({ category: c.slug }));
+  return categories.map((c) => ({ category: c.slug }));
 }
 
 type Params = { params: Promise<{ category: string }> };
@@ -23,64 +27,186 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     : {};
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
-function latestInSeries(series: SeriesKey) {
-  const [latest] = allReports()
-    .filter((r) => r.series === series)
-    .sort((a, b) => b.year - a.year || MONTHS.indexOf(b.month) - MONTHS.indexOf(a.month));
-  return {
-    href: `/reports/${makeSlug(series, latest.month, latest.year)}`,
-    title: seriesMeta[series].label,
-    date: `${latest.month} ${latest.year}`,
-  };
+function Links({ links }: { links: SectorLink[] }) {
+  return (
+    <ul className="space-y-1.5 text-sm">
+      {links.map((l) => (
+        <li key={l.label}>
+          {l.href ? (
+            <Link href={l.href} className="text-accent hover:underline underline-offset-4">
+              {l.label} →
+            </Link>
+          ) : (
+            <span className="text-ink-3">{l.label}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-function relatedReports(slug: string) {
-  if (slug === "crypto") {
-    return (["exchange-review", "institutional-adoption"] as const).map(latestInSeries);
-  }
-  if (slug === "stablecoins") {
-    return [latestInSeries("stablecoins-report")];
-  }
-  if (slug === "tokenization") {
-    return [latestInSeries("stablecoins-report")];
-  }
-  return [];
+function Heading({ children, sub }: { children: React.ReactNode; sub?: string }) {
+  return (
+    <>
+      <h2 className={`text-2xl ${sub ? "mb-1" : "mb-4"}`} style={serif}>
+        {children}
+      </h2>
+      {sub && <p className="text-sm text-ink-3 mb-4">{sub}</p>}
+    </>
+  );
 }
 
-export default async function CategoryPage({ params }: Params) {
+export default async function SectorOverviewPage({ params }: Params) {
   const { category: slug } = await params;
   const category = categories.find((c) => c.slug === slug);
-  if (!category) notFound();
-  const related = relatedReports(slug);
+  const content = contentFor(slug);
+  if (!category || !content) notFound();
+
+  const [signals, library] = await Promise.all([fetchOverviewSignals(), fetchLibrary(slug, 4, 30)]);
+  const mine = signals.filter((s) => s.sectors.includes(slug));
+  const related = narratives.filter((n) => n.dashboards.some((d) => d.href === `/dashboards/${slug}`));
+  const views = dashboardViews(slug);
+  const latest = [
+    ...library.filter((i) => i.kind === "podcast_episode").slice(0, 3),
+    ...library.filter((i) => i.kind !== "podcast_episode").slice(0, 3),
+  ];
 
   return (
-    <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        {category.name}
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">{category.summary}</p>
+    <>
+      <LegacyAnchorRedirect slug={slug} />
 
-      <div className="border border-dashed border-line px-8 py-12 text-center">
-        <p className="text-sm text-ink-3">The {category.name} dashboard is in development.</p>
+      {/* EXPLAINER */}
+      <div className="grid gap-4 md:grid-cols-3 mb-12">
+        {content.explainer.map((e) => (
+          <div key={e.heading} className="card p-5">
+            <h2 className="text-xs font-medium uppercase tracking-wide text-accent mb-2">{e.heading}</h2>
+            <p className="text-sm text-ink-2 leading-relaxed">{e.text}</p>
+          </div>
+        ))}
       </div>
 
-      {related.length > 0 && (
-        <div className="mt-12">
-          <h2 className="text-2xl mb-4" style={serif}>
-            Latest research
-          </h2>
-          {related.map((r) => (
-            <article key={r.href} className="border-t border-line py-4">
-              <p className="text-sm text-ink-3">{r.date}</p>
-              <Link href={r.href} className="hover:text-accent underline underline-offset-4">
-                {r.title}
+      {/* KEY INDICATORS */}
+      {mine.length > 0 && (
+        <div className="mb-12">
+          <Heading>Key indicators</Heading>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {mine.map((s) => (
+              <Link key={s.label} href={s.href} className="card card-hover group flex flex-col p-5">
+                <p className="text-sm text-ink-2 mb-1">{s.label}</p>
+                <p className={`text-3xl tabular-nums mb-2 ${s.value.startsWith("−") ? "text-neg" : ""}`} style={serif}>
+                  {s.value}
+                </p>
+                <p className="text-xs text-ink-3">{s.context}</p>
+                <p className="text-xs text-ink-4 mt-auto pt-3 flex justify-between">
+                  <span>{s.period}</span>
+                  <span className="group-hover:text-accent">Chart →</span>
+                </p>
               </Link>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       )}
-    </section>
+
+      {/* VALUE CHAIN */}
+      <div className="mb-12">
+        <Heading sub={content.chainLabel ? undefined : "From the bottom of the stack to the top. Tap a company list for the full directory."}>
+          {content.chainLabel ?? "Value chain"}
+        </Heading>
+        <ol className="space-y-3">
+          {content.valueChain.map((layer, i) => (
+            <li key={layer.layer} className="card p-5">
+              <div className="flex items-baseline gap-3 mb-1">
+                <span className="text-xs tabular-nums text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-lg" style={serif}>
+                  {layer.layer}
+                </h3>
+              </div>
+              <p className="text-sm text-ink-2 leading-relaxed mb-3">{layer.text}</p>
+              <Link href={`/dashboards/${slug}/companies#${layer.layer.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="flex flex-wrap gap-1.5 mb-1">
+                {layer.companies.map((co) => (
+                  <span key={co.name} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-2 hover:border-ink-4">
+                    {co.name}
+                  </span>
+                ))}
+              </Link>
+              {layer.charts && layer.charts.length > 0 && (
+                <div className="mt-3">
+                  <Links links={layer.charts} />
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* SUPPLY AND DEMAND */}
+      {content.supply && content.demand && (
+        <div className="mb-12">
+          <Heading sub="Where the two meet shows pricing power, shortages and spare capacity.">Supply and demand</Heading>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="card p-5">
+              <h3 className="text-xs font-medium uppercase tracking-wide text-accent mb-3">Supply</h3>
+              <Links links={content.supply} />
+            </div>
+            <div className="card p-5">
+              <h3 className="text-xs font-medium uppercase tracking-wide text-accent mb-3">Demand</h3>
+              <Links links={content.demand} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* NARRATIVES AND WATCH */}
+      <div className="grid gap-4 md:grid-cols-2 mb-12">
+        {related.map((n) => (
+          <div key={n.title} className="card p-5">
+            <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2">Narrative</p>
+            <h3 className="text-lg mb-2" style={serif}>
+              {n.title}
+            </h3>
+            <p className="text-sm text-ink-2 leading-relaxed mb-3">{n.thesis}</p>
+            <Links links={n.charts.map((ch) => ({ label: ch.title, href: ch.href }))} />
+          </div>
+        ))}
+        <div className="card p-5">
+          <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2">What to watch</p>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-ink-2 leading-relaxed">
+            {content.watch.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* DASHBOARDS */}
+      {views.length > 1 && (
+        <div className="mb-12">
+          <Heading>Dashboards</Heading>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {views.map((v) => (
+              <Link key={v.id} href={`/dashboards/${slug}/${v.id}`} className="card card-hover px-5 py-4 text-sm flex justify-between">
+                <span>{v.name}</span>
+                <span className="text-ink-4">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* LATEST */}
+      {latest.length > 0 && (
+        <div className="mb-4">
+          <div className="flex items-end justify-between gap-4 mb-4">
+            <Heading>Latest reading</Heading>
+            <Link href={`/dashboards/${slug}/media`} className="text-sm text-accent hover:underline shrink-0 mb-4">
+              All research &amp; media →
+            </Link>
+          </div>
+          <LibraryList items={latest} />
+        </div>
+      )}
+    </>
   );
 }

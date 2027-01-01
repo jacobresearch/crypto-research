@@ -8,7 +8,7 @@ import { formatMonth, OTHER } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 import type { StablecoinMarketData } from "@/lib/stablecoins";
-import { allReports, makeSlug, seriesMeta } from "../../reports/data";
+import { allReports, makeSlug, seriesMeta } from "@/app/reports/data";
 
 export const revalidate = 3600;
 
@@ -301,10 +301,6 @@ export default async function StablecoinsPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Stablecoins
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">Stablecoin supply, issuers, backing and the chains they run on.</p>
 
       <h2 id="supply" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Supply

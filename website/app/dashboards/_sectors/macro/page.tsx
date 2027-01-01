@@ -357,13 +357,6 @@ export default async function DashboardsPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Macro
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">
-        Aging populations and what they cost, whether trade is fragmenting as the dollar spreads,
-        and what is driving US Treasury yields.
-      </p>
 
       <h2 id="aging-population" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Aging Population

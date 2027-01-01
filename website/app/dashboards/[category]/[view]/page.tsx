@@ -1,0 +1,139 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import LibraryList from "@/components/sector/LibraryList";
+import Subscribe from "@/components/Subscribe";
+import { categories } from "@/lib/categories";
+import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
+import { contentFor } from "@/lib/sectors/content";
+import { sectorResearch } from "@/lib/sectors/research";
+import { COMPANIES_VIEW, MEDIA_VIEW, sectorViews } from "@/lib/sectors/views";
+import { dashboardPages } from "../../_sectors/registry";
+
+export const revalidate = 3600;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return categories.flatMap((c) => sectorViews(c.slug).map((v) => ({ category: c.slug, view: v.id })));
+}
+
+type Params = { params: Promise<{ category: string; view: string }> };
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { category: slug, view } = await params;
+  const category = categories.find((c) => c.slug === slug);
+  const v = sectorViews(slug).find((x) => x.id === view);
+  if (!category || !v) return {};
+  const name = v.id === COMPANIES_VIEW.id ? (contentFor(slug)?.directoryLabel ?? v.name) : v.name;
+  return { title: `${category.name}: ${name} — Market Intelligence — Jacob Joseph`, description: category.summary };
+}
+
+const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
+const anchor = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+function Companies({ slug }: { slug: string }) {
+  const content = contentFor(slug);
+  if (!content) notFound();
+  return (
+    <>
+      <p className="text-sm text-ink-2 leading-relaxed mb-8 max-w-2xl">
+        The main {content.directoryLabel ? "institutions" : "companies"} at each layer, from the bottom of the{" "}
+        {content.chainLabel ? "system" : "value chain"} to the top. Some appear at more than one layer.
+      </p>
+      {content.valueChain.map((layer) => (
+        <div key={layer.layer} id={anchor(layer.layer)} className="mb-10 scroll-mt-32">
+          <h2 className="text-2xl mb-1" style={serif}>
+            {layer.layer}
+          </h2>
+          <p className="text-sm text-ink-3 mb-4">{layer.text}</p>
+          <ul className="divide-y divide-line border-y border-line">
+            {layer.companies.map((co) => (
+              <li key={co.name} className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-0.5">
+                <span className="sm:w-52 shrink-0 text-sm font-medium text-ink">
+                  {co.name}
+                  {co.ticker && <span className="ml-2 text-xs font-normal text-ink-4 tabular-nums">{co.ticker}</span>}
+                </span>
+                <span className="text-sm text-ink-2">{co.note}</span>
+              </li>
+            ))}
+          </ul>
+          {layer.charts && layer.charts.length > 0 && (
+            <p className="text-sm mt-3 flex flex-wrap gap-x-4 gap-y-1">
+              {layer.charts.map((ch) =>
+                ch.href ? (
+                  <Link key={ch.label} href={ch.href} className="text-accent hover:underline underline-offset-4">
+                    {ch.label} →
+                  </Link>
+                ) : null,
+              )}
+            </p>
+          )}
+        </div>
+      ))}
+      <p className="text-xs text-ink-4">Company profiles with financials, earnings and news are coming.</p>
+    </>
+  );
+}
+
+async function Media({ slug, name }: { slug: string; name: string }) {
+  const [library, research] = [await fetchLibrary(slug, 12, 60), sectorResearch(slug)];
+  const sections = LIBRARY_SECTIONS.map((s) => ({ ...s, items: library.filter((i) => i.kind === s.kind) })).filter(
+    (s) => s.items.length > 0,
+  );
+  return (
+    <>
+      <p className="text-sm text-ink-2 leading-relaxed mb-10 max-w-2xl">
+        What the research agents are reading on {name}: the latest podcasts, news, newsletters and institutional reports
+        from the research list, newest first. Links go to the original publishers.
+      </p>
+
+      {research.length > 0 && (
+        <div className="mb-10">
+          <h2 className="text-2xl mb-4" style={serif}>
+            Research by Jacob
+          </h2>
+          <ul className="divide-y divide-line border-y border-line">
+            {research.map((r) => (
+              <li key={r.href} className="py-3">
+                <Link href={r.href} className="text-sm text-ink hover:text-accent">
+                  {r.title}
+                </Link>
+                <p className="text-xs text-ink-3 mt-0.5">{r.date}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {sections.map((s) => (
+        <div key={s.kind} className="mb-10">
+          <h2 className="text-2xl mb-1" style={serif}>
+            {s.title}
+          </h2>
+          <p className="text-sm text-ink-3 mb-4">{s.blurb}</p>
+          <LibraryList items={s.items} />
+        </div>
+      ))}
+
+      {sections.length === 0 && (
+        <p className="border border-dashed border-line px-8 py-12 text-center text-sm text-ink-3 mb-10">
+          Nothing from the last 60 days yet. Podcasts, news and newsletters on {name} will appear here as the agents
+          read them.
+        </p>
+      )}
+
+      <Subscribe />
+    </>
+  );
+}
+
+export default async function SectorViewPage({ params }: Params) {
+  const { category: slug, view } = await params;
+  const category = categories.find((c) => c.slug === slug);
+  if (!category) notFound();
+  if (view === COMPANIES_VIEW.id) return <Companies slug={slug} />;
+  if (view === MEDIA_VIEW.id) return <Media slug={slug} name={category.name} />;
+  const Page = dashboardPages[slug]?.[view];
+  if (!Page) notFound();
+  return <Page />;
+}

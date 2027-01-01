@@ -102,3 +102,8 @@ export function formatBps(value: number): string {
 export function formatPct(value: number): string {
   return `${value > 0 ? "+" : ""}${value.toFixed(1)}%`;
 }
+
+/** The /library endpoint: titles and links from what the research agents read. */
+export async function getLibrary<T>(path: string, fallback: T): Promise<T> {
+  return getJson<T>(path, fallback);
+}

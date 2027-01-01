@@ -8,7 +8,7 @@ import { InferenceTokens, VeniceRevenue } from "./AiInference";
 import { formatMonth } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
-import { allReports, makeSlug, seriesMeta, type SeriesKey } from "../../reports/data";
+import { allReports, makeSlug, seriesMeta, type SeriesKey } from "@/app/reports/data";
 
 export const revalidate = 3600;
 
@@ -348,10 +348,6 @@ export default async function CryptoPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Crypto
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">Market size, where crypto trades, leverage and the companies holding it.</p>
 
       <h2 id="market" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Market

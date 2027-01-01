@@ -6,7 +6,7 @@ import MonthlyLinesCard, { type MonthSeries } from "@/components/MonthlyLinesCar
 import SignalChart from "@/components/SignalChart";
 import { fetchSignalHistory } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
-import { protocolResearch } from "../../reports/data";
+import { protocolResearch } from "@/app/reports/data";
 
 export const metadata = { title: "Fintech — Market Intelligence — Jacob Joseph" };
 export const revalidate = 3600;
@@ -148,8 +148,6 @@ async function RevenueGrowth() {
 
 export default async function FintechPage() {
   return <section>
-    <h1 className="text-4xl mb-2" style={serif}>Fintech</h1>
-    <p className="text-sm text-ink-3 mb-10">Brokerages, trading apps and the convergence of financial apps.</p>
     <h2 className="text-2xl mb-4" style={serif}>Revenue Growth</h2>
     <div className="grid items-start gap-6 lg:grid-cols-2 mb-12"><RevenueGrowth /></div>
     <p className="text-xs uppercase tracking-widest text-ink-3">Retail Risk · Robinhood · November 2025 – November 2026</p>

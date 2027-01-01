@@ -1,19 +1,8 @@
 import type { Metadata } from "next";
-import ChipPerformance from "./ChipPerformance";
-import ChipShipments from "./ChipShipments";
-import AiEnergy from "./AiEnergy";
-import AlgorithmicProgress from "./AlgorithmicProgress";
-import TokensPerParameter from "./TokensPerParameter";
-import ReasoningEffort from "./ReasoningEffort";
 import CapexIntensity from "./CapexIntensity";
 import CapexGuidance from "./CapexGuidance";
 import ValueChainMargins from "./ValueChainMargins";
-import EuAdoption from "./EuAdoption";
-import AgenticEconomy from "./AgenticEconomy";
-import DataCenterCapacity from "./DataCenterCapacity";
-import DataCenterConstruction from "./DataCenterConstruction";
 import HyperscalerCashFlow from "./HyperscalerCashFlow";
-import ModelTraining from "./ModelTraining";
 import ChartNotes, { type ChartNote } from "@/components/ChartNotes";
 import SignalChart, { type ChartPoint, type ChartSeries } from "@/components/SignalChart";
 import { keepLastGoodPage } from "@/lib/market";
@@ -200,82 +189,7 @@ export default async function AiValueChainPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        AI
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">
-        The race to train larger models, the chips, data centres and power it runs on, and the
-        hyperscaler spending behind it.
-      </p>
 
-      <h2 id="model-training" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Model Training
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <ModelTraining />
-      </div>
-
-      <h2 id="algorithms-data" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Algorithms &amp; Data
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <AlgorithmicProgress />
-        <TokensPerParameter />
-      </div>
-
-      <h2 id="reasoning" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Reasoning
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <ReasoningEffort />
-      </div>
-
-      <h2 id="semiconductors" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Semiconductors
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <ChipPerformance />
-        <ChipShipments />
-      </div>
-
-      <h2 id="data-centres" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Data Centres
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <DataCenterCapacity />
-        <DataCenterConstruction />
-      </div>
-
-      <h2 id="energy" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Energy
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <AiEnergy />
-      </div>
-
-      <h2 id="adoption" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Adoption
-      </h2>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <EuAdoption />
-      </div>
-
-      <h2 id="agentic-economy" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Agentic Economy
-      </h2>
-      <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
-        AI is moving from answering prompts to carrying out tasks, calling software and paying
-        for what it uses. These charts track what that takes: how much work people hand to AI,
-        the tools agents can connect to, their on-chain identities and the payments they make.
-        Most of it measures supply and early use, not finished work.
-      </p>
-      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
-        <AgenticEconomy />
-      </div>
-
-      <h2 id="hyperscaler-capex" className="text-2xl mb-4 scroll-mt-32" style={serif}>
-        Hyperscaler Capex
-      </h2>
 
       <p className="text-sm text-ink-2 leading-relaxed mb-12 max-w-xl">
         Combined AI infrastructure capital expenditure across the four largest

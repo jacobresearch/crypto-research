@@ -4,7 +4,7 @@ import type { StablecoinSupplyData } from "./deglobalisation";
 import { fetchLatestSignals, fetchSignalMetadata, formatBps, formatPct } from "./market";
 import { quarterLabel, yearBefore } from "./quarters";
 import type { JaraData } from "./robotics";
-import { chartId } from "./share";
+import { chartHref, sectionHref } from "./sectors/views";
 import type { TokenizationData } from "./tokenization";
 
 /** One headline figure on the Market Intelligence overview. */
@@ -19,9 +19,11 @@ export type Signal = {
   href: string;
   /** Sign of the move, for colour: 1 up, -1 down, 0 neutral. */
   direction: number;
+  /** Sector overviews that show it. */
+  sectors: string[];
 };
 
-const chart = (dashboard: string, title: string) => `/dashboards/${dashboard}#${chartId(title)}`;
+const chart = (dashboard: string, title: string) => chartHref(dashboard, title);
 const usdBn = (bn: number) =>
   `${bn < 0 ? "−" : ""}$${Math.abs(bn) >= 1000 ? `${(Math.abs(bn) / 1000).toFixed(2)}T` : `${Math.abs(bn).toFixed(1)}B`}`;
 const signed = (pct: number) => `${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct).toFixed(0)}%`;
@@ -58,6 +60,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       if (!s || s.value === null) return null;
       return {
         theme: "AI infrastructure",
+        sectors: ["ai"],
         label: "Hyperscaler capex, year on year",
         value: formatPct(s.value),
         context: "Microsoft, Amazon, Alphabet and Meta combined",
@@ -74,6 +77,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       const before = fcf.total[yearBefore(q)]?.fcf;
       return {
         theme: "AI infrastructure",
+        sectors: ["ai"],
         label: "Hyperscaler free cash flow",
         value: usdBn(now),
         context: before === undefined ? "Five hyperscalers combined" : `Against ${usdBn(before)} a year earlier`,
@@ -90,6 +94,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       const growth = before ? (now / before - 1) * 100 : null;
       return {
         theme: "AI infrastructure",
+        sectors: ["ai"],
         label: "US data centre construction",
         value: `${usdBn(now)}/yr`,
         context: growth === null ? "Annual rate" : `${signed(growth)} on a year earlier`,
@@ -103,11 +108,12 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       if (!s || s.value === null) return null;
       return {
         theme: "Macro",
+        sectors: ["macro"],
         label: "US 10Y–2Y yield curve",
         value: formatBps(s.value),
         context: s.value >= 0 ? "Positive: long yields above short" : "Inverted: short yields above long",
         period: day(s.date),
-        href: "/dashboards/macro#yields",
+        href: sectionHref("macro", "yields"),
         direction: Math.sign(s.value),
       };
     }),
@@ -120,6 +126,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       const growth = before ? (supply.latest_total / before - 1) * 100 : null;
       return {
         theme: "Stablecoins",
+        sectors: ["stablecoins", "payments"],
         label: "Stablecoins in circulation",
         value: usdBn(supply.latest_total),
         context: growth === null ? "All currencies" : `${signed(growth)} on a year earlier`,
@@ -132,6 +139,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       if (!tokenized) return null;
       return {
         theme: "Tokenization",
+        sectors: ["tokenization"],
         label: "Tokenized real-world assets",
         value: usdBn(tokenized.total_usd_bn),
         context: `${tokenized.token_count.toLocaleString("en-US")} tokens tracked`,
@@ -144,6 +152,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       if (!agents) return null;
       return {
         theme: "Agentic economy",
+        sectors: ["ai", "crypto"],
         label: "AI agents registered on-chain",
         value: compact(agents.agents),
         context: `${agents.new_agents.toLocaleString("en-US")} added in the last day`,
@@ -161,6 +170,7 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
       const growth = (now / before - 1) * 100;
       return {
         theme: "Physical AI",
+        sectors: ["robotics"],
         label: "Japanese robot orders, year on year",
         value: formatPct(growth),
         context: `${now.toLocaleString("en-US")} robots ordered`,

@@ -102,12 +102,6 @@ export default async function CybersecurityPage() {
 
   return (
     <section>
-      <h1 className="text-4xl mb-2" style={serif}>
-        Cybersecurity
-      </h1>
-      <p className="text-sm text-ink-3 mb-10">
-        Threats, breaches and the spending and companies that defend against them.
-      </p>
 
       <h2 id="banks" className="text-2xl mb-4 scroll-mt-32" style={serif}>
         Banks

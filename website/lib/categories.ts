@@ -11,7 +11,7 @@ export type Category = {
 };
 
 // Single source for the Market Intelligence sidebar, overview and category pages.
-// To give a category its own dashboard, add app/dashboards/<slug>/page.tsx and set live.
+// Sector pages: lib/sectors (content, views) and app/dashboards/[category]. Dashboards live in app/dashboards/_sectors.
 export const categories: Category[] = [
   {
     slug: "macro",

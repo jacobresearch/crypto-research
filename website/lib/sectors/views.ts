@@ -1,0 +1,107 @@
+// Which pages each sector has, shared by the sidebar, the sector tabs and the
+// routes. Pure data, so client components can import it.
+import { chartId } from "../share";
+
+export type SectorView = { id: string; name: string };
+
+/** AI's dashboards are split into subsector pages; other sectors keep one page. */
+export const AI_VIEWS: SectorView[] = [
+  { id: "models", name: "Models & Intelligence" },
+  { id: "semiconductors", name: "Semiconductors" },
+  { id: "data-centres", name: "Data Centres" },
+  { id: "energy", name: "Energy" },
+  { id: "financials", name: "Corporate Financials" },
+  { id: "adoption", name: "Adoption" },
+  { id: "agentic-economy", name: "Agentic Economy" },
+];
+
+const SINGLE: SectorView[] = [{ id: "charts", name: "Dashboards" }];
+
+/** Sectors with dashboards; the rest have an overview, companies and media only. */
+const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
+  ai: AI_VIEWS,
+  macro: SINGLE,
+  robotics: SINGLE,
+  crypto: SINGLE,
+  stablecoins: SINGLE,
+  tokenization: SINGLE,
+  fintech: SINGLE,
+  payments: SINGLE,
+  cybersecurity: SINGLE,
+};
+
+export const COMPANIES_VIEW: SectorView = { id: "companies", name: "Companies" };
+export const MEDIA_VIEW: SectorView = { id: "media", name: "Research & Media" };
+
+export const dashboardViews = (slug: string): SectorView[] => DASHBOARD_VIEWS[slug] ?? [];
+
+/** Every page under a sector after its overview, in tab order. */
+export const sectorViews = (slug: string): SectorView[] => [...dashboardViews(slug), COMPANIES_VIEW, MEDIA_VIEW];
+
+// Which AI page each chart is on, by card title.
+const AI_CHARTS: Record<string, string[]> = {
+  models: [
+    "Training larger and more capable models",
+    "Improving algorithms and data quality",
+    "Training on more data per parameter",
+    "Allocating additional compute to reasoning",
+  ],
+  semiconductors: ["Developing better semiconductor architectures", "AI accelerator shipments"],
+  "data-centres": ["Increasing data-centre capacity", "US data centre construction spending"],
+  energy: ["Energy needed for AI"],
+  financials: [
+    "Capex as a share of revenue",
+    "Margins across the AI value chain",
+    "How capex guidance moved",
+    "Capex guidance against what was spent",
+    "Hyperscaler free cash flow",
+  ],
+  adoption: ["Enterprise AI adoption in Europe", "AI adoption by country"],
+  "agentic-economy": [
+    "How much of the work Claude does on its own",
+    "MCP servers in the official registry",
+    "AI agents registered on-chain",
+    "Paid APIs for agents: x402 calls",
+  ],
+};
+
+// Section anchors from before the split, to the page that now holds them.
+const AI_SECTIONS: Record<string, string> = {
+  "model-training": "models",
+  "algorithms-data": "models",
+  reasoning: "models",
+  semiconductors: "semiconductors",
+  "data-centres": "data-centres",
+  energy: "energy",
+  adoption: "adoption",
+  "agentic-economy": "agentic-economy",
+  "hyperscaler-capex": "financials",
+};
+
+const AI_CHART_VIEW: Record<string, string> = Object.fromEntries(
+  Object.entries(AI_CHARTS).flatMap(([view, titles]) => titles.map((t) => [chartId(t), view])),
+);
+
+/** The page a chart is on, with its anchor: chartHref("ai", "Hyperscaler free cash flow"). */
+export function chartHref(slug: string, title: string): string {
+  const id = chartId(title);
+  const view = slug === "ai" ? (AI_CHART_VIEW[id] ?? "financials") : "charts";
+  return `/dashboards/${slug}/${view}#${id}`;
+}
+
+/** The page a section anchor is on. */
+export function sectionHref(slug: string, section: string): string {
+  if (slug === "ai") return `/dashboards/ai/${AI_SECTIONS[section] ?? "models"}`;
+  return `/dashboards/${slug}/charts#${section}`;
+}
+
+/** Where an old /dashboards/<slug>#anchor link now points, or null if the sector has no dashboards. */
+export function legacyHref(slug: string, anchor: string): string | null {
+  if (dashboardViews(slug).length === 0) return null;
+  if (slug === "ai") {
+    if (AI_CHART_VIEW[anchor]) return `/dashboards/ai/${AI_CHART_VIEW[anchor]}#${anchor}`;
+    if (AI_SECTIONS[anchor]) return `/dashboards/ai/${AI_SECTIONS[anchor]}`;
+    return null;
+  }
+  return `/dashboards/${slug}/charts#${anchor}`;
+}
