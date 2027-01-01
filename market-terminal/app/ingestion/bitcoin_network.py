@@ -2,7 +2,7 @@
 
 - difficulty: every difficulty adjustment since 2009 (mempool.space), reduced to the
   difficulty in effect at each month's end and at each year's start;
-- daily: transactions confirmed, fees paid (US$) and total miner revenue (US$, block
+- monthly: transactions confirmed, fees paid (US$) and total miner revenue (US$, block
   subsidy plus fees) for the past three years (blockchain.com charts), summed by month;
 - btc_price_year_start: Bitcoin's US$ price at 00:00 UTC on 1 January each year, and
   the latest price (DefiLlama coin prices), so the website can show what a mining
@@ -117,7 +117,7 @@ def build(today: date, stored: Optional[dict], conn) -> tuple:
         "adjustments": [{"date": d, "difficulty_t": round(v / 1e12, 4)} for d, v in adjs if d >= "2024-01-01"],
         "adjustment_count": len(adjs), "latest_adjustment": latest,
         "difficulty_month_end_t": month_ends(adjs, today), "difficulty_year_start_t": year_starts(adjs, today),
-        "daily": rows[-400:], "daily_through": rows[-1]["date"] if rows else None, "monthly": monthly(rows),
+        "daily_through": rows[-1]["date"] if rows else None, "monthly": monthly(rows),
         "btc_price_year_start": dict(sorted(prices.items())),
         "btc_price_now": {"usd": round(now["price"], 2), "date": utc_day(now["timestamp"])} if now.get("price") else None,
     }
