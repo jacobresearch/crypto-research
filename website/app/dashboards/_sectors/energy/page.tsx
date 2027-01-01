@@ -58,6 +58,10 @@ export default function PowerMarkets() {
           ))}
         </div>
       </div>
+      <nav aria-label="Power infrastructure sections" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-accent">
+        <a href="#generation">Turbines</a><a href="#grid">Grid equipment</a>
+        <a href="#storage">Battery storage</a><a href="#sources">Sources</a>
+      </nav>
       <section id="generation" className="scroll-mt-32">
         <QuarterlyLinesCard title={titles.generation} views={gasAndWind}
           what="GE Vernova took orders for 16.6 GW of gas turbines in Q3 2026, more than three times the 5.3 GW it sold. Wind showed the opposite pattern, with sales ahead of orders."

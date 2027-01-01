@@ -33,15 +33,17 @@ export type QuarterView = {
   quarterlyDetail?: boolean;
   /** Preserve the selected view and its reporting unit in CSV exports. */
   exportUnit?: string;
+  /** Optional scale for tightly clustered measures such as capacity factor. */
+  ticks?: number[];
 };
 
-type Unit = "percent" | "usdBillions" | "usdMillions" | "GW" | "GWh";
+type Unit = "percent" | "usdBillions" | "usdMillions" | "GW" | "GWh" | "TWh" | "M lb" | "days";
 const formatValue = (v: number, unit: Unit = "percent") =>
-  unit === "GW" || unit === "GWh" ? `${Number(v.toFixed(3))} ${unit}` :
+  unit === "GW" || unit === "GWh" || unit === "TWh" || unit === "M lb" || unit === "days" ? `${Number(v.toFixed(3))} ${unit}` :
   unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
   unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v).toFixed(1)}B` : `${v.toFixed(1)}%`;
 const formatAxis = (v: number, unit: Unit = "percent") =>
-  unit === "GW" || unit === "GWh" ? `${Number(v.toFixed(3))} ${unit}` :
+  unit === "GW" || unit === "GWh" || unit === "TWh" || unit === "M lb" || unit === "days" ? `${Number(v.toFixed(3))} ${unit}` :
   unit === "usdMillions" ? `$${Number(v.toFixed(3))}M` :
   unit === "usdBillions" ? `${v < 0 ? "-" : ""}$${Math.abs(v)}B` : `${v}%`;
 
@@ -73,6 +75,8 @@ function QuarterTooltip({
   quarterlyDetail?: boolean;
   /** Preserve the selected view and its reporting unit in CSV exports. */
   exportUnit?: string;
+  /** Optional scale for tightly clustered measures such as capacity factor. */
+  ticks?: number[];
 }) {
   const row = payload?.[0]?.payload;
   if (!active || !row) return null;
@@ -151,7 +155,7 @@ export default function QuarterlyLinesCard({
   const step = ticks[1] - ticks[0];
   const negativeTicks =
     low < 0 ? Array.from({ length: Math.ceil(-low / step) }, (_, i) => -(i + 1) * step).reverse() : [];
-  const allTicks = [...negativeTicks, ...ticks];
+  const allTicks = view.ticks ?? [...negativeTicks, ...ticks];
   const firstYear = new Date(rows[0].time).getUTCFullYear();
   const lastYear = new Date(rows[rows.length - 1].time).getUTCFullYear();
   const yearTicks = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => Date.UTC(firstYear + i, 0, 1)).filter(
@@ -197,7 +201,7 @@ export default function QuarterlyLinesCard({
               type="number"
               domain={[allTicks[0], allTicks[allTicks.length - 1]]}
               ticks={allTicks}
-              width={view.unit === "usdMillions" || view.unit === "GW" || view.unit === "GWh" ? 64 : view.unit === "usdBillions" ? 52 : 40}
+              width={!view.unit || view.unit === "percent" ? 40 : view.unit === "usdBillions" ? 52 : 64}
               tickFormatter={(v: number) => formatAxis(v, view.unit)}
               tick={{ fontSize: 11, fill: "var(--ink-3)" }}
               axisLine={false}

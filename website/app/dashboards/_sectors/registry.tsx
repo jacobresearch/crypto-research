@@ -7,6 +7,8 @@ import AiFinancials from "./ai/Financials";
 import { Adoption, Agentic, DataCentres, Energy, Models, Semiconductors } from "./ai/Subsectors";
 import Crypto from "./crypto/page";
 import Cybersecurity from "./cybersecurity/page";
+import Nuclear from "./energy/Nuclear";
+import Demand from "./energy/Demand";
 import PowerMarkets from "./energy/page";
 import Fintech from "./fintech/page";
 import Macro from "./macro/page";
@@ -35,7 +37,7 @@ export const dashboardPages: Record<string, Record<string, ComponentType>> = {
   stablecoins: { charts: Stablecoins },
   tokenization: { charts: Tokenization },
   fintech: { charts: Fintech },
-  energy: { charts: PowerMarkets },
+  energy: { charts: PowerMarkets, nuclear: Nuclear, "data-centres": Demand },
   payments: { charts: Payments },
   cybersecurity: { charts: Cybersecurity },
 };

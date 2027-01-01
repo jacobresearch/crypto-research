@@ -22,3 +22,24 @@ venv/bin/python -m pytest tests/test_energy_decks.py tests/test_decks.py tests/t
 - Grid charts use the Electrification segment's equipment figures, excluding services. The segment includes conversion and storage. Orders are a flow. Remaining performance obligations are a quarter-end balance. Growth uses reported values, including acquisitions.
 - Tesla's deployments include both Powerwall and Megapack. Early MWh values retain precision after division by 1,000. Repeated GWh disclosures may differ by half a rounding increment. The capacity chart covers only Megapack sites in production.
 - Trailing-year totals sum four consecutive quarters. Growth uses the same quarter a year earlier. Calculations use reported precision, so results can differ from annual or company-calculated figures.
+
+## Nuclear, uranium and data centre demand
+
+The new pages use supply.json, a separate reviewed snapshot. The original power infrastructure page remains at /dashboards/energy/charts. These jobs are local and do not change production tables or schedules.
+
+### Source archive
+
+Use the market-terminal virtual environment with the existing HTML and PDF readers (beautifulsoup4, pdfplumber and pypdfium2). Keep raw disclosures outside the repository. Set ENERGY_SUPPLY_DIR to the private working directory.
+
+- Collect Constellation’s item 2.02 press releases using app.filings for CIK 1868275. Retain one 99.1 exhibit per quarter at `CEG/YYYY-Qn/8-K_ACCESSION_ceg-DATE991.htm`. Use the Nuclear Operations paragraph. Total output includes owned Salem output and, from Q4 2023, South Texas Project. The reported capacity factor excludes those interests.
+- Save each [Cameco quarterly report page](https://www.cameco.com/invest/financial-information/quarterly-reports/2026/q3) as `CCJ-YYYY-Qn.html` and its linked management discussion PDF as `CCJ-YYYY-Qn.pdf`. Extend PAGES in app/energy_supply.py with the PDF page number for the three-month uranium table. The extractor verifies the period and the prior year comparison for both production and sales. Investigate conflicts before replacing an earlier published value.
+- Save the [CSO release](https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/) as cso.html. For a new release update the CSO URL and confirm both GWh tables. Preserve the annual total and published shares. Quarterly values are independently rounded. Growth contribution is the change in data centre consumption divided by the change in metered consumption over the same years.
+- Review the IEA endpoints and each US agreement in Demand.tsx against its linked announcement. Record only restored or incremental MW. Track actual output separately. Update commentary, labels, chart periods, scale checks and tests when adding new data.
+
+From market-terminal, generate and compare the candidate before replacing the public snapshot. With both private directories set, run the complete reconciliation.
+
+```sh
+venv/bin/python -m app.energy_supply "$ENERGY_SUPPLY_DIR" > "$ENERGY_SUPPLY_DIR/candidate.json"
+diff -u ../website/lib/energy/supply.json "$ENERGY_SUPPLY_DIR/candidate.json"
+venv/bin/python -m pytest tests/test_energy_supply.py tests/test_energy_decks.py tests/test_decks.py tests/test_deck_collector.py -q
+```

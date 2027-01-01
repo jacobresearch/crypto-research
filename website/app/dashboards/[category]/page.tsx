@@ -5,7 +5,7 @@ import LegacyAnchorRedirect from "@/components/sector/LegacyAnchorRedirect";
 import LibraryList from "@/components/sector/LibraryList";
 import { categories } from "@/lib/categories";
 import { fetchLibrary } from "@/lib/library";
-import { indicators as energyIndicators } from "@/lib/energy";
+import { sectorIndicators as energyIndicators } from "@/lib/energy";
 import { fetchOverviewSignals, narratives } from "@/lib/overview";
 import { contentFor } from "@/lib/sectors/content";
 import type { SectorLink } from "@/lib/sectors/types";

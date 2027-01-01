@@ -37,17 +37,15 @@ const DASHBOARD_VIEWS: Record<string, SectorView[]> = {
   fintech: SINGLE,
   payments: SINGLE,
   cybersecurity: SINGLE,
-  energy: SINGLE,
+  energy: [
+    { id: "charts", name: "Power infrastructure", description: "Turbine orders, grid equipment demand and battery deployment at GE Vernova and Tesla." },
+    { id: "nuclear", name: "Nuclear & uranium", description: "Constellation’s nuclear output and outage days alongside Cameco’s uranium production and sales." },
+    { id: "data-centres", name: "Data centre demand", description: "Metered electricity use in Ireland, global projections and nuclear power agreements with technology companies." },
+  ],
 };
 
 /** The sections of single-page sectors' dashboards, shown as a row of links under Dashboards. */
 export const SECTOR_SECTIONS: Record<string, SectorView[]> = {
-  energy: [
-    { id: "generation", name: "Turbines" },
-    { id: "grid", name: "Grid equipment" },
-    { id: "storage", name: "Battery storage" },
-    { id: "sources", name: "Sources" },
-  ],
   macro: [
     { id: "aging-population", name: "Aging Population" },
     { id: "deglobalisation", name: "Deglobalisation & the Dollar" },
@@ -167,8 +165,15 @@ const AI_SECTIONS: Record<string, string> = {
   "hyperscaler-capex": "financials",
 };
 
+export const ENERGY_CHARTS = {
+  charts: ["Turbine orders and sales", "Grid equipment demand", "Battery storage deployments", "Megapack factory capacity"],
+  nuclear: ["Nuclear generation and utilisation", "Nuclear outage days", "Uranium production and sales"],
+  "data-centres": ["Metered data centre demand", "Ireland’s electricity mix by customer", "Nuclear power agreements", "Global data centre outlook"],
+};
+
 const directories: Record<string, Record<string, string[]>> = {
   ai: AI_CHARTS,
+  energy: ENERGY_CHARTS,
   "quantum-computing": QUANTUM_CHARTS,
 };
 
@@ -199,6 +204,7 @@ export function legacyHref(slug: string, anchor: string): string | null {
   if (directories[slug]) {
     const view = viewForChart(slug, anchor);
     if (view) return `/dashboards/${slug}/${view}#${anchor}`;
+    if (slug === "energy" && ["generation", "grid", "storage", "sources"].includes(anchor)) return sectionHref(slug, anchor);
     if (slug === "ai" && AI_SECTIONS[anchor]) return `/dashboards/ai/${AI_SECTIONS[anchor]}`;
     return null;
   }

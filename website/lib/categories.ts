@@ -133,7 +133,7 @@ export const categories: Category[] = [
   {
     slug: "energy",
     name: "Energy",
-    summary: "Power generation, grid equipment and battery storage, tracked through company disclosures.",
+    summary: "Power infrastructure, nuclear generation, uranium supply and electricity demand from data centres.",
     live: true,
     liveLabel: "Quarterly data",
   },

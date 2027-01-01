@@ -856,11 +856,12 @@ export const sectorContent: SectorContent[] = [
           { name: "Constellation Energy", ticker: "CEG", note: "Largest US nuclear fleet" },
           { name: "Vistra", ticker: "VST", note: "Gas and nuclear power" },
         ],
-        charts: [c("energy", "Turbine orders and sales"), c("ai", "Energy needed for AI")],
+        charts: [c("energy", "Turbine orders and sales"), c("energy", "Nuclear generation and utilisation"), c("ai", "Energy needed for AI")],
       },
       {
         layer: "Fuels",
         text: "Oil, gas and uranium.",
+        charts: [c("energy", "Uranium production and sales")],
         companies: [
           { name: "ExxonMobil", ticker: "XOM", note: "Oil and gas" },
           { name: "Chevron", ticker: "CVX", note: "Oil and gas" },
@@ -875,6 +876,17 @@ export const sectorContent: SectorContent[] = [
           { name: "GE Vernova", ticker: "GEV", note: "Gas turbines, wind and grid equipment" },
           { name: "Siemens Energy", ticker: "ENR.DE", note: "Turbines and grid technology" },
           { name: "Eaton", ticker: "ETN", note: "Electrical equipment for grids and data centres" },
+        ],
+      },
+      {
+        layer: "Data centre operators",
+        text: "Large buyers of electricity through long-term power contracts.",
+        charts: [c("energy", "Metered data centre demand"), c("energy", "Nuclear power agreements")],
+        companies: [
+          { name: "Microsoft", ticker: "MSFT", note: "Crane restart agreement" },
+          { name: "Meta", ticker: "META", note: "Clinton power purchase agreement" },
+          { name: "Amazon", ticker: "AMZN", note: "Calvert Cliffs expansion" },
+          { name: "Alphabet", ticker: "GOOGL", note: "Google’s nuclear capacity agreement with Constellation" },
         ],
       },
       {
