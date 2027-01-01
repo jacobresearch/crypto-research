@@ -160,15 +160,17 @@ export default async function Home() {
     <>
       {/* HERO */}
       <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(1200px 400px at 85% -10%, rgb(141 179 220 / 0.22), transparent 60%), linear-gradient(135deg, var(--hero-from), var(--hero-to))",
-          color: "var(--hero-ink)",
-        }}
+        className="hero-headlight relative overflow-hidden"
+        style={{ color: "var(--hero-ink)" }}
       >
+        {/* Headlight palette: light beams over near-black, under a film grain. */}
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-beam" aria-hidden="true" />
+        <div className="hero-beam hero-beam-2" aria-hidden="true" />
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="hero-grain" aria-hidden="true" />
         <svg
-          className="absolute inset-x-0 bottom-0 w-full h-40 opacity-25"
+          className="absolute inset-x-0 bottom-0 w-full h-40 opacity-20"
           viewBox="0 0 1200 160"
           preserveAspectRatio="none"
           aria-hidden="true"
