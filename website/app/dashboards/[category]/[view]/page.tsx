@@ -7,7 +7,8 @@ import { categories } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
 import { sectorResearch } from "@/lib/sectors/research";
-import { COMPANIES_VIEW, MEDIA_VIEW, sectorViews } from "@/lib/sectors/views";
+import { AI_CHARTS, COMPANIES_VIEW, DIRECTORY_VIEW, MEDIA_VIEW, chartHref, dashboardViews, sectorViews } from "@/lib/sectors/views";
+import type { LibraryItem } from "@/lib/library";
 import { dashboardPages } from "../../_sectors/registry";
 
 export const revalidate = 3600;
@@ -75,11 +76,46 @@ function Companies({ slug }: { slug: string }) {
   );
 }
 
+function Directory({ slug }: { slug: string }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      {dashboardViews(slug).map((v) => (
+        <div key={v.id} className="card p-5 flex flex-col">
+          <Link href={`/dashboards/${slug}/${v.id}`} className="group">
+            <h2 className="text-xl mb-1 group-hover:text-accent transition-colors" style={serif}>
+              {v.name} →
+            </h2>
+          </Link>
+          {v.description && <p className="text-sm text-ink-2 leading-relaxed mb-3">{v.description}</p>}
+          <ul className="space-y-1 text-sm mt-auto">
+            {(slug === "ai" ? (AI_CHARTS[v.id] ?? []) : []).map((title) => (
+              <li key={title}>
+                <Link href={chartHref(slug, title)} className="text-accent hover:underline underline-offset-4">
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const byDate = (a: LibraryItem, b: LibraryItem) => (b.published_at ?? "").localeCompare(a.published_at ?? "");
+
 async function Media({ slug, name }: { slug: string; name: string }) {
   const [library, research] = [await fetchLibrary(slug, 12, 60), sectorResearch(slug)];
-  const sections = LIBRARY_SECTIONS.map((s) => ({ ...s, items: library.filter((i) => i.kind === s.kind) })).filter(
-    (s) => s.items.length > 0,
-  );
+  // Sources that cover the sector, newest first; then, apart, items from other
+  // sources that were only tagged with the sector for something they discussed.
+  const sections = LIBRARY_SECTIONS.map((s) => {
+    const ofKind = library.filter((i) => i.kind === s.kind);
+    return {
+      ...s,
+      items: ofKind.filter((i) => i.source_match).sort(byDate),
+      also: ofKind.filter((i) => !i.source_match).sort(byDate).slice(0, 4),
+    };
+  }).filter((s) => s.items.length + s.also.length > 0);
   return (
     <>
       <p className="text-sm text-ink-2 leading-relaxed mb-10 max-w-2xl">
@@ -111,7 +147,15 @@ async function Media({ slug, name }: { slug: string; name: string }) {
             {s.title}
           </h2>
           <p className="text-sm text-ink-3 mb-4">{s.blurb}</p>
-          <LibraryList items={s.items} />
+          {s.items.length > 0 && <LibraryList items={s.items} />}
+          {s.also.length > 0 && (
+            <>
+              <p className="text-xs font-medium uppercase tracking-wide text-ink-3 mt-6 mb-2">
+                Also discussed {name} · from other sources
+              </p>
+              <LibraryList items={s.also} />
+            </>
+          )}
         </div>
       ))}
 
@@ -133,6 +177,7 @@ export default async function SectorViewPage({ params }: Params) {
   if (!category) notFound();
   if (view === COMPANIES_VIEW.id) return <Companies slug={slug} />;
   if (view === MEDIA_VIEW.id) return <Media slug={slug} name={category.name} />;
+  if (view === DIRECTORY_VIEW.id) return <Directory slug={slug} />;
   const Page = dashboardPages[slug]?.[view];
   if (!Page) notFound();
   return <Page />;

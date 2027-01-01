@@ -13,7 +13,7 @@ const items = [
     label: c.name,
     sections: [
       { id: "", name: "Overview" },
-      ...sectorViews(c.slug).map((v) => ({
+      ...sectorViews(c.slug).filter((v) => v.id !== "dashboards").map((v) => ({
         id: v.id,
         name: v.id === COMPANIES_VIEW.id ? (contentFor(c.slug)?.directoryLabel ?? v.name) : v.name,
       })),

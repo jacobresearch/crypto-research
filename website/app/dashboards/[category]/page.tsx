@@ -64,13 +64,15 @@ export default async function SectorOverviewPage({ params }: Params) {
   const content = contentFor(slug);
   if (!category || !content) notFound();
 
-  const [signals, library] = await Promise.all([fetchOverviewSignals(), fetchLibrary(slug, 4, 30)]);
+  const [signals, library] = await Promise.all([fetchOverviewSignals(), fetchLibrary(slug, 8, 30)]);
   const mine = signals.filter((s) => s.sectors.includes(slug));
   const related = narratives.filter((n) => n.dashboards.some((d) => d.href === `/dashboards/${slug}`));
   const views = dashboardViews(slug);
+  const newest = (items: typeof library) =>
+    items.filter((i) => i.source_match).sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? ""));
   const latest = [
-    ...library.filter((i) => i.kind === "podcast_episode").slice(0, 3),
-    ...library.filter((i) => i.kind !== "podcast_episode").slice(0, 3),
+    ...newest(library.filter((i) => i.kind === "podcast_episode")).slice(0, 3),
+    ...newest(library.filter((i) => i.kind !== "podcast_episode")).slice(0, 3),
   ];
 
   return (

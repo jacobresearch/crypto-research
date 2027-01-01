@@ -2,18 +2,21 @@
 // routes. Pure data, so client components can import it.
 import { chartId } from "../share";
 
-export type SectorView = { id: string; name: string };
+export type SectorView = { id: string; name: string; description?: string };
 
 /** AI's dashboards are split into subsector pages; other sectors keep one page. */
 export const AI_VIEWS: SectorView[] = [
-  { id: "models", name: "Models & Intelligence" },
-  { id: "semiconductors", name: "Semiconductors" },
-  { id: "data-centres", name: "Data Centres" },
-  { id: "energy", name: "Energy" },
-  { id: "financials", name: "Corporate Financials" },
-  { id: "adoption", name: "Adoption" },
-  { id: "agentic-economy", name: "Agentic Economy" },
+  { id: "models", name: "Models & Intelligence", description: "Training compute, algorithmic efficiency, training data and reasoning." },
+  { id: "semiconductors", name: "Semiconductors", description: "AI chip performance, memory, efficiency and shipments." },
+  { id: "data-centres", name: "Data Centres", description: "Frontier data centre capacity and US construction spending." },
+  { id: "energy", name: "Energy", description: "The power drawn by the AI chips shipped so far." },
+  { id: "financials", name: "Corporate Financials", description: "Hyperscaler capex, guidance, margins and free cash flow." },
+  { id: "adoption", name: "Adoption", description: "Enterprise AI use across Europe, by company size and country." },
+  { id: "agentic-economy", name: "Agentic Economy", description: "Automation, MCP servers, on-chain agents and paid API calls." },
 ];
+
+/** The page listing a sector's dashboards, for sectors split into several. */
+export const DIRECTORY_VIEW: SectorView = { id: "dashboards", name: "All dashboards" };
 
 const SINGLE: SectorView[] = [{ id: "charts", name: "Dashboards" }];
 
@@ -36,10 +39,22 @@ export const MEDIA_VIEW: SectorView = { id: "media", name: "Research & Media" };
 export const dashboardViews = (slug: string): SectorView[] => DASHBOARD_VIEWS[slug] ?? [];
 
 /** Every page under a sector after its overview, in tab order. */
-export const sectorViews = (slug: string): SectorView[] => [...dashboardViews(slug), COMPANIES_VIEW, MEDIA_VIEW];
+export const sectorViews = (slug: string): SectorView[] => [
+  ...(dashboardViews(slug).length > 1 ? [DIRECTORY_VIEW] : []),
+  ...dashboardViews(slug),
+  COMPANIES_VIEW,
+  MEDIA_VIEW,
+];
+
+/** Where the Dashboards tab goes: the directory when there are several pages. */
+export const dashboardsHref = (slug: string): string | null => {
+  const views = dashboardViews(slug);
+  if (views.length === 0) return null;
+  return `/dashboards/${slug}/${views.length > 1 ? DIRECTORY_VIEW.id : views[0].id}`;
+};
 
 // Which AI page each chart is on, by card title.
-const AI_CHARTS: Record<string, string[]> = {
+export const AI_CHARTS: Record<string, string[]> = {
   models: [
     "Training larger and more capable models",
     "Improving algorithms and data quality",

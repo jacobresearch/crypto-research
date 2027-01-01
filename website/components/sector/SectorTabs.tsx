@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPANIES_VIEW, MEDIA_VIEW, dashboardViews } from "@/lib/sectors/views";
+import { COMPANIES_VIEW, DIRECTORY_VIEW, MEDIA_VIEW, dashboardViews, dashboardsHref } from "@/lib/sectors/views";
 
 const tabClass = (active: boolean) =>
   `shrink-0 whitespace-nowrap border-b-2 px-1 pb-2 text-sm transition-colors ${
@@ -16,7 +16,8 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
   const base = `/dashboards/${slug}`;
   const views = dashboardViews(slug);
   const current = pathname.slice(base.length + 1).split("/")[0] ?? "";
-  const onDashboard = views.some((v) => v.id === current);
+  const onDashboard = current === DIRECTORY_VIEW.id || views.some((v) => v.id === current);
+  const dashHref = dashboardsHref(slug);
 
   return (
     <nav aria-label="Sector" className="mb-10">
@@ -24,8 +25,8 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
         <Link href={base} className={tabClass(current === "")} aria-current={current === "" ? "page" : undefined}>
           Overview
         </Link>
-        {views.length > 0 ? (
-          <Link href={`${base}/${views[0].id}`} className={tabClass(onDashboard)} aria-current={onDashboard ? "page" : undefined}>
+        {dashHref ? (
+          <Link href={dashHref} className={tabClass(onDashboard)} aria-current={onDashboard ? "page" : undefined}>
             Dashboards
           </Link>
         ) : (
@@ -50,7 +51,7 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
       </div>
       {onDashboard && views.length > 1 && (
         <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] pt-4">
-          {views.map((v) => (
+          {[DIRECTORY_VIEW, ...views].map((v) => (
             <Link
               key={v.id}
               href={`${base}/${v.id}`}
