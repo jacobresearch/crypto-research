@@ -3,7 +3,11 @@ import MonthlyLinesCard from "@/components/MonthlyLinesCard";
 import RankedBarsCard from "@/components/RankedBarsCard";
 import { AKASH_MATCH, CENTRALISED } from "@/lib/crossover/benchmarks";
 import { fetchSignalMetadata } from "@/lib/market";
+import { formatMonth } from "@/lib/format";
 import { chartNotes } from "@/lib/notes";
+
+const day = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 // Decentralised compute against the clouds it competes with: is it capturing real
 // demand? Akash's own figures (public Console API), set against published cloud prices.
@@ -62,7 +66,7 @@ function Utilisation({ data }: { data: AkashData }) {
       title="GPUs offered and leased on Akash"
       what={
         <>
-          On {l.date}, {l.leased_gpus} of the {l.capacity_gpus} GPUs listed on Akash were in active leases
+          On {day(l.date)}, {l.leased_gpus} of the {l.capacity_gpus} GPUs listed on Akash were in active leases
           {share !== null ? ` (an allocation rate of ${share.toFixed(0)}%)` : ""}. Monthly averages since the GPU market opened.
         </>
       }
@@ -95,7 +99,7 @@ function Spending({ data }: { data: AkashData }) {
       title="What customers pay Akash"
       what={
         <>
-          Customers paid ${(byMonth[last] / 1e3).toFixed(0)}k for leases on Akash in {last}, and $
+          Customers paid ${(byMonth[last] / 1e3).toFixed(0)}k for leases on Akash in {formatMonth(`${last}-01`)}, and $
           {(lastYear / 1e6).toFixed(2)}M over the last twelve months. That is customer spending, not protocol revenue: most of
           it goes to the providers.
         </>
@@ -147,7 +151,7 @@ function Prices({ data }: { data: AkashData }) {
       what={
         h100 && cw ? (
           <>
-            An H100 on Akash listed at {usd(h100.price)} an hour on {data.as_of}: {Math.round((1 - h100.price / cw.price) * 100)}%
+            An H100 on Akash listed at {usd(h100.price)} an hour on {day(data.as_of)}: {Math.round((1 - h100.price / cw.price) * 100)}%
             below CoreWeave on demand ({usd(cw.price)}), but close to CoreWeave&rsquo;s interruptible spot price
             {spot ? ` (${usd(spot.price)})` : ""}. The discount is against premium capacity, not discounted capacity.
           </>
