@@ -53,7 +53,12 @@ def build(today: date, stored: Optional[dict], conn, get=requests.get) -> tuple:
     current = fiscal_year(today)
     yearly = {}
     for fy in range(FIRST_FY, current + 1):
-        v = nih_obligations(fy, get)
+        try:
+            v = nih_obligations(fy, get)
+        except requests.HTTPError:
+            if fy < current:
+                raise
+            v = None  # USAspending refuses the fiscal year under way early on (400 in January 2027)
         if v:
             yearly[str(fy)] = {"obligations_bn": round(v / 1e9, 3), "complete": fy < current}
     full = [y for y, v in sorted(yearly.items()) if v["complete"]]
