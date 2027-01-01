@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Archives new SEC filings, extracts guidance from new earnings releases, downloads new
-# investor presentations into market-terminal/data/investor_pdfs/, then reads them.
+# investor presentations into market-terminal/data/investor_pdfs/, reads them, then
+# builds standard quarters from SEC company facts and checks the deck figures against them.
 # Run by launchd (net.jacobjoseph.corporate) each morning; safe to run by hand.
 cd "$(dirname "$0")/../../market-terminal" || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin"
@@ -17,4 +18,7 @@ collected=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') investor decks ==="
 ./venv/bin/python -m app.run app.decks
 decked=$?
-[ $filed -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ]
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') SEC financials and cross-check ==="
+./venv/bin/python -m app.run app.sec_facts
+checked=$?
+[ $filed -eq 0 ] && [ $checked -eq 0 ] && [ $guided -eq 0 ] && [ $decked -eq 0 ] && [ $collected -eq 0 ]

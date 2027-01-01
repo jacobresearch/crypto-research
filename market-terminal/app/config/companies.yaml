@@ -53,6 +53,14 @@ companies:
     categories: [ai]
     datasets: [sec_financials, investor_decks]
     ir_url: ""
+  - ticker: MU
+    name: Micron
+    cik: "0000723125"
+    listing: Nasdaq
+    fiscal_year_end: "0831"
+    categories: [ai]
+    datasets: []
+    ir_url: "https://investors.micron.com"
   - ticker: NVDA
     name: Nvidia
     cik: "0001045810"

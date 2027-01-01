@@ -30,6 +30,19 @@ new comparison. Progress is measured in companies with checked history, not PDFs
 **Order:** done: NVIDIA, AMD. Batch 1 (sampling): Microsoft, Alphabet, Amazon, Meta (AI financials).
 Batch 2: TSMC, Micron (chip supply chain). Batch 3: Coinbase, Robinhood (fintech).
 
+**Six-week programme (from 4 January 2027, about 100 public companies):**
+
+| Week | Work |
+|---|---|
+| 1 | Finish and validate the first ten; SEC financials layer, sector templates, automatic checks |
+| 2-3 | US-listed companies across all sectors, about 30 a week; profiles go live as batches pass |
+| 4-5 | Non-US companies (ASML, SK Hynix, Samsung, FANUC, Keyence, Adyen, Wise, Siemens) and gaps |
+| 6 | Cross-company indicators, final checks |
+
+Core financials (revenue, operating and net income, cash flow, capex, balances) come from
+SEC company facts (`app.sec_facts`, signal `company_sec_financials`); decks are read for
+segments, KPIs and guidance, and their figures are checked against the SEC's.
+
 **Before switching a batch on, check:**
 
 - every quarter since 2023 has a document (`.sources.json` in each folder lists each
