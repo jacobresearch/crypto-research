@@ -27,9 +27,19 @@ export function publishedArticles(): PublishedArticle[] {
     .sort((a, b) => b.published.localeCompare(a.published));
 }
 
-/** Published pieces first, newest first, then the older articles hosted elsewhere. */
+// Archive dates are "D Mon YYYY" or "Mon YYYY"; a month-only date sorts as day 0, with no day invented.
+function archiveKey(date: string): number {
+  const [year, month, day] = date.split(" ").reverse();
+  const index = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").indexOf(month);
+  return Number(year) * 10000 + (index + 1) * 100 + Number(day ?? 0);
+}
+
+const sortKey = (a: Article | PublishedArticle): number =>
+  "published" in a ? Number(a.published.slice(0, 10).replaceAll("-", "")) : archiveKey(a.date);
+
+/** Every piece, newest first: published pieces and the older articles hosted elsewhere together. */
 export function allArticles(): (Article | PublishedArticle)[] {
-  return [...publishedArticles(), ...linkedArticles];
+  return [...publishedArticles(), ...linkedArticles].sort((a, b) => sortKey(b) - sortKey(a));
 }
 
 export const isPublished = (a: Article | PublishedArticle): a is PublishedArticle => "html" in a;
