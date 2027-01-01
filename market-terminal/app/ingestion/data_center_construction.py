@@ -44,6 +44,8 @@ MAX_AGE_DAYS = 120
 # US$ billions, annual rate.
 DATA_CENTER_RANGE = (1, 1000)
 MAX_MONTHLY_CHANGE = 0.35
+# Months the jump check covers: the early series was small, and moved more month to month.
+CHECK_RECENT_MONTHS = 36
 
 
 def fetch() -> bytes:
@@ -124,7 +126,7 @@ def find_problems(metadata: dict, stored: Optional[dict], today: Optional[date] 
     low, high = DATA_CENTER_RANGE
     if not low <= metadata["latest"]["data_centers"] <= high:
         problems.append(f"data centres at ${metadata['latest']['data_centers']}B")
-    keys = sorted(months)
+    keys = sorted(months)[-CHECK_RECENT_MONTHS:]
     for a, b in zip(keys, keys[1:]):
         x, y = months[a]["data_centers"], months[b]["data_centers"]
         if x and abs(y / x - 1) > MAX_MONTHLY_CHANGE:

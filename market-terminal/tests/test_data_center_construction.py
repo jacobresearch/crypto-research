@@ -32,6 +32,11 @@ class DataCenterConstruction(unittest.TestCase):
         self.assertTrue(any("only 3 months" in p for p in problems))
         self.assertTrue(any("moved" in p for p in problems))
 
+    def test_old_jumps_are_not_checked(self):
+        months = {f"{2014 + i // 12}-{i % 12 + 1:02d}": {"data_centers": 1.0 if i != 5 else 3.0, "nonresidential": 500.0} for i in range(120)}
+        m = dc.build_metadata(months, [], date(2024, 1, 1))
+        self.assertFalse(any("moved" in p for p in dc.find_problems(m, None, date(2024, 1, 1))))
+
 
 if __name__ == "__main__":
     unittest.main()
