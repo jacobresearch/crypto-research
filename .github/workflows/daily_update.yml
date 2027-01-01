@@ -84,6 +84,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.signals.margins
 
+      - name: Calculate hyperscaler free cash flow
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.signals.free_cash_flow
+
       # The agentic economy imports run last so that a failure in one cannot stop
       # the steps above. The snapshots keep their own history from the first day
       # recorded, so each runs even if an earlier step failed.
@@ -109,6 +113,10 @@ jobs:
       - name: Ingest US manufacturing construction spending
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.manufacturing_construction
+
+      - name: Ingest US data centre construction spending
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.data_center_construction
 
       # Stablecoin issuers, backing and chains, on the Stablecoins dashboard.
       - name: Record stablecoin issuers and chains

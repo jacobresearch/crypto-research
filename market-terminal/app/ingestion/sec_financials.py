@@ -35,12 +35,18 @@ CAPEX_CONCEPTS = [
 GROSS_PROFIT_CONCEPTS = ["GrossProfit"]
 COST_OF_REVENUE_CONCEPTS = ["CostOfRevenue", "CostOfGoodsAndServicesSold"]
 OPERATING_INCOME_CONCEPTS = ["OperatingIncomeLoss"]
+# For free cash flow. Some companies add "ContinuingOperations" to the tag.
+OPERATING_CASH_FLOW_CONCEPTS = [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+]
 CONCEPTS_OF_INTEREST = (
     REVENUE_CONCEPTS
     + CAPEX_CONCEPTS
     + GROSS_PROFIT_CONCEPTS
     + COST_OF_REVENUE_CONCEPTS
     + OPERATING_INCOME_CONCEPTS
+    + OPERATING_CASH_FLOW_CONCEPTS
 )
 
 
