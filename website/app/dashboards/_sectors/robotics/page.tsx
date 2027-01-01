@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import MonthlyLinesCard from "@/components/MonthlyLinesCard";
 import RankedBarsCard, { type RankedRow } from "@/components/RankedBarsCard";
 import RoboticsMargins from "./RoboticsMargins";
+import { FeesAgainstRewards, GeodnetMonthly, type DepinData } from "./DecentralisedRobotics";
 import { formatCount } from "@/lib/format";
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
@@ -222,9 +223,10 @@ function RobotTrade({ data }: { data: RobotTradeData | null }) {
 }
 
 export default async function RoboticsPage() {
-  const [jara, trade] = await Promise.all([
+  const [jara, trade, depin] = await Promise.all([
     fetchSignalMetadata<JaraData>("jara_robot_statistics"),
     fetchSignalMetadata<RobotTradeData>("robot_trade"),
+    fetchSignalMetadata<DepinData>("depin_robotics"),
   ]);
 
   return (
@@ -250,6 +252,18 @@ export default async function RoboticsPage() {
       </h2>
       <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
         <RoboticsMargins />
+      </div>
+
+      <h2 id="decentralised-robotics" className="text-2xl mb-4 scroll-mt-32" style={serif}>
+        Decentralised Robotics
+      </h2>
+      <p className="text-sm text-ink-2 leading-relaxed mb-6 max-w-xl">
+        Crypto networks that sell services to robots and machines, positioning from GEODNET and shared maps from Auki:
+        do paying customers cover the token rewards that fund the hardware?
+      </p>
+      <div className="grid items-start gap-6 lg:grid-cols-2 mb-12">
+        <FeesAgainstRewards data={depin} />
+        <GeodnetMonthly data={depin} />
       </div>
     </section>
   );

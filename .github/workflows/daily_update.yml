@@ -170,6 +170,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: python -m app.run app.ingestion.strategy_bitcoin
 
+      - name: Record GEODNET and Auki fees against token rewards
+        if: ${{ !cancelled() }}
+        run: python -m app.run app.ingestion.depin_robotics
+
       # Payment volume and take rates from earnings releases on SEC EDGAR, on the
       # Payments dashboard. Only new releases are read.
       - name: Record payment volume and take rates

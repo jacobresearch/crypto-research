@@ -64,3 +64,16 @@ def test_strategy_pools_concepts():
     used, rows = sb.gain_entries(facts)
     assert sorted(used) == ["mstr:UnrealizedLossGainOnDigitalAssets", "us-gaap:CryptoAssetUnrealizedGainLossOperating"]
     assert [q["quarter"] for q in sb.quarters(rows)] == ["2026-Q1", "2026-Q2"]
+
+
+def test_depin_network_shape(monkeypatch):
+    from app.ingestion import depin_robotics as dr
+    calls = []
+
+    def fake(url, params=None, attempts=3):
+        calls.append(url)
+        return {"totalDataChart": [[1798761600, 100.0]]}  # 2027-01-01
+    monkeypatch.setattr(dr, "get_json", fake)
+    n = dr.network("geodnet", date(2027, 1, 2))
+    assert n["monthly"]["fees"] == {"2027-01": 100.0} and n["monthly"]["incentives"] == {"2027-01": 100.0}
+    assert any("/summary/incentives/geodnet" in c for c in calls)
