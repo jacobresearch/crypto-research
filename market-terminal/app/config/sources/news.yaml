@@ -2,7 +2,7 @@
 #
 # Each feed: name, url, category, access.
 #   category: macro, ai, robotics, crypto, stablecoins, tokenization, fintech,
-#             payments, regulation, cybersecurity or technology
+#             payments, regulation, cybersecurity, technology or energy
 #   access:   public (free to read), subscribed (paid; summaries only, never
 #             republished) or headlines (use the headline and link only)
 # Add or remove feeds freely. A feed that fails is listed in the briefing.
@@ -131,3 +131,30 @@ feeds:
     url: https://techcrunch.com/feed/
     category: technology
     access: public
+  # World news, geopolitics and energy (added 2 January 2027): the briefing had no source for the
+  # Iran and Ukraine wars, oil or gas. Headline and link only. EIA's feed disallows automated
+  # readers and CNBC's refused, so they were left out.
+  - name: BBC World
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+    category: macro
+    access: headlines
+  - name: The Guardian World
+    url: https://www.theguardian.com/world/rss
+    category: macro
+    access: headlines
+  - name: Al Jazeera
+    url: https://www.aljazeera.com/xml/rss/all.xml
+    category: macro
+    access: headlines
+  - name: The Guardian Business
+    url: https://www.theguardian.com/business/rss
+    category: macro
+    access: headlines
+  - name: Oilprice.com
+    url: https://oilprice.com/rss/main
+    category: energy
+    access: headlines
+  - name: ING Think
+    url: https://think.ing.com/rss/
+    category: macro
+    access: headlines

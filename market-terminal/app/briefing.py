@@ -53,7 +53,7 @@ UNUSUAL_MOVE_Z = 2.5
 # Where the briefing's stored baseline keeps the dashboard figures (app.dataset_changes).
 DATASETS_KEY = "__datasets__"
 
-PRIORITY_SECTORS = "AI, Robotics, Payments, Fintech, Tokenization, Crypto, Stablecoins and Macro"
+PRIORITY_SECTORS = "AI, Robotics, Payments, Fintech, Tokenization, Crypto, Stablecoins, Macro (including geopolitics and wars that move markets) and Energy"
 CATEGORIES_FOR_NEWS = ["macro", "ai", "robotics", "crypto", "stablecoins", "tokenization", "fintech", "payments",
                        "regulation", "cybersecurity", "technology", "quantum-computing", "space-economy", "biotech",
                        "energy", "other"]
