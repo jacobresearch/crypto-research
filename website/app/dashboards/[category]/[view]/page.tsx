@@ -8,6 +8,7 @@ import { fetchCatalysts, upcoming } from "@/lib/catalysts";
 import { landscapeFor } from "@/lib/landscapes";
 import Subscribe from "@/components/Subscribe";
 import TokenizedEquitiesHub from "@/components/tokenized/Hub";
+import { tokenizedProfileHref } from "@/lib/tokenizedEquities";
 import { categories, type Category } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
@@ -83,11 +84,13 @@ function Companies({ slug }: { slug: string }) {
           </h2>
           <p className="text-sm text-ink-3 mb-4">{layer.text}</p>
           <ul className="divide-y divide-line border-y border-line">
-            {layer.companies.map((co) => (
+            {layer.companies.map((co) => {
+              const href = profileHref(co.name, co.ticker) ?? (slug === "tokenization" ? tokenizedProfileHref(co.name) : undefined);
+              return (
               <li key={co.name} className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-0.5">
                 <span className="sm:w-52 shrink-0 text-sm font-medium text-ink">
-                  {profileHref(co.name, co.ticker) ? (
-                    <Link href={profileHref(co.name, co.ticker)!} className="text-accent hover:underline underline-offset-4">
+                  {href ? (
+                    <Link href={href} className="text-accent hover:underline underline-offset-4">
                       {co.name} →
                     </Link>
                   ) : (
@@ -97,7 +100,8 @@ function Companies({ slug }: { slug: string }) {
                 </span>
                 <span className="text-sm text-ink-2">{co.note}</span>
               </li>
-            ))}
+              );
+            })}
           </ul>
           {layer.charts && layer.charts.length > 0 && (
             <p className="text-sm mt-3 flex flex-wrap gap-x-4 gap-y-1">
@@ -241,7 +245,7 @@ export default async function SectorViewPage({ params }: Params) {
   if (view === LANDSCAPE_VIEW.id) {
     const data = landscapeFor(slug);
     if (!data) notFound();
-    return <Landscape data={data} sectorName={category.name} />;
+    return <Landscape data={data} sectorName={category.name} slug={slug} />;
   }
   if (slug === "tokenization" && view === "tokenized-equities") return <TokenizedEquitiesHub />;
   if (view === CALENDAR_VIEW.id) return <SectorCalendar slug={slug} name={category.name} />;

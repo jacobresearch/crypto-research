@@ -129,3 +129,40 @@ export const monthLabel = (d: string) => {
   const month = new Date(`${m[1]}-${m[2]}-01T00:00:00Z`).toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
   return m[3] ? `${Number(m[3])} ${month} ${m[1]}` : `${month} ${m[1]}`;
 };
+
+// Names used elsewhere on the site (landscapes, company lists) for companies
+// that have a tokenized-equities profile.
+const ALIASES: Record<string, string> = {
+  "Ondo Finance": "ondo",
+  "Ondo Global Markets": "ondo",
+  Superstate: "superstate",
+  Securitize: "securitize",
+  "Tokeny (Apex Group)": "tokeny",
+  Robinhood: "robinhood",
+  "Kraken xStocks": "kraken-xstocks",
+  Dinari: "dinari",
+  "Figure Technology": "figure",
+  "JPMorgan Kinexys": "jpmorgan-kinexys",
+  "Broadridge DLR": "broadridge",
+  Broadridge: "broadridge",
+  DTCC: "dtcc",
+  Euroclear: "euroclear",
+  "Canton Network": "canton",
+  Canton: "canton",
+  "Digital Asset": "canton",
+  Solana: "solana",
+  tZERO: "tzero",
+  "SIX Digital Exchange": "six-sdx",
+  Nasdaq: "nasdaq",
+  Chainlink: "chainlink",
+  "Anchorage Digital": "anchorage",
+  Fireblocks: "fireblocks",
+  Coinbase: "coinbase",
+  "Coinbase Custody": "coinbase",
+};
+
+/** The tokenized-equities profile for a company name, if there is one. */
+export function tokenizedProfileHref(name: string): string | undefined {
+  const slug = ALIASES[name] ?? companies.find((c) => c.name === name)?.slug;
+  return slug ? `/dashboards/tokenization/tokenized-equities/${slug}` : undefined;
+}

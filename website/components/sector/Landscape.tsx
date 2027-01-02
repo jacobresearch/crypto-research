@@ -2,13 +2,14 @@ import Link from "next/link";
 import CardActions from "@/components/CardActions";
 import { LANDSCAPE_AS_OF, type Landscape as LandscapeData } from "@/lib/landscapes";
 import { profileHref } from "@/lib/profiles";
+import { tokenizedProfileHref } from "@/lib/tokenizedEquities";
 import { chartId } from "@/lib/share";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 
 // The industry map: who is building the sector, in groups. Names only, no logos. A company
 // with a profile on the site links to it.
-export default function Landscape({ data, sectorName }: { data: LandscapeData; sectorName: string }) {
+export default function Landscape({ data, sectorName, slug }: { data: LandscapeData; sectorName: string; slug?: string }) {
   const title = `${sectorName} Industry Landscape`;
   const id = chartId(title);
   const table = data.groups.flatMap((g) => g.companies.map((c) => ({ group: g.name, company: c.name, ticker: c.ticker ?? "" })));
@@ -31,7 +32,7 @@ export default function Landscape({ data, sectorName }: { data: LandscapeData; s
             <h3 className="text-sm font-semibold text-accent text-center mb-3">{g.name}</h3>
             <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
               {g.companies.map((c) => {
-                const href = profileHref(c.name, c.ticker);
+                const href = profileHref(c.name, c.ticker) ?? (slug === "tokenization" ? tokenizedProfileHref(c.name) : undefined);
                 return (
                   <li key={c.name} className="text-[13px] leading-snug text-ink">
                     {href ? (
