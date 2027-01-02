@@ -152,6 +152,7 @@ jobs:
       # Strategy's bitcoin gains, on the Crypto dashboard (free public APIs and SEC filings).
       - name: Record Bitcoin difficulty, transactions and fees
         if: ${{ !cancelled() }}
+        timeout-minutes: 10
         run: python -m app.run app.ingestion.bitcoin_network
 
       - name: Record where protocol fees go

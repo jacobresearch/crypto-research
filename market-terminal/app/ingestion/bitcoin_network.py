@@ -105,8 +105,20 @@ def price_at(day: str) -> Optional[float]:
     return round(coin["price"], 2) if coin.get("price") else None
 
 
+DIFFICULTY_KEYS = ("adjustments", "adjustment_count", "latest_adjustment", "difficulty_month_end_t", "difficulty_year_start_t")
+
+
 def build(today: date, stored: Optional[dict], conn) -> tuple:
-    adjs = adjustments(get_json(DIFFICULTY_URL))
+    # mempool.space is sometimes unreachable from GitHub's runners. Difficulty changes only
+    # every two weeks, so then the last run's difficulty figures are kept (and said so) and
+    # transactions, fees and prices still update.
+    try:
+        adjs = adjustments(get_json(DIFFICULTY_URL, attempts=2, wait=5))
+    except Exception as exc:  # noqa: BLE001
+        if not stored or not stored.get("latest_adjustment"):
+            raise
+        print(f"Warning: mempool.space unreachable ({type(exc).__name__}); keeping the last difficulty figures.")
+        adjs = None
     rows = daily_rows({k: chart(get_json(CHART_URL.format(name=v), params={"timespan": "3years", "format": "json", "sampled": "false"}))
                        for k, v in CHARTS.items()})
     prices = dict((stored or {}).get("btc_price_year_start") or {})
@@ -116,12 +128,19 @@ def build(today: date, stored: Optional[dict], conn) -> tuple:
             if p:
                 prices[str(y)] = p
     now = (get_json(PRICE_NOW_URL).get("coins") or {}).get("coingecko:bitcoin") or {}
-    latest = {"date": adjs[-1][0], "difficulty_t": round(adjs[-1][1] / 1e12, 4)}
+    if adjs:
+        difficulty = {
+            "adjustments": [{"date": d, "difficulty_t": round(v / 1e12, 4)} for d, v in adjs if d >= "2024-01-01"],
+            "adjustment_count": len(adjs), "latest_adjustment": {"date": adjs[-1][0], "difficulty_t": round(adjs[-1][1] / 1e12, 4)},
+            "difficulty_month_end_t": month_ends(adjs, today), "difficulty_year_start_t": year_starts(adjs, today),
+            "difficulty_as_of": today.isoformat(),
+        }
+    else:
+        difficulty = {k: stored[k] for k in DIFFICULTY_KEYS if k in stored}
+        difficulty["difficulty_as_of"] = stored.get("difficulty_as_of") or stored.get("as_of")
+    latest = difficulty["latest_adjustment"]
     metadata = {
-        "as_of": today.isoformat(), "sources": SOURCES,
-        "adjustments": [{"date": d, "difficulty_t": round(v / 1e12, 4)} for d, v in adjs if d >= "2024-01-01"],
-        "adjustment_count": len(adjs), "latest_adjustment": latest,
-        "difficulty_month_end_t": month_ends(adjs, today), "difficulty_year_start_t": year_starts(adjs, today),
+        "as_of": today.isoformat(), "sources": SOURCES, **difficulty,
         "daily_through": rows[-1]["date"] if rows else None, "monthly": monthly(rows),
         "btc_price_year_start": dict(sorted(prices.items())),
         "btc_price_now": {"usd": round(now["price"], 2), "date": utc_day(now["timestamp"])} if now.get("price") else None,
