@@ -113,6 +113,27 @@ def build_history(series: list, today: date) -> dict:
     return {m: round(sum(s[m] for s in series) / 1e9, 3) for m in sorted(common) if m < current}
 
 
+# A large token CoinGecko takes out of the category is not a failed download: the last total
+# is compared without it. Only tokens worth at least this much count as removals.
+MIN_REMOVED_USD_BN = 1.0
+
+
+def removed_tokens(metadata: dict, stored: Optional[dict]) -> list:
+    """Large tokens in the last run that are no longer in the category, e.g. Figure's HELOC
+    token (about $30B) leaving CoinGecko's tokenized-products category on 2 January 2027."""
+    if not stored:
+        return []
+    now = {t["id"] for t in metadata.get("tokens", [])}
+    return [t for t in stored.get("tokens", []) if t["id"] not in now and t.get("market_cap_usd_bn", 0) >= MIN_REMOVED_USD_BN]
+
+
+def comparable_total(metadata: dict, stored: dict) -> Optional[float]:
+    total = stored.get("total_usd_bn")
+    if total is None:
+        return None
+    return total - sum(t["market_cap_usd_bn"] for t in removed_tokens(metadata, stored))
+
+
 def find_problems(metadata: dict, stored: Optional[dict]) -> list:
     problems = []
     if metadata["total_usd_bn"] * 1e9 < MIN_TOTAL_USD:
@@ -121,7 +142,7 @@ def find_problems(metadata: dict, stored: Optional[dict]) -> list:
         problems.append(f"only {metadata['token_count']} tokens")
     if len(metadata.get("history", {})) < 6:
         problems.append(f"only {len(metadata.get('history', {}))} months of history")
-    if stored and shrank(metadata["total_usd_bn"], stored.get("total_usd_bn"), MAX_SHRINKAGE):
+    if stored and shrank(metadata["total_usd_bn"], comparable_total(metadata, stored), MAX_SHRINKAGE):
         problems.append(f"total fell from ${stored['total_usd_bn']:.1f}B to ${metadata['total_usd_bn']:.1f}B")
     return problems
 
@@ -156,8 +177,17 @@ def build(today: date, stored: Optional[dict], conn) -> tuple:
     metadata["history"] = build_history(series, today)
     metadata["history_tokens"] = len(series)
     metadata["history_coverage_pct"] = round(covered / metadata["total_usd_bn"] * 100, 1) if metadata["total_usd_bn"] else 0
-    # The category total, one point a day, kept from run to run.
+    # The category total, one point a day, kept from run to run. When a large token leaves the
+    # category the earlier daily totals included it, so the daily series restarts (and says why).
     daily = dict((stored or {}).get("daily_totals", {}))
+    changes = list((stored or {}).get("category_changes", []))
+    removed = removed_tokens(metadata, stored)
+    if removed:
+        changes.append({"date": today.isoformat(), "removed": [{"name": t["name"], "usd_bn": t["market_cap_usd_bn"]} for t in removed],
+                        "note": "Removed from CoinGecko's category; daily totals restart from this date."})
+        daily = {}
+        print("Note: no longer in the category: " + ", ".join(f"{t['name']} (${t['market_cap_usd_bn']:.1f}B)" for t in removed))
+    metadata["category_changes"] = changes
     daily[today.isoformat()] = metadata["total_usd_bn"]
     metadata["daily_totals"] = dict(sorted(daily.items()))
     return metadata["total_usd_bn"], metadata

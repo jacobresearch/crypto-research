@@ -15,5 +15,7 @@ export type TokenizationData = {
   history_coverage_pct: number;
   /** Day (YYYY-MM-DD) to the category total, recorded since the first run. */
   daily_totals: Record<string, number>;
+  /** Large tokens CoinGecko took out of the category (e.g. Figure's HELOC token, 2 January 2027). */
+  category_changes?: { date: string; removed: { name: string; usd_bn: number }[]; note: string }[];
   source: string;
 };

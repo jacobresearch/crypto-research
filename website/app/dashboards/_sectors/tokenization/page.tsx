@@ -66,6 +66,10 @@ function MarketSize({ data }: { data: TokenizationData }) {
           "The narrative weakens if the total stalls while the number of tokens keeps rising, which would mean new products are splitting existing demand rather than adding to it.",
         ],
         [
+          ...(data.category_changes ?? []).map(
+            (c) =>
+              `On ${day(c.date)} CoinGecko removed ${c.removed.map((r) => `${r.name} (${usd(r.usd_bn)})`).join(", ")} from its tokenized assets category, so the total is lower from that date. This reflects a change in what CoinGecko counts, not a fall in the market.`,
+          ),
           COVERAGE(data),
           `The line sums month-end values of the ${data.history_tokens} largest tokens that have a full year of history, which hold ${pct(
             data.history_coverage_pct,
