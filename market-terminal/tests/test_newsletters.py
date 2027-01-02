@@ -31,3 +31,26 @@ class Newsletters(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+def test_polite_get_retries_once_after_a_429_and_archives_stop_for_the_night():
+    from unittest import mock
+    from datetime import datetime, timezone
+    from app import newsletters
+
+    class R:
+        def __init__(self, code, headers=None):
+            self.status_code, self.headers = code, headers or {}
+    calls = [R(429, {"Retry-After": "0"}), R(200)]
+    with mock.patch.object(newsletters.time, "sleep") as sleep:
+        assert newsletters.polite_get("u", get=lambda url, **k: calls.pop(0)).status_code == 200
+    assert sleep.called
+    newsletters.archive_refused.clear()
+    feed = {"name": "x", "feed": "https://x.substack.com/feed"}
+    since = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    assert newsletters.archive_posts(feed, since, get=lambda *a, **k: R(429)) == []
+    assert newsletters.archive_refused.is_set()
+    called = []
+    assert newsletters.archive_posts(feed, since, get=lambda *a, **k: called.append(1)) == [] and not called
+    newsletters.archive_refused.clear()

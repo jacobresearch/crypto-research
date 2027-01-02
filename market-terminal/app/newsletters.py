@@ -23,6 +23,7 @@ posts summarised by Claude, the website shows up to five summary points (the
 import argparse
 import json
 import sys
+import threading
 import time
 from calendar import timegm
 from concurrent.futures import ThreadPoolExecutor
@@ -155,9 +156,39 @@ def posts_in(newsletter: dict, content: bytes, since: datetime) -> list:
     return found
 
 
+# Substack refuses bursts ("429 Too Many Requests"): on 2 January 127 of ~200 feeds were refused in
+# one run. Requests to any host are spaced out across threads, and a refusal waits and tries once more.
+MIN_GAP_SECONDS = 0.6
+RETRY_WAIT_CAP = 30
+_gap_lock = threading.Lock()
+_last_request = [0.0]
+# Set by the first 429 during a backfill's archive reading: the rest of the night leaves Substack alone,
+# so the 03:00 news run isn't refused.
+archive_refused = threading.Event()
+
+
+def polite_get(url: str, get=requests.get, **kwargs):
+    """requests.get with a shared minimum gap between requests and one retry after a 429."""
+    for attempt in (1, 2):
+        with _gap_lock:
+            wait = _last_request[0] + MIN_GAP_SECONDS - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            _last_request[0] = time.monotonic()
+        response = get(url, **kwargs)
+        if response.status_code != 429 or attempt == 2:
+            return response
+        try:
+            retry_after = float(response.headers.get("Retry-After", "10"))
+        except ValueError:
+            retry_after = 10.0
+        time.sleep(min(max(retry_after, 2.0), RETRY_WAIT_CAP))
+    return response
+
+
 def fetch(newsletter: dict, since: datetime) -> tuple:
     try:
-        response = requests.get(newsletter["feed"], headers={"User-Agent": USER_AGENT}, timeout=30)
+        response = polite_get(newsletter["feed"], headers={"User-Agent": USER_AGENT}, timeout=30)
         response.raise_for_status()
         return posts_in(newsletter, response.content, since), None
     except Exception as exc:  # noqa: BLE001 - one broken feed must not stop the rest
@@ -179,12 +210,15 @@ def archive_posts(newsletter: dict, since: datetime, get=requests.get, max_pages
     from app.briefing import plain_text
 
     base = archive_base(newsletter)
-    if not base:
+    if not base or archive_refused.is_set():
         return []
     headers = {"User-Agent": USER_AGENT}
     found, offset = [], 0
     for _ in range(max_pages):
         r = get(f"{base}/api/v1/archive", params={"sort": "new", "offset": offset, "limit": 25}, headers=headers, timeout=30)
+        if r.status_code == 429:
+            archive_refused.set()
+            return found
         if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
             return found
         page = r.json()
@@ -203,7 +237,8 @@ def archive_posts(newsletter: dict, since: datetime, get=requests.get, max_pages
             time.sleep(pause)  # gently: one post at a time
             full = get(f"{base}/api/v1/posts/{post['slug']}", headers=headers, timeout=30)
             if full.status_code == 429:
-                return found  # Substack asks us to slow down: the rest waits for tomorrow
+                archive_refused.set()  # Substack asks us to slow down: every archive waits for tomorrow
+                return found
             if full.status_code != 200:
                 continue
             text = plain_text(full.json().get("body_html") or "")[:MAX_TEXT_CHARS]
@@ -235,7 +270,7 @@ def discover(conn, newsletters: list, since: datetime, backfill: bool = False) -
         with ThreadPoolExecutor(max_workers=4) as pool:
             results = list(pool.map(lambda n: fetch_with_archive(n, since, known), newsletters))
     else:
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=4) as pool:
             results = list(pool.map(lambda n: fetch(n, since), newsletters))
     added = 0
     with conn.cursor() as cur:
