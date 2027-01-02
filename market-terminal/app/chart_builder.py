@@ -7,7 +7,7 @@ Each run takes up to MAX_PER_RUN approved chart ideas (drafts of kind chart_idea
 not yet handed to the builder, oldest approval first. For each it:
 1. makes a fresh git worktree on a branch chart/<draft id> from origin/main (~/Lab/crypto-charts),
    with the website's installed packages linked in;
-2. asks Codex, with file editing allowed inside that worktree only, to add the chart to the
+2. asks Codex (else Antigravity, else Claude Code), with file editing allowed inside that worktree only, to add the chart to the
    dashboard the idea names, using data the site already has, and to run the typecheck. If the
    chart needs data the site doesn't collect yet, Codex builds nothing and writes
    CHART_REQUEST.md saying what data is needed and where it could come from;
@@ -101,11 +101,36 @@ def codex_build(prompt: str, folder: Path) -> str:
     return done.stdout[-2000:]
 
 
+def public_part(body: str) -> str:
+    """The idea without its "Why now" paragraph, which can draw on private material: what Gemini
+    (public material only) is given."""
+    return "\n\n".join(p for p in body.split("\n\n") if not p.startswith("**Why now:**"))
+
+
+def build(prompt: str, folder: Path, public_prompt: str = "") -> str:
+    """Who built it: Codex, else Antigravity, else Claude Code (file edits and the typecheck only).
+    The local model can't build charts and never writes for the website."""
+    errors = []
+    for name, run in (("codex", lambda: codex_build(prompt, folder)),
+                      ("gemini", lambda: llm.gemini_agent(public_prompt or prompt, str(folder), BUILD_TIMEOUT)),
+                      ("claude", lambda: llm.claude_agent(prompt, str(folder), "Read,Edit,Write,Glob,Grep,Bash",
+                                                          "Read,Edit,Write,Glob,Grep,Bash(npx tsc:*),Bash(cd website && npx tsc:*)",
+                                                          BUILD_TIMEOUT))):
+        try:
+            run()
+            return name
+        except Exception as exc:  # noqa: BLE001 - the next model tries
+            errors.append(f"{name}: {str(exc)[:100]}")
+            subprocess.run(["git", "checkout", "--", "."], cwd=str(folder), capture_output=True)
+            subprocess.run(["git", "clean", "-fd", "-e", "website/node_modules"], cwd=str(folder), capture_output=True)
+    raise RuntimeError("; ".join(errors))
+
+
 def build_one(conn, draft_id: int, title: str, body: str) -> str:
     branch = f"chart/{draft_id}"
     folder = fresh_worktree(branch)
     try:
-        codex_build(TASK.format(idea=f"{title}\n\n{body}"), folder)
+        builder = build(TASK.format(idea=f"{title}\n\n{body}"), folder, TASK.format(idea=f"{title}\n\n{public_part(body)}"))
     except Exception as exc:  # noqa: BLE001
         record(conn, draft_id, {"status": "failed", "error": str(exc)[:200], "date": date.today().isoformat()})
         return f"{draft_id} {title}: not built ({str(exc)[:120]})"
@@ -117,10 +142,10 @@ def build_one(conn, draft_id: int, title: str, body: str) -> str:
     outcome = "needs data" if (folder / "CHART_REQUEST.md").exists() else "built"
     git("add", "-A", "--", ".", f":(exclude){node_link.relative_to(folder)}", cwd=folder)
     git("-c", "user.name=Jacob Research", "-c", "user.email=273613235+jacobresearch@users.noreply.github.com",
-        "commit", "-m", f"Chart idea {draft_id}: {title} ({outcome}, built by Codex, needs Claude's review)", cwd=folder)
+        "commit", "-m", f"Chart idea {draft_id}: {title} ({outcome}, built by {builder}, needs Claude's review)", cwd=folder)
     git("push", "-f", "-u", "origin", branch, cwd=folder)
-    record(conn, draft_id, {"status": outcome, "branch": branch, "date": date.today().isoformat()})
-    return f"{draft_id} {title}: {outcome} on {branch}"
+    record(conn, draft_id, {"status": outcome, "branch": branch, "built_by": builder, "date": date.today().isoformat()})
+    return f"{draft_id} {title}: {outcome} on {branch} (by {builder})"
 
 
 def main(argv: Optional[list] = None) -> None:

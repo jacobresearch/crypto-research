@@ -91,8 +91,16 @@ def waiting(conn, version: str, limit: int) -> list:
 
 def tag_batch(rows: list, sectors: list, version: str, call=None) -> dict:
     """{document id: tags} for one batch. Items the model leaves out are tried again next run."""
-    from app.llm import call_ollama, untrusted
-    call = call or call_ollama
+    from app.llm import call_ollama, call_trusted, untrusted
+
+    def local_then_trusted(prompt, system, schema=None):
+        # The local model first (free, and tags are all it returns); if it is down, Codex, Claude
+        # and (never for house views or other private items) Gemini, via call_trusted.
+        try:
+            return call_ollama(prompt, system, schema=schema)
+        except Exception:  # noqa: BLE001
+            return call_trusted(prompt, system, schema=schema, public=False)
+    call = call or local_then_trusted
     allowed = {s["slug"] for s in sectors}
     prompt = ["Tag each item. Return one entry per item, using its ID.", ""]
     for n, (_, kind, source, title, summary) in enumerate(rows, 1):

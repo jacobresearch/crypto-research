@@ -431,6 +431,52 @@ def call_ollama(prompt: str, system: str, model: str = OLLAMA_MODEL, timeout: in
     return LLMResult(text=text, provider="ollama", model=model, data=data)
 
 
+# --- Agents with tools (research or file edits), for jobs that need them -------------------------
+# The calls above have every tool switched off. These run a model as an agent with only the tools a
+# job needs: web research (company writer) or editing files inside one folder (chart builder).
+CLAUDE_AGENT_MODEL = os.environ.get("CLAUDE_AGENT_MODEL", "sonnet")
+GEMINI_EDIT_ARGS = os.environ.get("GEMINI_EDIT_ARGS", "--mode agent --sandbox --yolo").split()
+
+
+def claude_agent(prompt: str, folder: str, tools: str, allowed: str, timeout: int = 1800) -> str:
+    """Claude Code headless with only `tools` available and `allowed` pre-approved, in `folder`."""
+    if not Path(CLAUDE_BIN).exists():
+        raise RuntimeError(f"Claude Code not found at {CLAUDE_BIN}")
+    command = [CLAUDE_BIN, "-p", "--output-format", "json", "--tools", tools, "--allowedTools", allowed,
+               "--permission-mode", "acceptEdits", "--strict-mcp-config", "--no-session-persistence",
+               "--model", CLAUDE_AGENT_MODEL]
+    try:
+        done = subprocess.run(command, input=prompt, capture_output=True, text=True, timeout=timeout, cwd=folder)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"Claude Code timed out after {timeout}s")
+    try:
+        reply = json.loads(done.stdout)
+    except ValueError:
+        raise RuntimeError(f"Claude Code exited {done.returncode}: {((done.stderr or done.stdout).strip().splitlines() or ['no output'])[-1]}")
+    text = (reply.get("result") or "").strip()
+    if reply.get("is_error") or done.returncode != 0:
+        raise RuntimeError(f"Claude Code error: {text or reply.get('subtype') or done.returncode}"[:300])
+    record_call("claude")
+    return text
+
+
+def gemini_agent(prompt: str, folder: str, timeout: int = 1800) -> str:
+    """Antigravity allowed to edit files inside `folder` (its sandbox). Public material only."""
+    if not Path(GEMINI_BIN).exists():
+        raise RuntimeError(f"Antigravity CLI not found at {GEMINI_BIN}")
+    if _calls_today(GEMINI_USAGE_FILE) >= GEMINI_DAILY_CALL_CAP:
+        raise RuntimeError(f"Gemini daily cap of {GEMINI_DAILY_CALL_CAP} calls reached")
+    done = subprocess.run([GEMINI_BIN, "-p", prompt, "--output-format", "stream-json", *GEMINI_EDIT_ARGS,
+                           "--print-timeout", f"{timeout}s"], capture_output=True, text=True, timeout=timeout + 60,
+                          cwd=folder, stdin=subprocess.DEVNULL)
+    _calls_today(GEMINI_USAGE_FILE, add=1)
+    text, _tools, error = _gemini_events(done.stdout)
+    if error or done.returncode != 0:
+        raise RuntimeError(f"Gemini error: {error or ((done.stderr or '').strip().splitlines() or ['no answer'])[-1]}"[:300])
+    record_call("gemini")
+    return text
+
+
 def generate(prompt: str, system: str, task: str = "", claude_model: str = CLAUDE_MODEL,
              schema: Optional[dict] = None, allow_local: bool = True, public: bool = False) -> LLMResult:
     """Claude Code first, then Codex, then Gemini (public material only), then Ollama (unless allow_local is False, as for

@@ -9,8 +9,8 @@ Each run:
 1. Picks the next listed companies without a business analysis (website/lib/analysis/*.ts), in
    sector order, and the next sectors without company profiles (website/lib/sectorProfiles/).
 2. Asks Gemini to research them from public sources and answer in the site's format, with a
-   source link for every figure; Codex (with web search) if Gemini fails or is over its cap.
-   Claude is never used here: Claude's allowance is kept for checking and publishing.
+   source link for every figure; Codex (with web search) if Gemini fails or is over its cap, and
+   Claude (web search only) as the last resort. The local model never writes for the website.
 3. Checks each draft (structure, sources, and none of the words the site doesn't use:
    valuation, price targets, buy/sell) and saves it to the company-drafts branch in a separate
    worktree (website/drafts/...), pushed to GitHub. Nothing reaches the live site from here:
@@ -128,7 +128,8 @@ def next_sectors(n: int) -> list:
 # --- Asking the models ------------------------------------------------------------------
 
 def research(prompt: str) -> tuple:
-    """(answer text, who wrote it): Gemini with its research tools, else Codex with web search."""
+    """(answer text, who wrote it): Gemini with its research tools, else Codex with web search, else
+    Claude with web search and fetch only (the last resort, to keep Claude's allowance for review)."""
     errors = []
     try:
         return gemini_research(prompt), "gemini"
@@ -138,6 +139,11 @@ def research(prompt: str) -> tuple:
         return codex_research(prompt), "codex"
     except Exception as exc:  # noqa: BLE001
         errors.append(f"Codex: {exc}")
+    try:
+        with tempfile.TemporaryDirectory(prefix="writer-") as empty:
+            return llm.claude_agent(prompt, empty, "WebSearch,WebFetch", "WebSearch,WebFetch", RESEARCH_TIMEOUT), "claude"
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"Claude: {exc}")
     raise RuntimeError("; ".join(errors))
 
 
