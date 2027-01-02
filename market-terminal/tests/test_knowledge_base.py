@@ -41,3 +41,8 @@ def test_search_matches_every_word_and_stays_private():
     assert kb.search(conn, ["stablecoin", "reserves"]) == []
     sql, params = cur.execute.call_args.args
     assert params[0] == kb.KIND and params.count("%reserves%") == 4
+
+
+def test_folder_names_map_to_sectors():
+    assert [kb.sector_of(n) for n in ("AI", "Space Economy", "Quantum", "Tokenisation", "Crypto", "Misc Reports")] == \
+        ["ai", "space-economy", "quantum-computing", "tokenization", "crypto", "misc-reports"]

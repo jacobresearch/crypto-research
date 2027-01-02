@@ -66,6 +66,19 @@ def sha256(path: Path) -> str:
 
 
 HASH_CACHE = ".hashes.json"
+# Folder names as people write them, mapped to the website's sectors ("AI", "Quantum", "Space").
+ALIASES = {"artificial-intelligence": "ai", "quantum": "quantum-computing", "space": "space-economy",
+           "tokenisation": "tokenization", "rwa": "tokenization", "cyber": "cybersecurity", "cyber-security": "cybersecurity",
+           "stablecoin": "stablecoins", "payment": "payments", "biotechnology": "biotech", "bio": "biotech",
+           "digital-assets": "crypto", "cryptocurrency": "crypto", "blockchain": "crypto", "robots": "robotics",
+           "economics": "macro", "economy": "macro"}
+
+
+def sector_of(folder_name: str) -> str:
+    """A folder's sector: "AI" -> ai, "Space Economy" -> space-economy; other names are kept as tags."""
+    import re
+    slug = re.sub(r"[^a-z0-9]+", "-", folder_name.lower()).strip("-")
+    return ALIASES.get(slug, slug)
 
 
 def new_files(folder: Path, done: set) -> list:
@@ -88,7 +101,7 @@ def new_files(folder: Path, done: set) -> list:
             fresh[key] = {"size": stat.st_size, "mtime": stat.st_mtime, "sha256": digest}
             if digest not in seen:
                 seen.add(digest)
-                out.append((sector_dir.name, path, digest))
+                out.append((sector_of(sector_dir.name), path, digest))
     if folder.exists() and fresh != cache:
         cache_path.write_text(json.dumps(fresh))
     return out
