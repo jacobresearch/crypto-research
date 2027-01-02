@@ -142,3 +142,39 @@ def test_yen_figures_stay_in_yen():
     assert s["value"] == 98.2 and s["unit"] == "jpy_bn" and s["currency"] == "JPY"
     assert to_stored(dict(f, value=12345, unit="jpy_m"))["value"] == 12.345
     assert to_stored(dict(f, unit="usd_bn"))["currency"] == "USD"
+
+
+def test_dates_as_coinbase_and_fanuc_write_them():
+    assert decks.quarter_of("Q1ʼ26", "calendar") == "2026-Q1"
+    assert decks.quarter_of("4th Quarter (3 months) of FY 2015", "fy_april") == "2016-Q1"
+    assert decks.quarter_of("three months ended June 30, 2017", "fy_april") == "2017-Q2"
+    assert decks.quarter_of("Three months ended January 26, 2025", "fy_minus_1") == "2024-Q4"
+    # A six-month deck belongs to its last quarter, but its six-month figures are not that quarter's.
+    assert decks.deck_quarter("Six months ended September 30, 2018", "fy_april") == "2018-Q3"
+    assert decks.quarter_of("Six months ended September 30, 2018", "fy_april") is None
+    assert decks.quarter_of("Q2 FY2018 (6 months)", "fy_april") is None
+    assert decks.quarter_of("Q3 2026 (trailing twelve months)", "calendar") == "2026-Q3"
+    assert decks.quarter_of("2026Q2", "fy_april") == "2026-Q3"
+    assert decks.quarter_of("Second Quarter ended September 30, 2026", "fy_april") == "2026-Q3"
+    assert decks.deck_quarter("Fourth Quarter and Full Year 2025", "calendar") == "2025-Q4"
+    assert decks.deck_quarter("Not stated", "calendar") is None
+
+
+def test_deck_of_pictures_is_skipped_with_a_note(tmp_path, monkeypatch, capsys):
+    import zipfile
+    (tmp_path / "MSFT").mkdir()
+    with zipfile.ZipFile(tmp_path / "MSFT" / "a.pptx", "w") as z:
+        z.writestr("ppt/slides/slide1.xml", "<p:pic/>")
+    monkeypatch.setattr(decks, "ask_model", lambda *a: 1 / 0)
+    decks.main(["--ticker", "MSFT", "--root", str(tmp_path), "--no-db"])  # no sys.exit
+    assert "MSFT/a.pptx skipped" in capsys.readouterr().out
+
+
+def test_newest_documents_by_the_month_in_their_name(tmp_path):
+    for n in ("financialresult201706_e", "financialresult202609_e", "reference202609_e", "qasummary202606_e", "reference201603_e"):
+        (tmp_path / f"{n}.pdf").write_text(n)
+    (tmp_path / "FANUC").mkdir()
+    for p in tmp_path.glob("*.pdf"):
+        p.rename(tmp_path / "FANUC" / p.name)
+    assert [p.stem for p in decks.decks_for("FANUC", tmp_path, {"enabled": "sample"})] == [
+        "financialresult202609_e", "qasummary202606_e", "reference202609_e"]

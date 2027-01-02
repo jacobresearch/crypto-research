@@ -131,7 +131,7 @@ def sha256_of(path: Path) -> str:
 
 
 def normalise(text: str) -> str:
-    text = text.replace("’", "'").replace("‘", "'").replace("–", "-").replace("—", "-")
+    text = re.sub(APOSTROPHES, "'", text).replace("–", "-").replace("—", "-")
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
@@ -151,7 +151,30 @@ QUARTER_FORMS = (
     (r"FY\s*'?(\d{4}|\d{2})\s*-?\s*Q([1-4])\b", (2, 1)),                   # FY27 Q1
     (r"\bF?Q([1-4])\s*[-']?\s*(?:FY\s*)?'?\s*(\d{4}|\d{2})\b", (1, 2)),     # Q3 FY27, Q3'26, Q3 2026, FQ1-27
     (r"\b([1-4])Q\s*'?(\d{4}|\d{2})\b", (1, 2)),                            # 3Q26 (TSMC)
+    (r"\b(\d{4})\s*Q([1-4])\b", (2, 1)),                                   # 2026Q2 (FANUC)
 )
+
+
+# Apostrophes as decks write them: Coinbase's "Q1ʼ26" uses a modifier letter, not a quote mark.
+APOSTROPHES = "[’‘ʼʹ′`´]"
+MONTH_NAMES = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+MONTHS_ENDED = re.compile(r"\b(?:(THREE|SIX|NINE|TWELVE|3|6|9|12)[\s-]+MONTHS?(?:\s+PERIOD)?|QUARTER)\s+(?:ENDED|ENDING)\s+"
+                          r"(" + "|".join(MONTH_NAMES) + r")[A-Z]*\.?\s+(?:\d{1,2}(?:ST|ND|RD|TH)?,?\s+)?(\d{4})\b")
+
+
+def calendar_quarter(months) -> str:
+    """The calendar quarter nearest the end date MONTHS_ENDED found (January belongs to the last Q4)."""
+    quarter = (MONTH_NAMES.index(months.group(2)) - 1) // 3
+    year = int(months.group(3))
+    return f"{year - 1}-Q4" if quarter < 0 else f"{year}-Q{quarter + 1}"
+
+
+def deck_quarter(period: str, style: str) -> Optional[str]:
+    """The quarter a deck reports. Results "for the six months ended September 30" are the September
+    quarter's deck, although its six-month figures are not that quarter's figures (quarter_of drops them)."""
+    months = MONTHS_ENDED.search(re.sub(APOSTROPHES, "'", period).upper())
+    period = re.sub(r"(?i)\s+(?:and|&)\s+full[\s-]year\b", "", period)  # "Fourth Quarter and Full Year 2025"
+    return calendar_quarter(months) if months else quarter_of(period, style)
 
 
 def quarter_of(period: str, style: str) -> Optional[str]:
@@ -160,7 +183,15 @@ def quarter_of(period: str, style: str) -> Optional[str]:
     fy_minus_1: "Q3 FY27" -> 2026-Q3.  fy_june: "FY27 Q1" -> 2026-Q3.  fy_sept: "FQ1-27" -> 2026-Q4.
     calendar: "Q3 2026", "Q3'26", "3Q26" -> 2026-Q3.
     """
-    text = period.replace("’", "'").upper()
+    text = re.sub(APOSTROPHES, "'", period).upper()
+    months = MONTHS_ENDED.search(text)
+    if months:
+        # Six or nine months to a date is a cumulative figure, never a quarter's.
+        return calendar_quarter(months) if months.group(1) in (None, "THREE", "3") else None
+    if re.search(r"\b(?:SIX|NINE|TWELVE|6|9|12)[\s-]+MONTHS?\b", text) and not re.search(r"\b(?:TRAILING|LAST|TTM|LTM)\b", text):
+        return None
+    text = re.sub(r"\b([1-4])(?:ST|ND|RD|TH)\s+QUARTER\b", r"Q\1", text)   # "4th Quarter (3 months) of FY 2015"
+    text = re.sub(r"\(\s*(?:3|THREE)[\s-]+MONTHS?\s*\)\s*(?:OF\b)?", " ", text)
     # Words to the Q form: "Fourth Quarter 2023" -> "Q4 2023", "Q2 Fiscal 2027" -> "Q2 FY2027".
     for word, n in (("FIRST", 1), ("SECOND", 2), ("THIRD", 3), ("FOURTH", 4)):
         text = re.sub(rf"\b{word}\s+(?:FISCAL\s+)?QUARTER\b(?:\s+OF)?(?:\s+FISCAL)?", f"Q{n}" + (" FY" if "FISCAL" in text else ""), text)
@@ -384,7 +415,7 @@ def _restated(old, new) -> bool:
 def process_deck(path: Path, ticker: str, company: dict, answer: dict) -> dict:
     pages = page_texts(path)
     kept, dropped = check(answer, pages, company)
-    quarter = quarter_of(str(answer.get("deck_period", "")), company["periods"])
+    quarter = deck_quarter(str(answer.get("deck_period", "")), company["periods"])
     if not quarter:
         raise ValueError(f"{path.name}: deck period {answer.get('deck_period')!r} not understood")
     return {"file": f"{ticker}/{path.name}", "sha256": sha256_of(path), "quarter": quarter,
@@ -397,7 +428,7 @@ WORD_QUARTER = {"FIRST": 1, "SECOND": 2, "THIRD": 3, "FOURTH": 4}
 
 def recency(path: Path, folder: Path) -> tuple:
     """(year, quarter) a document reports, from its filings-archive folder or the collector's
-    record of the period it was listed under; (0, 0) when unknown."""
+    record of the period it was listed under, or the month in its name; (0, 0) when unknown."""
     m = re.fullmatch(r"(\d{4})-Q([1-4])", path.parent.name)
     if m:
         return int(m.group(1)), int(m.group(2))
@@ -408,7 +439,9 @@ def recency(path: Path, folder: Path) -> tuple:
     year = re.search(r"(20\d{2})", period)
     q = re.search(r"Q([1-4])", period.upper()) or re.search(r"(FIRST|SECOND|THIRD|FOURTH)", period.upper())
     if not year:
-        return (0, 0)
+        # FANUC's files carry the month the quarter ended in their name: financialresult202609_e.pdf.
+        m = re.search(r"(?<!\d)(20\d{2})(0[1-9]|1[0-2])(?!\d)", path.stem)
+        return (int(m.group(1)), (int(m.group(2)) + 2) // 3) if m else (0, 0)
     quarter = int(q.group(1)) if q and q.group(1).isdigit() else WORD_QUARTER.get(q.group(1), 0) if q else 0
     return int(year.group(1)), quarter
 
@@ -503,7 +536,7 @@ def main(argv: Optional[list] = None) -> None:
         metadata = latest_metadata(conn, SIGNAL) or metadata
         done = read_shas(conn)
 
-    processed, failures = [], []
+    processed, failures, unreadable = [], [], []
     for ticker, company in config.items():
         if (args.ticker and ticker != args.ticker) or company.get("enabled") is False:
             continue
@@ -519,7 +552,11 @@ def main(argv: Optional[list] = None) -> None:
                         continue
                     answer = json.loads(answer_path.read_text())
                 else:
-                    answer = ask_model(ticker, company, page_texts(path))
+                    pages = page_texts(path)
+                    if not any(pages):  # every slide is a picture (Microsoft since 2026)
+                        unreadable.append(f"{ticker}/{path.name}")
+                        continue
+                    answer = ask_model(ticker, company, pages)
                 deck = process_deck(path, ticker, company, answer)
             except Exception as exc:  # noqa: BLE001 - one bad deck must not stop the rest
                 failures.append(f"{ticker}/{path.name}: {exc}")
@@ -535,10 +572,11 @@ def main(argv: Optional[list] = None) -> None:
 
     if args.output:
         args.output.write_text(json.dumps({"metadata": metadata, "decks": processed}, indent=1))
+    had_failures = bool(metadata.get("last_run_failures"))
     metadata["last_run_failures"] = failures
     if conn is not None:
         try:
-            if processed or failures:
+            if processed or failures or had_failures:  # the Data page lists the last run's failures
                 store(conn, metadata, processed)
         finally:
             conn.close()
@@ -547,6 +585,8 @@ def main(argv: Optional[list] = None) -> None:
         print(f"Read {len(processed)} documents in {seconds / 60:.1f} minutes "
               f"({seconds / len(processed):.0f}s each, {sum(d['chars'] for d in processed):,} characters).")
     print(describe(metadata))
+    for name in unreadable:
+        print(f"Note: {name} skipped: its pages are pictures with no readable text")
     for failure in failures:
         print(f"Failed: {failure}", file=sys.stderr)
     if failures:

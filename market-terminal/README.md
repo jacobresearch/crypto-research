@@ -26,6 +26,8 @@ morning in `pipeline/scripts/run_corporate.sh`:
    `app/config/deck_sources.yaml`.
 2. `app.decks` extracts the figures defined in `app/config/deck_metrics.yaml`, keeping
    only figures whose quote is on the page, into the `company_deck_metrics` signal.
+   A file whose pages are pictures with no text (Microsoft's slides from fiscal Q3 2026) is
+   skipped with a note, not counted as a failure.
 
 A company's definitions can sit in `deck_metrics.yaml` with `enabled: false` while its
 documents are collected; nothing is extracted until it is switched on. `enabled: sample`
