@@ -352,12 +352,14 @@ podcasts:
     publisher: "Octus"
     search: "Octus Radio"
     categories: [macro]
+    enabled: false  # no episode since August 2024
   - name: "Powers"
     search: "Powers"
     categories: [macro]
   - name: "Private Equity Deals"
     search: "Private Equity Deals"
     categories: [macro]
+    enabled: false  # the search finds Podily's The Private Equity Podcast, listed below
   - name: "PE FunCast"
     search: "PE FunCast"
     categories: [macro]
@@ -399,6 +401,7 @@ podcasts:
     search: "Real Eisman Playbook"
     categories: [macro]
   - name: "The Private Equity Podcast"
+    publisher: "Podily"  # Alex Rawlings' show; without this the search picked The Becker Business Report
     search: "The Private Equity Podcast"
     categories: [macro]
   - name: "Benchmark Breakfast"
