@@ -3,9 +3,11 @@ after checking each draft against its sources).
 
     python3 scripts/publish_drafts.py analysis path/to/RIOT.json
     python3 scripts/publish_drafts.py sector path/to/robotics.json
+    python3 scripts/publish_drafts.py charters path/to/2027-01-11.json
 
 analysis -> website/lib/analysis/<ticker>.ts, registered in index.ts
 sector   -> website/lib/sectorProfiles/<sector>.json, registered in index.ts
+charters -> website/content/charters/charters.json (the whole tracker, from app.charter_check)
 """
 import json
 import re
@@ -86,6 +88,13 @@ def publish_sector(path: Path) -> None:
     print(f"{sector}: {len(cs)} profiles -> {out}")
 
 
+def publish_charters(path: Path) -> None:
+    d = json.loads(path.read_text())
+    d.pop("_draft", None)
+    assert d.get("charters") and d.get("as_of"), "not a charter tracker"
+    (ROOT / "website/content/charters/charters.json").write_text(json.dumps(d, indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":
     kind, path = sys.argv[1], Path(sys.argv[2])
-    publish_analysis(path) if kind == "analysis" else publish_sector(path)
+    {"analysis": publish_analysis, "sector": publish_sector, "charters": publish_charters}[kind](path)
