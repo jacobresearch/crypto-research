@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 
 from app import knowledge_base as kb
@@ -53,3 +54,9 @@ def test_topic_is_the_subfolder():
     assert kb.topic_of(kb.FOLDER / "AI" / "Compute, Chips & Data Centers" / "x.pdf") == "Compute, Chips & Data Centers"
     assert kb.topic_of(kb.FOLDER / "AI" / "x.pdf") is None
     assert kb.sector_of("Quantum Computing") == "quantum-computing" and kb.sector_of("Space Economy") == "space-economy"
+
+
+def test_title_comes_from_the_report():
+    from app import knowledge_base as kb
+    assert kb.title_for(Path("1786835754974.pdf"), {"title": "Tokenized Funds 2026"}) == "Tokenized Funds 2026"
+    assert kb.title_for(Path("Deep_Dive.pdf"), None) == "Deep_Dive"

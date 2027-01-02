@@ -50,8 +50,9 @@ SYSTEM = reports.SYSTEM + """
   from public data, each in one sentence."""
 
 SCHEMA = json.loads(json.dumps(reports.SCHEMA))
-SCHEMA["required"] = SCHEMA["required"] + ["publisher", "published", "datasets", "dashboard_ideas"]
+SCHEMA["required"] = SCHEMA["required"] + ["title", "publisher", "published", "datasets", "dashboard_ideas"]
 SCHEMA["properties"].update({
+    "title": {"type": "string", "description": "The report's own title, as on its cover or first page."},
     "publisher": {"type": "string"},
     "published": {"type": "string", "description": "As the report states it, e.g. 'December 2025'."},
     "datasets": {"type": "array", "maxItems": 8, "items": {
@@ -137,6 +138,13 @@ def read_done(conn) -> set:
         return {r[0] for r in cur.fetchall()}
 
 
+def title_for(path: Path, answer: Optional[dict]) -> str:
+    """The report's own title when the model found one; the file name otherwise. Many files are
+    named by download number (1786835754974.pdf), which says nothing."""
+    title = str((answer or {}).get("title") or "").strip()
+    return title[:300] if title else path.stem
+
+
 def topic_of(path: Path) -> Optional[str]:
     """The subfolder inside the sector folder, if any: AI/Compute, Chips & Data Centers/x.pdf -> that name."""
     try:
@@ -162,7 +170,7 @@ def store(conn, sector: str, path: Path, digest: str, pages: list, answer: Optio
             ON CONFLICT (dedupe_key) DO UPDATE SET status = EXCLUDED.status, summary = EXCLUDED.summary,
                 categories = EXCLUDED.categories, error = EXCLUDED.error, metadata = EXCLUDED.metadata, updated_at = NOW()
             RETURNING id;
-        """, (KIND, (answer or {}).get("publisher") or sector, path.stem, documents.dedupe_key(KIND, guid=digest), categories,
+        """, (KIND, (answer or {}).get("publisher") or sector, title_for(path, answer), documents.dedupe_key(KIND, guid=digest), categories,
               "failed" if error else "summarised", (answer or {}).get("summary"),
               "\n".join(f"[p. {n}] {t}" for n, t in enumerate(pages, 1)) or None, error, json.dumps(meta)))
         doc_id = cur.fetchone()[0]
