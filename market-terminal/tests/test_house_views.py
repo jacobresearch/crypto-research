@@ -207,7 +207,8 @@ def test_page_the_model_calls_an_index_is_dropped(monkeypatch):
 def test_terminal_and_tagging_know_the_kind():
     from app import tagging, terminal
     assert hv.KIND in tagging.KINDS and hv.KIND in terminal.TALK_KINDS
-    assert ("/views", "House views") in terminal.NAV
+    assert ("/views", "Articles") in terminal.NAV
+    assert all((p, terminal.LIBRARY_PAGES[p]["title"]) in terminal.NAV for p in terminal.LIBRARY_PAGES)
 
 
 def test_view_card_escapes_and_shows_the_talk():

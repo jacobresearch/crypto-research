@@ -117,7 +117,8 @@ def db():
         conn.close()
 
 
-NAV = (("/", "Briefing"), ("/talk", "Talk"), ("/views", "House views"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
+NAV = (("/", "Briefing"), ("/talk", "Talk"), ("/podcasts", "Podcasts"), ("/substacks", "Substacks"), ("/reports", "Reports"),
+       ("/views", "Articles"), ("/news", "News"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
        ("/alerts", "Alerts"), ("/data", "Data"), ("/health", "Health"))
 ACTIVE = {"Hypothesis": "Research", "Draft": "Queue", "Publishing calendar": "Calendar"}
 
@@ -607,6 +608,15 @@ VIEWS_SHOWN = 60
 VIEW_SECTORS = "COALESCE(d.metadata->'tags'->'sectors', to_jsonb(d.categories))"
 
 
+def where_label(where) -> str:
+    """A podcast item's location is seconds into the episode: shown as "at 21:52"."""
+    text = str(where)
+    if text.isdigit():
+        n = int(text)
+        return f"at {n // 3600}:{n % 3600 // 60:02d}:{n % 60:02d}" if n >= 3600 else f"at {n // 60}:{n % 60:02d}"
+    return text
+
+
 def view_card(source: str, title: str, url: str, published, sectors: list, summary: str, meta: dict, items: list) -> str:
     from app import frameworks
     esc = lambda v: html.escape(str(v), quote=True)  # noqa: E731
@@ -616,56 +626,99 @@ def view_card(source: str, title: str, url: str, published, sectors: list, summa
     label = {"prediction": " <span class='pill'>forecast</span>", "estimate": " <span class='pill'>estimate</span>"}
     points = "".join(
         f"<li>{esc(i['text'])}{label.get(i['type'], '') if i['kind'] == 'statistic' else ''}"
-        f"<br><span class='meta'>“{esc(i['quote'])}”{' ' + esc(i['where']) if i['where'] else ''}</span></li>"
-        for i in items if i["kind"] in ("finding", "statistic"))
+        + (f"<br><span class='meta'>{'“' + esc(i['quote']) + '”' if i.get('quote') else ''}{' ' + esc(where_label(i['where'])) if i.get('where') else ''}</span>"
+           if i.get('quote') or i.get('where') else "") + "</li>"
+        for i in items if i["kind"] not in ("research_idea", "summary"))
     spoken = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in frameworks.labelled((meta.get("summary") or {}).get("talk")))
     feed = "<p class='meta'>The publisher's own summary from its feed; the article was not read.</p>" if meta.get("feed_only") else ""
     return (f"<div class='card'><div class='eyebrow'>{esc(source)}</div><h3 style='margin:4px 0'>{link}</h3>"
             f"<div class='meta'>{when}</div>{tags}<p>{esc(summary or '')}</p>{feed}"
-            + (f"<details><summary>Findings and figures</summary><ul>{points}</ul></details>" if points else "")
+            + (f"<details><summary>Key points and figures</summary><ul>{points}</ul></details>" if points else "")
             + (f"<details class='talk' style='padding-left:12px;margin-top:8px'><summary>How to talk about it</summary><dl>{spoken}</dl></details>" if spoken else "")
             + "</div>")
 
 
-@app.get("/views", response_class=HTMLResponse)
-def house_views(publisher: str = "", sector: str = "", q: str = ""):
-    """Summaries of what banks, asset managers and consultancies publish. Private: never on the website."""
+# The library pages: one per kind of source the agents read, all private (terminal only).
+LIBRARY_PAGES = {
+    "/podcasts": {"kinds": ["podcast_episode"], "title": "Podcasts", "eyebrow": "Episodes transcribed and summarised",
+                  "blurb": "Each episode's checked insights, with the timestamp they come from."},
+    "/substacks": {"kinds": ["newsletter_post"], "title": "Substacks", "eyebrow": "Newsletter posts",
+                   "blurb": "Free posts from the newsletters you follow, with their key points."},
+    "/reports": {"kinds": ["report", "knowledge_report"], "title": "Reports", "eyebrow": "Institutional reports and your knowledge base",
+                 "blurb": "Reports read in full, with findings and figures and the page each comes from."},
+    "/views": {"kinds": ["house_view"], "title": "Articles", "eyebrow": "House views: banks, asset managers and consultancies",
+               "blurb": "These firms sell what they write about, so read them as views, not facts."},
+    "/news": {"kinds": ["news_article"], "title": "News", "eyebrow": "Stories from the news feeds",
+              "blurb": "Headline, source and the triage summary; stories marked as noise are left out.", "days": 30},
+}
+
+
+def library_page(path: str, publisher: str = "", sector: str = "", q: str = ""):
     from urllib.parse import urlencode
 
-    from app.house_views import KIND
     from app.tagging import load_sectors
+    spec = LIBRARY_PAGES[path]
     esc = lambda v: html.escape(str(v), quote=True)  # noqa: E731
-    names = {s["slug"]: s["name"] for s in load_sectors()[0]}
+    names = {x["slug"]: x["name"] for x in load_sectors()[0]}
     sector = sector if sector in names else ""
+    news = "news_article" in spec["kinds"]
+    ready = ("d.created_at > NOW() - INTERVAL '%s days' AND COALESCE((d.metadata->>'score')::int, 3) > 1" % int(spec.get("days", 30))
+             if news else "d.status = 'summarised'")
     with db() as conn, conn.cursor() as cur:
-        cur.execute("SELECT source, count(*) FROM documents WHERE kind = %s AND status = 'summarised' GROUP BY source ORDER BY source;", (KIND,))
+        cur.execute(f"SELECT d.source, count(*) FROM documents d WHERE d.kind = ANY(%s) AND {ready} GROUP BY d.source ORDER BY d.source;",
+                    (spec["kinds"],))
         publishers = cur.fetchall()
         cur.execute(f"""
             SELECT d.source, d.title, d.url, d.published_at, {VIEW_SECTORS}, d.summary, d.metadata,
                    COALESCE(json_agg(json_build_object('kind', i.kind, 'text', i.text, 'quote', i.quote, 'where', i.location, 'type', i.value_type)
                                      ORDER BY i.id) FILTER (WHERE i.id IS NOT NULL), '[]')
             FROM documents d LEFT JOIN items i ON i.document_id = d.id
-            WHERE d.kind = %(kind)s AND d.status = 'summarised'
+            WHERE d.kind = ANY(%(kinds)s) AND {ready}
               AND (%(publisher)s = '' OR d.source = %(publisher)s)
               AND (%(sector)s = '' OR {VIEW_SECTORS} ? %(sector)s)
               AND (%(q)s = '' OR strpos(lower(d.title || ' ' || coalesce(d.summary, '')), lower(%(q)s)) > 0
                    OR EXISTS (SELECT 1 FROM items x WHERE x.document_id = d.id AND strpos(lower(x.text), lower(%(q)s)) > 0))
-            GROUP BY d.id ORDER BY d.published_at DESC, d.id DESC LIMIT %(limit)s;
-        """, {"kind": KIND, "publisher": publisher, "sector": sector, "q": q.strip(), "limit": VIEWS_SHOWN})
+            GROUP BY d.id ORDER BY d.published_at DESC NULLS LAST, d.id DESC LIMIT %(limit)s;
+        """, {"kinds": spec["kinds"], "publisher": publisher, "sector": sector, "q": q.strip(), "limit": VIEWS_SHOWN})
         rows = cur.fetchall()
     chips = "".join(
-        f'<a href="/views?{esc(urlencode({k: v for k, v in (("sector", slug), ("publisher", publisher), ("q", q)) if v}))}"'
+        f'<a href="{path}?{esc(urlencode({k: v for k, v in (("sector", slug), ("publisher", publisher), ("q", q)) if v}))}"'
         f'{" class=on" if slug == sector else ""}>{esc(name)}</a>' for slug, name in [("", "All"), *names.items()])
     option = lambda value, label: f'<option value="{esc(value)}"{" selected" if value == publisher else ""}>{esc(label)}</option>'  # noqa: E731
-    form = (f'<form method="get" action="/views"><input type="hidden" name="sector" value="{esc(sector)}"><select name="publisher" aria-label="Publisher">'
-            + option("", "All publishers") + "".join(option(s, f"{s} ({n})") for s, n in publishers)
+    form = (f'<form method="get" action="{path}"><input type="hidden" name="sector" value="{esc(sector)}"><select name="publisher" aria-label="Source">'
+            + option("", "All sources") + "".join(option(x, f"{x} ({n})") for x, n in publishers)
             + f'</select> <input type="search" name="q" value="{esc(q)}" placeholder="Search" aria-label="Search"> <button>Show</button></form>')
-    cards = "".join(view_card(source, title, url, published, [names.get(s, s) for s in (secs or []) if isinstance(s, str)], summary, meta, items)
+    cards = "".join(view_card(source, title, url, published, [names.get(x, x) for x in (secs or []) if isinstance(x, str)], summary, meta or {}, items)
                     for source, title, url, published, secs, summary, meta, items in rows)
-    return page("House views", "<div class='eyebrow'>Banks, asset managers and consultancies</div><h1>House views</h1>"
-                "<p class='meta'>These firms sell what they write about, so read them as views, not facts. Private: not used on the website, "
-                f"in the daily briefing or in drafts.{f' Latest {VIEWS_SHOWN} shown.' if len(rows) == VIEWS_SHOWN else ''}</p>"
+    return page(spec["title"], f"<div class='eyebrow'>{esc(spec['eyebrow'])}</div><h1>{esc(spec['title'])}</h1>"
+                f"<p class='meta'>{esc(spec['blurb'])} Private: never used on the website."
+                f"{f' Latest {VIEWS_SHOWN} shown.' if len(rows) == VIEWS_SHOWN else ''}</p>"
                 f"<div class='chips'>{chips}</div>{form}{cards or '<div class=card>Nothing here yet.</div>'}")
+
+
+@app.get("/views", response_class=HTMLResponse)
+def house_views(publisher: str = "", sector: str = "", q: str = ""):
+    return library_page("/views", publisher, sector, q)
+
+
+@app.get("/podcasts", response_class=HTMLResponse)
+def podcasts_page(publisher: str = "", sector: str = "", q: str = ""):
+    return library_page("/podcasts", publisher, sector, q)
+
+
+@app.get("/substacks", response_class=HTMLResponse)
+def substacks_page(publisher: str = "", sector: str = "", q: str = ""):
+    return library_page("/substacks", publisher, sector, q)
+
+
+@app.get("/reports", response_class=HTMLResponse)
+def reports_page(publisher: str = "", sector: str = "", q: str = ""):
+    return library_page("/reports", publisher, sector, q)
+
+
+@app.get("/news", response_class=HTMLResponse)
+def news_page(publisher: str = "", sector: str = "", q: str = ""):
+    return library_page("/news", publisher, sector, q)
 
 
 @app.get("/data", response_class=HTMLResponse)

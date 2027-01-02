@@ -5,7 +5,8 @@
 #
 # Overnight order (London time), all done by about 05:00: 22:00 company writer then backfill
 # (to 02:15), 00:10/03:10 podcasts, 00:30 UTC GitHub daily data update, 01:00 corporate (filings,
-# decks, SEC financials, knowledge base), 02:30 news, 03:00 reports, 03:15 house views, 04:00 daily
+# decks, SEC financials, knowledge base), 02:30 news, 03:00 reports, 03:15 house views (news,
+# reports and house views again every 6 hours: 08:30/09:00/09:15, 14:30/15:00/15:15, 20:30/21:00/21:15), 04:00 daily
 # brief (published, then the audio brief, by about 04:15), 04:30 drafting on weekdays.
 cd "$(dirname "$0")" || exit 1
 uid=$(id -u)
