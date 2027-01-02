@@ -1,0 +1,67 @@
+# Banks, asset managers and consultancies read by app.house_views. PRIVATE: shown only
+# on the terminal's House views page, never on the website or in the daily briefing.
+#
+# Each publisher has a name, categories (may be empty) and one way of listing articles:
+#   sitemap: its sitemap, newest first by the date each address last changed (or, if it
+#            gives no dates, the addresses added since the last run)
+#   page:    its insights page, whose links are followed
+#   feed:    its RSS feed
+# and match (and optionally exclude): regular expressions for article addresses.
+# rolling lists addresses whose content is replaced in place (a weekly commentary):
+# they are read on every run, and stored once for each publication date.
+#
+# feed_only: the site does not serve its article pages to automated readers, so the
+# summary its own feed gives is kept, with the link, and nothing more.
+#
+# An article needs a publication date in the last LOOKBACK_DAYS. A page the publisher's
+# robots.txt closes to us, or to Anthropic's crawler, is not read. Checked 2 January 2027.
+
+publishers:
+  - {name: ABN AMRO, page: "https://www.abnamro.com/research/en/overview/our-research", match: "/research/en/our-research/.+", categories: [macro]}
+  - {name: Allianz Global Investors, page: "https://www.allianzgi.com/en/insights/outlook-and-commentary", match: "allianzgi.com/en/insights/[^/]+$", exclude: "outlook-and-commentary$", categories: [macro]}
+  - {name: Amundi, sitemap: "https://research-center.amundi.com/sitemap.xml", match: "/article/.+", categories: [macro]}
+  - {name: Apollo, page: "https://www.apollo.com/wealth/insights-news/insights", match: "/insights-news/insights/(?:outlook/)?20\\d\\d/.+", categories: [macro]}
+  - {name: Apollo Daily Spark, sitemap: "https://www.apolloacademy.com/post-sitemap2.xml", match: "apolloacademy.com/.+", min_text: 300, categories: [macro]}
+  - {name: Aviva Investors, sitemap: "https://www.avivainvestors.com/en-gb/sitemap.xml", match: "/views/aiq-investment-thinking/20.+", categories: [macro]}
+  - {name: Bank of America Institute, sitemap: "https://institute.bankofamerica.com/content/institute/bank-of-america-institute.sitemap.xml", match: "/(?:economic-insights|transformation|sustainability)/.+", categories: [macro]}
+  - {name: Barclays Private Bank, sitemap: "https://privatebank.barclays.com/sitemap.xml", match: "/insights/.+", categories: [macro]}
+  - name: BlackRock Investment Institute
+    page: https://www.blackrock.com/corporate/insights/blackrock-investment-institute/insights
+    match: "/blackrock-investment-institute/(?:publications/)?[^/]+$"
+    exclude: "/(?:insights|archives|about.*|publications|contact.*|videos|interactive-charts|meet-the-bii-team|global-weekly-commentary|weekly-commentary)$"
+    rolling: ["https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/weekly-commentary"]
+    categories: [macro]
+  - {name: BNP Paribas Asset Management, feed: "https://www.bnpparibas-am.com/en-gb/feed/", match: ".+", categories: [macro]}
+  - {name: Charles Schwab, sitemap: "https://www.schwab.com/learn/sitemap.xml", match: "/learn/story/.+", exclude: "podcast", categories: [macro]}
+  - {name: Citi, sitemap: "https://www.citigroup.com/global/sitemap.xml", match: "/global/insights/.+", exclude: "citi-mexico", categories: [macro]}
+  - {name: Deutsche Bank Wealth Management, sitemap: "https://wealth.db.com/en/sitemap.xml", match: "/en/insights/investing-insights/.+/.+", categories: [macro]}
+  - {name: Goldman Sachs, sitemap: "https://www.goldmansachs.com/sitemap-1.xml", match: "goldmansachs.com/insights/.+", exclude: "talks-at-gs|/series$", categories: [macro]}
+  - {name: Goldman Sachs Asset Management, sitemap: "https://am.gs.com/sitemap/en-gb.xml", match: "/(?:institutions|advisors)/insights/article/20.+", categories: [macro]}
+  - {name: HSBC Asset Management, page: "https://www.assetmanagement.hsbc.co.uk/en/institutional-investor/news-and-insights", match: "/news-and-insights/.+", categories: [macro]}
+  - {name: ING Think, sitemap: "https://think.ing.com/sitemap/index.html", match: "think.ing.com/(?:articles|opinions|reports|bundles)/.+", categories: [macro]}
+  - {name: Invesco, sitemap: "https://www.invesco.com/us/en/sitemap.xml", match: "/us/en/insights/.+", categories: [macro]}
+  - {name: Janus Henderson, sitemap: "https://www.janushenderson.com/en-us/advisor/jh_article-sitemap.xml", match: "/advisor/article/.+", categories: [macro]}
+  - {name: J.P. Morgan, sitemap: "https://www.jpmorgan.com/US/en/sitemap.xml", match: "jpmorgan.com/insights/.+/.+", categories: [macro]}
+  - {name: J.P. Morgan Private Bank, sitemap: "https://privatebank.jpmorgan.com/eur/en/sitemap.xml", match: "/insights/(?:markets-and-investing|latest-and-featured)/.+/.+", categories: [macro]}
+  - {name: Lazard Asset Management, sitemap: "https://www.lazardassetmanagement.com/uk/en_gb/sitemap.xml", match: "/research-insights/.+/.+/.+", categories: [macro]}
+  - {name: Macquarie, sitemap: "https://www.macquarie.com/au/en/sitemap.xml", match: "/au/en/insights/.+", categories: []}
+  - {name: Man Group, sitemap: "https://www.man.com/sitemap.xml", match: "www.man.com/insights/.+", categories: [macro]}
+  - {name: Merrill, page: "https://www.ml.com/financial-research-and-insights/todays-markets.html", match: "ml.com/articles/.+", categories: [macro]}
+  - {name: Morgan Stanley, sitemap: "https://www.morganstanley.com/sitemap.xml", match: "/insights/(?:articles|podcasts/thoughts-on-the-market)/.+", categories: [macro]}
+  - {name: Standard Chartered, page: "https://www.sc.com/en/corporate-investment-banking/news-and-views/", match: "/en/(?:corporate-investment-banking/news-and-views|news)/.+|/content/docs/.+\\.pdf$", categories: [macro]}
+  - {name: State Street Investment Management, sitemap: "https://www.ssga.com/uk/en_gb/sitemap.xml", match: "/institutional/insights/.+", categories: [macro]}
+  - {name: Wells Fargo Advisors, page: "https://www.wellsfargoadvisors.com/research-analysis/strategy.htm", match: "/research-analysis/.+", categories: [macro]}
+  - {name: McKinsey, feed: "https://www.mckinsey.com/insights/rss", match: ".+", feed_only: true, categories: []}
+  - {name: Bain, sitemap: "https://www.bain.com/en/sitemap.xml", match: "bain.com/insights/[^/]+/?$", exclude: "testing|get-hired|thank-you", categories: []}
+  - {name: Deloitte, sitemap: "https://www.deloitte.com/us/sitemaps/secured/sitemap_us_en.xml", match: "/us/en/insights/(?:topics|industry|research-centers)/.+/.+", categories: []}
+  - {name: EY, sitemap: "https://www.ey.com/en_us/sitemap/insights.xml", match: "/en_us/insights/.+/.+", categories: []}
+  - {name: PwC strategy+business, page: "https://www.strategy-business.com/", match: "strategy-business.com/(?:article|blog)/.+", categories: []}
+
+# Not read, and why. Their email newsletters are the route if they offer one.
+not_read:
+  Vanguard: its robots.txt closes the site to Anthropic's crawler
+  BNY: refuses automated readers (403) on every address, including its sitemap
+  Fidelity International: refuses automated readers (403)
+  UBS: refuses automated readers (403)
+  BCG: refuses automated readers (403)
+  PwC (main site): refuses automated readers (403); strategy+business, its magazine, is read instead

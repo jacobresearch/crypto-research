@@ -16,7 +16,8 @@ The sector list has a version (a hash of the file). When a sector is added or it
 changes, every item tagged under the old version is re-tagged, newest first, RUN_LIMIT a run,
 so a new sector fills with past items as well as new ones.
 
-Podcast episodes, newsletter posts, reports, news and knowledge-base reports are tagged now;
+Podcast episodes, newsletter posts, reports, news, knowledge-base reports and house views
+(private: terminal only) are tagged now;
 tweets and Telegram posts join as those sources are added (KINDS).
 """
 import argparse
@@ -28,7 +29,7 @@ from pathlib import Path
 from typing import Optional
 
 SECTORS_PATH = Path(__file__).resolve().parent / "config" / "sectors.yaml"
-KINDS = ("podcast_episode", "newsletter_post", "report", "news_article", "knowledge_report")
+KINDS = ("podcast_episode", "newsletter_post", "report", "news_article", "knowledge_report", "house_view")
 BATCH = 20
 RUN_LIMIT = 1200
 MAX_SECTORS = 3

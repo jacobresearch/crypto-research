@@ -12,6 +12,7 @@ cannot submit actions to it.
 """
 import html
 import json
+import re
 import secrets
 import threading
 from contextlib import contextmanager
@@ -72,6 +73,8 @@ h1 { font-size:36px; line-height:1.15; margin:6px 0 14px; } h2 { font-size:24px;
 .chips a.on { background:var(--accent); border-color:var(--accent); color:var(--surface); }
 textarea, input[type=text], input[type=date] { width:100%; font:14.5px/1.5 ui-monospace, Menlo, monospace; padding:10px 12px;
   border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
+select, input[type=search] { font:14px/1.5 "Inter", sans-serif; padding:8px 12px; border:1px solid var(--line); border-radius:8px;
+  background:var(--surface); color:var(--ink); max-width:100%; }
 textarea { min-height:420px; }
 button { font:500 14px "Inter", sans-serif; padding:9px 16px; margin:8px 8px 0 0; border:1px solid var(--accent);
   background:var(--accent); color:var(--surface); border-radius:8px; cursor:pointer; }
@@ -114,7 +117,7 @@ def db():
         conn.close()
 
 
-NAV = (("/", "Briefing"), ("/talk", "Talk"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
+NAV = (("/", "Briefing"), ("/talk", "Talk"), ("/views", "House views"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
        ("/alerts", "Alerts"), ("/data", "Data"), ("/health", "Health"))
 ACTIVE = {"Hypothesis": "Research", "Draft": "Queue", "Publishing calendar": "Calendar"}
 
@@ -202,7 +205,7 @@ def audio_brief_file(day: str):
 
 
 TALK_KINDS = {"podcast_episode": "Podcast", "newsletter_post": "Newsletter", "report": "Report",
-              "knowledge_report": "Knowledge base"}
+              "knowledge_report": "Knowledge base", "house_view": "House view"}
 
 
 def talk_card(kind: str, source: str, title: str, url: str, when, sectors: list, talk: dict) -> str:
@@ -557,6 +560,72 @@ def capacity_html(database_up: bool) -> str:
     parts.append("<p class='meta'>Model calls a day (successful ones). Codex and Gemini stop at their daily caps.</p>"
                  f"<table><tr><th>Day</th><th>Claude</th><th>Codex</th><th>Gemini</th><th>Local model</th></tr>{rows or '<tr><td colspan=5>None yet.</td></tr>'}</table>")
     return "".join(parts)
+
+
+VIEWS_SHOWN = 60
+# The sector tags from app.tagging where an article has them, else the summary's own.
+VIEW_SECTORS = "COALESCE(d.metadata->'tags'->'sectors', to_jsonb(d.categories))"
+
+
+def view_card(source: str, title: str, url: str, published, sectors: list, summary: str, meta: dict, items: list) -> str:
+    from app import frameworks
+    esc = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    when = ("first seen " if meta.get("first_seen") else "") + f"{published:%-d %b %Y}"
+    link = f'<a href="{esc(url)}" rel="noreferrer">{esc(title)}</a>' if re.match(r"https?://", url or "") else esc(title)
+    tags = "".join(f'<span class="pill">{esc(s)}</span>' for s in sectors[:3])
+    label = {"prediction": " <span class='pill'>forecast</span>", "estimate": " <span class='pill'>estimate</span>"}
+    points = "".join(
+        f"<li>{esc(i['text'])}{label.get(i['type'], '') if i['kind'] == 'statistic' else ''}"
+        f"<br><span class='meta'>“{esc(i['quote'])}”{' ' + esc(i['where']) if i['where'] else ''}</span></li>"
+        for i in items if i["kind"] in ("finding", "statistic"))
+    spoken = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in frameworks.labelled((meta.get("summary") or {}).get("talk")))
+    feed = "<p class='meta'>The publisher's own summary from its feed; the article was not read.</p>" if meta.get("feed_only") else ""
+    return (f"<div class='card'><div class='eyebrow'>{esc(source)}</div><h3 style='margin:4px 0'>{link}</h3>"
+            f"<div class='meta'>{when}</div>{tags}<p>{esc(summary or '')}</p>{feed}"
+            + (f"<details><summary>Findings and figures</summary><ul>{points}</ul></details>" if points else "")
+            + (f"<details class='talk' style='padding-left:12px;margin-top:8px'><summary>How to talk about it</summary><dl>{spoken}</dl></details>" if spoken else "")
+            + "</div>")
+
+
+@app.get("/views", response_class=HTMLResponse)
+def house_views(publisher: str = "", sector: str = "", q: str = ""):
+    """Summaries of what banks, asset managers and consultancies publish. Private: never on the website."""
+    from urllib.parse import urlencode
+
+    from app.house_views import KIND
+    from app.tagging import load_sectors
+    esc = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    names = {s["slug"]: s["name"] for s in load_sectors()[0]}
+    sector = sector if sector in names else ""
+    with db() as conn, conn.cursor() as cur:
+        cur.execute("SELECT source, count(*) FROM documents WHERE kind = %s AND status = 'summarised' GROUP BY source ORDER BY source;", (KIND,))
+        publishers = cur.fetchall()
+        cur.execute(f"""
+            SELECT d.source, d.title, d.url, d.published_at, {VIEW_SECTORS}, d.summary, d.metadata,
+                   COALESCE(json_agg(json_build_object('kind', i.kind, 'text', i.text, 'quote', i.quote, 'where', i.location, 'type', i.value_type)
+                                     ORDER BY i.id) FILTER (WHERE i.id IS NOT NULL), '[]')
+            FROM documents d LEFT JOIN items i ON i.document_id = d.id
+            WHERE d.kind = %(kind)s AND d.status = 'summarised'
+              AND (%(publisher)s = '' OR d.source = %(publisher)s)
+              AND (%(sector)s = '' OR {VIEW_SECTORS} ? %(sector)s)
+              AND (%(q)s = '' OR strpos(lower(d.title || ' ' || coalesce(d.summary, '')), lower(%(q)s)) > 0
+                   OR EXISTS (SELECT 1 FROM items x WHERE x.document_id = d.id AND strpos(lower(x.text), lower(%(q)s)) > 0))
+            GROUP BY d.id ORDER BY d.published_at DESC, d.id DESC LIMIT %(limit)s;
+        """, {"kind": KIND, "publisher": publisher, "sector": sector, "q": q.strip(), "limit": VIEWS_SHOWN})
+        rows = cur.fetchall()
+    chips = "".join(
+        f'<a href="/views?{esc(urlencode({k: v for k, v in (("sector", slug), ("publisher", publisher), ("q", q)) if v}))}"'
+        f'{" class=on" if slug == sector else ""}>{esc(name)}</a>' for slug, name in [("", "All"), *names.items()])
+    option = lambda value, label: f'<option value="{esc(value)}"{" selected" if value == publisher else ""}>{esc(label)}</option>'  # noqa: E731
+    form = (f'<form method="get" action="/views"><input type="hidden" name="sector" value="{esc(sector)}"><select name="publisher" aria-label="Publisher">'
+            + option("", "All publishers") + "".join(option(s, f"{s} ({n})") for s, n in publishers)
+            + f'</select> <input type="search" name="q" value="{esc(q)}" placeholder="Search" aria-label="Search"> <button>Show</button></form>')
+    cards = "".join(view_card(source, title, url, published, [names.get(s, s) for s in (secs or []) if isinstance(s, str)], summary, meta, items)
+                    for source, title, url, published, secs, summary, meta, items in rows)
+    return page("House views", "<div class='eyebrow'>Banks, asset managers and consultancies</div><h1>House views</h1>"
+                "<p class='meta'>These firms sell what they write about, so read them as views, not facts. Private: not used on the website, "
+                f"in the daily briefing or in drafts.{f' Latest {VIEWS_SHOWN} shown.' if len(rows) == VIEWS_SHOWN else ''}</p>"
+                f"<div class='chips'>{chips}</div>{form}{cards or '<div class=card>Nothing here yet.</div>'}")
 
 
 @app.get("/data", response_class=HTMLResponse)

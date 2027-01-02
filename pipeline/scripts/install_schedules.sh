@@ -6,10 +6,10 @@
 # Morning order (London time): 00:10/03:10 podcasts, 02:30 corporate (filings, decks,
 # SEC financials, knowledge base), 03:00 news, 04:00 GitHub daily data update,
 # 04:30 reports, 05:45 daily brief (ready on the terminal by about 06:00),
-# 06:15 drafting on weekdays. 22:00 backfill of older podcasts, posts and reports (to 02:00).
+# 06:15 drafting on weekdays, 07:00 house views (terminal only). 22:00 backfill of older podcasts, posts and reports (to 02:00).
 cd "$(dirname "$0")" || exit 1
 uid=$(id -u)
-if (( $# )); then labels=("$@"); else labels=(corporate reports briefing drafting terminal backfill); fi
+if (( $# )); then labels=("$@"); else labels=(corporate reports briefing drafting house-views terminal backfill); fi
 failed=0
 for name in $labels; do
   label=net.jacobjoseph.$name
