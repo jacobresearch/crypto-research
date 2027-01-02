@@ -35,6 +35,8 @@ export const sectorContent: SectorContent[] = [
           { name: "ASML", ticker: "ASML", note: "The only maker of EUV lithography machines" },
           { name: "SK hynix", ticker: "000660.KS", note: "High-bandwidth memory for AI accelerators" },
           { name: "Micron", ticker: "MU", note: "High-bandwidth memory and DRAM" },
+          { name: "Cerebras", ticker: "CBRS", note: "Wafer-scale AI chips, used mostly for inference; listed in May 2026" },
+          { name: "SanDisk", ticker: "SNDK", note: "Flash memory and data centre storage drives" },
         ],
         charts: [
           c("ai", "AI accelerator shipments"),
@@ -51,6 +53,9 @@ export const sectorContent: SectorContent[] = [
           { name: "Arista Networks", ticker: "ANET", note: "Networking switches inside AI clusters" },
           { name: "Equinix", ticker: "EQIX", note: "Data centre space and interconnection" },
           { name: "Digital Realty", ticker: "DLR", note: "Data centre space leased to cloud companies" },
+          { name: "Lumentum", ticker: "LITE", note: "Lasers and optical modules that link GPUs in a data centre" },
+          { name: "TeraWulf", ticker: "WULF", note: "Bitcoin mining sites converted to AI data centres for tenants" },
+          { name: "Hut 8", ticker: "HUT", note: "Bitcoin miner building AI data centre campuses on its land and power" },
         ],
         charts: [
           c("ai", "Increasing data-centre capacity"),
@@ -67,6 +72,8 @@ export const sectorContent: SectorContent[] = [
           { name: "Alphabet", ticker: "GOOGL", note: "Google Cloud and its own TPU chips" },
           { name: "Oracle", ticker: "ORCL", note: "Oracle Cloud Infrastructure, building capacity for model developers" },
           { name: "CoreWeave", ticker: "CRWV", note: "Specialist GPU cloud" },
+          { name: "Nebius", ticker: "NBIS", note: "GPU cloud for AI training and inference" },
+          { name: "IREN", ticker: "IREN", note: "Bitcoin miner turned AI cloud, renting GPU capacity to large customers" },
         ],
         charts: [c("ai", "Hyperscaler free cash flow"), c("ai", "Where the AI capex goes"), c("ai", "Capex as a share of revenue")],
       },
@@ -75,7 +82,7 @@ export const sectorContent: SectorContent[] = [
         text: "Labs that train the large models and sell access to them.",
         companies: [
           { name: "OpenAI", note: "GPT models and ChatGPT; private" },
-          { name: "Anthropic", note: "Claude models; private" },
+          { name: "Anthropic", ticker: "ANT", note: "Claude models; listed in November 2026" },
           { name: "Google DeepMind", ticker: "GOOGL", note: "Gemini models, part of Alphabet" },
           { name: "Meta", ticker: "META", note: "Llama models, used across its own apps" },
           { name: "Mistral AI", note: "European developer of open-weight models; private" },
@@ -272,6 +279,7 @@ export const sectorContent: SectorContent[] = [
           { name: "Waymo", ticker: "GOOGL", note: "Driverless taxis, part of Alphabet" },
           { name: "Baidu Apollo Go", ticker: "BIDU", note: "Driverless taxis in China and abroad" },
           { name: "Anduril", note: "Autonomous defence systems; private" },
+          { name: "Aurora Innovation", ticker: "AUR", note: "Self-driving trucks on US highways" },
         ],
       },
       {
@@ -326,6 +334,9 @@ export const sectorContent: SectorContent[] = [
           { name: "MARA Holdings", ticker: "MARA", note: "Bitcoin miner" },
           { name: "Riot Platforms", ticker: "RIOT", note: "Bitcoin miner" },
           { name: "Lido", note: "Liquid staking protocol for Ethereum" },
+          { name: "IREN", ticker: "IREN", note: "Mining, with a growing AI cloud business" },
+          { name: "TeraWulf", ticker: "WULF", note: "Mining sites being converted to AI data centres" },
+          { name: "Hut 8", ticker: "HUT", note: "Mining, with its land and power increasingly leased for AI" },
         ],
       },
       {
@@ -849,6 +860,14 @@ export const sectorContent: SectorContent[] = [
         ],
       },
       {
+        layer: "Medical devices",
+        text: "Devices that treat patients directly, from surgical robots to energy-based treatments.",
+        companies: [
+          { name: "Pulse Biosciences", ticker: "PLSE", note: "Ultrashort electrical pulses to treat thyroid nodules and heart rhythm problems; early sales" },
+          { name: "Intuitive Surgical", ticker: "ISRG", note: "da Vinci surgical robots" },
+        ],
+      },
+      {
         layer: "Decentralised science (DeSci)",
         text: "Crypto networks that fund research and put its results on chain.",
         companies: [
@@ -927,13 +946,15 @@ export const sectorContent: SectorContent[] = [
       },
       {
         layer: "Storage and new nuclear",
-        text: "Batteries and small reactors.",
+        text: "Batteries, small reactors and next-generation geothermal.",
         charts: [c("energy", "Battery storage deployments"), c("energy", "Megapack factory capacity")],
         companies: [
           { name: "Tesla", ticker: "TSLA", note: "Megapack for utility storage and Powerwall for homes" },
           { name: "Fluence", ticker: "FLNC", note: "Grid battery storage" },
           { name: "CATL", ticker: "300750.SZ", note: "The largest battery maker" },
           { name: "Oklo", ticker: "OKLO", note: "Small nuclear reactors in development" },
+          { name: "X-energy", ticker: "XE", note: "Small modular reactors and their own TRISO fuel; Amazon is an investor" },
+          { name: "Fervo Energy", ticker: "FRVO", note: "Enhanced geothermal power plants, running day and night" },
         ],
       },
     ],
