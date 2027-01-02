@@ -140,9 +140,30 @@ def _system_prompt(system: str) -> str:
     return f"{system.strip()}\n\n{UNTRUSTED_RULE}"
 
 
+# Saving Claude usage: a job started with LLM_CODEX_FIRST=1 (the backfill and summary jobs in
+# pipeline/scripts) asks Codex before Claude. If Codex fails or reaches its daily cap once, the rest
+# of that run goes straight to Claude, as before. The briefing and drafting jobs stay Claude-first.
+CODEX_FIRST = os.environ.get("LLM_CODEX_FIRST") == "1"
+_codex_first_failed = False
+
+
 def call_claude(prompt: str, system: str, model: str = CLAUDE_MODEL, timeout: int = CLAUDE_TIMEOUT_SECONDS,
                 schema: Optional[dict] = None) -> LLMResult:
-    """Raises RuntimeError with a short reason if Claude Code gives no usable answer."""
+    """Raises RuntimeError with a short reason if Claude Code gives no usable answer.
+    With LLM_CODEX_FIRST=1, Codex is asked first (see CODEX_FIRST above)."""
+    global _codex_first_failed
+    if CODEX_FIRST and not _codex_first_failed:
+        try:
+            return call_codex(prompt, system, schema=schema)
+        except Exception as exc:  # noqa: BLE001 - Claude answers instead
+            _codex_first_failed = True
+            print(f"Note: Codex-first unavailable for the rest of this run ({str(exc)[:120]}); using Claude",
+                  file=sys.stderr)
+    return _call_claude_only(prompt, system, model=model, timeout=timeout, schema=schema)
+
+
+def _call_claude_only(prompt: str, system: str, model: str = CLAUDE_MODEL, timeout: int = CLAUDE_TIMEOUT_SECONDS,
+                      schema: Optional[dict] = None) -> LLMResult:
     if not Path(CLAUDE_BIN).exists():
         raise RuntimeError(f"Claude Code not found at {CLAUDE_BIN}")
     command = [
@@ -222,6 +243,8 @@ def call_codex(prompt: str, system: str, model: str = CODEX_MODEL, timeout: int 
     """Codex on the ChatGPT subscription, with every tool off. Raises RuntimeError with a short reason."""
     if not Path(CODEX_BIN).exists():
         raise RuntimeError(f"Codex not found at {CODEX_BIN}")
+    if CODEX_FIRST and _codex_first_failed:
+        raise RuntimeError("Codex already failed in this run")
     if _codex_calls_today() >= CODEX_DAILY_CALL_CAP:
         raise RuntimeError(f"Codex daily cap of {CODEX_DAILY_CALL_CAP} calls reached")
     # Codex takes no separate system prompt, so the instructions lead the message.
