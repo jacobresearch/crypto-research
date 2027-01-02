@@ -380,6 +380,20 @@ def load_other_episodes(conn, since: datetime) -> list:
         return [dict(zip(("source", "title", "link"), row)) for row in cur.fetchall()]
 
 
+HOUSE_VIEWS_SHOWN = 8
+HOUSE_VIEW_MAX_AGE_DAYS = 7
+
+
+def load_house_views(conn, since: datetime) -> list:
+    """House views (banks, asset managers, consultancies) summarised since the last briefing and
+    published in the past week, so the overnight backfill of older pieces doesn't crowd them out.
+    Private: listed in the terminal briefing only, never sent to the website."""
+    cutoff = datetime.now(timezone.utc) - timedelta(days=HOUSE_VIEW_MAX_AGE_DAYS)
+    views = [v for v in load_podcasts(conn, since, kind="house_view")
+             if v["published"] and (v["published"] if v["published"].tzinfo else v["published"].replace(tzinfo=timezone.utc)) >= cutoff]
+    return views[:HOUSE_VIEWS_SHOWN]
+
+
 def podcast_text(episode: dict) -> str:
     """Everything the model may draw numbers from for this episode."""
     parts = [episode["title"], episode["summary"] or ""]
@@ -678,7 +692,7 @@ def category_tag(entry: dict, fallback: str = "") -> str:
 
 def render(today: date, answer: dict, news: list, moves: list, health: dict, failures: list,
            written_by: str, dropped: list, podcasts: Optional[list] = None,
-           other_episodes: Optional[list] = None) -> str:
+           other_episodes: Optional[list] = None, house_views: Optional[list] = None) -> str:
     from app.podcasts import timestamp
 
     items = {item["id"]: item for item in news}
@@ -749,6 +763,16 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
         others = [e for i, e in group.items() if i not in {c["id"] for c in chosen}]
         if others:
             out.append(f"\nAlso summarised: " + "; ".join(f"[{md(e['source'])}: {md(e['title'])}]({e['link']})" for e in others))
+        out.append("")
+
+    if house_views:
+        # Private: not in public_briefing.PUBLIC_SECTIONS, so it never reaches the website.
+        out += ["## House views", "", "What banks, asset managers and consultancies published since the last briefing:", ""]
+        for view in house_views:
+            findings = [i["text"] for i in view["insights"] if i["kind"] == "finding"][:2]
+            stats = [i["text"] for i in view["insights"] if i["kind"] == "statistic"][:1]
+            points = " ".join(md(t.rstrip(".")) + "." for t in findings + stats)
+            out.append(f"- **{md(view['source'])}:** [{md(view['title'])}]({view['link']}). {points}".rstrip())
         out.append("")
 
     if other_episodes:
@@ -900,7 +924,7 @@ def main(argv: Optional[list] = None) -> None:
             written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
                           f"({result.fallback_reason}). Expect weaker judgement than usual.")
         markdown = render(today, answer, news, moves, health, failures, written_by, dropped, podcasts,
-                          load_other_episodes(conn, since))
+                          load_other_episodes(conn, since), load_house_views(conn, since))
         stats = {
             "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
             "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),

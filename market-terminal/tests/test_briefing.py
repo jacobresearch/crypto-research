@@ -186,3 +186,21 @@ def test_percentage_signals_carry_a_unit():
 def test_rounded_percentages_pass_the_number_check():
     from app.briefing import unsupported_numbers
     assert not unsupported_numbers("growth fell from 32.3% to 11.8%", ["new data: 11.77%, against 32.25%"])
+
+
+def test_house_views_are_listed_privately():
+    from datetime import date
+    from app.briefing import render
+    from app.public_briefing import public_version
+    answer = {"headline": "", "priority": [], "news": [], "podcasts": [], "newsletters": [], "reports": [],
+              "moves": [], "research_ideas": [], "chart_idea": None}
+    health = {"failed_runs": [], "stopped_signals": [], "current_signals": 1}
+    views = [{"source": "ING Think", "title": "Hydrogen: 3 calls", "link": "https://think.ing.com/x",
+              "insights": [{"kind": "finding", "text": "Projects advance but markets lag."},
+                           {"kind": "statistic", "text": "Electrolyser orders fell 20% in 2026"}]}]
+    out = render(date(2027, 1, 2), answer, [], [], health, [], "Written by Claude.", [], house_views=views)
+    section = out.split("## House views")[1].split("## ")[0]
+    assert "**ING Think:** [Hydrogen: 3 calls](https://think.ing.com/x). Projects advance but markets lag." in section
+    assert "Electrolyser orders fell 20% in 2026." in section
+    assert "House views" not in public_version(out, "")
+    assert "ING Think" not in public_version(out, "")
