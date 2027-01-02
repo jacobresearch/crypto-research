@@ -1,5 +1,5 @@
 #!/bin/zsh
-# News, then newsletters. Run by launchd (net.jacobjoseph.news) at 03:00 and 15:00;
+# News, then newsletters, then sector tags for everything new. Run by launchd (net.jacobjoseph.news) at 03:00 and 15:00;
 # safe to run by hand. Each run is recorded in agent_runs on its own.
 cd "$(dirname "$0")/../../market-terminal" || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin"
@@ -10,6 +10,8 @@ news=$?
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') newsletters ==="
 ./venv/bin/python -m app.run app.newsletters
 letters=$?
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') sector tags ==="
+./venv/bin/python -m app.run app.tagging  # local model; a failure here never fails the run
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') social drafts for approved pieces ==="
 ./venv/bin/python -m app.run app.distribution
 social=$?

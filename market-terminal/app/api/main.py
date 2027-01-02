@@ -200,6 +200,17 @@ def is_source_match(kind: str, source: str, category: str, categories: list, sco
 
 
 MAX_CATEGORIES_FOR_OTHERS = 2
+MIN_TAG_RELEVANCE = 3
+
+
+def counts_for_category(category: str, categories: list, tags: Optional[dict]) -> bool:
+    """Whether an item its source doesn't list under the category still belongs on its page.
+    With sector tags (app.tagging): tagged with it, about few sectors, and useful enough.
+    Without: about few sectors by its stored categories."""
+    if tags and isinstance(tags.get("sectors"), list):
+        return (category in tags["sectors"] and len(tags["sectors"]) <= MAX_CATEGORIES_FOR_OTHERS
+                and (tags.get("relevance") or 0) >= MIN_TAG_RELEVANCE)
+    return len(categories) <= MAX_CATEGORIES_FOR_OTHERS
 
 
 SHAREABLE_SQL = """(metadata->'summary'->>'provider') IN ('claude', 'codex')
@@ -218,7 +229,8 @@ def library_query(category: Optional[str], kind: str, limit: int, days: int, wor
     sql = """
         SELECT kind, source, title, url, published_at, categories, metadata->>'score_category', id,
                metadata->'listed_categories',
-               """ + SHAREABLE_SQL + """ AS shareable
+               """ + SHAREABLE_SQL + """ AS shareable,
+               metadata->'tags'
         FROM documents
         WHERE kind = %s
           AND url IS NOT NULL
@@ -231,11 +243,12 @@ def library_query(category: Optional[str], kind: str, limit: int, days: int, wor
         sql += " AND (metadata->>'score')::int >= %s"
         params.append(NEWS_MIN_SCORE)
         if category:
-            sql += " AND (metadata->>'score_category' = %s OR %s = ANY(categories))"
-            params += [category, category]
+            sql += " AND (metadata->>'score_category' = %s OR %s = ANY(categories) OR metadata->'tags'->'sectors' ? %s)"
+            params += [category, category, category]
     elif category:
-        sql += " AND %s = ANY(categories)"
-        params.append(category)
+        # Listed under the category by its source, or tagged with it by app.tagging.
+        sql += " AND (%s = ANY(categories) OR metadata->'tags'->'sectors' ? %s)"
+        params += [category, category]
     point_kinds = POINT_KINDS.get(kind, [])
     for word in words or []:
         # Each word in the title or source, or in a summary point that may be shown.
@@ -287,15 +300,15 @@ def library(
                 rows = cur.fetchall()
                 points = summary_points(cur, kind, [row[7] for row in rows if row[9]])
                 found = [
-                    LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
-                                source_match=is_source_match(k, src, category, c or [], sc, listed),
-                                points=points.get(doc_id, []))
-                    for k, src, t, u, p, c, sc, doc_id, listed, _ in rows
+                    (LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
+                                 source_match=is_source_match(k, src, category, c or [], sc, listed),
+                                 points=points.get(doc_id, [])), tags)
+                    for k, src, t, u, p, c, sc, doc_id, listed, _, tags in rows
                 ]
                 # Sources that cover the category first, then items only tagged with it. An item from
                 # elsewhere counts only if it is about few sectors: one tagged with many (a healthcare-AI
                 # episode also tagged fintech, say) is too loosely related to list under each.
-                found = [i for i in found if i.source_match or len(i.categories) <= MAX_CATEGORIES_FOR_OTHERS]
+                found = [i for i, tags in found if i.source_match or counts_for_category(category, i.categories, tags)]
                 items += sorted(found, key=lambda i: not i.source_match)[:limit]
     return items
 
@@ -322,6 +335,6 @@ def library_search(
                 items += [
                     LibraryItem(kind=k, source=src, title=t, url=u, published_at=p, categories=c or [],
                                 source_match=True, points=points.get(doc_id, []))
-                    for k, src, t, u, p, c, sc, doc_id, listed, _ in rows
+                    for k, src, t, u, p, c, sc, doc_id, listed, _, _tags in rows
                 ]
     return items

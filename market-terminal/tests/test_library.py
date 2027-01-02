@@ -8,13 +8,13 @@ from app.api.main import LIBRARY_KINDS, SOURCE_CATEGORIES, is_source_match, libr
 def test_news_filters_by_score_and_category():
     sql, params = library_query("ai", "news_article", 10, 30)
     assert "score" in sql and "score_category" in sql
-    assert params == ["news_article", 30, 3, "ai", "ai", 10]
+    assert params == ["news_article", 30, 3, "ai", "ai", "ai", 10]
 
 
 def test_other_kinds_filter_by_categories():
     sql, params = library_query("crypto", "podcast_episode", 5, 60)
     assert "ANY(categories)" in sql and "score" not in sql.split("WHERE")[1]
-    assert params == ["podcast_episode", 60, "crypto", 5]
+    assert params == ["podcast_episode", 60, "crypto", "crypto", 5]
 
 
 def test_never_selects_private_text():
@@ -70,3 +70,12 @@ def test_news_search_keeps_the_score_floor_without_a_category():
     sql, params = library_query(None, "news_article", 5, 30, ["fed"])
     assert "score_category" not in sql.split("WHERE")[1]
     assert params[:3] == ["news_article", 30, 3] and "%fed%" in params
+
+
+def test_sector_tags_decide_items_from_other_sources():
+    from app.api.main import counts_for_category
+    tags = {"sectors": ["ai"], "relevance": 4}
+    assert counts_for_category("ai", ["macro", "technology", "ai"], tags)  # the tag, not the show's list, decides
+    assert not counts_for_category("macro", ["macro", "technology", "ai"], tags)
+    assert not counts_for_category("ai", [], {"sectors": ["ai"], "relevance": 2})  # tagged but not useful
+    assert counts_for_category("ai", ["ai"], None) and not counts_for_category("ai", ["a", "b", "ai"], None)

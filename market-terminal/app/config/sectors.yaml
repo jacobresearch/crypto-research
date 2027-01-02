@@ -1,0 +1,76 @@
+# The sectors everything is filed under: one list for every source (podcasts, newsletters,
+# reports, news, the knowledge base, and later tweets and Telegram). app.tagging reads it and
+# tags each item with the sectors it is about, from its title and summary.
+#
+# To add a sector (say VR): add an entry here with its slug (the website's address for it),
+# a name, one or two sentences on what belongs, and example topics. The next tagging runs
+# re-tag what is already stored, newest first, so the new sector fills with past items too.
+# The website needs the sector added to its category list as well.
+#
+# Keep descriptions specific: they are what the tagger goes by.
+
+sectors:
+  - slug: macro
+    name: Macro
+    about: The economy and markets as a whole. Interest rates, inflation, growth, central banks, government debt, currencies, trade, credit markets, private equity and private credit, and asset allocation.
+    examples: [Fed rate decisions, Treasury yields, tariffs, recession risk, the dollar, private credit funds, IPO markets]
+
+  - slug: ai
+    name: AI
+    about: Artificial intelligence as an industry. Models and the labs that build them, AI chips and data centres, AI adoption by companies, AI agents, and the economics of training and running models.
+    examples: [OpenAI, Anthropic, NVIDIA, hyperscaler capex, inference costs, AI regulation, coding agents]
+
+  - slug: robotics
+    name: Robotics
+    about: Machines that do physical work. Industrial and warehouse robots, humanoids, self-driving vehicles and delivery, drones and defence autonomy, and robot AI models.
+    examples: [Tesla Optimus, Figure, Waymo, Amazon robotics, industrial automation, physical AI]
+
+  - slug: crypto
+    name: Crypto
+    about: Cryptocurrencies and blockchains. Bitcoin and Ethereum, exchanges, DeFi, crypto funds and ETFs, mining, token markets, and crypto regulation.
+    examples: [Bitcoin ETF flows, Coinbase, Solana, DeFi lending, Bitcoin miners, MiCA, token unlocks]
+
+  - slug: stablecoins
+    name: Stablecoins
+    about: Dollar and other tokens meant to hold a fixed value. Issuers, reserves, regulation, and stablecoins used for payments and settlement.
+    examples: [Tether, Circle and USDC, stablecoin laws, reserve assets, bank-issued tokens]
+
+  - slug: tokenization
+    name: Tokenization
+    about: Real-world assets put on blockchains. Tokenised funds, Treasuries, stocks, private credit and deposits, and the market infrastructure behind them.
+    examples: [BlackRock BUIDL, tokenised Treasuries, tokenised stocks, Securitize, DTCC tokenisation]
+
+  - slug: fintech
+    name: Fintech
+    about: Technology companies in financial services. Neobanks, trading apps, lending, wealth apps, banking software, and financial super apps.
+    examples: [Robinhood, Revolut, Nubank, Klarna, SoFi, retail trading volumes]
+
+  - slug: payments
+    name: Payments
+    about: How money moves. Card networks, payment processors, wallets, real-time payments, cross-border payments and remittances.
+    examples: [Visa, Mastercard, Stripe, Adyen, PayPal, UPI, Pix, interchange fees]
+
+  - slug: quantum-computing
+    name: Quantum Computing
+    about: Quantum computers and the companies building them, quantum software, and the move to post-quantum cryptography.
+    examples: [IBM quantum roadmap, IonQ, D-Wave, qubit error correction, post-quantum security]
+
+  - slug: cybersecurity
+    name: Cybersecurity
+    about: Protecting systems and data. Security companies, hacks and breaches, ransomware, crypto exploits, and security regulation.
+    examples: [CrowdStrike, ransomware attacks, exchange hacks, zero trust, AI-driven attacks]
+
+  - slug: space-economy
+    name: Space Economy
+    about: Business in space. Launch, satellites and satellite internet, Earth observation, space stations, and defence space.
+    examples: [SpaceX, Starlink, Rocket Lab, AST SpaceMobile, satellite imagery, launch cadence]
+
+  - slug: biotech
+    name: Biotech
+    about: Drug development and the life sciences industry. Pharma and biotech companies, drug approvals and trials, AI drug discovery, gene and cell therapy, medical devices, and decentralised science.
+    examples: [FDA approvals, GLP-1 obesity drugs, patent cliffs, AI-designed drugs, gene editing]
+
+  - slug: energy
+    name: Energy
+    about: Producing and moving power. Electricity demand (including from data centres), power markets, nuclear, gas, renewables, batteries, the grid, and oil and gas.
+    examples: [data centre power deals, small modular reactors, grid connection queues, battery storage, oil prices]

@@ -6,4 +6,8 @@ cd "$(dirname "$0")/../../market-terminal" || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin"
 export PYTHONUNBUFFERED=1
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
-exec ./venv/bin/python -m app.run app.backfill --days 90 --minutes 240
+./venv/bin/python -m app.run app.backfill --days 90 --minutes 240
+status=$?
+# Sector tags for what the backfill found (local model, quick).
+./venv/bin/python -m app.run app.tagging
+exit $status
