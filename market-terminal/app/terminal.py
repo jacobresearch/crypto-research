@@ -118,7 +118,7 @@ def db():
 
 
 NAV = (("/", "Briefing"), ("/talk", "Talk"), ("/podcasts", "Podcasts"), ("/substacks", "Substacks"), ("/reports", "Reports"),
-       ("/views", "Articles"), ("/news", "News"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
+       ("/views", "Articles"), ("/news", "News"), ("/x", "X"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
        ("/alerts", "Alerts"), ("/data", "Data"), ("/health", "Health"))
 ACTIVE = {"Hypothesis": "Research", "Draft": "Queue", "Publishing calendar": "Calendar"}
 
@@ -648,6 +648,8 @@ LIBRARY_PAGES = {
                  "blurb": "Reports read in full, with findings and figures and the page each comes from."},
     "/views": {"kinds": ["house_view"], "title": "Articles", "eyebrow": "House views: banks, asset managers and consultancies",
                "blurb": "These firms sell what they write about, so read them as views, not facts."},
+    "/x": {"kinds": ["x_post"], "title": "X", "eyebrow": "Research posts from the accounts you follow",
+           "blurb": "Picked and summarised by your Grok bot every 3 days; figures show the source Grok gave, not checked by us."},
     "/news": {"kinds": ["news_article"], "title": "News", "eyebrow": "Stories from the news feeds",
               "blurb": "Headline, source and the triage summary; stories marked as noise are left out.", "days": 30},
 }
@@ -714,6 +716,11 @@ def substacks_page(publisher: str = "", sector: str = "", q: str = ""):
 @app.get("/reports", response_class=HTMLResponse)
 def reports_page(publisher: str = "", sector: str = "", q: str = ""):
     return library_page("/reports", publisher, sector, q)
+
+
+@app.get("/x", response_class=HTMLResponse)
+def x_page(publisher: str = "", sector: str = "", q: str = ""):
+    return library_page("/x", publisher, sector, q)
 
 
 @app.get("/news", response_class=HTMLResponse)

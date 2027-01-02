@@ -5,6 +5,9 @@ cd "$(dirname "$0")/../../market-terminal" || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin"
 export PYTHONUNBUFFERED=1  # so the log shows progress as it happens
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
+# The X digest: import any new digest the Grok bot wrote to Notion (every 3 days, at 02:00),
+# so the briefing's private "From X" section has it. A failure here never stops the briefing.
+./venv/bin/python -m app.x_digest || true
 ./venv/bin/python -m app.run app.briefing
 briefed=$?
 # The audio brief: the same briefing read aloud for the terminal (British voice by default;

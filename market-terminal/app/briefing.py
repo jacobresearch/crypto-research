@@ -394,6 +394,30 @@ def load_house_views(conn, since: datetime) -> list:
     return views[:HOUSE_VIEWS_SHOWN]
 
 
+X_DIGEST_MAX_AGE_DAYS = 4   # the Grok digest comes every 3 days: show the latest until the next
+X_PER_CATEGORY = 3
+
+
+def load_x_posts(conn) -> list:
+    """The latest X digest (app.x_digest), up to X_PER_CATEGORY posts per category, if it is
+    recent. Private: listed in the terminal briefing only, never sent to the website."""
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT source, url, summary, metadata->>'category', metadata->>'why', metadata->>'digest_date' FROM documents
+            WHERE kind = 'x_post' AND metadata->>'digest_date' = (
+                SELECT max(metadata->>'digest_date') FROM documents WHERE kind = 'x_post')
+              AND (metadata->>'digest_date')::date >= CURRENT_DATE - %s
+            ORDER BY id;
+        """, (X_DIGEST_MAX_AGE_DAYS,))
+        rows = [dict(zip(("source", "link", "summary", "category", "why", "digest_date"), r)) for r in cur.fetchall()]
+    counts, out = {}, []
+    for row in rows:
+        counts[row["category"]] = counts.get(row["category"], 0) + 1
+        if counts[row["category"]] <= X_PER_CATEGORY:
+            out.append(row)
+    return out
+
+
 def podcast_text(episode: dict) -> str:
     """Everything the model may draw numbers from for this episode."""
     parts = [episode["title"], episode["summary"] or ""]
@@ -692,7 +716,8 @@ def category_tag(entry: dict, fallback: str = "") -> str:
 
 def render(today: date, answer: dict, news: list, moves: list, health: dict, failures: list,
            written_by: str, dropped: list, podcasts: Optional[list] = None,
-           other_episodes: Optional[list] = None, house_views: Optional[list] = None) -> str:
+           other_episodes: Optional[list] = None, house_views: Optional[list] = None,
+           x_posts: Optional[list] = None) -> str:
     from app.podcasts import timestamp
 
     items = {item["id"]: item for item in news}
@@ -774,6 +799,18 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
             points = " ".join(md(t.rstrip(".")) + "." for t in findings + stats)
             out.append(f"- **{md(view['source'])}:** [{md(view['title'])}]({view['link']}). {points}".rstrip())
         out.append("")
+
+    if x_posts:
+        # Private: not in public_briefing.PUBLIC_SECTIONS, so it never reaches the website.
+        out += ["## From X", "", f"From your Grok bot's digest of {x_posts[0]['digest_date']} (summaries by Grok, not checked against the posts):", ""]
+        for category in dict.fromkeys(p["category"] or "Other" for p in x_posts):
+            out.append(f"**{md(category)}**")
+            out.append("")
+            for post in [p for p in x_posts if (p["category"] or "Other") == category]:
+                first = re.split(r"(?<=[.!?])\s", post["summary"] or "", maxsplit=1)[0]
+                why = f" *Why it matters:* {md(post['why'])}" if post["why"] else ""
+                out.append(f"- [{md(post['source'])}]({post['link']}): {md(first)}{why}")
+            out.append("")
 
     if other_episodes:
         out += ["## Other podcast episodes", "",
@@ -924,7 +961,7 @@ def main(argv: Optional[list] = None) -> None:
             written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
                           f"({result.fallback_reason}). Expect weaker judgement than usual.")
         markdown = render(today, answer, news, moves, health, failures, written_by, dropped, podcasts,
-                          load_other_episodes(conn, since), load_house_views(conn, since))
+                          load_other_episodes(conn, since), load_house_views(conn, since), load_x_posts(conn))
         stats = {
             "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
             "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),

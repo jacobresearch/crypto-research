@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "library"
-KINDS = ("podcast_episode", "newsletter_post", "house_view", "report", "knowledge_report")
+KINDS = ("podcast_episode", "newsletter_post", "house_view", "report", "knowledge_report", "x_post")
 NEWS_DAYS = 90
 
 

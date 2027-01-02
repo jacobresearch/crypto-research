@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Optional
 
 SECTORS_PATH = Path(__file__).resolve().parent / "config" / "sectors.yaml"
-KINDS = ("podcast_episode", "newsletter_post", "report", "news_article", "knowledge_report", "house_view")
+KINDS = ("podcast_episode", "newsletter_post", "report", "news_article", "knowledge_report", "house_view", "x_post")
 BATCH = 20
 RUN_LIMIT = 1200
 MAX_SECTORS = 3
