@@ -83,6 +83,14 @@ def chart(data: dict) -> dict:
     return {utc_day(p["x"]): p["y"] for p in (data or {}).get("values") or [] if p.get("y") is not None}
 
 
+def fetch_chart(name: str) -> dict:
+    url = CHART_URL.format(name=name)
+    try:
+        return chart(get_json(url, params={"timespan": "3years", "format": "json", "sampled": "false"}, attempts=2, wait=10))
+    except Exception:  # noqa: BLE001 - try once more with blockchain.info's default sampling
+        return chart(get_json(url, params={"timespan": "3years", "format": "json"}, attempts=1))
+
+
 def daily_rows(series: dict) -> list:
     days = sorted(set.intersection(*(set(s) for s in series.values())))
     return [{"date": d, **{k: round(series[k][d], 2) for k in series}} for d in days]
@@ -119,8 +127,17 @@ def build(today: date, stored: Optional[dict], conn) -> tuple:
             raise
         print(f"Warning: mempool.space unreachable ({type(exc).__name__}); keeping the last difficulty figures.")
         adjs = None
-    rows = daily_rows({k: chart(get_json(CHART_URL.format(name=v), params={"timespan": "3years", "format": "json", "sampled": "false"}))
-                       for k, v in CHARTS.items()})
+    # blockchain.info's chart API sometimes answers 404 or fails for a while. Each chart is tried
+    # twice with the full daily series, then once with its default sampling; if one still fails,
+    # the last run's transaction and fee figures are kept (and said so) and the rest updates.
+    rows = None
+    try:
+        rows = daily_rows({k: fetch_chart(v) for k, v in CHARTS.items()})
+    except Exception as exc:  # noqa: BLE001
+        if not stored or not stored.get("monthly"):
+            raise
+        print(f"Warning: blockchain.info charts unavailable ({type(exc).__name__}: {str(exc)[:120]}); "
+              f"keeping the last transaction and fee figures (through {stored.get('daily_through')}).")
     prices = dict((stored or {}).get("btc_price_year_start") or {})
     for y in range(FIRST_PRICE_YEAR, today.year + 1):
         if str(y) not in prices:
@@ -141,7 +158,8 @@ def build(today: date, stored: Optional[dict], conn) -> tuple:
     latest = difficulty["latest_adjustment"]
     metadata = {
         "as_of": today.isoformat(), "sources": SOURCES, **difficulty,
-        "daily_through": rows[-1]["date"] if rows else None, "monthly": monthly(rows),
+        "daily_through": (rows[-1]["date"] if rows else None) if rows is not None else stored.get("daily_through"),
+        "monthly": monthly(rows) if rows is not None else stored["monthly"],
         "btc_price_year_start": dict(sorted(prices.items())),
         "btc_price_now": {"usd": round(now["price"], 2), "date": utc_day(now["timestamp"])} if now.get("price") else None,
     }
