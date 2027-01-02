@@ -214,7 +214,7 @@ export default async function Home() {
                   <p className="text-xs font-medium text-ink-2 mb-3">{c.label}</p>
                   <p className="text-3xl mb-1" style={serif}>{c.value}</p>
                   <p className="text-xs text-ink-4">
-                    {c.context}. {c.period}.
+                    {c.context.replace(/\.$/, "")}. {c.period}.
                   </p>
                 </Link>
               </Reveal>
