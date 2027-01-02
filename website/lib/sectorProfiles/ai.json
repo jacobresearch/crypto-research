@@ -1,0 +1,4198 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "AI spending covers infrastructure (chips, servers, data centres), software, services and models. Infrastructure is the largest part, led by hyperscalers' capex.",
+  "figures": [
+   {
+    "label": "Worldwide AI spending, 2026",
+    "value": "$2.7tn",
+    "note": "+49.5% (Gartner forecast)",
+    "url": "https://www.gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026",
+    "publisher": "Gartner"
+   },
+   {
+    "label": "Big four hyperscaler capex, 2026",
+    "value": "Up to ~$740bn",
+    "note": "Upper-end guidance vs $456bn spent in 2025",
+    "url": "https://www.mobileworldlive.com/ai-cloud/ai-spending-spree-closes-in-on-1-trillion/",
+    "publisher": "MTN Consulting via Mobile World Live"
+   },
+   {
+    "label": "Capex in Q3 2026",
+    "value": "$208.7bn",
+    "note": "Microsoft, Alphabet, Amazon and Meta combined",
+    "url": "https://www.fool.com/research/ai-companies-spending-on-data-centers/",
+    "publisher": "Motley Fool"
+   },
+   {
+    "label": "OpenAI and Anthropic run rates",
+    "value": "~$50bn / ~$81bn",
+    "note": "Late 2026; different accounting (net vs gross)",
+    "url": "https://fourweekmba.com/ai-openai-vs-anthropic-run-rates-in-2026-50b-vs-81b-charted/",
+    "publisher": "FourWeekMBA"
+   }
+  ],
+  "outlook": [
+   {
+    "text": "Gartner forecasts worldwide AI spending of $4 trillion in 2027, 59% of it on infrastructure.",
+    "url": "https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027",
+    "publisher": "Gartner"
+   },
+   {
+    "text": "Moody's expects hyperscaler capex to close in on $1 trillion in 2027.",
+    "url": "https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/",
+    "publisher": "DatacenterDynamics"
+   }
+  ]
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "openai",
+   "name": "OpenAI",
+   "group": "Frontier model labs",
+   "hq": "US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "OpenAI makes ChatGPT and the GPT models; it said its annualised revenue ended November 2026 at about $50bn, counting only its net share of cloud-partner sales.",
+   "aim": "Build general AI and the leading consumer AI product.",
+   "products": [
+    {
+     "name": "ChatGPT and API",
+     "status": "Live",
+     "what": "Build general AI and the leading consumer AI product."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest consumer AI product"
+    ],
+    "w": [
+     "Heavy compute costs and losses"
+    ],
+    "o": [
+     "Enterprise and devices"
+    ],
+    "t": [
+     "Anthropic and Google in enterprise"
+    ]
+   },
+   "sources": [
+    "labs",
+    "labs_acct",
+    "site_openai"
+   ],
+   "updates": [],
+   "aliases": [
+    "OpenAI"
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "group": "Frontier model labs",
+   "hq": "US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Anthropic makes the Claude models and leads enterprise and coding use; its reported run-rate revenue was about $81bn at 31 October 2026, counting gross cloud-partner sales.",
+   "aim": "Build safe frontier AI for businesses.",
+   "products": [
+    {
+     "name": "Claude and Claude Code",
+     "status": "Live",
+     "what": "Build safe frontier AI for businesses."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise and coding leadership"
+    ],
+    "w": [
+     "Large compute commitments"
+    ],
+    "o": [
+     "Agents and enterprise adoption"
+    ],
+    "t": [
+     "Competition from OpenAI and Google"
+    ]
+   },
+   "sources": [
+    "labs",
+    "labs_acct",
+    "site_anthropic"
+   ],
+   "updates": [],
+   "ticker": "ANT",
+   "aliases": [
+    "Anthropic"
+   ]
+  },
+  {
+   "num": "03",
+   "slug": "google-deepmind",
+   "name": "Google DeepMind",
+   "group": "Frontier model labs",
+   "hq": "UK / US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Google DeepMind builds Alphabet's Gemini models, trained on Google's own TPU chips.",
+   "aim": "Keep Google at the frontier of AI.",
+   "products": [
+    {
+     "name": "Gemini",
+     "status": "Live",
+     "what": "Keep Google at the frontier of AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Own chips and distribution"
+    ],
+    "w": [
+     "Cannibalisation of search"
+    ],
+    "o": [
+     "AI across Google products"
+    ],
+    "t": [
+     "Rival labs"
+    ]
+   },
+   "sources": [
+    "site_google-deepmind"
+   ],
+   "updates": [],
+   "ticker": "GOOGL",
+   "aliases": [
+    "Google DeepMind"
+   ]
+  },
+  {
+   "num": "04",
+   "slug": "meta",
+   "name": "Meta",
+   "group": "Frontier model labs",
+   "hq": "US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Meta builds the Llama models and AI across its apps, with 2026 capex guided to $135bn to $145bn.",
+   "aim": "Put AI into its apps and ads.",
+   "products": [
+    {
+     "name": "Llama and Meta AI",
+     "status": "Live",
+     "what": "Put AI into its apps and ads."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Billions of users"
+    ],
+    "w": [
+     "Very high capex"
+    ],
+    "o": [
+     "AI-driven ads"
+    ],
+    "t": [
+     "Returns on spending"
+    ]
+   },
+   "sources": [
+    "capex",
+    "site_meta"
+   ],
+   "updates": [],
+   "ticker": "META",
+   "aliases": [
+    "Meta"
+   ]
+  },
+  {
+   "num": "05",
+   "slug": "xai",
+   "name": "xAI (SpaceX)",
+   "group": "Frontier model labs",
+   "hq": "US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "xAI, now part of SpaceX, makes the Grok models and runs large GPU clusters.",
+   "aim": "Compete at the frontier with Grok.",
+   "products": [
+    {
+     "name": "Grok",
+     "status": "Live",
+     "what": "Compete at the frontier with Grok."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Huge compute build-out"
+    ],
+    "w": [
+     "Smaller enterprise base"
+    ],
+    "o": [
+     "Integration with X and SpaceX"
+    ],
+    "t": [
+     "Cost of scale"
+    ]
+   },
+   "sources": [
+    "site_xai"
+   ],
+   "updates": [],
+   "aliases": [
+    "xAI (SpaceX)"
+   ]
+  },
+  {
+   "num": "06",
+   "slug": "mistral-ai",
+   "name": "Mistral AI",
+   "group": "Frontier model labs",
+   "hq": "France",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Mistral is Europe's leading model maker, offering open and commercial models.",
+   "aim": "Be Europe's AI champion.",
+   "products": [
+    {
+     "name": "Mistral models",
+     "status": "Live",
+     "what": "Be Europe's AI champion."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "European sovereignty demand"
+    ],
+    "w": [
+     "Smaller scale"
+    ],
+    "o": [
+     "European governments and firms"
+    ],
+    "t": [
+     "US labs"
+    ]
+   },
+   "sources": [
+    "site_mistral-ai"
+   ],
+   "updates": [],
+   "aliases": [
+    "Mistral AI"
+   ]
+  },
+  {
+   "num": "07",
+   "slug": "deepseek",
+   "name": "DeepSeek",
+   "group": "Frontier model labs",
+   "hq": "China",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "DeepSeek is a Chinese lab known for efficient open-weight models.",
+   "aim": "Lead efficient open models.",
+   "products": [
+    {
+     "name": "DeepSeek models",
+     "status": "Live",
+     "what": "Lead efficient open models."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Low training cost"
+    ],
+    "w": [
+     "Export-control limits on chips"
+    ],
+    "o": [
+     "Chinese adoption"
+    ],
+    "t": [
+     "Chip access"
+    ]
+   },
+   "sources": [
+    "site_deepseek"
+   ],
+   "updates": [],
+   "aliases": [
+    "DeepSeek"
+   ]
+  },
+  {
+   "num": "08",
+   "slug": "moonshot-ai",
+   "name": "Moonshot AI",
+   "group": "Frontier model labs",
+   "hq": "China",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Moonshot AI makes the Kimi models in China.",
+   "aim": "Compete in Chinese AI.",
+   "products": [
+    {
+     "name": "Kimi",
+     "status": "Live",
+     "what": "Compete in Chinese AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Strong models"
+    ],
+    "w": [
+     "Domestic focus"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Chip limits"
+    ]
+   },
+   "sources": [
+    "site_moonshot-ai"
+   ],
+   "updates": [],
+   "aliases": [
+    "Moonshot AI"
+   ]
+  },
+  {
+   "num": "09",
+   "slug": "alibaba-qwen",
+   "name": "Alibaba Qwen",
+   "group": "Frontier model labs",
+   "hq": "China",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Qwen is Alibaba's family of open-weight models, widely used by developers.",
+   "aim": "Lead open models for Alibaba Cloud.",
+   "products": [
+    {
+     "name": "Qwen",
+     "status": "Live",
+     "what": "Lead open models for Alibaba Cloud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Wide open-source use"
+    ],
+    "w": [
+     "Monetisation"
+    ],
+    "o": [
+     "Cloud demand"
+    ],
+    "t": [
+     "Chip limits"
+    ]
+   },
+   "sources": [
+    "site_alibaba-qwen"
+   ],
+   "updates": [],
+   "aliases": [
+    "Alibaba Qwen"
+   ]
+  },
+  {
+   "num": "10",
+   "slug": "cohere",
+   "name": "Cohere",
+   "group": "Open-weight and specialist models",
+   "hq": "Canada",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Cohere sells models and tools for enterprise search and agents.",
+   "aim": "Serve private enterprise AI.",
+   "products": [
+    {
+     "name": "Command models",
+     "status": "Live",
+     "what": "Serve private enterprise AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise focus"
+    ],
+    "w": [
+     "Smaller than frontier labs"
+    ],
+    "o": [
+     "Regulated sectors"
+    ],
+    "t": [
+     "Bigger labs"
+    ]
+   },
+   "sources": [
+    "site_cohere"
+   ],
+   "updates": [],
+   "aliases": [
+    "Cohere"
+   ]
+  },
+  {
+   "num": "11",
+   "slug": "ai21-labs",
+   "name": "AI21 Labs",
+   "group": "Open-weight and specialist models",
+   "hq": "Israel",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "AI21 Labs builds language models for enterprises.",
+   "aim": "Serve enterprise language tasks.",
+   "products": [
+    {
+     "name": "Jamba",
+     "status": "Live",
+     "what": "Serve enterprise language tasks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Efficient models"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Enterprise niches"
+    ],
+    "t": [
+     "Larger labs"
+    ]
+   },
+   "sources": [
+    "site_ai21-labs"
+   ],
+   "updates": [],
+   "aliases": [
+    "AI21 Labs"
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "reka",
+   "name": "Reka",
+   "group": "Open-weight and specialist models",
+   "hq": "US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Reka builds multimodal models.",
+   "aim": "Offer multimodal AI.",
+   "products": [
+    {
+     "name": "Reka models",
+     "status": "Live",
+     "what": "Offer multimodal AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Multimodal focus"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Partnerships"
+    ],
+    "t": [
+     "Larger labs"
+    ]
+   },
+   "sources": [
+    "site_reka"
+   ],
+   "updates": [],
+   "aliases": [
+    "Reka"
+   ]
+  },
+  {
+   "num": "13",
+   "slug": "black-forest-labs",
+   "name": "Black Forest Labs",
+   "group": "Open-weight and specialist models",
+   "hq": "Germany",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Black Forest Labs makes the FLUX image models.",
+   "aim": "Lead image generation.",
+   "products": [
+    {
+     "name": "FLUX",
+     "status": "Live",
+     "what": "Lead image generation."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Quality"
+    ],
+    "w": [
+     "Narrow"
+    ],
+    "o": [
+     "Licensing"
+    ],
+    "t": [
+     "Big labs"
+    ]
+   },
+   "sources": [
+    "site_black-forest-labs"
+   ],
+   "updates": [],
+   "aliases": [
+    "Black Forest Labs"
+   ]
+  },
+  {
+   "num": "14",
+   "slug": "stability-ai",
+   "name": "Stability AI",
+   "group": "Open-weight and specialist models",
+   "hq": "UK",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Stability AI makes Stable Diffusion image models.",
+   "aim": "Sell image and media models.",
+   "products": [
+    {
+     "name": "Stable Diffusion",
+     "status": "Live",
+     "what": "Sell image and media models."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Past financial strain"
+    ],
+    "o": [
+     "Enterprise licensing"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_stability-ai"
+   ],
+   "updates": [],
+   "aliases": [
+    "Stability AI"
+   ]
+  },
+  {
+   "num": "15",
+   "slug": "midjourney",
+   "name": "Midjourney",
+   "group": "Open-weight and specialist models",
+   "hq": "US",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "Midjourney is a subscription image-generation service.",
+   "aim": "Lead creative image generation.",
+   "products": [
+    {
+     "name": "Midjourney",
+     "status": "Live",
+     "what": "Lead creative image generation."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Profitable niche"
+    ],
+    "w": [
+     "Narrow product"
+    ],
+    "o": [
+     "Video"
+    ],
+    "t": [
+     "Big labs"
+    ]
+   },
+   "sources": [
+    "site_midjourney"
+   ],
+   "updates": [],
+   "aliases": [
+    "Midjourney"
+   ]
+  },
+  {
+   "num": "16",
+   "slug": "elevenlabs",
+   "name": "ElevenLabs",
+   "group": "Open-weight and specialist models",
+   "hq": "US / UK",
+   "layers": [
+    "Foundation models"
+   ],
+   "models": [],
+   "summary": "ElevenLabs makes voice generation and voice agents.",
+   "aim": "Lead AI voice.",
+   "products": [
+    {
+     "name": "Voice models and agents",
+     "status": "Live",
+     "what": "Lead AI voice."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Quality leader"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Voice agents"
+    ],
+    "t": [
+     "Big labs"
+    ]
+   },
+   "sources": [
+    "site_elevenlabs"
+   ],
+   "updates": [],
+   "aliases": [
+    "ElevenLabs"
+   ]
+  },
+  {
+   "num": "17",
+   "slug": "nvidia",
+   "name": "NVIDIA",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "NVIDIA sells most AI accelerators, networking and software (CUDA); see its full business analysis.",
+   "aim": "Remain the platform for AI computing.",
+   "products": [
+    {
+     "name": "GPUs, NVLink, CUDA",
+     "status": "Live",
+     "what": "Remain the platform for AI computing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Full-stack leader"
+    ],
+    "w": [
+     "Revenue concentrated in a few hyperscalers"
+    ],
+    "o": [
+     "Inference and physical AI"
+    ],
+    "t": [
+     "Custom chips"
+    ]
+   },
+   "sources": [
+    "site_nvidia"
+   ],
+   "updates": [],
+   "ticker": "NVDA",
+   "aliases": [
+    "NVIDIA"
+   ]
+  },
+  {
+   "num": "18",
+   "slug": "amd",
+   "name": "AMD",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "AMD sells Instinct GPUs, the main merchant alternative to NVIDIA, and EPYC CPUs.",
+   "aim": "Win share in AI data centres.",
+   "products": [
+    {
+     "name": "Instinct GPUs",
+     "status": "Live",
+     "what": "Win share in AI data centres."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Credible alternative"
+    ],
+    "w": [
+     "Software gap"
+    ],
+    "o": [
+     "Large AI contracts"
+    ],
+    "t": [
+     "NVIDIA"
+    ]
+   },
+   "sources": [
+    "site_amd"
+   ],
+   "updates": [],
+   "ticker": "AMD",
+   "aliases": [
+    "AMD"
+   ]
+  },
+  {
+   "num": "19",
+   "slug": "broadcom",
+   "name": "Broadcom",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Broadcom designs custom AI chips for hyperscalers and sells data-centre networking.",
+   "aim": "Lead custom AI silicon.",
+   "products": [
+    {
+     "name": "Custom accelerators, Ethernet switches",
+     "status": "Live",
+     "what": "Lead custom AI silicon."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Hyperscaler relationships"
+    ],
+    "w": [
+     "Customer concentration"
+    ],
+    "o": [
+     "More custom-chip customers"
+    ],
+    "t": [
+     "Customers designing in-house"
+    ]
+   },
+   "sources": [
+    "site_broadcom"
+   ],
+   "updates": [],
+   "ticker": "AVGO",
+   "aliases": [
+    "Broadcom"
+   ]
+  },
+  {
+   "num": "20",
+   "slug": "marvell",
+   "name": "Marvell",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Marvell makes custom chips and optical connectivity for data centres and agreed to buy Lumentum.",
+   "aim": "Grow in custom silicon and optics.",
+   "products": [
+    {
+     "name": "Custom chips, electro-optics",
+     "status": "Live",
+     "what": "Grow in custom silicon and optics."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Optics"
+    ],
+    "w": [
+     "Lost custom wins"
+    ],
+    "o": [
+     "Lumentum deal"
+    ],
+    "t": [
+     "Broadcom"
+    ]
+   },
+   "sources": [
+    "site_marvell"
+   ],
+   "updates": [],
+   "ticker": "MRVL",
+   "aliases": [
+    "Marvell"
+   ]
+  },
+  {
+   "num": "21",
+   "slug": "intel",
+   "name": "Intel",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Intel makes CPUs and is rebuilding its foundry business.",
+   "aim": "Recover in data centres and manufacturing.",
+   "products": [
+    {
+     "name": "Xeon, foundry",
+     "status": "Live",
+     "what": "Recover in data centres and manufacturing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale and US fabs"
+    ],
+    "w": [
+     "Lost share"
+    ],
+    "o": [
+     "Foundry customers"
+    ],
+    "t": [
+     "TSMC and AMD"
+    ]
+   },
+   "sources": [
+    "site_intel"
+   ],
+   "updates": [],
+   "ticker": "INTC",
+   "aliases": [
+    "Intel"
+   ]
+  },
+  {
+   "num": "22",
+   "slug": "cerebras",
+   "name": "Cerebras",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Cerebras builds wafer-scale AI chips and sells fast inference.",
+   "aim": "Lead fast inference.",
+   "products": [
+    {
+     "name": "Wafer-scale engine",
+     "status": "Live",
+     "what": "Lead fast inference."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Speed"
+    ],
+    "w": [
+     "Customer concentration"
+    ],
+    "o": [
+     "Inference demand"
+    ],
+    "t": [
+     "NVIDIA"
+    ]
+   },
+   "sources": [
+    "site_cerebras"
+   ],
+   "updates": [],
+   "ticker": "CBRS",
+   "aliases": [
+    "Cerebras"
+   ]
+  },
+  {
+   "num": "23",
+   "slug": "groq",
+   "name": "Groq",
+   "group": "AI chips",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Groq makes inference chips (LPUs).",
+   "aim": "Serve low-latency inference.",
+   "products": [
+    {
+     "name": "LPU",
+     "status": "Live",
+     "what": "Serve low-latency inference."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Speed"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "Inference"
+    ],
+    "t": [
+     "Bigger rivals"
+    ]
+   },
+   "sources": [
+    "site_groq"
+   ],
+   "updates": [],
+   "aliases": [
+    "Groq"
+   ]
+  },
+  {
+   "num": "24",
+   "slug": "tenstorrent",
+   "name": "Tenstorrent",
+   "group": "AI chips",
+   "hq": "Canada / US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Tenstorrent designs AI chips and RISC-V CPUs.",
+   "aim": "Offer open alternatives.",
+   "products": [
+    {
+     "name": "AI processors",
+     "status": "Live",
+     "what": "Offer open alternatives."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Open approach"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Licensing"
+    ],
+    "t": [
+     "Incumbents"
+    ]
+   },
+   "sources": [
+    "site_tenstorrent"
+   ],
+   "updates": [],
+   "aliases": [
+    "Tenstorrent"
+   ]
+  },
+  {
+   "num": "25",
+   "slug": "tsmc",
+   "name": "TSMC",
+   "group": "Foundries, memory and equipment",
+   "hq": "Taiwan",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "TSMC manufactures almost all leading AI chips and the advanced packaging they need.",
+   "aim": "Stay the foundry for AI.",
+   "products": [
+    {
+     "name": "Advanced nodes, CoWoS",
+     "status": "Live",
+     "what": "Stay the foundry for AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Technology lead"
+    ],
+    "w": [
+     "Taiwan risk"
+    ],
+    "o": [
+     "Packaging capacity"
+    ],
+    "t": [
+     "Geopolitics"
+    ]
+   },
+   "sources": [
+    "site_tsmc"
+   ],
+   "updates": [],
+   "ticker": "TSM",
+   "aliases": [
+    "TSMC"
+   ]
+  },
+  {
+   "num": "26",
+   "slug": "sk-hynix",
+   "name": "SK Hynix",
+   "group": "Foundries, memory and equipment",
+   "hq": "South Korea",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "SK Hynix is the leading supplier of high-bandwidth memory for AI chips.",
+   "aim": "Keep HBM leadership.",
+   "products": [
+    {
+     "name": "HBM",
+     "status": "Live",
+     "what": "Keep HBM leadership."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "HBM share"
+    ],
+    "w": [
+     "Memory cycles"
+    ],
+    "o": [
+     "HBM4"
+    ],
+    "t": [
+     "Samsung and Micron"
+    ]
+   },
+   "sources": [
+    "site_sk-hynix"
+   ],
+   "updates": [],
+   "aliases": [
+    "SK Hynix"
+   ]
+  },
+  {
+   "num": "27",
+   "slug": "samsung-electronics",
+   "name": "Samsung Electronics",
+   "group": "Foundries, memory and equipment",
+   "hq": "South Korea",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Samsung makes memory, including HBM, and runs a foundry.",
+   "aim": "Regain AI memory share.",
+   "products": [
+    {
+     "name": "HBM, foundry",
+     "status": "Live",
+     "what": "Regain AI memory share."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Late on HBM"
+    ],
+    "o": [
+     "HBM4"
+    ],
+    "t": [
+     "SK Hynix"
+    ]
+   },
+   "sources": [
+    "site_samsung-electronics"
+   ],
+   "updates": [],
+   "aliases": [
+    "Samsung Electronics"
+   ]
+  },
+  {
+   "num": "28",
+   "slug": "micron",
+   "name": "Micron",
+   "group": "Foundries, memory and equipment",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Micron makes DRAM, HBM and flash memory.",
+   "aim": "Grow in AI memory.",
+   "products": [
+    {
+     "name": "HBM, DRAM",
+     "status": "Live",
+     "what": "Grow in AI memory."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "US maker"
+    ],
+    "w": [
+     "Cyclical"
+    ],
+    "o": [
+     "AI memory demand"
+    ],
+    "t": [
+     "Korean rivals"
+    ]
+   },
+   "sources": [
+    "site_micron"
+   ],
+   "updates": [],
+   "ticker": "MU",
+   "aliases": [
+    "Micron"
+   ]
+  },
+  {
+   "num": "29",
+   "slug": "asml",
+   "name": "ASML",
+   "group": "Foundries, memory and equipment",
+   "hq": "Netherlands",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "ASML makes the EUV lithography machines needed for leading-edge chips.",
+   "aim": "Supply every leading fab.",
+   "products": [
+    {
+     "name": "EUV systems",
+     "status": "Live",
+     "what": "Supply every leading fab."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Monopoly in EUV"
+    ],
+    "w": [
+     "China limits"
+    ],
+    "o": [
+     "High-NA EUV"
+    ],
+    "t": [
+     "Export controls"
+    ]
+   },
+   "sources": [
+    "site_asml"
+   ],
+   "updates": [],
+   "ticker": "ASML",
+   "aliases": [
+    "ASML"
+   ]
+  },
+  {
+   "num": "30",
+   "slug": "applied-materials",
+   "name": "Applied Materials",
+   "group": "Foundries, memory and equipment",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Applied Materials sells chip-making equipment.",
+   "aim": "Supply AI-driven fab build-outs.",
+   "products": [
+    {
+     "name": "Deposition and etch tools",
+     "status": "Live",
+     "what": "Supply AI-driven fab build-outs."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Breadth"
+    ],
+    "w": [
+     "China exposure"
+    ],
+    "o": [
+     "Advanced packaging"
+    ],
+    "t": [
+     "Cycles"
+    ]
+   },
+   "sources": [
+    "site_applied-materials"
+   ],
+   "updates": [],
+   "ticker": "AMAT",
+   "aliases": [
+    "Applied Materials"
+   ]
+  },
+  {
+   "num": "31",
+   "slug": "lam-research",
+   "name": "Lam Research",
+   "group": "Foundries, memory and equipment",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "Lam Research sells etch and deposition tools, key for memory.",
+   "aim": "Grow with memory and logic.",
+   "products": [
+    {
+     "name": "Etch tools",
+     "status": "Live",
+     "what": "Grow with memory and logic."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Memory exposure"
+    ],
+    "w": [
+     "Cycles"
+    ],
+    "o": [
+     "HBM build-out"
+    ],
+    "t": [
+     "China limits"
+    ]
+   },
+   "sources": [
+    "site_lam-research"
+   ],
+   "updates": [],
+   "ticker": "LRCX",
+   "aliases": [
+    "Lam Research"
+   ]
+  },
+  {
+   "num": "32",
+   "slug": "sandisk",
+   "name": "SanDisk",
+   "group": "Foundries, memory and equipment",
+   "hq": "US",
+   "layers": [
+    "Semiconductors"
+   ],
+   "models": [],
+   "summary": "SanDisk makes flash storage, in demand for AI data centres.",
+   "aim": "Supply AI storage.",
+   "products": [
+    {
+     "name": "NAND flash, SSDs",
+     "status": "Live",
+     "what": "Supply AI storage."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Demand for storage"
+    ],
+    "w": [
+     "Cyclical"
+    ],
+    "o": [
+     "AI inference data"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_sandisk"
+   ],
+   "updates": [],
+   "ticker": "SNDK",
+   "aliases": [
+    "SanDisk"
+   ]
+  },
+  {
+   "num": "33",
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "group": "Hyperscale clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Microsoft runs Azure and Copilot; its AI business was at a $37bn annual run rate in early 2026, and calendar 2026 capex was guided to about $170bn.",
+   "aim": "Lead enterprise AI through Azure and Copilot.",
+   "products": [
+    {
+     "name": "Azure, Copilot",
+     "status": "Live",
+     "what": "Lead enterprise AI through Azure and Copilot."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise distribution"
+    ],
+    "w": [
+     "Capacity constraints"
+    ],
+    "o": [
+     "Copilot adoption"
+    ],
+    "t": [
+     "Returns on capex"
+    ]
+   },
+   "sources": [
+    "capex",
+    "msft_ai",
+    "site_microsoft"
+   ],
+   "updates": [],
+   "ticker": "MSFT",
+   "aliases": [
+    "Microsoft"
+   ]
+  },
+  {
+   "num": "34",
+   "slug": "amazon",
+   "name": "Amazon",
+   "group": "Hyperscale clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Amazon runs AWS, the largest cloud, and its own Trainium chips; 2026 capex was about $220bn.",
+   "aim": "Keep AWS the default cloud for AI.",
+   "products": [
+    {
+     "name": "AWS, Trainium, Bedrock",
+     "status": "Live",
+     "what": "Keep AWS the default cloud for AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest cloud"
+    ],
+    "w": [
+     "Negative free cash flow in 2026"
+    ],
+    "o": [
+     "Trainium and Anthropic"
+    ],
+    "t": [
+     "Azure and Google"
+    ]
+   },
+   "sources": [
+    "capex",
+    "site_amazon"
+   ],
+   "updates": [],
+   "ticker": "AMZN",
+   "aliases": [
+    "Amazon"
+   ]
+  },
+  {
+   "num": "35",
+   "slug": "alphabet",
+   "name": "Alphabet",
+   "group": "Hyperscale clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Alphabet runs Google Cloud and TPUs; its cloud backlog nearly doubled to over $460bn in early 2026 and capex was guided to $195bn to $205bn.",
+   "aim": "Win AI with its own chips and models.",
+   "products": [
+    {
+     "name": "Google Cloud, TPUs, Gemini",
+     "status": "Live",
+     "what": "Win AI with its own chips and models."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Own chips and models"
+    ],
+    "w": [
+     "Search disruption"
+    ],
+    "o": [
+     "TPU sales to others"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "capex",
+    "msft_ai",
+    "site_alphabet"
+   ],
+   "updates": [],
+   "ticker": "GOOGL",
+   "aliases": [
+    "Alphabet"
+   ]
+  },
+  {
+   "num": "36",
+   "slug": "oracle",
+   "name": "Oracle",
+   "group": "Hyperscale clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Oracle has become a major AI cloud provider through large contracts, spending heavily ahead of revenue.",
+   "aim": "Become a top AI cloud.",
+   "products": [
+    {
+     "name": "OCI",
+     "status": "Live",
+     "what": "Become a top AI cloud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large contracted backlog"
+    ],
+    "w": [
+     "Deeply negative free cash flow"
+    ],
+    "o": [
+     "Backlog conversion"
+    ],
+    "t": [
+     "Customer concentration"
+    ]
+   },
+   "sources": [
+    "capex",
+    "site_oracle"
+   ],
+   "updates": [],
+   "ticker": "ORCL",
+   "aliases": [
+    "Oracle"
+   ]
+  },
+  {
+   "num": "37",
+   "slug": "alibaba-cloud",
+   "name": "Alibaba Cloud",
+   "group": "Hyperscale clouds",
+   "hq": "China",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Alibaba Cloud is China's largest cloud provider.",
+   "aim": "Lead AI cloud in China.",
+   "products": [
+    {
+     "name": "Alibaba Cloud",
+     "status": "Live",
+     "what": "Lead AI cloud in China."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Domestic leadership"
+    ],
+    "w": [
+     "Chip limits"
+    ],
+    "o": [
+     "Chinese AI demand"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_alibaba-cloud"
+   ],
+   "updates": [],
+   "aliases": [
+    "Alibaba Cloud"
+   ]
+  },
+  {
+   "num": "38",
+   "slug": "coreweave",
+   "name": "CoreWeave",
+   "group": "GPU clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "CoreWeave is the largest GPU cloud, renting NVIDIA capacity to labs and hyperscalers, largely funded with debt.",
+   "aim": "Be the AI hyperscaler.",
+   "products": [
+    {
+     "name": "GPU cloud",
+     "status": "Live",
+     "what": "Be the AI hyperscaler."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale and NVIDIA ties"
+    ],
+    "w": [
+     "Debt and customer concentration"
+    ],
+    "o": [
+     "Long contracts"
+    ],
+    "t": [
+     "GPU price falls"
+    ]
+   },
+   "sources": [
+    "site_coreweave"
+   ],
+   "updates": [],
+   "ticker": "CRWV",
+   "aliases": [
+    "CoreWeave"
+   ]
+  },
+  {
+   "num": "39",
+   "slug": "nebius",
+   "name": "Nebius",
+   "group": "GPU clouds",
+   "hq": "Netherlands",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Nebius is a GPU cloud spun out of Yandex with large Microsoft contracts.",
+   "aim": "Build a global AI cloud.",
+   "products": [
+    {
+     "name": "GPU cloud",
+     "status": "Live",
+     "what": "Build a global AI cloud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Contracts"
+    ],
+    "w": [
+     "Capex needs"
+    ],
+    "o": [
+     "Europe and US demand"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_nebius"
+   ],
+   "updates": [],
+   "ticker": "NBIS",
+   "aliases": [
+    "Nebius"
+   ]
+  },
+  {
+   "num": "40",
+   "slug": "iren",
+   "name": "IREN",
+   "group": "GPU clouds",
+   "hq": "Australia / US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "IREN rents NVIDIA GPUs from its own data centres; AI Cloud revenue reached $200m in its September 2026 quarter.",
+   "aim": "Become an AI cloud provider.",
+   "products": [
+    {
+     "name": "AI Cloud",
+     "status": "Live",
+     "what": "Become an AI cloud provider."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Owns power and sites"
+    ],
+    "w": [
+     "Debt"
+    ],
+    "o": [
+     "$20bn backlog"
+    ],
+    "t": [
+     "Delivery delays"
+    ]
+   },
+   "sources": [
+    "iren",
+    "site_iren"
+   ],
+   "updates": [],
+   "ticker": "IREN",
+   "aliases": [
+    "IREN"
+   ]
+  },
+  {
+   "num": "41",
+   "slug": "lambda",
+   "name": "Lambda",
+   "group": "GPU clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Lambda rents GPU cloud capacity to developers and labs.",
+   "aim": "Serve AI developers.",
+   "products": [
+    {
+     "name": "GPU cloud",
+     "status": "Live",
+     "what": "Serve AI developers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer base"
+    ],
+    "w": [
+     "Capital needs"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_lambda"
+   ],
+   "updates": [],
+   "aliases": [
+    "Lambda"
+   ]
+  },
+  {
+   "num": "42",
+   "slug": "crusoe",
+   "name": "Crusoe",
+   "group": "GPU clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Crusoe builds energy-first AI data centres, including OpenAI's Abilene campus.",
+   "aim": "Build AI campuses fast.",
+   "products": [
+    {
+     "name": "AI data centres",
+     "status": "Live",
+     "what": "Build AI campuses fast."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Energy access"
+    ],
+    "w": [
+     "Capital needs"
+    ],
+    "o": [
+     "Large campuses"
+    ],
+    "t": [
+     "Execution"
+    ]
+   },
+   "sources": [
+    "site_crusoe"
+   ],
+   "updates": [],
+   "aliases": [
+    "Crusoe"
+   ]
+  },
+  {
+   "num": "43",
+   "slug": "together-ai",
+   "name": "Together AI",
+   "group": "GPU clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Together AI offers GPU cloud and open-model inference.",
+   "aim": "Serve open-model builders.",
+   "products": [
+    {
+     "name": "Inference cloud",
+     "status": "Live",
+     "what": "Serve open-model builders."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Open-model focus"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "Open models"
+    ],
+    "t": [
+     "Bigger clouds"
+    ]
+   },
+   "sources": [
+    "site_together-ai"
+   ],
+   "updates": [],
+   "aliases": [
+    "Together AI"
+   ]
+  },
+  {
+   "num": "44",
+   "slug": "vultr",
+   "name": "Vultr",
+   "group": "GPU clouds",
+   "hq": "US",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Vultr is an independent cloud with GPU capacity.",
+   "aim": "Offer simple GPU cloud.",
+   "products": [
+    {
+     "name": "Cloud GPUs",
+     "status": "Live",
+     "what": "Offer simple GPU cloud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Price"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "Demand"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_vultr"
+   ],
+   "updates": [],
+   "aliases": [
+    "Vultr"
+   ]
+  },
+  {
+   "num": "45",
+   "slug": "equinix",
+   "name": "Equinix",
+   "group": "Data centres, power and cooling",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Equinix runs interconnected data centres worldwide.",
+   "aim": "Host AI inference near users.",
+   "products": [
+    {
+     "name": "Colocation",
+     "status": "Live",
+     "what": "Host AI inference near users."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Network density"
+    ],
+    "w": [
+     "Lower-density sites"
+    ],
+    "o": [
+     "AI inference"
+    ],
+    "t": [
+     "Hyperscaler self-build"
+    ]
+   },
+   "sources": [
+    "site_equinix"
+   ],
+   "updates": [],
+   "ticker": "EQIX",
+   "aliases": [
+    "Equinix"
+   ]
+  },
+  {
+   "num": "46",
+   "slug": "digital-realty",
+   "name": "Digital Realty",
+   "group": "Data centres, power and cooling",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Digital Realty leases data-centre capacity to clouds and enterprises.",
+   "aim": "Supply AI-ready capacity.",
+   "products": [
+    {
+     "name": "Data centres",
+     "status": "Live",
+     "what": "Supply AI-ready capacity."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Power limits"
+    ],
+    "o": [
+     "AI leasing"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_digital-realty"
+   ],
+   "updates": [],
+   "ticker": "DLR",
+   "aliases": [
+    "Digital Realty"
+   ]
+  },
+  {
+   "num": "47",
+   "slug": "vertiv",
+   "name": "Vertiv",
+   "group": "Data centres, power and cooling",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Vertiv sells power and liquid cooling for data centres.",
+   "aim": "Cool dense AI racks.",
+   "products": [
+    {
+     "name": "Cooling and power",
+     "status": "Live",
+     "what": "Cool dense AI racks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "AI demand"
+    ],
+    "w": [
+     "Capacity"
+    ],
+    "o": [
+     "Liquid cooling"
+    ],
+    "t": [
+     "Competitors"
+    ]
+   },
+   "sources": [
+    "site_vertiv"
+   ],
+   "updates": [],
+   "ticker": "VRT",
+   "aliases": [
+    "Vertiv"
+   ]
+  },
+  {
+   "num": "48",
+   "slug": "schneider-electric",
+   "name": "Schneider Electric",
+   "group": "Data centres, power and cooling",
+   "hq": "France",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Schneider Electric sells electrical and cooling equipment for data centres.",
+   "aim": "Power AI data centres.",
+   "products": [
+    {
+     "name": "Power distribution",
+     "status": "Live",
+     "what": "Power AI data centres."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Breadth"
+    ],
+    "w": [
+     "Cycles"
+    ],
+    "o": [
+     "AI build-out"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_schneider-electric"
+   ],
+   "updates": [],
+   "aliases": [
+    "Schneider Electric"
+   ]
+  },
+  {
+   "num": "49",
+   "slug": "eaton",
+   "name": "Eaton",
+   "group": "Data centres, power and cooling",
+   "hq": "US / Ireland",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Eaton sells electrical equipment for data centres and grids.",
+   "aim": "Supply power gear.",
+   "products": [
+    {
+     "name": "Electrical systems",
+     "status": "Live",
+     "what": "Supply power gear."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Demand"
+    ],
+    "w": [
+     "Capacity"
+    ],
+    "o": [
+     "Grid and data centres"
+    ],
+    "t": [
+     "Cycles"
+    ]
+   },
+   "sources": [
+    "site_eaton"
+   ],
+   "updates": [],
+   "ticker": "ETN",
+   "aliases": [
+    "Eaton"
+   ]
+  },
+  {
+   "num": "50",
+   "slug": "applied-digital",
+   "name": "Applied Digital",
+   "group": "Data centres, power and cooling",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Applied Digital builds and leases AI data centres.",
+   "aim": "Lease AI campuses.",
+   "products": [
+    {
+     "name": "HPC campuses",
+     "status": "Live",
+     "what": "Lease AI campuses."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Contracts"
+    ],
+    "w": [
+     "Debt"
+    ],
+    "o": [
+     "More tenants"
+    ],
+    "t": [
+     "Concentration"
+    ]
+   },
+   "sources": [
+    "site_applied-digital"
+   ],
+   "updates": [],
+   "ticker": "APLD",
+   "aliases": [
+    "Applied Digital"
+   ]
+  },
+  {
+   "num": "51",
+   "slug": "terawulf",
+   "name": "TeraWulf",
+   "group": "Data centres, power and cooling",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "TeraWulf leases AI data centres to Fluidstack and Anthropic; HPC leases were 83% of Q3 2026 revenue.",
+   "aim": "Develop AI campuses.",
+   "products": [
+    {
+     "name": "HPC leases",
+     "status": "Live",
+     "what": "Develop AI campuses."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Google-backed leases"
+    ],
+    "w": [
+     "Debt"
+    ],
+    "o": [
+     "Anthropic lease"
+    ],
+    "t": [
+     "Delays"
+    ]
+   },
+   "sources": [
+    "site_terawulf",
+    "wulf"
+   ],
+   "updates": [],
+   "ticker": "WULF",
+   "aliases": [
+    "TeraWulf"
+   ]
+  },
+  {
+   "num": "52",
+   "slug": "hut-8",
+   "name": "Hut 8",
+   "group": "Data centres, power and cooling",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Hut 8 is building AI campuses, including a $7bn, 15-year lease at River Bend.",
+   "aim": "Build power-first AI campuses.",
+   "products": [
+    {
+     "name": "AI infrastructure",
+     "status": "Live",
+     "what": "Build power-first AI campuses."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Long lease"
+    ],
+    "w": [
+     "Execution"
+    ],
+    "o": [
+     "Power"
+    ],
+    "t": [
+     "Bitcoin exposure"
+    ]
+   },
+   "sources": [
+    "hut",
+    "site_hut-8"
+   ],
+   "updates": [],
+   "ticker": "HUT",
+   "aliases": [
+    "Hut 8"
+   ]
+  },
+  {
+   "num": "53",
+   "slug": "arista",
+   "name": "Arista Networks",
+   "group": "Networking",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Arista sells Ethernet switches for AI clusters.",
+   "aim": "Win AI networking.",
+   "products": [
+    {
+     "name": "Switches",
+     "status": "Live",
+     "what": "Win AI networking."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Cloud customers"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Ethernet for AI"
+    ],
+    "t": [
+     "NVIDIA networking"
+    ]
+   },
+   "sources": [
+    "site_arista"
+   ],
+   "updates": [],
+   "ticker": "ANET",
+   "aliases": [
+    "Arista Networks"
+   ]
+  },
+  {
+   "num": "54",
+   "slug": "cisco",
+   "name": "Cisco",
+   "group": "Networking",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Cisco sells networking and security, with growing AI infrastructure orders.",
+   "aim": "Capture enterprise AI networking.",
+   "products": [
+    {
+     "name": "Networking",
+     "status": "Live",
+     "what": "Capture enterprise AI networking."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Installed base"
+    ],
+    "w": [
+     "Slower growth"
+    ],
+    "o": [
+     "AI orders"
+    ],
+    "t": [
+     "Arista"
+    ]
+   },
+   "sources": [
+    "site_cisco"
+   ],
+   "updates": [],
+   "ticker": "CSCO",
+   "aliases": [
+    "Cisco"
+   ]
+  },
+  {
+   "num": "55",
+   "slug": "celestica",
+   "name": "Celestica",
+   "group": "Networking",
+   "hq": "Canada",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Celestica builds networking and server hardware for hyperscalers.",
+   "aim": "Manufacture AI hardware.",
+   "products": [
+    {
+     "name": "Switches and servers",
+     "status": "Live",
+     "what": "Manufacture AI hardware."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Hyperscaler ties"
+    ],
+    "w": [
+     "Thin margins"
+    ],
+    "o": [
+     "Custom hardware"
+    ],
+    "t": [
+     "Concentration"
+    ]
+   },
+   "sources": [
+    "site_celestica"
+   ],
+   "updates": [],
+   "ticker": "CLS",
+   "aliases": [
+    "Celestica"
+   ]
+  },
+  {
+   "num": "56",
+   "slug": "coherent",
+   "name": "Coherent",
+   "group": "Networking",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Coherent makes optical transceivers for data centres.",
+   "aim": "Supply AI optics.",
+   "products": [
+    {
+     "name": "Transceivers",
+     "status": "Live",
+     "what": "Supply AI optics."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Technology"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "800G/1.6T"
+    ],
+    "t": [
+     "Price pressure"
+    ]
+   },
+   "sources": [
+    "site_coherent"
+   ],
+   "updates": [],
+   "ticker": "COHR",
+   "aliases": [
+    "Coherent"
+   ]
+  },
+  {
+   "num": "57",
+   "slug": "credo",
+   "name": "Credo",
+   "group": "Networking",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Credo makes connectivity chips and active electrical cables.",
+   "aim": "Connect AI racks.",
+   "products": [
+    {
+     "name": "Cables and chips",
+     "status": "Live",
+     "what": "Connect AI racks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Growth"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Rack scale"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_credo"
+   ],
+   "updates": [],
+   "ticker": "CRDO",
+   "aliases": [
+    "Credo"
+   ]
+  },
+  {
+   "num": "58",
+   "slug": "lumentum",
+   "name": "Lumentum (agreed sale to Marvell)",
+   "group": "Networking",
+   "hq": "US",
+   "layers": [
+    "Physical infrastructure"
+   ],
+   "models": [],
+   "summary": "Lumentum makes optical components and agreed to be bought by Marvell.",
+   "aim": "Supply AI optics.",
+   "products": [
+    {
+     "name": "Lasers and optics",
+     "status": "Live",
+     "what": "Supply AI optics."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Technology"
+    ],
+    "w": [
+     "Deal pending"
+    ],
+    "o": [
+     "Optical demand"
+    ],
+    "t": [
+     "Integration"
+    ]
+   },
+   "sources": [
+    "site_lumentum"
+   ],
+   "updates": [],
+   "ticker": "LITE",
+   "aliases": [
+    "Lumentum (agreed sale to Marvell)"
+   ]
+  },
+  {
+   "num": "59",
+   "slug": "databricks",
+   "name": "Databricks",
+   "group": "Data and developer tools",
+   "hq": "US",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "Databricks is a data and AI platform for enterprises.",
+   "aim": "Be the enterprise data and AI platform.",
+   "products": [
+    {
+     "name": "Lakehouse",
+     "status": "Live",
+     "what": "Be the enterprise data and AI platform."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Growth"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "AI agents"
+    ],
+    "t": [
+     "Snowflake"
+    ]
+   },
+   "sources": [
+    "site_databricks"
+   ],
+   "updates": [],
+   "aliases": [
+    "Databricks"
+   ]
+  },
+  {
+   "num": "60",
+   "slug": "snowflake",
+   "name": "Snowflake",
+   "group": "Data and developer tools",
+   "hq": "US",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "Snowflake is a cloud data platform adding AI features.",
+   "aim": "Bring AI to enterprise data.",
+   "products": [
+    {
+     "name": "Data cloud",
+     "status": "Live",
+     "what": "Bring AI to enterprise data."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Customers"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "AI workloads"
+    ],
+    "t": [
+     "Databricks"
+    ]
+   },
+   "sources": [
+    "site_snowflake"
+   ],
+   "updates": [],
+   "ticker": "SNOW",
+   "aliases": [
+    "Snowflake"
+   ]
+  },
+  {
+   "num": "61",
+   "slug": "scale-ai",
+   "name": "Scale AI",
+   "group": "Data and developer tools",
+   "hq": "US",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "Scale AI provides training data and evaluation for AI labs; Meta took a large stake in 2025.",
+   "aim": "Supply data for AI.",
+   "products": [
+    {
+     "name": "Data labelling",
+     "status": "Live",
+     "what": "Supply data for AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Lab relationships"
+    ],
+    "w": [
+     "Customer loss after Meta deal"
+    ],
+    "o": [
+     "Government"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_scale-ai"
+   ],
+   "updates": [],
+   "aliases": [
+    "Scale AI"
+   ]
+  },
+  {
+   "num": "62",
+   "slug": "hugging-face",
+   "name": "Hugging Face",
+   "group": "Data and developer tools",
+   "hq": "US / France",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "Hugging Face hosts open models and datasets.",
+   "aim": "Be the home of open AI.",
+   "products": [
+    {
+     "name": "Model hub",
+     "status": "Live",
+     "what": "Be the home of open AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Community"
+    ],
+    "w": [
+     "Monetisation"
+    ],
+    "o": [
+     "Enterprise"
+    ],
+    "t": [
+     "Cloud providers"
+    ]
+   },
+   "sources": [
+    "site_hugging-face"
+   ],
+   "updates": [],
+   "aliases": [
+    "Hugging Face"
+   ]
+  },
+  {
+   "num": "63",
+   "slug": "pinecone",
+   "name": "Pinecone",
+   "group": "Data and developer tools",
+   "hq": "US",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "Pinecone sells a vector database for AI search.",
+   "aim": "Power retrieval for AI apps.",
+   "products": [
+    {
+     "name": "Vector database",
+     "status": "Live",
+     "what": "Power retrieval for AI apps."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Focus"
+    ],
+    "w": [
+     "Databases adding vectors"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_pinecone"
+   ],
+   "updates": [],
+   "aliases": [
+    "Pinecone"
+   ]
+  },
+  {
+   "num": "64",
+   "slug": "langchain",
+   "name": "LangChain",
+   "group": "Data and developer tools",
+   "hq": "US",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "LangChain builds frameworks and tools for AI agents.",
+   "aim": "Be the agent toolkit.",
+   "products": [
+    {
+     "name": "LangChain, LangGraph",
+     "status": "Live",
+     "what": "Be the agent toolkit."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer adoption"
+    ],
+    "w": [
+     "Monetisation"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Labs' own tools"
+    ]
+   },
+   "sources": [
+    "site_langchain"
+   ],
+   "updates": [],
+   "aliases": [
+    "LangChain"
+   ]
+  },
+  {
+   "num": "65",
+   "slug": "weights-biases",
+   "name": "Weights & Biases (CoreWeave)",
+   "group": "Data and developer tools",
+   "hq": "US",
+   "layers": [
+    "Data and tooling"
+   ],
+   "models": [],
+   "summary": "Weights & Biases, owned by CoreWeave, tracks model training experiments.",
+   "aim": "Tool up AI developers.",
+   "products": [
+    {
+     "name": "Experiment tracking",
+     "status": "Live",
+     "what": "Tool up AI developers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer base"
+    ],
+    "w": [
+     "Inside CoreWeave"
+    ],
+    "o": [
+     "Cross-selling"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_weights-biases"
+   ],
+   "updates": [],
+   "aliases": [
+    "Weights & Biases (CoreWeave)"
+   ]
+  },
+  {
+   "num": "66",
+   "slug": "cursor",
+   "name": "Cursor (Anysphere)",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Cursor is an AI code editor and one of the fastest-growing AI apps.",
+   "aim": "Lead AI coding.",
+   "products": [
+    {
+     "name": "Cursor",
+     "status": "Live",
+     "what": "Lead AI coding."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer adoption"
+    ],
+    "w": [
+     "Depends on others' models"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Labs' own coding tools"
+    ]
+   },
+   "sources": [
+    "site_cursor"
+   ],
+   "updates": [],
+   "aliases": [
+    "Cursor (Anysphere)"
+   ]
+  },
+  {
+   "num": "67",
+   "slug": "perplexity",
+   "name": "Perplexity",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Perplexity is an AI answer engine and browser.",
+   "aim": "Challenge search.",
+   "products": [
+    {
+     "name": "Perplexity, Comet",
+     "status": "Live",
+     "what": "Challenge search."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Product"
+    ],
+    "w": [
+     "Publisher disputes"
+    ],
+    "o": [
+     "Ads and browser"
+    ],
+    "t": [
+     "Google"
+    ]
+   },
+   "sources": [
+    "site_perplexity"
+   ],
+   "updates": [],
+   "aliases": [
+    "Perplexity"
+   ]
+  },
+  {
+   "num": "68",
+   "slug": "harvey",
+   "name": "Harvey",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Harvey sells AI for law firms.",
+   "aim": "Lead legal AI.",
+   "products": [
+    {
+     "name": "Harvey",
+     "status": "Live",
+     "what": "Lead legal AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Law-firm adoption"
+    ],
+    "w": [
+     "Vertical"
+    ],
+    "o": [
+     "Professional services"
+    ],
+    "t": [
+     "Labs"
+    ]
+   },
+   "sources": [
+    "site_harvey"
+   ],
+   "updates": [],
+   "aliases": [
+    "Harvey"
+   ]
+  },
+  {
+   "num": "69",
+   "slug": "glean",
+   "name": "Glean",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Glean sells enterprise search and agents.",
+   "aim": "Be the work assistant.",
+   "products": [
+    {
+     "name": "Glean",
+     "status": "Live",
+     "what": "Be the work assistant."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise search"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Microsoft"
+    ]
+   },
+   "sources": [
+    "site_glean"
+   ],
+   "updates": [],
+   "aliases": [
+    "Glean"
+   ]
+  },
+  {
+   "num": "70",
+   "slug": "sierra",
+   "name": "Sierra",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Sierra builds customer-service AI agents.",
+   "aim": "Lead customer-service agents.",
+   "products": [
+    {
+     "name": "Sierra agents",
+     "status": "Live",
+     "what": "Lead customer-service agents."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise clients"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Big vendors"
+    ]
+   },
+   "sources": [
+    "site_sierra"
+   ],
+   "updates": [],
+   "aliases": [
+    "Sierra"
+   ]
+  },
+  {
+   "num": "71",
+   "slug": "cognition",
+   "name": "Cognition",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Cognition makes Devin, an AI software engineer, and owns Windsurf.",
+   "aim": "Automate software work.",
+   "products": [
+    {
+     "name": "Devin",
+     "status": "Live",
+     "what": "Automate software work."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Agent focus"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Enterprise"
+    ],
+    "t": [
+     "Labs"
+    ]
+   },
+   "sources": [
+    "site_cognition"
+   ],
+   "updates": [],
+   "aliases": [
+    "Cognition"
+   ]
+  },
+  {
+   "num": "72",
+   "slug": "palantir",
+   "name": "Palantir",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Palantir sells data and AI platforms to governments and companies.",
+   "aim": "Run AI in operations.",
+   "products": [
+    {
+     "name": "Foundry, AIP",
+     "status": "Live",
+     "what": "Run AI in operations."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Government ties"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Commercial AI"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_palantir"
+   ],
+   "updates": [],
+   "ticker": "PLTR",
+   "aliases": [
+    "Palantir"
+   ]
+  },
+  {
+   "num": "73",
+   "slug": "servicenow",
+   "name": "ServiceNow",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "ServiceNow sells workflow software with AI agents.",
+   "aim": "Automate enterprise workflows.",
+   "products": [
+    {
+     "name": "Now Platform",
+     "status": "Live",
+     "what": "Automate enterprise workflows."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise base"
+    ],
+    "w": [
+     "AI disruption"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "Labs"
+    ]
+   },
+   "sources": [
+    "site_servicenow"
+   ],
+   "updates": [],
+   "ticker": "NOW",
+   "aliases": [
+    "ServiceNow"
+   ]
+  },
+  {
+   "num": "74",
+   "slug": "bittensor",
+   "name": "Bittensor",
+   "group": "Decentralised compute",
+   "hq": "Global",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Bittensor is a network of AI subnets rewarded with TAO tokens.",
+   "aim": "Open AI market.",
+   "products": [
+    {
+     "name": "Subnets",
+     "status": "Live",
+     "what": "Open AI market."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Ecosystem"
+    ],
+    "w": [
+     "Quality"
+    ],
+    "o": [
+     "Decentralised AI"
+    ],
+    "t": [
+     "Big labs"
+    ]
+   },
+   "sources": [
+    "site_bittensor"
+   ],
+   "updates": [],
+   "aliases": [
+    "Bittensor"
+   ]
+  },
+  {
+   "num": "75",
+   "slug": "io-net",
+   "name": "io.net",
+   "group": "Decentralised compute",
+   "hq": "Global",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "io.net is a decentralised GPU cloud.",
+   "aim": "Cheaper GPUs.",
+   "products": [
+    {
+     "name": "GPU cloud",
+     "status": "Live",
+     "what": "Cheaper GPUs."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Price"
+    ],
+    "w": [
+     "Reliability"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "Clouds"
+    ]
+   },
+   "sources": [
+    "site_io-net"
+   ],
+   "updates": [],
+   "aliases": [
+    "io.net"
+   ]
+  },
+  {
+   "num": "76",
+   "slug": "akash",
+   "name": "Akash Network",
+   "group": "Decentralised compute",
+   "hq": "Global",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Akash is a decentralised cloud marketplace for GPUs.",
+   "aim": "Open GPU marketplace.",
+   "products": [
+    {
+     "name": "Akash",
+     "status": "Live",
+     "what": "Open GPU marketplace."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Price"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "Clouds"
+    ]
+   },
+   "sources": [
+    "site_akash"
+   ],
+   "updates": [],
+   "aliases": [
+    "Akash Network"
+   ]
+  },
+  {
+   "num": "77",
+   "slug": "render",
+   "name": "Render Network",
+   "group": "Decentralised compute",
+   "hq": "Global",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Render is a decentralised GPU network for rendering and AI.",
+   "aim": "Sell spare GPUs.",
+   "products": [
+    {
+     "name": "Render",
+     "status": "Live",
+     "what": "Sell spare GPUs."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Creative users"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "AI"
+    ],
+    "t": [
+     "Clouds"
+    ]
+   },
+   "sources": [
+    "site_render"
+   ],
+   "updates": [],
+   "aliases": [
+    "Render Network"
+   ]
+  },
+  {
+   "num": "78",
+   "slug": "gensyn",
+   "name": "Gensyn",
+   "group": "Decentralised compute",
+   "hq": "Global",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Gensyn builds a network for decentralised model training.",
+   "aim": "Train models on shared hardware.",
+   "products": [
+    {
+     "name": "Gensyn",
+     "status": "Live",
+     "what": "Train models on shared hardware."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Novel"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Open training"
+    ],
+    "t": [
+     "Centralised labs"
+    ]
+   },
+   "sources": [
+    "site_gensyn"
+   ],
+   "updates": [],
+   "aliases": [
+    "Gensyn"
+   ]
+  },
+  {
+   "num": "79",
+   "slug": "aethir",
+   "name": "Aethir",
+   "group": "Decentralised compute",
+   "hq": "Global",
+   "layers": [
+    "Cloud and compute"
+   ],
+   "models": [],
+   "summary": "Aethir is a decentralised GPU cloud for AI and gaming.",
+   "aim": "Supply enterprise GPUs.",
+   "products": [
+    {
+     "name": "Aethir",
+     "status": "Live",
+     "what": "Supply enterprise GPUs."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise focus"
+    ],
+    "w": [
+     "Token model"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "Clouds"
+    ]
+   },
+   "sources": [
+    "site_aethir"
+   ],
+   "updates": [],
+   "aliases": [
+    "Aethir"
+   ]
+  },
+  {
+   "num": "80",
+   "slug": "salesforce",
+   "name": "Salesforce",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Salesforce sells CRM software with Agentforce AI agents.",
+   "aim": "Lead AI agents in CRM.",
+   "products": [
+    {
+     "name": "Agentforce",
+     "status": "Live",
+     "what": "Lead AI agents in CRM."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Customer base"
+    ],
+    "w": [
+     "Seat-based pricing risk"
+    ],
+    "o": [
+     "Agents"
+    ],
+    "t": [
+     "AI-native rivals"
+    ]
+   },
+   "sources": [
+    "site_salesforce"
+   ],
+   "updates": [],
+   "ticker": "CRM",
+   "aliases": [
+    "Salesforce"
+   ]
+  },
+  {
+   "num": "81",
+   "slug": "adobe",
+   "name": "Adobe",
+   "group": "AI applications and agents",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Adobe sells creative and document software with Firefly AI.",
+   "aim": "Keep creatives on Adobe.",
+   "products": [
+    {
+     "name": "Creative Cloud, Firefly",
+     "status": "Live",
+     "what": "Keep creatives on Adobe."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Installed base"
+    ],
+    "w": [
+     "AI image rivals"
+    ],
+    "o": [
+     "AI features"
+    ],
+    "t": [
+     "Disruption"
+    ]
+   },
+   "sources": [
+    "site_adobe"
+   ],
+   "updates": [],
+   "ticker": "ADBE",
+   "aliases": [
+    "Adobe"
+   ]
+  }
+ ],
+ "sources": {
+  "capex": {
+   "url": "https://www.mobileworldlive.com/ai-cloud/ai-spending-spree-closes-in-on-1-trillion/",
+   "publisher": "Mobile World Live (MTN Consulting)",
+   "date": "2026-11",
+   "title": "AI spending spree closes in on $1 trillion"
+  },
+  "labs": {
+   "url": "https://fourweekmba.com/ai-openai-vs-anthropic-run-rates-in-2026-50b-vs-81b-charted/",
+   "publisher": "FourWeekMBA",
+   "date": "2026-12",
+   "title": "OpenAI vs Anthropic run-rates in 2026"
+  },
+  "labs_acct": {
+   "url": "https://news.bgov.com/securities-law/black-box-revenue-from-anthropic-and-openai-stumps-traders",
+   "publisher": "Bloomberg Government",
+   "date": "2026-10-09",
+   "title": "Black-box revenue from Anthropic and OpenAI"
+  },
+  "msft_ai": {
+   "url": "https://statista.com/chart/35046/capital-expenditure-of-meta-alphabet-amazon-and-microsoft/",
+   "publisher": "Statista",
+   "date": "2026-05",
+   "title": "Capital expenditure of Meta, Alphabet, Amazon and Microsoft"
+  },
+  "iren": {
+   "url": "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000065/irenreportsq1-fy27result.htm",
+   "publisher": "IREN (SEC 8-K)",
+   "date": "2026-11-05",
+   "title": "IREN Reports Q1 FY27 Results"
+  },
+  "wulf": {
+   "url": "https://blockspace.media/insight/terawulf-third-quarter-earnings-2026/",
+   "publisher": "Blockspace",
+   "date": "2026-11-06",
+   "title": "TeraWulf books $63M in Q3 HPC lease revenue"
+  },
+  "hut": {
+   "url": "https://www.coindesk.com/markets/2026/03/27/bitcoin-miners-are-becoming-ai-companies-and-selling-their-btc-to-fund-the-transition",
+   "publisher": "CoinDesk",
+   "date": "2026-03-27",
+   "title": "Bitcoin miners are becoming AI companies"
+  },
+  "site_openai": {
+   "url": "https://openai.com",
+   "publisher": "OpenAI",
+   "date": "",
+   "title": "OpenAI official site"
+  },
+  "site_anthropic": {
+   "url": "https://www.anthropic.com",
+   "publisher": "Anthropic",
+   "date": "",
+   "title": "Anthropic official site"
+  },
+  "site_google-deepmind": {
+   "url": "https://deepmind.google",
+   "publisher": "Google DeepMind",
+   "date": "",
+   "title": "Google DeepMind official site"
+  },
+  "site_meta": {
+   "url": "https://ai.meta.com",
+   "publisher": "Meta",
+   "date": "",
+   "title": "Meta official site"
+  },
+  "site_xai": {
+   "url": "https://x.ai",
+   "publisher": "xAI",
+   "date": "",
+   "title": "xAI official site"
+  },
+  "site_mistral-ai": {
+   "url": "https://mistral.ai",
+   "publisher": "Mistral AI",
+   "date": "",
+   "title": "Mistral AI official site"
+  },
+  "site_deepseek": {
+   "url": "https://www.deepseek.com",
+   "publisher": "DeepSeek",
+   "date": "",
+   "title": "DeepSeek official site"
+  },
+  "site_moonshot-ai": {
+   "url": "https://www.moonshot.cn",
+   "publisher": "Moonshot AI",
+   "date": "",
+   "title": "Moonshot AI official site"
+  },
+  "site_alibaba-qwen": {
+   "url": "https://qwenlm.github.io",
+   "publisher": "Alibaba Qwen",
+   "date": "",
+   "title": "Alibaba Qwen official site"
+  },
+  "site_cohere": {
+   "url": "https://cohere.com",
+   "publisher": "Cohere",
+   "date": "",
+   "title": "Cohere official site"
+  },
+  "site_ai21-labs": {
+   "url": "https://www.ai21.com",
+   "publisher": "AI21 Labs",
+   "date": "",
+   "title": "AI21 Labs official site"
+  },
+  "site_reka": {
+   "url": "https://www.reka.ai",
+   "publisher": "Reka",
+   "date": "",
+   "title": "Reka official site"
+  },
+  "site_black-forest-labs": {
+   "url": "https://bfl.ai",
+   "publisher": "Black Forest Labs",
+   "date": "",
+   "title": "Black Forest Labs official site"
+  },
+  "site_stability-ai": {
+   "url": "https://stability.ai",
+   "publisher": "Stability AI",
+   "date": "",
+   "title": "Stability AI official site"
+  },
+  "site_midjourney": {
+   "url": "https://www.midjourney.com",
+   "publisher": "Midjourney",
+   "date": "",
+   "title": "Midjourney official site"
+  },
+  "site_elevenlabs": {
+   "url": "https://elevenlabs.io",
+   "publisher": "ElevenLabs",
+   "date": "",
+   "title": "ElevenLabs official site"
+  },
+  "site_nvidia": {
+   "url": "https://www.nvidia.com",
+   "publisher": "NVIDIA",
+   "date": "",
+   "title": "NVIDIA official site"
+  },
+  "site_amd": {
+   "url": "https://www.amd.com",
+   "publisher": "AMD",
+   "date": "",
+   "title": "AMD official site"
+  },
+  "site_broadcom": {
+   "url": "https://www.broadcom.com",
+   "publisher": "Broadcom",
+   "date": "",
+   "title": "Broadcom official site"
+  },
+  "site_marvell": {
+   "url": "https://www.marvell.com",
+   "publisher": "Marvell",
+   "date": "",
+   "title": "Marvell official site"
+  },
+  "site_intel": {
+   "url": "https://www.intel.com",
+   "publisher": "Intel",
+   "date": "",
+   "title": "Intel official site"
+  },
+  "site_cerebras": {
+   "url": "https://www.cerebras.ai",
+   "publisher": "Cerebras",
+   "date": "",
+   "title": "Cerebras official site"
+  },
+  "site_groq": {
+   "url": "https://groq.com",
+   "publisher": "Groq",
+   "date": "",
+   "title": "Groq official site"
+  },
+  "site_tenstorrent": {
+   "url": "https://tenstorrent.com",
+   "publisher": "Tenstorrent",
+   "date": "",
+   "title": "Tenstorrent official site"
+  },
+  "site_tsmc": {
+   "url": "https://www.tsmc.com",
+   "publisher": "TSMC",
+   "date": "",
+   "title": "TSMC official site"
+  },
+  "site_sk-hynix": {
+   "url": "https://www.skhynix.com",
+   "publisher": "SK Hynix",
+   "date": "",
+   "title": "SK Hynix official site"
+  },
+  "site_samsung-electronics": {
+   "url": "https://www.samsung.com",
+   "publisher": "Samsung Electronics",
+   "date": "",
+   "title": "Samsung Electronics official site"
+  },
+  "site_micron": {
+   "url": "https://www.micron.com",
+   "publisher": "Micron",
+   "date": "",
+   "title": "Micron official site"
+  },
+  "site_asml": {
+   "url": "https://www.asml.com",
+   "publisher": "ASML",
+   "date": "",
+   "title": "ASML official site"
+  },
+  "site_applied-materials": {
+   "url": "https://www.appliedmaterials.com",
+   "publisher": "Applied Materials",
+   "date": "",
+   "title": "Applied Materials official site"
+  },
+  "site_lam-research": {
+   "url": "https://www.lamresearch.com",
+   "publisher": "Lam Research",
+   "date": "",
+   "title": "Lam Research official site"
+  },
+  "site_sandisk": {
+   "url": "https://www.sandisk.com",
+   "publisher": "SanDisk",
+   "date": "",
+   "title": "SanDisk official site"
+  },
+  "site_microsoft": {
+   "url": "https://www.microsoft.com",
+   "publisher": "Microsoft",
+   "date": "",
+   "title": "Microsoft official site"
+  },
+  "site_amazon": {
+   "url": "https://aws.amazon.com",
+   "publisher": "Amazon",
+   "date": "",
+   "title": "Amazon official site"
+  },
+  "site_alphabet": {
+   "url": "https://cloud.google.com",
+   "publisher": "Alphabet",
+   "date": "",
+   "title": "Alphabet official site"
+  },
+  "site_oracle": {
+   "url": "https://www.oracle.com/cloud",
+   "publisher": "Oracle",
+   "date": "",
+   "title": "Oracle official site"
+  },
+  "site_alibaba-cloud": {
+   "url": "https://www.alibabacloud.com",
+   "publisher": "Alibaba Cloud",
+   "date": "",
+   "title": "Alibaba Cloud official site"
+  },
+  "site_coreweave": {
+   "url": "https://www.coreweave.com",
+   "publisher": "CoreWeave",
+   "date": "",
+   "title": "CoreWeave official site"
+  },
+  "site_nebius": {
+   "url": "https://nebius.com",
+   "publisher": "Nebius",
+   "date": "",
+   "title": "Nebius official site"
+  },
+  "site_iren": {
+   "url": "https://iren.com",
+   "publisher": "IREN",
+   "date": "",
+   "title": "IREN official site"
+  },
+  "site_lambda": {
+   "url": "https://lambda.ai",
+   "publisher": "Lambda",
+   "date": "",
+   "title": "Lambda official site"
+  },
+  "site_crusoe": {
+   "url": "https://www.crusoe.ai",
+   "publisher": "Crusoe",
+   "date": "",
+   "title": "Crusoe official site"
+  },
+  "site_together-ai": {
+   "url": "https://www.together.ai",
+   "publisher": "Together AI",
+   "date": "",
+   "title": "Together AI official site"
+  },
+  "site_vultr": {
+   "url": "https://www.vultr.com",
+   "publisher": "Vultr",
+   "date": "",
+   "title": "Vultr official site"
+  },
+  "site_equinix": {
+   "url": "https://www.equinix.com",
+   "publisher": "Equinix",
+   "date": "",
+   "title": "Equinix official site"
+  },
+  "site_digital-realty": {
+   "url": "https://www.digitalrealty.com",
+   "publisher": "Digital Realty",
+   "date": "",
+   "title": "Digital Realty official site"
+  },
+  "site_vertiv": {
+   "url": "https://www.vertiv.com",
+   "publisher": "Vertiv",
+   "date": "",
+   "title": "Vertiv official site"
+  },
+  "site_schneider-electric": {
+   "url": "https://www.se.com",
+   "publisher": "Schneider Electric",
+   "date": "",
+   "title": "Schneider Electric official site"
+  },
+  "site_eaton": {
+   "url": "https://www.eaton.com",
+   "publisher": "Eaton",
+   "date": "",
+   "title": "Eaton official site"
+  },
+  "site_applied-digital": {
+   "url": "https://www.applieddigital.com",
+   "publisher": "Applied Digital",
+   "date": "",
+   "title": "Applied Digital official site"
+  },
+  "site_terawulf": {
+   "url": "https://www.terawulf.com",
+   "publisher": "TeraWulf",
+   "date": "",
+   "title": "TeraWulf official site"
+  },
+  "site_hut-8": {
+   "url": "https://hut8.com",
+   "publisher": "Hut 8",
+   "date": "",
+   "title": "Hut 8 official site"
+  },
+  "site_arista": {
+   "url": "https://www.arista.com",
+   "publisher": "Arista Networks",
+   "date": "",
+   "title": "Arista Networks official site"
+  },
+  "site_cisco": {
+   "url": "https://www.cisco.com",
+   "publisher": "Cisco",
+   "date": "",
+   "title": "Cisco official site"
+  },
+  "site_celestica": {
+   "url": "https://www.celestica.com",
+   "publisher": "Celestica",
+   "date": "",
+   "title": "Celestica official site"
+  },
+  "site_coherent": {
+   "url": "https://www.coherent.com",
+   "publisher": "Coherent",
+   "date": "",
+   "title": "Coherent official site"
+  },
+  "site_credo": {
+   "url": "https://credosemi.com",
+   "publisher": "Credo",
+   "date": "",
+   "title": "Credo official site"
+  },
+  "site_lumentum": {
+   "url": "https://www.lumentum.com",
+   "publisher": "Lumentum",
+   "date": "",
+   "title": "Lumentum official site"
+  },
+  "site_databricks": {
+   "url": "https://www.databricks.com",
+   "publisher": "Databricks",
+   "date": "",
+   "title": "Databricks official site"
+  },
+  "site_snowflake": {
+   "url": "https://www.snowflake.com",
+   "publisher": "Snowflake",
+   "date": "",
+   "title": "Snowflake official site"
+  },
+  "site_scale-ai": {
+   "url": "https://scale.com",
+   "publisher": "Scale AI",
+   "date": "",
+   "title": "Scale AI official site"
+  },
+  "site_hugging-face": {
+   "url": "https://huggingface.co",
+   "publisher": "Hugging Face",
+   "date": "",
+   "title": "Hugging Face official site"
+  },
+  "site_pinecone": {
+   "url": "https://www.pinecone.io",
+   "publisher": "Pinecone",
+   "date": "",
+   "title": "Pinecone official site"
+  },
+  "site_langchain": {
+   "url": "https://www.langchain.com",
+   "publisher": "LangChain",
+   "date": "",
+   "title": "LangChain official site"
+  },
+  "site_weights-biases": {
+   "url": "https://wandb.ai",
+   "publisher": "Weights & Biases",
+   "date": "",
+   "title": "Weights & Biases official site"
+  },
+  "site_cursor": {
+   "url": "https://cursor.com",
+   "publisher": "Cursor",
+   "date": "",
+   "title": "Cursor official site"
+  },
+  "site_perplexity": {
+   "url": "https://www.perplexity.ai",
+   "publisher": "Perplexity",
+   "date": "",
+   "title": "Perplexity official site"
+  },
+  "site_harvey": {
+   "url": "https://www.harvey.ai",
+   "publisher": "Harvey",
+   "date": "",
+   "title": "Harvey official site"
+  },
+  "site_glean": {
+   "url": "https://www.glean.com",
+   "publisher": "Glean",
+   "date": "",
+   "title": "Glean official site"
+  },
+  "site_sierra": {
+   "url": "https://sierra.ai",
+   "publisher": "Sierra",
+   "date": "",
+   "title": "Sierra official site"
+  },
+  "site_cognition": {
+   "url": "https://cognition.ai",
+   "publisher": "Cognition",
+   "date": "",
+   "title": "Cognition official site"
+  },
+  "site_palantir": {
+   "url": "https://www.palantir.com",
+   "publisher": "Palantir",
+   "date": "",
+   "title": "Palantir official site"
+  },
+  "site_servicenow": {
+   "url": "https://www.servicenow.com",
+   "publisher": "ServiceNow",
+   "date": "",
+   "title": "ServiceNow official site"
+  },
+  "site_bittensor": {
+   "url": "https://bittensor.com",
+   "publisher": "Bittensor",
+   "date": "",
+   "title": "Bittensor official site"
+  },
+  "site_io-net": {
+   "url": "https://io.net",
+   "publisher": "io.net",
+   "date": "",
+   "title": "io.net official site"
+  },
+  "site_akash": {
+   "url": "https://akash.network",
+   "publisher": "Akash Network",
+   "date": "",
+   "title": "Akash Network official site"
+  },
+  "site_render": {
+   "url": "https://rendernetwork.com",
+   "publisher": "Render Network",
+   "date": "",
+   "title": "Render Network official site"
+  },
+  "site_gensyn": {
+   "url": "https://www.gensyn.ai",
+   "publisher": "Gensyn",
+   "date": "",
+   "title": "Gensyn official site"
+  },
+  "site_aethir": {
+   "url": "https://aethir.com",
+   "publisher": "Aethir",
+   "date": "",
+   "title": "Aethir official site"
+  },
+  "site_salesforce": {
+   "url": "https://www.salesforce.com",
+   "publisher": "Salesforce",
+   "date": "",
+   "title": "Salesforce official site"
+  },
+  "site_adobe": {
+   "url": "https://www.adobe.com",
+   "publisher": "Adobe",
+   "date": "",
+   "title": "Adobe official site"
+  }
+ }
+}

@@ -1,0 +1,2596 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "Energy investment is led by electricity: grids, renewables, storage and nuclear now take most of the money, while AI data centres are adding new demand.",
+  "figures": [
+   {
+    "label": "Global energy investment, 2026",
+    "value": "$3.4tn",
+    "note": "+5% on 2025 (IEA estimate)",
+    "url": "https://www.iea.org/reports/world-energy-investment-2026/regional-dashboards",
+    "publisher": "IEA"
+   },
+   {
+    "label": "Clean energy and grids",
+    "value": "$2.2tn",
+    "note": "vs about $1.2tn for oil, gas and coal",
+    "url": "https://iea.org/news/impacts-of-middle-east-conflict-set-to-reshape-energy-investment-plans-as-disruptions-put-focus-on-security",
+    "publisher": "IEA"
+   },
+   {
+    "label": "Renewable power investment",
+    "value": "~$665bn",
+    "note": "Solar $365bn, wind $200bn",
+    "url": "https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending",
+    "publisher": "Mercom (IEA)"
+   },
+   {
+    "label": "Data-centre electricity, 2025",
+    "value": "485 TWh",
+    "note": "1.5% of world demand; +17% in 2025",
+    "url": "https://iea.org/topics/artificial-intelligence",
+    "publisher": "IEA"
+   }
+  ],
+  "outlook": [
+   {
+    "text": "The IEA's base case sees data-centre electricity use roughly doubling to about 950 TWh by 2030, around 3% of global demand.",
+    "url": "https://iea.org/topics/artificial-intelligence",
+    "publisher": "IEA"
+   },
+   {
+    "text": "The IEA expects a further $4 trillion of data-centre-related spending by 2030.",
+    "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea",
+    "publisher": "S&P Global"
+   }
+  ]
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "exxonmobil",
+   "name": "ExxonMobil",
+   "group": "Oil and gas majors",
+   "hq": "US",
+   "layers": [
+    "Fuels"
+   ],
+   "models": [],
+   "summary": "ExxonMobil is the largest Western oil and gas producer, with big positions in Guyana and the Permian Basin.",
+   "aim": "Grow low-cost oil and gas output and chemicals.",
+   "products": [
+    {
+     "name": "Oil, gas, chemicals",
+     "status": "Live",
+     "what": "Grow low-cost oil and gas output and chemicals."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale and low costs"
+    ],
+    "w": [
+     "Exposure to oil prices"
+    ],
+    "o": [
+     "LNG and carbon capture"
+    ],
+    "t": [
+     "Energy transition"
+    ]
+   },
+   "sources": [
+    "site_exxonmobil"
+   ],
+   "updates": [],
+   "ticker": "XOM",
+   "aliases": [
+    "ExxonMobil"
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "chevron",
+   "name": "Chevron",
+   "group": "Oil and gas majors",
+   "hq": "US",
+   "layers": [
+    "Fuels"
+   ],
+   "models": [],
+   "summary": "Chevron is a US oil major that bought Hess, adding a stake in Guyana.",
+   "aim": "Grow cash flow from oil and gas.",
+   "products": [
+    {
+     "name": "Oil and gas",
+     "status": "Live",
+     "what": "Grow cash flow from oil and gas."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Strong balance sheet"
+    ],
+    "w": [
+     "Oil price exposure"
+    ],
+    "o": [
+     "Guyana"
+    ],
+    "t": [
+     "Transition"
+    ]
+   },
+   "sources": [
+    "site_chevron"
+   ],
+   "updates": [],
+   "ticker": "CVX",
+   "aliases": [
+    "Chevron"
+   ]
+  },
+  {
+   "num": "03",
+   "slug": "shell",
+   "name": "Shell",
+   "group": "Oil and gas majors",
+   "hq": "UK",
+   "layers": [
+    "Fuels"
+   ],
+   "models": [],
+   "summary": "Shell is a UK oil major and the world's largest LNG trader.",
+   "aim": "Focus on LNG and cash returns.",
+   "products": [
+    {
+     "name": "LNG, oil",
+     "status": "Live",
+     "what": "Focus on LNG and cash returns."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "LNG leadership"
+    ],
+    "w": [
+     "Past strategy shifts"
+    ],
+    "o": [
+     "Asian gas demand"
+    ],
+    "t": [
+     "Price swings"
+    ]
+   },
+   "sources": [
+    "site_shell"
+   ],
+   "updates": [],
+   "ticker": "SHEL",
+   "aliases": [
+    "Shell"
+   ]
+  },
+  {
+   "num": "04",
+   "slug": "bp",
+   "name": "BP",
+   "group": "Oil and gas majors",
+   "hq": "UK",
+   "layers": [
+    "Fuels"
+   ],
+   "models": [],
+   "summary": "BP has refocused on oil and gas after scaling back its clean-energy plans.",
+   "aim": "Restore returns through oil and gas.",
+   "products": [
+    {
+     "name": "Oil and gas",
+     "status": "Live",
+     "what": "Restore returns through oil and gas."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Assets and trading"
+    ],
+    "w": [
+     "Debt and strategy changes"
+    ],
+    "o": [
+     "Upstream growth"
+    ],
+    "t": [
+     "Activist pressure"
+    ]
+   },
+   "sources": [
+    "site_bp"
+   ],
+   "updates": [],
+   "ticker": "BP",
+   "aliases": [
+    "BP"
+   ]
+  },
+  {
+   "num": "05",
+   "slug": "totalenergies",
+   "name": "TotalEnergies",
+   "group": "Oil and gas majors",
+   "hq": "France",
+   "layers": [
+    "Fuels"
+   ],
+   "models": [],
+   "summary": "TotalEnergies combines oil, LNG and a growing power business.",
+   "aim": "Be a multi-energy company.",
+   "products": [
+    {
+     "name": "Oil, LNG, power",
+     "status": "Live",
+     "what": "Be a multi-energy company."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Balanced mix"
+    ],
+    "w": [
+     "Lower power returns"
+    ],
+    "o": [
+     "Integrated power"
+    ],
+    "t": [
+     "Price swings"
+    ]
+   },
+   "sources": [
+    "site_totalenergies"
+   ],
+   "updates": [],
+   "ticker": "TTE",
+   "aliases": [
+    "TotalEnergies"
+   ]
+  },
+  {
+   "num": "06",
+   "slug": "saudi-aramco",
+   "name": "Saudi Aramco",
+   "group": "Oil and gas majors",
+   "hq": "Saudi Arabia",
+   "layers": [
+    "Fuels"
+   ],
+   "models": [],
+   "summary": "Aramco is the world's largest oil producer.",
+   "aim": "Supply oil at the lowest cost.",
+   "products": [
+    {
+     "name": "Crude oil",
+     "status": "Live",
+     "what": "Supply oil at the lowest cost."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Lowest costs and reserves"
+    ],
+    "w": [
+     "State control"
+    ],
+    "o": [
+     "Gas growth"
+    ],
+    "t": [
+     "Regional conflict"
+    ]
+   },
+   "sources": [
+    "site_saudi-aramco"
+   ],
+   "updates": [],
+   "aliases": [
+    "Saudi Aramco"
+   ]
+  },
+  {
+   "num": "07",
+   "slug": "nextera-energy",
+   "name": "NextEra Energy",
+   "group": "Utilities",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "NextEra owns Florida Power & Light and the largest US renewables developer.",
+   "aim": "Build renewables and storage at scale.",
+   "products": [
+    {
+     "name": "Utility, renewables",
+     "status": "Live",
+     "what": "Build renewables and storage at scale."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale in renewables"
+    ],
+    "w": [
+     "Rate sensitivity"
+    ],
+    "o": [
+     "Data-centre demand"
+    ],
+    "t": [
+     "Policy changes"
+    ]
+   },
+   "sources": [
+    "site_nextera-energy"
+   ],
+   "updates": [],
+   "ticker": "NEE",
+   "aliases": [
+    "NextEra Energy"
+   ]
+  },
+  {
+   "num": "08",
+   "slug": "duke-energy",
+   "name": "Duke Energy",
+   "group": "Utilities",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Duke Energy is a large regulated utility in the Carolinas and Florida.",
+   "aim": "Grow its regulated asset base.",
+   "products": [
+    {
+     "name": "Regulated power",
+     "status": "Live",
+     "what": "Grow its regulated asset base."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Steady returns"
+    ],
+    "w": [
+     "Regulation"
+    ],
+    "o": [
+     "Load growth"
+    ],
+    "t": [
+     "Storm costs"
+    ]
+   },
+   "sources": [
+    "site_duke-energy"
+   ],
+   "updates": [],
+   "ticker": "DUK",
+   "aliases": [
+    "Duke Energy"
+   ]
+  },
+  {
+   "num": "09",
+   "slug": "southern-company",
+   "name": "Southern Company",
+   "group": "Utilities",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Southern Company runs utilities in the US South and Vogtle nuclear plant.",
+   "aim": "Meet data-centre load in the South.",
+   "products": [
+    {
+     "name": "Regulated power",
+     "status": "Live",
+     "what": "Meet data-centre load in the South."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Nuclear fleet"
+    ],
+    "w": [
+     "Past cost overruns"
+    ],
+    "o": [
+     "Load growth"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_southern-company"
+   ],
+   "updates": [],
+   "ticker": "SO",
+   "aliases": [
+    "Southern Company"
+   ]
+  },
+  {
+   "num": "10",
+   "slug": "dominion-energy",
+   "name": "Dominion Energy",
+   "group": "Utilities",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Dominion serves Virginia, the world's largest data-centre market.",
+   "aim": "Connect data centres in Virginia.",
+   "products": [
+    {
+     "name": "Regulated power",
+     "status": "Live",
+     "what": "Connect data centres in Virginia."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Data-centre location"
+    ],
+    "w": [
+     "Capex needs"
+    ],
+    "o": [
+     "Offshore wind"
+    ],
+    "t": [
+     "Cost recovery"
+    ]
+   },
+   "sources": [
+    "eai",
+    "site_dominion-energy"
+   ],
+   "updates": [],
+   "ticker": "D",
+   "aliases": [
+    "Dominion Energy"
+   ]
+  },
+  {
+   "num": "11",
+   "slug": "iberdrola",
+   "name": "Iberdrola",
+   "group": "Utilities",
+   "hq": "Spain",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Iberdrola is a global utility focused on networks and renewables.",
+   "aim": "Grow networks in the UK and US.",
+   "products": [
+    {
+     "name": "Networks, renewables",
+     "status": "Live",
+     "what": "Grow networks in the UK and US."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Network scale"
+    ],
+    "w": [
+     "Debt"
+    ],
+    "o": [
+     "Grid investment"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_iberdrola"
+   ],
+   "updates": [],
+   "aliases": [
+    "Iberdrola"
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "enel",
+   "name": "Enel",
+   "group": "Utilities",
+   "hq": "Italy",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Enel is Italy's largest utility with networks in Europe and Latin America.",
+   "aim": "Grow regulated networks.",
+   "products": [
+    {
+     "name": "Networks, generation",
+     "status": "Live",
+     "what": "Grow regulated networks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Debt"
+    ],
+    "o": [
+     "Grid spending"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_enel"
+   ],
+   "updates": [],
+   "aliases": [
+    "Enel"
+   ]
+  },
+  {
+   "num": "13",
+   "slug": "constellation-energy",
+   "name": "Constellation Energy",
+   "group": "Power producers selling to data centres",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Constellation runs the largest US nuclear fleet and signs power deals with tech firms; it agreed to buy Calpine.",
+   "aim": "Sell clean, firm power to data centres.",
+   "products": [
+    {
+     "name": "Nuclear and gas power",
+     "status": "Live",
+     "what": "Sell clean, firm power to data centres."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Nuclear fleet"
+    ],
+    "w": [
+     "Regulatory limits on co-location"
+    ],
+    "o": [
+     "Tech contracts"
+    ],
+    "t": [
+     "Power-price swings"
+    ]
+   },
+   "sources": [
+    "eai_nov",
+    "site_constellation-energy"
+   ],
+   "updates": [],
+   "ticker": "CEG",
+   "aliases": [
+    "Constellation Energy"
+   ]
+  },
+  {
+   "num": "14",
+   "slug": "vistra",
+   "name": "Vistra",
+   "group": "Power producers selling to data centres",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Vistra owns gas, nuclear and coal plants, mainly in Texas.",
+   "aim": "Sell power to data centres.",
+   "products": [
+    {
+     "name": "Power generation",
+     "status": "Live",
+     "what": "Sell power to data centres."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Texas position"
+    ],
+    "w": [
+     "Fossil exposure"
+    ],
+    "o": [
+     "Data-centre deals"
+    ],
+    "t": [
+     "Price swings"
+    ]
+   },
+   "sources": [
+    "eai_nov",
+    "site_vistra"
+   ],
+   "updates": [],
+   "ticker": "VST",
+   "aliases": [
+    "Vistra"
+   ]
+  },
+  {
+   "num": "15",
+   "slug": "talen-energy",
+   "name": "Talen Energy",
+   "group": "Power producers selling to data centres",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Talen owns the Susquehanna nuclear plant and supplies Amazon.",
+   "aim": "Sell firm power to hyperscalers.",
+   "products": [
+    {
+     "name": "Nuclear and gas",
+     "status": "Live",
+     "what": "Sell firm power to hyperscalers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Amazon contract"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "More deals"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "eai_nov",
+    "site_talen-energy"
+   ],
+   "updates": [],
+   "ticker": "TLN",
+   "aliases": [
+    "Talen Energy"
+   ]
+  },
+  {
+   "num": "16",
+   "slug": "nrg-energy",
+   "name": "NRG Energy",
+   "group": "Power producers selling to data centres",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "NRG sells power and home services, mainly in Texas.",
+   "aim": "Grow generation for new demand.",
+   "products": [
+    {
+     "name": "Power and retail",
+     "status": "Live",
+     "what": "Grow generation for new demand."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Retail base"
+    ],
+    "w": [
+     "Fuel costs"
+    ],
+    "o": [
+     "Load growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_nrg-energy"
+   ],
+   "updates": [],
+   "ticker": "NRG",
+   "aliases": [
+    "NRG Energy"
+   ]
+  },
+  {
+   "num": "17",
+   "slug": "cameco",
+   "name": "Cameco",
+   "group": "Nuclear and fuel",
+   "hq": "Canada",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Cameco mines and processes uranium and co-owns Westinghouse.",
+   "aim": "Supply fuel for new nuclear.",
+   "products": [
+    {
+     "name": "Uranium",
+     "status": "Live",
+     "what": "Supply fuel for new nuclear."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Top-tier mines"
+    ],
+    "w": [
+     "Price cycles"
+    ],
+    "o": [
+     "Reactor build-out"
+    ],
+    "t": [
+     "Supply shocks"
+    ]
+   },
+   "sources": [
+    "site_cameco"
+   ],
+   "updates": [],
+   "ticker": "CCJ",
+   "aliases": [
+    "Cameco"
+   ]
+  },
+  {
+   "num": "18",
+   "slug": "centrus-energy",
+   "name": "Centrus Energy",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Centrus enriches uranium, including HALEU for advanced reactors.",
+   "aim": "Build US enrichment.",
+   "products": [
+    {
+     "name": "Enrichment",
+     "status": "Live",
+     "what": "Build US enrichment."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "US enrichment role"
+    ],
+    "w": [
+     "Small scale"
+    ],
+    "o": [
+     "HALEU demand"
+    ],
+    "t": [
+     "Government dependence"
+    ]
+   },
+   "sources": [
+    "site_centrus-energy"
+   ],
+   "updates": [],
+   "ticker": "LEU",
+   "aliases": [
+    "Centrus Energy"
+   ]
+  },
+  {
+   "num": "19",
+   "slug": "westinghouse",
+   "name": "Westinghouse",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Westinghouse designs the AP1000 reactor and supplies nuclear fuel and services.",
+   "aim": "Build new large reactors.",
+   "products": [
+    {
+     "name": "AP1000",
+     "status": "Live",
+     "what": "Build new large reactors."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Proven design"
+    ],
+    "w": [
+     "Past cost overruns"
+    ],
+    "o": [
+     "New builds"
+    ],
+    "t": [
+     "Delivery risk"
+    ]
+   },
+   "sources": [
+    "site_westinghouse"
+   ],
+   "updates": [],
+   "aliases": [
+    "Westinghouse"
+   ]
+  },
+  {
+   "num": "20",
+   "slug": "oklo",
+   "name": "Oklo",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Oklo is developing small fast reactors to sell power directly.",
+   "aim": "Sell power from small reactors.",
+   "products": [
+    {
+     "name": "Aurora powerhouse",
+     "status": "Live",
+     "what": "Sell power from small reactors."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Customer interest"
+    ],
+    "w": [
+     "No revenue yet"
+    ],
+    "o": [
+     "Data-centre demand"
+    ],
+    "t": [
+     "Licensing"
+    ]
+   },
+   "sources": [
+    "site_oklo"
+   ],
+   "updates": [],
+   "ticker": "OKLO",
+   "aliases": [
+    "Oklo"
+   ]
+  },
+  {
+   "num": "21",
+   "slug": "nuscale",
+   "name": "NuScale Power",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "NuScale has the first US-approved small modular reactor design.",
+   "aim": "Deploy small reactors.",
+   "products": [
+    {
+     "name": "NuScale SMR",
+     "status": "Live",
+     "what": "Deploy small reactors."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Licensed design"
+    ],
+    "w": [
+     "Few orders"
+    ],
+    "o": [
+     "TVA programme"
+    ],
+    "t": [
+     "Cost"
+    ]
+   },
+   "sources": [
+    "site_nuscale"
+   ],
+   "updates": [],
+   "ticker": "SMR",
+   "aliases": [
+    "NuScale Power"
+   ]
+  },
+  {
+   "num": "22",
+   "slug": "kairos-power",
+   "name": "Kairos Power",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Kairos is developing salt-cooled reactors, with a Google power deal.",
+   "aim": "Build advanced reactors.",
+   "products": [
+    {
+     "name": "Hermes reactor",
+     "status": "Live",
+     "what": "Build advanced reactors."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Google deal"
+    ],
+    "w": [
+     "Early stage"
+    ],
+    "o": [
+     "Fleet deals"
+    ],
+    "t": [
+     "Licensing"
+    ]
+   },
+   "sources": [
+    "site_kairos-power"
+   ],
+   "updates": [],
+   "aliases": [
+    "Kairos Power"
+   ]
+  },
+  {
+   "num": "23",
+   "slug": "terrapower",
+   "name": "TerraPower",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "TerraPower, backed by Bill Gates, is building the Natrium reactor in Wyoming.",
+   "aim": "Commercialise Natrium.",
+   "products": [
+    {
+     "name": "Natrium",
+     "status": "Live",
+     "what": "Commercialise Natrium."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Funding"
+    ],
+    "w": [
+     "Fuel supply"
+    ],
+    "o": [
+     "Deployment"
+    ],
+    "t": [
+     "Delays"
+    ]
+   },
+   "sources": [
+    "site_terrapower"
+   ],
+   "updates": [],
+   "aliases": [
+    "TerraPower"
+   ]
+  },
+  {
+   "num": "24",
+   "slug": "x-energy",
+   "name": "X-energy",
+   "group": "Nuclear and fuel",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "X-energy develops gas-cooled small reactors, with Amazon and Dow as partners.",
+   "aim": "Deploy Xe-100 reactors.",
+   "products": [
+    {
+     "name": "Xe-100",
+     "status": "Live",
+     "what": "Deploy Xe-100 reactors."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Amazon partnership"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Fleet orders"
+    ],
+    "t": [
+     "Licensing"
+    ]
+   },
+   "sources": [
+    "site_x-energy"
+   ],
+   "updates": [],
+   "ticker": "XE",
+   "aliases": [
+    "X-energy"
+   ]
+  },
+  {
+   "num": "25",
+   "slug": "commonwealth-fusion",
+   "name": "Commonwealth Fusion Systems",
+   "group": "Fusion",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "CFS is building the SPARC fusion machine and has a Google power agreement.",
+   "aim": "Show net fusion energy.",
+   "products": [
+    {
+     "name": "SPARC, ARC",
+     "status": "Live",
+     "what": "Show net fusion energy."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Funding and magnets"
+    ],
+    "w": [
+     "Unproven"
+    ],
+    "o": [
+     "Power deals"
+    ],
+    "t": [
+     "Technical risk"
+    ]
+   },
+   "sources": [
+    "site_commonwealth-fusion"
+   ],
+   "updates": [],
+   "aliases": [
+    "Commonwealth Fusion Systems"
+   ]
+  },
+  {
+   "num": "26",
+   "slug": "helion",
+   "name": "Helion",
+   "group": "Fusion",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Helion is building a fusion plant to supply Microsoft.",
+   "aim": "Deliver fusion power to Microsoft.",
+   "products": [
+    {
+     "name": "Polaris",
+     "status": "Live",
+     "what": "Deliver fusion power to Microsoft."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Microsoft deal"
+    ],
+    "w": [
+     "Unproven"
+    ],
+    "o": [
+     "First power"
+    ],
+    "t": [
+     "Technical risk"
+    ]
+   },
+   "sources": [
+    "site_helion"
+   ],
+   "updates": [],
+   "aliases": [
+    "Helion"
+   ]
+  },
+  {
+   "num": "27",
+   "slug": "tae-technologies",
+   "name": "TAE Technologies",
+   "group": "Fusion",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "TAE is developing fusion, backed by private investors.",
+   "aim": "Commercialise fusion.",
+   "products": [
+    {
+     "name": "Fusion research",
+     "status": "Live",
+     "what": "Commercialise fusion."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Long record"
+    ],
+    "w": [
+     "Unproven"
+    ],
+    "o": [
+     "Funding"
+    ],
+    "t": [
+     "Technical risk"
+    ]
+   },
+   "sources": [
+    "site_tae-technologies"
+   ],
+   "updates": [],
+   "aliases": [
+    "TAE Technologies"
+   ]
+  },
+  {
+   "num": "28",
+   "slug": "tokamak-energy",
+   "name": "Tokamak Energy",
+   "group": "Fusion",
+   "hq": "UK",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Tokamak Energy develops spherical tokamaks and magnets.",
+   "aim": "Build compact fusion.",
+   "products": [
+    {
+     "name": "Tokamaks, magnets",
+     "status": "Live",
+     "what": "Build compact fusion."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Magnet tech"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Magnet sales"
+    ],
+    "t": [
+     "Technical risk"
+    ]
+   },
+   "sources": [
+    "site_tokamak-energy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Tokamak Energy"
+   ]
+  },
+  {
+   "num": "29",
+   "slug": "first-solar",
+   "name": "First Solar",
+   "group": "Solar and wind",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "First Solar makes thin-film solar panels in the US.",
+   "aim": "Lead US-made solar.",
+   "products": [
+    {
+     "name": "Solar modules",
+     "status": "Live",
+     "what": "Lead US-made solar."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "US factories"
+    ],
+    "w": [
+     "Policy reliance"
+    ],
+    "o": [
+     "Tariff protection"
+    ],
+    "t": [
+     "Chinese prices"
+    ]
+   },
+   "sources": [
+    "site_first-solar"
+   ],
+   "updates": [],
+   "ticker": "FSLR",
+   "aliases": [
+    "First Solar"
+   ]
+  },
+  {
+   "num": "30",
+   "slug": "longi",
+   "name": "LONGi",
+   "group": "Solar and wind",
+   "hq": "China",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "LONGi is one of the largest solar panel makers.",
+   "aim": "Lead silicon solar.",
+   "products": [
+    {
+     "name": "Solar modules",
+     "status": "Live",
+     "what": "Lead silicon solar."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Losses from price war"
+    ],
+    "o": [
+     "Efficiency gains"
+    ],
+    "t": [
+     "Overcapacity"
+    ]
+   },
+   "sources": [
+    "site_longi"
+   ],
+   "updates": [],
+   "aliases": [
+    "LONGi"
+   ]
+  },
+  {
+   "num": "31",
+   "slug": "vestas",
+   "name": "Vestas",
+   "group": "Solar and wind",
+   "hq": "Denmark",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Vestas is the largest wind turbine maker outside China.",
+   "aim": "Lead wind turbines.",
+   "products": [
+    {
+     "name": "Wind turbines",
+     "status": "Live",
+     "what": "Lead wind turbines."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Installed base"
+    ],
+    "w": [
+     "Thin margins"
+    ],
+    "o": [
+     "Onshore demand"
+    ],
+    "t": [
+     "Chinese rivals"
+    ]
+   },
+   "sources": [
+    "site_vestas"
+   ],
+   "updates": [],
+   "aliases": [
+    "Vestas"
+   ]
+  },
+  {
+   "num": "32",
+   "slug": "orsted",
+   "name": "Ørsted",
+   "group": "Solar and wind",
+   "hq": "Denmark",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Ørsted is the largest offshore wind developer.",
+   "aim": "Build offshore wind.",
+   "products": [
+    {
+     "name": "Offshore wind",
+     "status": "Live",
+     "what": "Build offshore wind."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Experience"
+    ],
+    "w": [
+     "US setbacks"
+    ],
+    "o": [
+     "European auctions"
+    ],
+    "t": [
+     "Policy risk"
+    ]
+   },
+   "sources": [
+    "site_orsted"
+   ],
+   "updates": [],
+   "aliases": [
+    "Ørsted"
+   ]
+  },
+  {
+   "num": "33",
+   "slug": "enphase",
+   "name": "Enphase",
+   "group": "Solar and wind",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Enphase makes microinverters for home solar.",
+   "aim": "Lead home energy systems.",
+   "products": [
+    {
+     "name": "Microinverters",
+     "status": "Live",
+     "what": "Lead home energy systems."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Weak residential demand"
+    ],
+    "o": [
+     "Batteries"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_enphase"
+   ],
+   "updates": [],
+   "ticker": "ENPH",
+   "aliases": [
+    "Enphase"
+   ]
+  },
+  {
+   "num": "34",
+   "slug": "ge-vernova",
+   "name": "GE Vernova",
+   "group": "Gas turbines and grid equipment",
+   "hq": "US",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "GE Vernova makes gas turbines, grid equipment and wind turbines, with a large turbine backlog.",
+   "aim": "Power and connect new demand.",
+   "products": [
+    {
+     "name": "Gas turbines, grid",
+     "status": "Live",
+     "what": "Power and connect new demand."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Turbine backlog"
+    ],
+    "w": [
+     "Wind losses"
+    ],
+    "o": [
+     "Data-centre power"
+    ],
+    "t": [
+     "Supply limits"
+    ]
+   },
+   "sources": [
+    "site_ge-vernova"
+   ],
+   "updates": [],
+   "ticker": "GEV",
+   "aliases": [
+    "GE Vernova"
+   ]
+  },
+  {
+   "num": "35",
+   "slug": "siemens-energy",
+   "name": "Siemens Energy",
+   "group": "Gas turbines and grid equipment",
+   "hq": "Germany",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "Siemens Energy makes gas turbines and grid equipment.",
+   "aim": "Supply turbines and grids.",
+   "products": [
+    {
+     "name": "Gas turbines, grid",
+     "status": "Live",
+     "what": "Supply turbines and grids."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Backlog"
+    ],
+    "w": [
+     "Wind unit problems"
+    ],
+    "o": [
+     "Grid demand"
+    ],
+    "t": [
+     "Execution"
+    ]
+   },
+   "sources": [
+    "site_siemens-energy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Siemens Energy"
+   ]
+  },
+  {
+   "num": "36",
+   "slug": "mitsubishi-heavy",
+   "name": "Mitsubishi Heavy Industries",
+   "group": "Gas turbines and grid equipment",
+   "hq": "Japan",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "Mitsubishi Heavy is a leading gas turbine maker.",
+   "aim": "Supply large gas turbines.",
+   "products": [
+    {
+     "name": "Gas turbines",
+     "status": "Live",
+     "what": "Supply large gas turbines."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Share"
+    ],
+    "w": [
+     "Capacity"
+    ],
+    "o": [
+     "Demand"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_mitsubishi-heavy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Mitsubishi Heavy Industries"
+   ]
+  },
+  {
+   "num": "37",
+   "slug": "hitachi-energy",
+   "name": "Hitachi Energy",
+   "group": "Gas turbines and grid equipment",
+   "hq": "Switzerland",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "Hitachi Energy is the largest maker of transformers and HVDC.",
+   "aim": "Supply grid equipment.",
+   "products": [
+    {
+     "name": "Transformers, HVDC",
+     "status": "Live",
+     "what": "Supply grid equipment."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Leadership"
+    ],
+    "w": [
+     "Capacity"
+    ],
+    "o": [
+     "Grid build-out"
+    ],
+    "t": [
+     "Lead times"
+    ]
+   },
+   "sources": [
+    "site_hitachi-energy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Hitachi Energy"
+   ]
+  },
+  {
+   "num": "38",
+   "slug": "eaton",
+   "name": "Eaton",
+   "group": "Gas turbines and grid equipment",
+   "hq": "US / Ireland",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "Eaton sells electrical equipment for data centres and utilities.",
+   "aim": "Power data centres and grids.",
+   "products": [
+    {
+     "name": "Electrical systems",
+     "status": "Live",
+     "what": "Power data centres and grids."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Demand"
+    ],
+    "w": [
+     "Capacity"
+    ],
+    "o": [
+     "Data centres"
+    ],
+    "t": [
+     "Cycles"
+    ]
+   },
+   "sources": [
+    "site_eaton"
+   ],
+   "updates": [],
+   "ticker": "ETN",
+   "aliases": [
+    "Eaton"
+   ]
+  },
+  {
+   "num": "39",
+   "slug": "quanta-services",
+   "name": "Quanta Services",
+   "group": "Gas turbines and grid equipment",
+   "hq": "US",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "Quanta builds power lines and grid infrastructure.",
+   "aim": "Build the grid.",
+   "products": [
+    {
+     "name": "Grid construction",
+     "status": "Live",
+     "what": "Build the grid."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Labour limits"
+    ],
+    "o": [
+     "Grid spending"
+    ],
+    "t": [
+     "Project risk"
+    ]
+   },
+   "sources": [
+    "site_quanta-services"
+   ],
+   "updates": [],
+   "ticker": "PWR",
+   "aliases": [
+    "Quanta Services"
+   ]
+  },
+  {
+   "num": "40",
+   "slug": "schneider-electric",
+   "name": "Schneider Electric",
+   "group": "Gas turbines and grid equipment",
+   "hq": "France",
+   "layers": [
+    "Grid equipment"
+   ],
+   "models": [],
+   "summary": "Schneider Electric sells electrical and automation equipment.",
+   "aim": "Electrify buildings and data centres.",
+   "products": [
+    {
+     "name": "Electrical equipment",
+     "status": "Live",
+     "what": "Electrify buildings and data centres."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Breadth"
+    ],
+    "w": [
+     "Cycles"
+    ],
+    "o": [
+     "Data centres"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_schneider-electric"
+   ],
+   "updates": [],
+   "aliases": [
+    "Schneider Electric"
+   ]
+  },
+  {
+   "num": "41",
+   "slug": "catl",
+   "name": "CATL",
+   "group": "Batteries and storage",
+   "hq": "China",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "CATL is the world's largest battery maker for cars and storage.",
+   "aim": "Lead batteries worldwide.",
+   "products": [
+    {
+     "name": "Batteries",
+     "status": "Live",
+     "what": "Lead batteries worldwide."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale and cost"
+    ],
+    "w": [
+     "US restrictions"
+    ],
+    "o": [
+     "Grid storage"
+    ],
+    "t": [
+     "Trade barriers"
+    ]
+   },
+   "sources": [
+    "site_catl"
+   ],
+   "updates": [],
+   "aliases": [
+    "CATL"
+   ]
+  },
+  {
+   "num": "42",
+   "slug": "byd",
+   "name": "BYD",
+   "group": "Batteries and storage",
+   "hq": "China",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "BYD makes electric cars and batteries.",
+   "aim": "Lead EVs and batteries.",
+   "products": [
+    {
+     "name": "EVs, batteries",
+     "status": "Live",
+     "what": "Lead EVs and batteries."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Vertical integration"
+    ],
+    "w": [
+     "Price war"
+    ],
+    "o": [
+     "Exports"
+    ],
+    "t": [
+     "Tariffs"
+    ]
+   },
+   "sources": [
+    "site_byd"
+   ],
+   "updates": [],
+   "aliases": [
+    "BYD"
+   ]
+  },
+  {
+   "num": "43",
+   "slug": "lg-energy-solution",
+   "name": "LG Energy Solution",
+   "group": "Batteries and storage",
+   "hq": "South Korea",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "LG Energy Solution makes batteries, with US factories.",
+   "aim": "Grow US storage batteries.",
+   "products": [
+    {
+     "name": "Batteries",
+     "status": "Live",
+     "what": "Grow US storage batteries."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "US plants"
+    ],
+    "w": [
+     "EV slowdown"
+    ],
+    "o": [
+     "Storage demand"
+    ],
+    "t": [
+     "Chinese rivals"
+    ]
+   },
+   "sources": [
+    "site_lg-energy-solution"
+   ],
+   "updates": [],
+   "aliases": [
+    "LG Energy Solution"
+   ]
+  },
+  {
+   "num": "44",
+   "slug": "tesla",
+   "name": "Tesla Energy",
+   "group": "Batteries and storage",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Tesla's energy business sells Megapack and Powerwall batteries.",
+   "aim": "Scale grid storage.",
+   "products": [
+    {
+     "name": "Megapack",
+     "status": "Live",
+     "what": "Scale grid storage."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Part of a car maker"
+    ],
+    "o": [
+     "Data-centre storage"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_tesla"
+   ],
+   "updates": [],
+   "ticker": "TSLA",
+   "aliases": [
+    "Tesla Energy"
+   ]
+  },
+  {
+   "num": "45",
+   "slug": "fluence",
+   "name": "Fluence",
+   "group": "Batteries and storage",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Fluence builds grid battery systems, backed by Siemens and AES.",
+   "aim": "Lead grid storage.",
+   "products": [
+    {
+     "name": "Battery systems",
+     "status": "Live",
+     "what": "Lead grid storage."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Projects"
+    ],
+    "w": [
+     "Thin margins"
+    ],
+    "o": [
+     "Storage growth"
+    ],
+    "t": [
+     "Supply chain"
+    ]
+   },
+   "sources": [
+    "site_fluence"
+   ],
+   "updates": [],
+   "ticker": "FLNC",
+   "aliases": [
+    "Fluence"
+   ]
+  },
+  {
+   "num": "46",
+   "slug": "form-energy",
+   "name": "Form Energy",
+   "group": "Batteries and storage",
+   "hq": "US",
+   "layers": [
+    "Storage and new nuclear"
+   ],
+   "models": [],
+   "summary": "Form Energy makes iron-air batteries for multi-day storage.",
+   "aim": "Enable long-duration storage.",
+   "products": [
+    {
+     "name": "Iron-air batteries",
+     "status": "Live",
+     "what": "Enable long-duration storage."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Low cost"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Utility pilots"
+    ],
+    "t": [
+     "Execution"
+    ]
+   },
+   "sources": [
+    "site_form-energy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Form Energy"
+   ]
+  },
+  {
+   "num": "47",
+   "slug": "fervo-energy",
+   "name": "Fervo Energy",
+   "group": "Geothermal and other clean firm power",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Fervo drills enhanced geothermal wells, building the Cape Station project in Utah.",
+   "aim": "Make geothermal widely available.",
+   "products": [
+    {
+     "name": "Enhanced geothermal",
+     "status": "Live",
+     "what": "Make geothermal widely available."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Drilling advances"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Tech contracts"
+    ],
+    "t": [
+     "Cost"
+    ]
+   },
+   "sources": [
+    "site_fervo-energy"
+   ],
+   "updates": [],
+   "ticker": "FRVO",
+   "aliases": [
+    "Fervo Energy"
+   ]
+  },
+  {
+   "num": "48",
+   "slug": "ormat",
+   "name": "Ormat Technologies",
+   "group": "Geothermal and other clean firm power",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Ormat builds and runs geothermal power plants.",
+   "aim": "Grow geothermal power.",
+   "products": [
+    {
+     "name": "Geothermal plants",
+     "status": "Live",
+     "what": "Grow geothermal power."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Experience"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Data-centre deals"
+    ],
+    "t": [
+     "Resource risk"
+    ]
+   },
+   "sources": [
+    "site_ormat"
+   ],
+   "updates": [],
+   "ticker": "ORA",
+   "aliases": [
+    "Ormat Technologies"
+   ]
+  },
+  {
+   "num": "49",
+   "slug": "quaise-energy",
+   "name": "Quaise Energy",
+   "group": "Geothermal and other clean firm power",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Quaise is developing deep drilling with millimetre waves.",
+   "aim": "Reach super-deep geothermal.",
+   "products": [
+    {
+     "name": "Millimetre-wave drilling",
+     "status": "Live",
+     "what": "Reach super-deep geothermal."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Novel"
+    ],
+    "w": [
+     "Unproven"
+    ],
+    "o": [
+     "Deep geothermal"
+    ],
+    "t": [
+     "Technical risk"
+    ]
+   },
+   "sources": [
+    "site_quaise-energy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Quaise Energy"
+   ]
+  },
+  {
+   "num": "50",
+   "slug": "bloom-energy",
+   "name": "Bloom Energy",
+   "group": "Geothermal and other clean firm power",
+   "hq": "US",
+   "layers": [
+    "Generation"
+   ],
+   "models": [],
+   "summary": "Bloom makes fuel cells for on-site power, including for data centres.",
+   "aim": "Power data centres on-site.",
+   "products": [
+    {
+     "name": "Fuel cells",
+     "status": "Live",
+     "what": "Power data centres on-site."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Speed to power"
+    ],
+    "w": [
+     "Gas dependence"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "Cost"
+    ]
+   },
+   "sources": [
+    "site_bloom-energy"
+   ],
+   "updates": [],
+   "ticker": "BE",
+   "aliases": [
+    "Bloom Energy"
+   ]
+  }
+ ],
+ "sources": {
+  "eai": {
+   "url": "https://iea.org/topics/artificial-intelligence",
+   "publisher": "IEA",
+   "date": "2026",
+   "title": "Energy and AI"
+  },
+  "eai_nov": {
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea",
+   "publisher": "S&P Global (IEA)",
+   "date": "2026-11-19",
+   "title": "AI boom set to double data center power demand by 2030"
+  },
+  "site_exxonmobil": {
+   "url": "https://corporate.exxonmobil.com",
+   "publisher": "ExxonMobil",
+   "date": "",
+   "title": "ExxonMobil official site"
+  },
+  "site_chevron": {
+   "url": "https://www.chevron.com",
+   "publisher": "Chevron",
+   "date": "",
+   "title": "Chevron official site"
+  },
+  "site_shell": {
+   "url": "https://www.shell.com",
+   "publisher": "Shell",
+   "date": "",
+   "title": "Shell official site"
+  },
+  "site_bp": {
+   "url": "https://www.bp.com",
+   "publisher": "BP",
+   "date": "",
+   "title": "BP official site"
+  },
+  "site_totalenergies": {
+   "url": "https://totalenergies.com",
+   "publisher": "TotalEnergies",
+   "date": "",
+   "title": "TotalEnergies official site"
+  },
+  "site_saudi-aramco": {
+   "url": "https://www.aramco.com",
+   "publisher": "Saudi Aramco",
+   "date": "",
+   "title": "Saudi Aramco official site"
+  },
+  "site_nextera-energy": {
+   "url": "https://www.nexteraenergy.com",
+   "publisher": "NextEra Energy",
+   "date": "",
+   "title": "NextEra Energy official site"
+  },
+  "site_duke-energy": {
+   "url": "https://www.duke-energy.com",
+   "publisher": "Duke Energy",
+   "date": "",
+   "title": "Duke Energy official site"
+  },
+  "site_southern-company": {
+   "url": "https://www.southerncompany.com",
+   "publisher": "Southern Company",
+   "date": "",
+   "title": "Southern Company official site"
+  },
+  "site_dominion-energy": {
+   "url": "https://www.dominionenergy.com",
+   "publisher": "Dominion Energy",
+   "date": "",
+   "title": "Dominion Energy official site"
+  },
+  "site_iberdrola": {
+   "url": "https://www.iberdrola.com",
+   "publisher": "Iberdrola",
+   "date": "",
+   "title": "Iberdrola official site"
+  },
+  "site_enel": {
+   "url": "https://www.enel.com",
+   "publisher": "Enel",
+   "date": "",
+   "title": "Enel official site"
+  },
+  "site_constellation-energy": {
+   "url": "https://www.constellationenergy.com",
+   "publisher": "Constellation Energy",
+   "date": "",
+   "title": "Constellation Energy official site"
+  },
+  "site_vistra": {
+   "url": "https://vistracorp.com",
+   "publisher": "Vistra",
+   "date": "",
+   "title": "Vistra official site"
+  },
+  "site_talen-energy": {
+   "url": "https://www.talenenergy.com",
+   "publisher": "Talen Energy",
+   "date": "",
+   "title": "Talen Energy official site"
+  },
+  "site_nrg-energy": {
+   "url": "https://www.nrg.com",
+   "publisher": "NRG Energy",
+   "date": "",
+   "title": "NRG Energy official site"
+  },
+  "site_cameco": {
+   "url": "https://www.cameco.com",
+   "publisher": "Cameco",
+   "date": "",
+   "title": "Cameco official site"
+  },
+  "site_centrus-energy": {
+   "url": "https://www.centrusenergy.com",
+   "publisher": "Centrus Energy",
+   "date": "",
+   "title": "Centrus Energy official site"
+  },
+  "site_westinghouse": {
+   "url": "https://www.westinghousenuclear.com",
+   "publisher": "Westinghouse",
+   "date": "",
+   "title": "Westinghouse official site"
+  },
+  "site_oklo": {
+   "url": "https://www.oklo.com",
+   "publisher": "Oklo",
+   "date": "",
+   "title": "Oklo official site"
+  },
+  "site_nuscale": {
+   "url": "https://www.nuscalepower.com",
+   "publisher": "NuScale Power",
+   "date": "",
+   "title": "NuScale Power official site"
+  },
+  "site_kairos-power": {
+   "url": "https://kairospower.com",
+   "publisher": "Kairos Power",
+   "date": "",
+   "title": "Kairos Power official site"
+  },
+  "site_terrapower": {
+   "url": "https://www.terrapower.com",
+   "publisher": "TerraPower",
+   "date": "",
+   "title": "TerraPower official site"
+  },
+  "site_x-energy": {
+   "url": "https://x-energy.com",
+   "publisher": "X-energy",
+   "date": "",
+   "title": "X-energy official site"
+  },
+  "site_commonwealth-fusion": {
+   "url": "https://cfs.energy",
+   "publisher": "Commonwealth Fusion Systems",
+   "date": "",
+   "title": "Commonwealth Fusion Systems official site"
+  },
+  "site_helion": {
+   "url": "https://www.helionenergy.com",
+   "publisher": "Helion",
+   "date": "",
+   "title": "Helion official site"
+  },
+  "site_tae-technologies": {
+   "url": "https://tae.com",
+   "publisher": "TAE Technologies",
+   "date": "",
+   "title": "TAE Technologies official site"
+  },
+  "site_tokamak-energy": {
+   "url": "https://tokamakenergy.com",
+   "publisher": "Tokamak Energy",
+   "date": "",
+   "title": "Tokamak Energy official site"
+  },
+  "site_first-solar": {
+   "url": "https://www.firstsolar.com",
+   "publisher": "First Solar",
+   "date": "",
+   "title": "First Solar official site"
+  },
+  "site_longi": {
+   "url": "https://www.longi.com",
+   "publisher": "LONGi",
+   "date": "",
+   "title": "LONGi official site"
+  },
+  "site_vestas": {
+   "url": "https://www.vestas.com",
+   "publisher": "Vestas",
+   "date": "",
+   "title": "Vestas official site"
+  },
+  "site_orsted": {
+   "url": "https://orsted.com",
+   "publisher": "Ørsted",
+   "date": "",
+   "title": "Ørsted official site"
+  },
+  "site_enphase": {
+   "url": "https://enphase.com",
+   "publisher": "Enphase",
+   "date": "",
+   "title": "Enphase official site"
+  },
+  "site_ge-vernova": {
+   "url": "https://www.gevernova.com",
+   "publisher": "GE Vernova",
+   "date": "",
+   "title": "GE Vernova official site"
+  },
+  "site_siemens-energy": {
+   "url": "https://www.siemens-energy.com",
+   "publisher": "Siemens Energy",
+   "date": "",
+   "title": "Siemens Energy official site"
+  },
+  "site_mitsubishi-heavy": {
+   "url": "https://www.mhi.com",
+   "publisher": "Mitsubishi Heavy Industries",
+   "date": "",
+   "title": "Mitsubishi Heavy Industries official site"
+  },
+  "site_hitachi-energy": {
+   "url": "https://www.hitachienergy.com",
+   "publisher": "Hitachi Energy",
+   "date": "",
+   "title": "Hitachi Energy official site"
+  },
+  "site_eaton": {
+   "url": "https://www.eaton.com",
+   "publisher": "Eaton",
+   "date": "",
+   "title": "Eaton official site"
+  },
+  "site_quanta-services": {
+   "url": "https://www.quantaservices.com",
+   "publisher": "Quanta Services",
+   "date": "",
+   "title": "Quanta Services official site"
+  },
+  "site_schneider-electric": {
+   "url": "https://www.se.com",
+   "publisher": "Schneider Electric",
+   "date": "",
+   "title": "Schneider Electric official site"
+  },
+  "site_catl": {
+   "url": "https://www.catl.com",
+   "publisher": "CATL",
+   "date": "",
+   "title": "CATL official site"
+  },
+  "site_byd": {
+   "url": "https://www.byd.com",
+   "publisher": "BYD",
+   "date": "",
+   "title": "BYD official site"
+  },
+  "site_lg-energy-solution": {
+   "url": "https://www.lgensol.com",
+   "publisher": "LG Energy Solution",
+   "date": "",
+   "title": "LG Energy Solution official site"
+  },
+  "site_tesla": {
+   "url": "https://www.tesla.com/energy",
+   "publisher": "Tesla Energy",
+   "date": "",
+   "title": "Tesla Energy official site"
+  },
+  "site_fluence": {
+   "url": "https://fluenceenergy.com",
+   "publisher": "Fluence",
+   "date": "",
+   "title": "Fluence official site"
+  },
+  "site_form-energy": {
+   "url": "https://formenergy.com",
+   "publisher": "Form Energy",
+   "date": "",
+   "title": "Form Energy official site"
+  },
+  "site_fervo-energy": {
+   "url": "https://fervoenergy.com",
+   "publisher": "Fervo Energy",
+   "date": "",
+   "title": "Fervo Energy official site"
+  },
+  "site_ormat": {
+   "url": "https://www.ormat.com",
+   "publisher": "Ormat Technologies",
+   "date": "",
+   "title": "Ormat Technologies official site"
+  },
+  "site_quaise-energy": {
+   "url": "https://www.quaise.energy",
+   "publisher": "Quaise Energy",
+   "date": "",
+   "title": "Quaise Energy official site"
+  },
+  "site_bloom-energy": {
+   "url": "https://www.bloomenergy.com",
+   "publisher": "Bloom Energy",
+   "date": "",
+   "title": "Bloom Energy official site"
+  }
+ }
+}
