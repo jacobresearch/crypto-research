@@ -134,6 +134,14 @@ export const FEATURE_VIEWS: Record<string, SectorView[]> = {
     },
   ],
 };
+export const BANK_CHARTERS_VIEW: SectorView = {
+  id: "bank-charters",
+  name: "Bank Charters",
+  description:
+    "Which crypto and fintech firms have applied for a US national bank charter, and where each stands with the OCC, linked to the decision letters.",
+};
+// The bank charter tracker (components/charters/Tracker.tsx) is a feature tab of three sectors.
+for (const slug of ["stablecoins", "fintech", "payments"]) FEATURE_VIEWS[slug] = [...(FEATURE_VIEWS[slug] ?? []), BANK_CHARTERS_VIEW];
 export const featureViews = (slug: string): SectorView[] => FEATURE_VIEWS[slug] ?? [];
 export const TOKENIZED_EQUITIES_HREF = "/dashboards/tokenization/tokenized-equities";
 

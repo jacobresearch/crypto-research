@@ -1,0 +1,726 @@
+{
+ "as_of": "2027-01-02",
+ "checked_by": "Claude, from OCC decision letters and company announcements",
+ "sources": [
+  {
+   "name": "OCC corporate decisions",
+   "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/index-interpretations-and-decisions.html"
+  },
+  {
+   "name": "OCC digital-asset charter applications",
+   "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+  }
+ ],
+ "existing_banks": [
+  {
+   "bank": "Itaú Bank, N.A.",
+   "what": "New national bank charter decision (CD 1386)",
+   "date": "2026-08-14",
+   "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1386.pdf"
+  },
+  {
+   "bank": "United Texas Bank",
+   "what": "Conversion to a national bank (CD 1375)",
+   "date": "2026-05-15",
+   "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1375.pdf"
+  },
+  {
+   "bank": "CBW Bank",
+   "what": "Conversion to a national bank (CD 1400)",
+   "date": "2026-12-11",
+   "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1400.pdf"
+  }
+ ],
+ "charters": [
+  {
+   "firm": "Anchorage Digital",
+   "entity": "Anchorage Digital Bank, N.A.",
+   "charter": "trust",
+   "status": "approved",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2021-01",
+     "what": "First crypto firm to receive a national trust charter",
+     "url": "https://www.bankingdive.com/news/occ-national-trust-bank-charter-approve-circle-paxos-ripple-bitgo-gould-crypto/807799/"
+    }
+   ],
+   "note": "The only crypto-native national trust bank for four years."
+  },
+  {
+   "firm": "BitGo",
+   "entity": "BitGo Bank & Trust, N.A.",
+   "charter": "conversion",
+   "status": "approved",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2025-12-12",
+     "what": "Conditional approval to convert its South Dakota trust company (CA 1353)",
+     "url": "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125.html"
+    },
+    {
+     "date": "2026-01-29",
+     "what": "Final approval announced by BitGo",
+     "url": "https://www.embeddedfinanceindex.com/bank-charters"
+    }
+   ],
+   "note": "First of the December 2025 group to reach final approval."
+  },
+  {
+   "firm": "Circle",
+   "entity": "First National Digital Currency Bank, N.A. (Circle National Trust)",
+   "charter": "trust",
+   "status": "approved",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2025-12-12",
+     "what": "Preliminary conditional approval (CA 1356)",
+     "url": "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125.html"
+    },
+    {
+     "date": "2026-07-10",
+     "what": "Final approval",
+     "url": "https://www.theblock.co/news/regulation/2026-07-10-stablecoin-firm-circle-wins-final-occ-approval-to-open-national-trust-bank-407876"
+    }
+   ],
+   "note": "Custody and reserves; USDC issuance stays with a New York trust company."
+  },
+  {
+   "firm": "Ripple",
+   "entity": "Ripple National Trust Bank",
+   "charter": "trust",
+   "status": "approved",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2025-12-12",
+     "what": "Preliminary conditional approval (CA 1359)",
+     "url": "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125.html"
+    },
+    {
+     "date": "2026-10-26",
+     "what": "Final approval",
+     "url": "https://theblock.co/news/regulation/2026-10-26-ripple-gains-final-occ-approval-rlusd-431810"
+    }
+   ],
+   "note": "Supports RLUSD reserves and custody; issuance stays with the New York entity."
+  },
+  {
+   "firm": "Coinbase",
+   "entity": "Coinbase National Trust Company",
+   "charter": "trust",
+   "status": "approved",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-04-02",
+     "what": "Preliminary conditional approval (CD 1370)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1370.pdf"
+    },
+    {
+     "date": "2026-11-06",
+     "what": "Final approval, announced by Coinbase on 9 November",
+     "url": "https://coin360.com/news/coinbase-occ-national-trust-bank-charter-approval"
+    }
+   ],
+   "note": "$60M minimum tier 1 capital set at conditional approval."
+  },
+  {
+   "firm": "Bridge (Stripe)",
+   "entity": "Bridge National Trust Bank",
+   "charter": "trust",
+   "status": "approved",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2026-02-12",
+     "what": "Preliminary conditional approval (CD 1365)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1365.pdf"
+    },
+    {
+     "date": "2026-12-18",
+     "what": "Final approval; opened 21 December",
+     "url": "https://bitcoinmagazine.com/news/stripes-bridge-wins-final-occ-approval-for-national-trust-bank-to-issue-stablecoins"
+    }
+   ],
+   "note": "Moving Bridge's stablecoin issuance into the bank."
+  },
+  {
+   "firm": "Paxos",
+   "entity": "Paxos Trust Company, N.A.",
+   "charter": "conversion",
+   "status": "conditional",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2025-12-12",
+     "what": "Conditional approval to convert its New York trust company (CA 1358)",
+     "url": "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125.html"
+    }
+   ],
+   "note": "Approval includes stablecoin issuance. No final approval found as of the last check."
+  },
+  {
+   "firm": "Fidelity Digital Assets",
+   "entity": "Fidelity Digital Assets, N.A.",
+   "charter": "conversion",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2025-12-12",
+     "what": "Conditional approval to convert (CA 1355)",
+     "url": "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125.html"
+    }
+   ],
+   "note": "No final approval found as of the last check."
+  },
+  {
+   "firm": "Crypto.com",
+   "entity": "Foris DAX National Trust Bank",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-02-20",
+     "what": "Preliminary conditional approval (CD 1367)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1367.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Protego",
+   "entity": "National Digital Trust Company",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-02-13",
+     "what": "Preliminary conditional approval (CD 1366)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1366.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Interactive Brokers",
+   "entity": "Interactive National Trust Bank",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-05-05",
+     "what": "Preliminary conditional approval (CD 1373)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1373.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Nomura (Laser Digital)",
+   "entity": "Laser Digital National Trust Bank",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-05-29",
+     "what": "Preliminary conditional approval (CD 1377)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1377.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Morgan Stanley",
+   "entity": "Morgan Stanley Digital Trust",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-06-18",
+     "what": "Preliminary conditional approval (CD 1378)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1378.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Sony",
+   "entity": "Connectia Trust, N.A.",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-07-02",
+     "what": "Preliminary conditional approval (CD 1380)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1380.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "World Liberty Financial",
+   "entity": "World Liberty Trust Company, N.A.",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2026-08-14",
+     "what": "Preliminary conditional approval (CD 1385)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1385.pdf"
+    }
+   ],
+   "note": "Approval includes stablecoin issuance."
+  },
+  {
+   "firm": "Agora",
+   "entity": "Agora National Trust Bank",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2026-09-18",
+     "what": "Preliminary conditional approval (CD 1393)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1393.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Catena Labs",
+   "entity": "Catena Trust Bank, N.A.",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-09-18",
+     "what": "Preliminary conditional approval (CD 1392)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1392.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Bastion",
+   "entity": "Bastion Platforms National Trust Company",
+   "charter": "conversion",
+   "status": "conditional",
+   "sector": "stablecoins",
+   "events": [
+    {
+     "date": "2026-09-18",
+     "what": "Conditional approval to convert its New York trust company (CD 1391)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1391.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Payoneer",
+   "entity": "PAYO Digital Bank, N.A.",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "payments",
+   "events": [
+    {
+     "date": "2026-02-23",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    },
+    {
+     "date": "2026-11-20",
+     "what": "Preliminary conditional approval (CD 1395)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1395.pdf"
+    }
+   ],
+   "note": "Plans PAYO-USD, a closed-loop stablecoin."
+  },
+  {
+   "firm": "Kraken (Payward)",
+   "entity": "Payward National Trust Company",
+   "charter": "trust",
+   "status": "conditional",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-12-03",
+     "what": "Preliminary conditional approval (CD 1399)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1399.pdf"
+    }
+   ],
+   "note": "Digital-asset custody, alongside Kraken's Wyoming bank."
+  },
+  {
+   "firm": "Wise",
+   "entity": "Wise National Trust",
+   "charter": "trust",
+   "status": "denied",
+   "sector": "payments",
+   "events": [
+    {
+     "date": "2026-07-21",
+     "what": "Application denied (CD 1381)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1381.pdf"
+    }
+   ],
+   "note": "Denied over anti-money-laundering controls and management experience; Wise said it would reapply."
+  },
+  {
+   "firm": "zerohash",
+   "entity": "zerohash national trust bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-03-02",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    },
+    {
+     "date": "2026-07-17",
+     "what": "Application returned by the OCC",
+     "url": "https://www.americanbanker.com/news/zerohash-charter-application-returned-in-first-for-occ"
+    },
+    {
+     "date": "2026-08-19",
+     "what": "Refiled",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "EDX Markets",
+   "entity": "EDX Trust, N.A.",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-03-26",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Lorum",
+   "entity": "Lorum National Trust Bank, N.A.",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-03-31",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Dakota",
+   "entity": "Dakota National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "payments",
+   "events": [
+    {
+     "date": "2026-07-28",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Block",
+   "entity": "Builders Bank & Trust, N.A.",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-09-04",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Gurufin",
+   "entity": "Gurufin National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-09-30",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Modern Treasury",
+   "entity": "Modern Treasury National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "payments",
+   "events": [
+    {
+     "date": "2026-10-01",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Rain",
+   "entity": "Rain National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "payments",
+   "events": [
+    {
+     "date": "2026-10-05",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Ramp",
+   "entity": "Ramp National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-10-19",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Galaxy",
+   "entity": "Galaxy National Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-10-26",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Fireblocks",
+   "entity": "Fireblocks Financial Services, N.A.",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-11-03",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "MoonPay",
+   "entity": "MoonPay National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-11-18",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "OKX",
+   "entity": "OKX Trust Bank, N.A.",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "crypto",
+   "events": [
+    {
+     "date": "2026-12-01",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Robinhood",
+   "entity": "Robinhood National Trust Bank",
+   "charter": "trust",
+   "status": "filed",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-12-09",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Erebor",
+   "entity": "Erebor Bank, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2025",
+     "what": "Preliminary conditional approval (OCC news release 2025-101)",
+     "url": "https://www.occ.treas.gov/news-issuances/news-releases/2025/nr-occ-2025-101.html"
+    }
+   ],
+   "note": "The first de novo bank conditionally approved under Comptroller Gould."
+  },
+  {
+   "firm": "Nubank",
+   "entity": "Nubank, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-01-29",
+     "what": "Conditional approval (CA 1362)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/index-interpretations-and-decisions.html"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Mercury",
+   "entity": "Mercury Bank, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-04-24",
+     "what": "Conditional approval (CD 1372)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1372.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Augustus",
+   "entity": "Augustus National Bank, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-05-08",
+     "what": "Conditional approval (CD 1374)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1374.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "Upstart",
+   "entity": "Upstart Bank, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-07-23",
+     "what": "Conditional approval (CD 1382)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1382.pdf"
+    }
+   ],
+   "note": "FDIC insurance and Federal Reserve approval still needed."
+  },
+  {
+   "firm": "Revolut",
+   "entity": "Revolut Bank US, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-03-04",
+     "what": "Application received",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html"
+    },
+    {
+     "date": "2026-09-02",
+     "what": "Conditional approval (CD 1390)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1390.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "OpenReserve",
+   "entity": "OpenReserve Bank, N.A.",
+   "charter": "full-service",
+   "status": "conditional",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-09-02",
+     "what": "Conditional approval (CD 1389)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1389.pdf"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "firm": "bunq",
+   "entity": "bunq US Bank, N.A.",
+   "charter": "full-service",
+   "status": "denied",
+   "sector": "fintech",
+   "events": [
+    {
+     "date": "2026-08-04",
+     "what": "Application denied (CD 1384)",
+     "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1384.pdf"
+    }
+   ],
+   "note": "Denied over supervisory and compliance concerns and the US business plan."
+  }
+ ]
+}

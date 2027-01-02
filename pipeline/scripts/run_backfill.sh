@@ -13,6 +13,9 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
 # branch, for Claude to check and publish. Never Claude; never blocks the backfill.
 # Everything overnight finishes by 05:00: the writer starts no new draft after 2 hours, and the
 # backfill stops at 02:15 (at least 30 minutes), before the 04:00 briefing's inputs.
+# Mondays: the weekly check of the website's bank charter tracker (Antigravity searches, then Codex,
+# then Claude); changes go to the company-drafts branch for Tuesday's Claude review.
+[ "$(date +%u)" = 1 ] && { ./venv/bin/python -m app.run app.charter_check || true; }
 ./venv/bin/python -m app.company_writer --minutes 120 || true
 # Approved chart ideas, built by Codex on chart/<id> branches for Claude's review (at most 2 a night).
 ./venv/bin/python -m app.chart_builder || true
