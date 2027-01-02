@@ -8,14 +8,10 @@ import {
   protocolAccent,
   keyFigure,
 } from "./reports/data";
-import {
-  daysAgoISO,
-  fetchLatestSignals,
-  fetchSignalHistory,
-  formatShortDate,
-} from "@/lib/market";
+import { fetchOverviewSignals, type Signal } from "@/lib/overview";
+import { sectorIndicators as energyIndicators } from "@/lib/energy";
+import { spaceIndicators } from "@/lib/space";
 import { briefings, longDate } from "@/lib/briefings";
-import Sparkline from "@/components/Sparkline";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
 import Subscribe from "@/components/Subscribe";
@@ -77,85 +73,25 @@ function getLatestItems(n = 6): LatestItem[] {
     .slice(0, n);
 }
 
-type SignalCard = {
-  name: string;
-  title: string;
-  blurb: string;
-  value: number;
-  decimals: number;
-  suffix: string;
-  date: string;
-  history: number[];
-  color: string;
-};
-
-const RATE_SIGNALS = [
-  {
-    name: "yield_curve_2s10s",
-    title: "10Y–2Y Yield Curve",
-    blurb: "Spread between long and short rates.",
-  },
-  {
-    name: "dgs10_velocity",
-    title: "10Y Yield Velocity",
-    blurb: "Change in the 10Y yield over 10 sessions.",
-  },
-  {
-    name: "dfii10_velocity",
-    title: "10Y Real Yield Velocity",
-    blurb: "Change in the inflation-adjusted 10Y over 10 sessions.",
-  },
-] as const;
-
-async function getSignalCards(): Promise<{ cards: SignalCard[]; signalCount: number }> {
-  const latest = await fetchLatestSignals();
-  const rateStart = daysAgoISO(180);
-
-  const [rateHistories, capexHistory] = await Promise.all([
-    Promise.all(RATE_SIGNALS.map((s) => fetchSignalHistory(s.name, rateStart))),
-    fetchSignalHistory("hyperscaler_capex_growth_yoy_agg", "2023-01-01"),
-  ]);
-
-  const cards: SignalCard[] = [];
-
-  RATE_SIGNALS.forEach((s, i) => {
-    const point = latest[s.name];
-    if (point?.value === null || point?.value === undefined) return;
-    cards.push({
-      ...s,
-      value: Math.round(point.value * 100),
-      decimals: 0,
-      suffix: " bps",
-      date: point.date,
-      history: rateHistories[i].map((p) => p.value),
-      color: "var(--series-exchange)",
-    });
-  });
-
-  const capex = latest.hyperscaler_capex_growth_yoy_agg;
-  if (capex?.value !== null && capex?.value !== undefined) {
-    cards.push({
-      name: "hyperscaler_capex",
-      title: "Hyperscaler Capex YoY",
-      blurb: "AMZN, GOOGL, META and MSFT combined.",
-      value: capex.value,
-      decimals: 1,
-      suffix: "%",
-      date: capex.date,
-      history: capexHistory.map((p) => p.value),
-      color: "var(--series-institutional)",
-    });
-  }
-
-  return { cards, signalCount: Object.keys(latest).length };
+/** The headline signal of each sector, from the same list as the Market Intelligence overview. */
+async function getSectorSignals(): Promise<Signal[]> {
+  const all = [...(await fetchOverviewSignals()), ...energyIndicators.slice(0, 1), ...spaceIndicators.slice(0, 1)];
+  const seen = new Set<string>();
+  return all.filter((s) => (seen.has(s.theme) ? false : (seen.add(s.theme), true))).slice(0, 8);
 }
+
+// Headline numbers for the hero, as given by Jacob (update here when they change).
+const STATS = [
+  { label: "Reports", value: 100 },
+  { label: "Press mentions", value: 50 },
+  { label: "Narratives", value: 15 },
+  { label: "Dashboards", value: 150 },
+];
 
 export default async function Home() {
   const latest = getLatestItems(6);
   const [briefing] = briefings();
-  const { cards, signalCount } = await getSignalCards();
-  const reportCount = allReports().length + protocolResearch.length;
-  const firstYear = Math.min(...allReports().map((r) => r.year));
+  const cards = await getSectorSignals();
 
   return (
     <>
@@ -206,27 +142,15 @@ export default async function Home() {
           </Reveal>
 
           <Reveal delay={150}>
-            <dl className="grid grid-cols-3 gap-6 max-w-lg mb-10">
-              <div>
-                <dt className="text-xs mb-1" style={{ color: "var(--hero-ink-2)" }}>Reports published</dt>
-                <dd className="text-3xl sm:text-4xl" style={serif}>
-                  <CountUp value={reportCount} suffix="+" />
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs mb-1" style={{ color: "var(--hero-ink-2)" }}>Publishing since</dt>
-                <dd className="text-3xl sm:text-4xl" style={serif}>
-                  {firstYear}
-                </dd>
-              </div>
-              {signalCount > 0 && (
-                <div>
-                  <dt className="text-xs mb-1" style={{ color: "var(--hero-ink-2)" }}>Live signals</dt>
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mb-10">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="text-xs mb-1" style={{ color: "var(--hero-ink-2)" }}>{stat.label}</dt>
                   <dd className="text-3xl sm:text-4xl" style={serif}>
-                    <CountUp value={signalCount} />
+                    <CountUp value={stat.value} suffix="+" />
                   </dd>
                 </div>
-              )}
+              ))}
             </dl>
 
             <div className="flex flex-wrap gap-3">
@@ -274,7 +198,7 @@ export default async function Home() {
                 <h2 className="text-2xl mb-1" style={serif}>
                   Live Signals
                 </h2>
-                <p className="text-sm text-ink-3">Updated daily from the market-terminal pipeline.</p>
+                <p className="text-sm text-ink-3">The latest headline figure from each sector, updated as new data arrives.</p>
               </div>
               <Link href="/dashboards" className="text-sm text-accent hover:underline shrink-0">
                 All categories →
@@ -284,24 +208,14 @@ export default async function Home() {
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {cards.map((c, i) => (
-              <Reveal key={c.name} delay={i * 80}>
-                <Link
-                  href={c.name === "hyperscaler_capex" ? "/dashboards/ai/financials" : "/dashboards/macro/charts#yields"}
-                  className="card card-hover block p-5 h-full"
-                >
-                  <p className="text-xs font-medium text-ink-2 mb-3">{c.title}</p>
-                  <p className="text-3xl mb-1" style={serif}>
-                    <CountUp
-                      value={c.value}
-                      decimals={c.decimals}
-                      prefix={c.value > 0 ? "+" : ""}
-                      suffix={c.suffix}
-                    />
+              <Reveal key={`${c.theme}-${c.label}`} delay={(i % 4) * 80}>
+                <Link href={c.href} className="card card-hover block p-5 h-full">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-accent mb-2">{c.theme}</p>
+                  <p className="text-xs font-medium text-ink-2 mb-3">{c.label}</p>
+                  <p className="text-3xl mb-1" style={serif}>{c.value}</p>
+                  <p className="text-xs text-ink-4">
+                    {c.context}. {c.period}.
                   </p>
-                  <p className="text-xs text-ink-4 mb-4">
-                    {c.blurb} As of {formatShortDate(c.date)}.
-                  </p>
-                  <Sparkline values={c.history} color={c.color} />
                 </Link>
               </Reveal>
             ))}
