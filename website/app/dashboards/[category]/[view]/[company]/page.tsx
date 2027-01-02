@@ -214,6 +214,8 @@ export default async function CompanyPage({ params }: Params) {
         </>
       )}
 
+      {deals.length > 0 && (
+        <>
       <h2 className={h2} style={serif}>
         Investments, partnerships and milestones
       </h2>
@@ -229,6 +231,8 @@ export default async function CompanyPage({ params }: Params) {
           </li>
         ))}
       </ul>
+        </>
+      )}
 
       <h2 className={h2} style={serif}>
         SWOT
