@@ -87,7 +87,7 @@ export const NVDA: StockAnalysis = {
           "Inference and agentic AI expanding compute needs per user",
           "CPUs, networking and physical AI as new revenue lines",
           "Sovereign AI and enterprise AI factories beyond the big clouds",
-          "Buybacks at today's low multiple are far more accretive than last year's",
+          "A $227B buyback authorisation funded from free cash flow",
         ],
         threats: [
           "Google TPUs and other custom chips reaching NVIDIA-scale volumes in 2027",
@@ -174,7 +174,7 @@ export const NVDA: StockAnalysis = {
     },
     {
       id: "bear-thesis",
-      title: "The strongest bear case",
+      title: "The strongest case against the business",
       paras: [
         "The steelman: NVIDIA's earnings are peak-cycle earnings, inflated by a capital-spending boom its customers can no longer fund from cash flow, and increasingly financed by NVIDIA itself through guarantees, equity stakes, cloud-capacity purchases and longer payment terms. When the boom pauses, as every hardware boom has, revenue falls, the $390B of supply commitments turns into inventory, the guarantees are called and the equity stakes are written down, all at once. Meanwhile its biggest customers have built credible alternatives, so when demand returns NVIDIA gets a smaller share at lower margins. And the company is run by a founder whose conduct is part of federal investigations, with controls its own filings call ineffective.",
         "Legitimate: cyclicality and customer financing are real and new; the receivables, guarantees and equity stakes are the clearest warning signs in the filings. Custom chips at Google-scale volumes are real and will cap pricing with the largest buyers. Governance risk is real and unresolved, and a large export-control fine is possible.",
@@ -183,7 +183,7 @@ export const NVDA: StockAnalysis = {
     },
     {
       id: "blind-spots",
-      title: "What could prove the bull case wrong",
+      title: "What the optimistic view could be missing",
       bullets: [
         "Guidance two years out is unusual and was given while supply, not demand, was the constraint. If supply catches up, pricing, not volume, becomes the variable.",
         "Reinstating the CEO removed one risk and created another: the investigations continue, and their findings could force changes the board has so far avoided.",
