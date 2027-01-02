@@ -381,6 +381,14 @@ const appearances: Appearance[] = [
   },
   {
     format: "Press",
+    title: "Coinbase’s Stock Rebound Obscures Market Share Loss to Peers",
+    publisher: "Bloomberg",
+    date: "2022-08-11",
+    url: "https://www.bloomberg.com/news/articles/2022-08-11/coinbase-s-stock-rebound-obscures-market-share-loss-to-peers",
+    quote: "… we expect that Coinbase will have to look for new avenues to capture new trading volumes.",
+  },
+  {
+    format: "Press",
     title: "Bitcoin posts its worst quarter in more than a decade",
     publisher: "CNBC",
     date: "2022-06-30",
