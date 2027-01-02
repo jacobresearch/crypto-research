@@ -46,3 +46,10 @@ def test_search_matches_every_word_and_stays_private():
 def test_folder_names_map_to_sectors():
     assert [kb.sector_of(n) for n in ("AI", "Space Economy", "Quantum", "Tokenisation", "Crypto", "Misc Reports")] == \
         ["ai", "space-economy", "quantum-computing", "tokenization", "crypto", "misc-reports"]
+
+
+def test_topic_is_the_subfolder():
+    from app import knowledge_base as kb
+    assert kb.topic_of(kb.FOLDER / "AI" / "Compute, Chips & Data Centers" / "x.pdf") == "Compute, Chips & Data Centers"
+    assert kb.topic_of(kb.FOLDER / "AI" / "x.pdf") is None
+    assert kb.sector_of("Quantum Computing") == "quantum-computing" and kb.sector_of("Space Economy") == "space-economy"

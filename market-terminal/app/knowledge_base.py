@@ -137,11 +137,20 @@ def read_done(conn) -> set:
         return {r[0] for r in cur.fetchall()}
 
 
+def topic_of(path: Path) -> Optional[str]:
+    """The subfolder inside the sector folder, if any: AI/Compute, Chips & Data Centers/x.pdf -> that name."""
+    try:
+        parts = path.relative_to(FOLDER).parts
+    except ValueError:
+        return None
+    return parts[1] if len(parts) > 2 else None
+
+
 def store(conn, sector: str, path: Path, digest: str, pages: list, answer: Optional[dict], dropped: list,
           error: Optional[str] = None, provider: Optional[str] = None) -> None:
     from app import documents
     categories = sorted({sector} | set((answer or {}).get("categories", [])))
-    meta = {"sha256": digest, "file": str(path.relative_to(FOLDER)), "sector_folder": sector, "pages": len(pages),
+    meta = {"sha256": digest, "file": str(path.relative_to(FOLDER)), "sector_folder": sector, "topic": topic_of(path), "pages": len(pages),
             "private": True, "publisher": (answer or {}).get("publisher"), "published": (answer or {}).get("published"),
             "datasets": (answer or {}).get("datasets", []), "summary": {"provider": provider, "dropped": dropped}}
     with conn.cursor() as cur:
@@ -179,7 +188,8 @@ def read_one(path: Path, sector: str) -> tuple:
     pages = reports.page_texts(path)
     if not any(pages):
         raise ValueError("no text could be extracted (possibly a scanned PDF)")
-    prompt = "\n".join([f"Sector folder: {sector}", f"File: {path.name}", "",
+    topic = topic_of(path)
+    prompt = "\n".join([f"Sector folder: {sector}" + (f" / {topic}" if topic else ""), f"File: {path.name}", "",
                         "Report text, with page markers:", untrusted("report", reports.text_for_model(pages)), "",
                         "Return the summary as JSON in the required format."])
     result = call_trusted(prompt, SYSTEM, schema=SCHEMA)
