@@ -180,15 +180,16 @@ class Codex(unittest.TestCase):
 
 
 def gemini_run(answer, tool=False, code=0, error=None):
-    """A fake `agy -p ... --output-format stream-json`."""
+    """A fake `agy -p ... --output-format stream-json`, in the format agy 1.6.7 prints."""
     def run(command, **kwargs):
-        events = [{"type": "init"}]
+        events = [{"event": "init", "init": {"tools": ["read_file", "run_command"], "permission_mode": "request-review"}},
+                  {"event": "step_update", "step_update": {"step_type": "user_input", "state": "DONE"}}]
         if tool:
-            events.append({"type": "tool_use", "tool_name": "read_file"})
-        if error:
-            events.append({"type": "error", "error": {"message": error}})
-        if answer:
-            events.append({"type": "result", "result": answer})
+            events.append({"event": "step_update", "step_update": {"step_type": "read_file", "state": "DONE"}})
+        events.append({"event": "step_update", "step_update": {"step_type": "agent_response", "state": "DONE",
+                                                                "text_delta": answer}})
+        events.append({"event": "result", "result": {"status": "ERROR" if error else "SUCCESS",
+                                                     "response": answer, "error": error}})
         return completed("\n".join(json.dumps(e) for e in events), code=code)
     return run
 
@@ -252,13 +253,18 @@ class Gemini(unittest.TestCase):
             result = llm.call_trusted("p", "s", schema=schema, public=True)
         self.assertEqual((result.provider, result.data), ("gemini", {"pick": "n2"}))
 
-    def test_event_parsing_tolerates_other_shapes(self, _):
-        text, tools, error = llm._gemini_events("\n".join([
-            "not json", json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Hi "},
-                                                                                 {"type": "tool_use", "name": "bash"}]}}),
-            json.dumps({"type": "text", "text": "there"})]))
-        self.assertEqual((text, tools, error), ("Hi there", {"bash"}, ""))
-
+    def test_event_parsing(self, _):
+        real = "\n".join([
+            "not json",
+            json.dumps({"event": "init", "init": {"tools": ["run_command"]}}),
+            json.dumps({"event": "step_update", "step_update": {"step_type": "agent_response", "text_delta": "OK"}}),
+            json.dumps({"event": "step_update", "step_update": {"step_type": "agent_response", "text_delta": "\n"}}),
+            json.dumps({"event": "result", "result": {"status": "SUCCESS", "response": "OK\n"}})])
+        self.assertEqual(llm._gemini_events(real), ("OK", set(), ""))
+        with_tool = real.replace('"agent_response", "text_delta": "OK"', '"search_web", "text_delta": "OK"')
+        self.assertEqual(llm._gemini_events(with_tool)[1], {"search_web"})
+        failed = real.replace('"SUCCESS"', '"ERROR"')
+        self.assertEqual(llm._gemini_events(failed)[2], "ERROR")
 
 class Untrusted(unittest.TestCase):
     def test_cannot_close_the_fence_early(self):

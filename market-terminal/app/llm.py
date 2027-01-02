@@ -276,9 +276,14 @@ def call_codex(prompt: str, system: str, model: str = CODEX_MODEL, timeout: int 
     return LLMResult(text=text, provider="codex", model=writer, data=data)
 
 
+GEMINI_SAFE_STEPS = {"user_input", "agent_response", "thinking", "planning"}
+
+
 def _gemini_events(stdout: str) -> tuple:
-    """(answer text, tool names used, error message) from Antigravity's stream-json output.
-    Written to tolerate small format changes: any event that names a tool counts as tool use."""
+    """(answer text, tool steps used, error message) from Antigravity's stream-json output:
+    {"event": "init"}, then {"event": "step_update", "step_update": {"step_type": ..., "text_delta": ...}},
+    then {"event": "result", "result": {"status": "SUCCESS", "response": ...}}. Any step that is not
+    the user's input or the model's own answer (a file read, a search, a command) counts as tool use."""
     text, deltas, tools, error = "", [], set(), ""
     for line in stdout.splitlines():
         try:
@@ -287,22 +292,30 @@ def _gemini_events(stdout: str) -> tuple:
             continue
         if not isinstance(event, dict):
             continue
-        kind = str(event.get("type") or event.get("event") or "")
-        if "tool" in kind.lower() or event.get("tool_name") or event.get("tool_calls") or event.get("tool_use"):
-            tools.add(str(event.get("tool_name") or event.get("name") or kind or "tool"))
-        message = event.get("message") if isinstance(event.get("message"), dict) else {}
-        for block in message.get("content") or []:
-            if isinstance(block, dict) and "tool" in str(block.get("type", "")).lower():
-                tools.add(str(block.get("name") or block.get("type")))
-        if kind == "error" or event.get("is_error") or event.get("error"):
+        kind = str(event.get("event") or event.get("type") or "")
+        step = event.get("step_update") if isinstance(event.get("step_update"), dict) else None
+        if step is not None:
+            step_type = str(step.get("step_type") or "")
+            if step_type and step_type not in GEMINI_SAFE_STEPS:
+                tools.add(step_type)
+            elif step_type == "agent_response" and isinstance(step.get("text_delta"), str):
+                deltas.append(step["text_delta"])
+            if str(step.get("state") or "").upper() in ("ERROR", "FAILED"):
+                error = str(step.get("error") or "step failed")
+        elif kind == "result":
+            result = event.get("result")
+            if isinstance(result, dict):
+                text = str(result.get("response") or "")
+                status = str(result.get("status") or "SUCCESS").upper()
+                if status != "SUCCESS":
+                    error = str(result.get("error") or status)
+            elif isinstance(result, str):
+                text = result
+        elif kind == "error" or event.get("error"):
             err = event.get("error")
             error = str((err or {}).get("message") if isinstance(err, dict) else err or event.get("message") or "error")
-        if kind == "result" and isinstance(event.get("result"), str):
-            text = event["result"]
-        elif kind in ("text", "delta", "message_delta", "content_delta") and isinstance(event.get("text"), str):
-            deltas.append(event["text"])
-        elif kind in ("assistant", "message") and message:
-            deltas += [b.get("text", "") for b in message.get("content") or [] if isinstance(b, dict) and b.get("type") == "text"]
+        elif kind != "init" and ("tool" in kind.lower() or event.get("tool_name")):
+            tools.add(str(event.get("tool_name") or kind))
     return (text or "".join(deltas)).strip(), tools, error
 
 
