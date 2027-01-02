@@ -359,6 +359,25 @@ def load_podcasts(conn, since: datetime, kind: str = "podcast_episode") -> list:
     return episodes
 
 
+OTHER_EPISODES_SHOWN = 40
+
+
+def load_other_episodes(conn, since: datetime) -> list:
+    """Episodes published since the last briefing that screening judged not worth transcribing:
+    listed by title and link only."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('documents');")
+        if not cur.fetchone()[0]:
+            return []
+        cur.execute("""
+            SELECT source, title, url FROM documents
+            WHERE kind = 'podcast_episode' AND status = 'skipped' AND metadata ? 'relevance'
+              AND published_at > %s AND NOT COALESCE((metadata->>'backfill')::boolean, false)
+            ORDER BY published_at DESC LIMIT %s;
+        """, (since, OTHER_EPISODES_SHOWN))
+        return [dict(zip(("source", "title", "link"), row)) for row in cur.fetchall()]
+
+
 def podcast_text(episode: dict) -> str:
     """Everything the model may draw numbers from for this episode."""
     parts = [episode["title"], episode["summary"] or ""]
@@ -631,7 +650,8 @@ def category_tag(entry: dict, fallback: str = "") -> str:
 
 
 def render(today: date, answer: dict, news: list, moves: list, health: dict, failures: list,
-           written_by: str, dropped: list, podcasts: Optional[list] = None) -> str:
+           written_by: str, dropped: list, podcasts: Optional[list] = None,
+           other_episodes: Optional[list] = None) -> str:
     from app.podcasts import timestamp
 
     items = {item["id"]: item for item in news}
@@ -694,6 +714,12 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
         others = [e for i, e in group.items() if i not in {c["id"] for c in chosen}]
         if others:
             out.append(f"\nAlso summarised: " + "; ".join(f"[{md(e['source'])}: {md(e['title'])}]({e['link']})" for e in others))
+        out.append("")
+
+    if other_episodes:
+        out += ["## Other podcast episodes", "",
+                "Out since the last briefing but screened as less relevant, so not transcribed:", ""]
+        out += [f"- {md(e['source'])}: [{md(e['title'])}]({e['link']})" for e in other_episodes]
         out.append("")
 
     comments = {m["id"]: m["comment"] for m in answer["moves"]}
@@ -836,7 +862,8 @@ def main(argv: Optional[list] = None) -> None:
         else:
             written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
                           f"({result.fallback_reason}). Expect weaker judgement than usual.")
-        markdown = render(today, answer, news, moves, health, failures, written_by, dropped, podcasts)
+        markdown = render(today, answer, news, moves, health, failures, written_by, dropped, podcasts,
+                          load_other_episodes(conn, since))
         stats = {
             "window_start": since.isoformat(), "feeds": len(load_feeds()), "feed_failures": failures,
             "items_fetched": len(raw), "items_after_merge": len(news), "moves": len(moves),

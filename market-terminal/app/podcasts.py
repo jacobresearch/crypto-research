@@ -8,10 +8,12 @@ Each run:
 1. Reads every show in app/config/sources/podcasts.yaml and stores episodes from
    the last LOOKBACK_DAYS as documents. The same episode carried by two feeds
    (for example a show and its network) is stored once.
-2. Works through waiting episodes, newest first, until the time budget is used:
+2. Screens new episodes with the local model from their title and description (see
+   Screening); only relevant ones go on.
+3. Works through waiting episodes, newest first, until the time budget is used:
    downloads the audio, transcribes it with Whisper (pipeline/scripts/transcribe.py),
    deletes the audio, and summarises the transcript.
-3. A summary is checked before it is stored: every insight must quote the
+4. A summary is checked before it is stored: every insight must quote the
    transcript word for word, code finds the quote and its timestamp, and any
    insight whose quote isn't found or which states a number its quote lacks is
    dropped.
@@ -164,6 +166,96 @@ def duration_seconds(entry) -> Optional[int]:
         return int(total) or None
     except ValueError:
         return None
+
+
+# --- Screening -------------------------------------------------------------------------
+# Before any audio is downloaded, the local model scores each new episode's relevance from its
+# show, title and description. Only RELEVANT episodes are transcribed and summarised; the rest
+# are kept as 'skipped', listed by title and link in the briefing's "other episodes". Whisper
+# and Claude time go to what matters. The scores are private triage, never published text.
+# A show with `screen: false` is always transcribed. If screening fails, episodes wait
+# unscored and are transcribed as before, so a local-model outage never loses an episode.
+
+RELEVANT = 4
+SCREEN_BATCH = 40
+
+SCREEN_SYSTEM = """You screen new podcast episodes for an independent analyst who covers AI,
+robotics, crypto, stablecoins, tokenization, fintech, payments, quantum computing,
+cybersecurity, the space economy, biotech, energy and macro (rates, credit, markets, private
+capital). Score each episode's relevance from its show, title and description:
+5 = directly about these sectors with substance an analyst could use (data, deals, company
+    strategy, market structure, an expert interview on the subject);
+4 = clearly useful context for them;
+3 = loosely related (general business, careers, broad politics);
+2 = mostly off-topic (sport, lifestyle, personal finance tips); 1 = unrelated.
+Judge the episode, not the show: a crypto show's episode about fitness scores 1 or 2."""
+
+SCREEN_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["items"],
+    "properties": {"items": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["id", "score"],
+        "properties": {"id": {"type": "string"}, "score": {"type": "integer", "minimum": 1, "maximum": 5}}}}},
+}
+
+
+def screen(conn, always: frozenset = frozenset()) -> tuple:
+    """Scores up to SCREEN_BATCH unscored new episodes; marks those below RELEVANT skipped.
+    Returns (scored, kept). Episodes of shows in `always` are kept without scoring."""
+    from app.llm import call_ollama, untrusted
+
+    with conn.cursor() as cur:
+        cur.execute("""
+            SELECT id, source, title, metadata->>'description' FROM documents
+            WHERE kind = %s AND status = 'new' AND NOT (metadata ? 'relevance')
+            ORDER BY published_at DESC LIMIT %s;
+        """, (KIND, SCREEN_BATCH))
+        waiting = cur.fetchall()
+    if not waiting:
+        return 0, 0
+    keep_always = [row for row in waiting if row[1] in always]
+    to_score = [row for row in waiting if row[1] not in always]
+    scores = {}
+    if to_score:
+        prompt = ["Score each episode. Return one entry per episode, using its ID.", ""]
+        for n, (_, source, title, description) in enumerate(to_score, 1):
+            prompt += [f"[e{n}] {source}", untrusted(f"e{n}", f"{title}\n{(description or '')[:600]}")]
+        try:
+            answer = call_ollama("\n".join(prompt), SCREEN_SYSTEM, schema=SCREEN_SCHEMA).data or {}
+            scores = {e["id"]: e["score"] for e in answer.get("items", []) if isinstance(e.get("score"), int)}
+        except Exception as exc:  # noqa: BLE001 - unscored episodes are transcribed as before
+            print(f"Warning: podcast screening failed: {exc}", file=sys.stderr)
+    kept = 0
+    with conn.cursor() as cur:
+        for doc_id, *_ in keep_always:
+            cur.execute("UPDATE documents SET metadata = metadata || %s WHERE id = %s;",
+                        (json.dumps({"relevance": None, "screen": "always"}), doc_id))
+            kept += 1
+        for n, (doc_id, *_rest) in enumerate(to_score, 1):
+            score = scores.get(f"e{n}")
+            if score is None:
+                continue
+            keep = score >= RELEVANT
+            kept += keep
+            cur.execute("""
+                UPDATE documents SET metadata = metadata || %s, updated_at = NOW(),
+                    status = CASE WHEN %s THEN status ELSE 'skipped' END,
+                    error = CASE WHEN %s THEN error ELSE 'Skipped: screened as not relevant' END
+                WHERE id = %s;
+            """, (json.dumps({"relevance": score}), keep, keep, doc_id))
+    conn.commit()
+    return len(keep_always) + len(scores), kept
+
+
+def screen_all(conn, shows: list, max_batches: int = 100) -> tuple:
+    """Screens every unscored episode, a batch at a time. Returns (scored, kept)."""
+    always = frozenset(s["name"] for s in shows if s.get("screen") is False)
+    scored = kept = 0
+    for _ in range(max_batches):
+        n, k = screen(conn, always)
+        if not n:
+            break
+        scored, kept = scored + n, kept + k
+    return scored, kept
 
 
 def skipped(show: dict, title: str) -> bool:
@@ -569,8 +661,12 @@ def main(argv: Optional[list] = None) -> None:
     conn = connect()
     try:
         documents.ensure_schema(conn)
-        found = discover(conn, load_shows(), datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS))
+        shows = load_shows()
+        found = discover(conn, shows, datetime.now(timezone.utc) - timedelta(days=LOOKBACK_DAYS))
         print(f"Discovery: {found['added']} new episodes, {found['already_stored']} already stored.")
+        scored, kept = screen_all(conn, shows)
+        if scored:
+            print(f"Screening: {kept} of {scored} episodes relevant enough to transcribe.")
         for failure in found["feed_failures"]:
             print(f"Warning: feed failed for {failure['show']}: {failure['error']}", file=sys.stderr)
         if args.discover_only:

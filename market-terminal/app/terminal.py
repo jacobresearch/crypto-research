@@ -399,7 +399,38 @@ def health():
             backfill = f"<p class='meta'>Backfill progress unavailable: {html.escape(str(exc)[:160])}</p>"
     return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>{down}"
                 f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>"
-                f"{backfill}")
+                f"{backfill}{capacity_html(not down)}")
+
+
+def capacity_html(database_up: bool) -> str:
+    """Disk, database, queues and model calls: room left and what is using it."""
+    from app import capacity
+    esc = html.escape
+    parts = ["<h2>Capacity</h2>"]
+    try:
+        d = capacity.disk()
+        low = " <span class='pill failed'>low</span>" if d["free_gb"] < 50 else ""
+        rows = "".join(f"<tr><td>{esc(n)}</td><td>{gb} GB</td></tr>" for n, gb in d["folders"].items())
+        parts.append(f"<p class='meta'>Mac: {d['free_gb']} GB free of {d['total_gb']} GB{low}</p>"
+                     f"<table><tr><th>Folder</th><th>Size</th></tr>{rows}</table>")
+    except Exception as exc:  # noqa: BLE001
+        parts.append(f"<p class='meta'>Disk figures unavailable: {esc(str(exc)[:160])}</p>")
+    if database_up:
+        try:
+            with db() as conn:
+                dbi = capacity.database(conn)
+            rows = "".join(f"<tr><td>{esc(k['kind'])}</td><td>{k['documents']:,}</td><td>{k['text_mb']} MB</td>"
+                           f"<td>{k['waiting']:,}</td><td>{k['skipped_week']:,}</td></tr>" for k in dbi["kinds"])
+            parts.append(f"<p class='meta'>Database: {dbi['size_gb']} GB in all.</p><table><tr><th>Kind</th><th>Documents</th>"
+                         f"<th>Stored text</th><th>Waiting</th><th>Skipped this week</th></tr>{rows}</table>")
+        except Exception as exc:  # noqa: BLE001
+            parts.append(f"<p class='meta'>Database figures unavailable: {esc(str(exc)[:160])}</p>")
+    m = capacity.models()
+    rows = "".join(f"<tr><td>{day['date']}</td><td>{day.get('claude', 0)}</td><td>{day.get('codex', 0)} of {m['codex_cap']}</td>"
+                   f"<td>{day.get('ollama', 0)}</td></tr>" for day in m["days"])
+    parts.append("<p class='meta'>Model calls a day (successful ones). Codex stops at its daily cap.</p>"
+                 f"<table><tr><th>Day</th><th>Claude</th><th>Codex</th><th>Local model</th></tr>{rows or '<tr><td colspan=4>None yet.</td></tr>'}</table>")
+    return "".join(parts)
 
 
 @app.get("/data", response_class=HTMLResponse)

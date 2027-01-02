@@ -77,6 +77,37 @@ class LLMUnavailable(RuntimeError):
     """No allowed model produced an answer."""
 
 
+USAGE_FILE = Path(os.environ.get("LLM_USAGE_FILE", str(Path.home() / ".market-terminal" / "llm_usage.json")))
+USAGE_DAYS_KEPT = 14
+
+
+def record_call(provider: str) -> None:
+    """Counts a successful model call by provider and day, for the Health page's capacity panel.
+    Best effort: a counting failure never stops the call's result."""
+    from datetime import date, timedelta
+    try:
+        try:
+            usage = json.loads(USAGE_FILE.read_text())
+        except (OSError, ValueError):
+            usage = {}
+        today = date.today().isoformat()
+        day = usage.setdefault(today, {})
+        day[provider] = day.get(provider, 0) + 1
+        cutoff = (date.today() - timedelta(days=USAGE_DAYS_KEPT)).isoformat()
+        usage = {d: v for d, v in usage.items() if d >= cutoff}
+        USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        USAGE_FILE.write_text(json.dumps(usage, sort_keys=True))
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def calls_by_day() -> dict:
+    try:
+        return json.loads(USAGE_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
 def trusted(result: "LLMResult") -> bool:
     """Written by Claude or Codex: good enough to publish and to take figures from. The local
     model's output is provisional and never published."""
@@ -135,6 +166,7 @@ def call_claude(prompt: str, system: str, model: str = CLAUDE_MODEL, timeout: in
     # that wrote the most.
     usage = reply.get("modelUsage") or {}
     writer = max(usage, key=lambda name: (usage[name] or {}).get("outputTokens", 0), default=model)
+    record_call("claude")
     return LLMResult(
         text=text,
         provider="claude",
@@ -221,6 +253,7 @@ def call_codex(prompt: str, system: str, model: str = CODEX_MODEL, timeout: int 
         missing = [k for k in schema.get("required", []) if k not in data]
         if missing:
             raise RuntimeError(f"Codex JSON is missing {', '.join(missing)}")
+    record_call("codex")
     return LLMResult(text=text, provider="codex", model=writer, data=data)
 
 
@@ -262,6 +295,7 @@ def call_ollama(prompt: str, system: str, model: str = OLLAMA_MODEL, timeout: in
             data = json.loads(text)
         except ValueError:
             raise RuntimeError("Ollama returned invalid JSON")
+    record_call("ollama")
     return LLMResult(text=text, provider="ollama", model=model, data=data)
 
 

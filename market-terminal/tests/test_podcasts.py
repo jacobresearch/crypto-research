@@ -1,3 +1,6 @@
+import contextlib
+import io
+import json
 import unittest
 from unittest import mock
 from datetime import datetime, timezone
@@ -145,3 +148,30 @@ class ShowLookup(unittest.TestCase):
         _, missing = podcasts.resolve_feeds([{"name": "Gone", "search": "Gone"}], cache,
                                             lookup=mock.Mock(side_effect=LookupError("none")))
         self.assertEqual(missing[0]["show"], "Gone")
+
+
+class Screening(unittest.TestCase):
+    def test_low_scores_are_skipped_and_always_shows_kept(self):
+        rows = [(1, "All-In", "Politics and tariffs", ""), (2, "BG2", "Inference economics", ""),
+                (3, "Core Show", "Anything", "")]
+        cur = mock.MagicMock()
+        cur.fetchall.return_value = rows
+        conn = mock.MagicMock()
+        conn.cursor.return_value.__enter__.return_value = cur
+        reply = LLMResult("", "ollama", "qwen", data={"items": [{"id": "e1", "score": 2}, {"id": "e2", "score": 5}]})
+        with mock.patch("app.llm.call_ollama", return_value=reply) as ollama:
+            scored, kept = podcasts.screen(conn, frozenset({"Core Show"}))
+        self.assertEqual((scored, kept), (3, 2))
+        self.assertNotIn("Core Show", ollama.call_args.args[0])
+        updates = [c.args[1] for c in cur.execute.call_args_list[1:]]
+        self.assertIn((json.dumps({"relevance": 2}), False, False, 1), updates)
+        self.assertIn((json.dumps({"relevance": 5}), True, True, 2), updates)
+
+    def test_screening_failure_leaves_episodes_to_transcribe(self):
+        cur = mock.MagicMock()
+        cur.fetchall.return_value = [(1, "All-In", "Episode", "")]
+        conn = mock.MagicMock()
+        conn.cursor.return_value.__enter__.return_value = cur
+        with mock.patch("app.llm.call_ollama", side_effect=ConnectionError("down")), \
+             contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(podcasts.screen(conn), (0, 0))

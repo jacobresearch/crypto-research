@@ -11,6 +11,7 @@ from app import llm
 
 # Codex counts its calls in a file: keep the tests' count out of the real one.
 llm.CODEX_USAGE_FILE = Path(tempfile.mkdtemp()) / "codex_usage.json"
+llm.USAGE_FILE = Path(tempfile.mkdtemp()) / "llm_usage.json"
 
 
 def completed(stdout, code=0, stderr=""):

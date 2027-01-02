@@ -50,15 +50,18 @@ def models_out(exc: Exception) -> bool:
 def discover_all(conn, since: datetime) -> dict:
     from app import newsletters, podcasts, reports
 
+    shows = podcasts.load_shows()
     found = {
-        "podcast_episode": podcasts.discover(conn, podcasts.load_shows(), since, backfill=True),
+        "podcast_episode": podcasts.discover(conn, shows, since, backfill=True),
         "newsletter_post": newsletters.discover(conn, newsletters.load_newsletters(), since, backfill=True),
         "report": reports.discover(conn, reports.load_publishers(), since, backfill=True),
     }
-    # Screening is local and cheap: score every new report, so the relevant ones can be read.
+    # Screening is local and cheap: score every new report and episode, so only relevant ones are read.
     for _ in range(50):
         if not reports.screen(conn)[0]:
             break
+    scored, kept = podcasts.screen_all(conn, shows)
+    print(f"Screening, podcast episodes: {kept} of {scored} relevant enough to transcribe.")
     return found
 
 

@@ -104,6 +104,10 @@ class SourceCheck(unittest.TestCase):
         self.assertIn("[Bitcoin bottom?](https://ep)", text)
         self.assertIn("(at 32:56)", text)
         self.assertIn("**Milk Road** · [Crypto](https://jacobjoseph.net/dashboards/crypto) — [Bitcoin bottom?]", text)
+        other = [{"source": "Iced Coffee Hour", "title": "Is college worth it?", "link": "https://ich"}]
+        text = briefing.render(date(2026, 12, 31), clean, self.news, self.moves, health, [], "w", [], [episode], other)
+        self.assertIn("## Other podcast episodes", text)
+        self.assertIn("- Iced Coffee Hour: [Is college worth it?](https://ich)", text)
 
     def test_render_links_and_escapes(self):
         clean, _ = briefing.check_answer({"headline": "Quiet [day]", "priority": [], "news": [
