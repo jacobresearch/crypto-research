@@ -6,6 +6,12 @@ import { quarterLabel, yearBefore } from "./quarters";
 import type { JaraData } from "./robotics";
 import { chartHref, sectionHref } from "./sectors/views";
 import type { TokenizationData } from "./tokenization";
+import type { CryptoMarketData } from "./crypto";
+import type { DrugApprovalsData } from "./biotech";
+import type { BankIncidentsData } from "./cyber";
+import type { PaymentsData } from "./payments";
+import fintechHistory from "./fintech/history.json";
+import quantumHistory from "./quantum/history.json";
 
 /** One headline figure on the Market Intelligence overview. */
 export type Signal = {
@@ -44,7 +50,7 @@ const safely = <T>(build: () => T | null): T | null => {
 };
 
 export async function fetchOverviewSignals(): Promise<Signal[]> {
-  const [latest, fcf, construction, supply, tokenized, agents, jara] = await Promise.all([
+  const [latest, fcf, construction, supply, tokenized, agents, jara, market, approvals, incidents, payments] = await Promise.all([
     fetchLatestSignals(),
     fetchSignalMetadata<HyperscalerCashFlowData>("hyperscaler_free_cash_flow"),
     fetchSignalMetadata<DataCenterConstructionData>("us_data_center_construction"),
@@ -52,7 +58,13 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
     fetchSignalMetadata<TokenizationData>("tokenized_assets"),
     fetchSignalMetadata<Erc8004Data>("erc8004_agents"),
     fetchSignalMetadata<JaraData>("jara_robot_statistics"),
+    fetchSignalMetadata<CryptoMarketData>("crypto_market"),
+    fetchSignalMetadata<DrugApprovalsData>("drug_approvals"),
+    fetchSignalMetadata<BankIncidentsData>("bank_incidents"),
+    fetchSignalMetadata<PaymentsData>("payments_volume"),
   ]);
+  const lastKey = (o: Record<string, unknown>) => Object.keys(o).sort().slice(-1)[0];
+  const yearEarlier = (q: string) => `${Number(q.slice(0, 4)) - 1}${q.slice(4)}`;
 
   const signals: (Signal | null)[] = [
     safely(() => {
@@ -177,6 +189,105 @@ export async function fetchOverviewSignals(): Promise<Signal[]> {
         period: `${q.slice(5)} ${q.slice(0, 4)}`,
         href: chart("robotics", "Japanese robot orders and production"),
         direction: Math.sign(growth),
+      };
+    }),
+    safely(() => {
+      if (!market) return null;
+      const g = market.global;
+      return {
+        theme: "Crypto",
+        sectors: ["crypto"],
+        label: "Crypto market value",
+        value: usdBn(g.market_cap_usd_bn),
+        context: `Bitcoin ${g.btc_share_pct.toFixed(1)}% of the total; ${signed(g.market_cap_change_24h_pct)} in a day`,
+        period: day(market.as_of),
+        href: "/dashboards/crypto",
+        direction: Math.sign(g.market_cap_change_24h_pct),
+      };
+    }),
+    safely(() => {
+      const q = lastKey(fintechHistory.HOOD);
+      const now = (fintechHistory.HOOD as Record<string, { total_platform_assets?: number }>)[q]?.total_platform_assets;
+      const before = (fintechHistory.HOOD as Record<string, { total_platform_assets?: number }>)[yearEarlier(q)]?.total_platform_assets;
+      if (now === undefined) return null;
+      const growth = before ? (now / before - 1) * 100 : null;
+      return {
+        theme: "Fintech",
+        sectors: ["fintech"],
+        label: "Robinhood platform assets",
+        value: usdBn(now),
+        context: growth === null ? "Customer assets on the platform" : `${signed(growth)} on a year earlier`,
+        period: `${q.slice(5)} ${q.slice(0, 4)}`,
+        href: "/dashboards/fintech",
+        direction: growth === null ? 0 : Math.sign(growth),
+      };
+    }),
+    safely(() => {
+      const companies = payments?.companies ?? {};
+      const pypl = companies.PYPL ?? Object.values(companies)[0];
+      if (!pypl) return null;
+      const q = lastKey(pypl.quarters);
+      const now = pypl.quarters[q].volume_usd_bn;
+      const before = pypl.quarters[yearEarlier(q)]?.volume_usd_bn;
+      const growth = before ? (now / before - 1) * 100 : pypl.quarters[q].stated_growth_pct;
+      return {
+        theme: "Payments",
+        sectors: ["payments"],
+        label: `${pypl.name} payment volume`,
+        value: usdBn(now),
+        context: growth === null || growth === undefined ? "Total payment volume in the quarter" : `${signed(growth)} on a year earlier`,
+        period: `${q.slice(5)} ${q.slice(0, 4)}`,
+        href: "/dashboards/payments",
+        direction: growth ? Math.sign(growth) : 0,
+      };
+    }),
+    safely(() => {
+      const ionq = quantumHistory.IONQ as Record<string, { revenue?: number }>;
+      const q = lastKey(ionq);
+      const now = ionq[q]?.revenue;
+      const before = ionq[yearEarlier(q)]?.revenue;
+      if (now === undefined) return null;
+      const growth = before ? (now / before - 1) * 100 : null;
+      return {
+        theme: "Quantum computing",
+        sectors: ["quantum-computing"],
+        label: "IonQ quarterly revenue",
+        value: `$${(now * 1000).toFixed(1)}M`,
+        context: growth === null ? "The largest listed quantum company by revenue" : `${signed(growth)} on a year earlier`,
+        period: `${q.slice(5)} ${q.slice(0, 4)}`,
+        href: "/dashboards/quantum-computing",
+        direction: growth === null ? 0 : Math.sign(growth),
+      };
+    }),
+    safely(() => {
+      if (!incidents) return null;
+      const m = Object.keys(incidents.months).filter((k) => k !== incidents.partial_month).sort().slice(-1)[0];
+      if (!m) return null;
+      return {
+        theme: "Cybersecurity",
+        sectors: ["cybersecurity"],
+        label: "Cyber incidents at banks",
+        value: String(incidents.months[m]),
+        context: "Publicly disclosed in the month",
+        period: month(m),
+        href: chart("cybersecurity", "Cyber incidents at banks"),
+        direction: 0,
+      };
+    }),
+    safely(() => {
+      const y = approvals?.latest_full_year;
+      if (!approvals || !y) return null;
+      const now = approvals.approvals[y].total;
+      const before = approvals.approvals[String(Number(y) - 1)]?.total;
+      return {
+        theme: "Biotech",
+        sectors: ["biotech"],
+        label: "FDA novel drug approvals",
+        value: String(now),
+        context: before === undefined ? "New drugs approved in the year" : `Against ${before} the year before`,
+        period: y,
+        href: "/dashboards/biotech",
+        direction: before === undefined ? 0 : Math.sign(now - before),
       };
     }),
   ];

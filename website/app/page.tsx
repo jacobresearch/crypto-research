@@ -77,7 +77,7 @@ function getLatestItems(n = 6): LatestItem[] {
 async function getSectorSignals(): Promise<Signal[]> {
   const all = [...(await fetchOverviewSignals()), ...energyIndicators.slice(0, 1), ...spaceIndicators.slice(0, 1)];
   const seen = new Set<string>();
-  return all.filter((s) => (seen.has(s.theme) ? false : (seen.add(s.theme), true))).slice(0, 8);
+  return all.filter((s) => (seen.has(s.theme) ? false : (seen.add(s.theme), true))).slice(0, 16);
 }
 
 // Headline numbers for the hero, as given by Jacob (update here when they change).
