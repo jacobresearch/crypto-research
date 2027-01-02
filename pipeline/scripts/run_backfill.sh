@@ -14,6 +14,8 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
 # Everything overnight finishes by 05:00: the writer starts no new draft after 2 hours, and the
 # backfill stops at 02:15 (at least 30 minutes), before the 04:00 briefing's inputs.
 ./venv/bin/python -m app.company_writer --minutes 120 || true
+# Approved chart ideas, built by Codex on chart/<id> branches for Claude's review (at most 2 a night).
+./venv/bin/python -m app.chart_builder || true
 left=$(( ( $(date -j -v2H -v15M -v0S +%s 2>/dev/null || date -d "02:15" +%s) - $(date +%s) ) / 60 ))
 if (( left < 0 )); then
   (( $(date +%H) >= 12 )) && left=$(( left + 1440 )) || left=30   # evening: 02:15 is tomorrow

@@ -220,7 +220,7 @@ def draft_ideas(conn) -> list:
         body = "\n\n".join([f"**Question:** {idea['question']}", f"**Chart:** {idea['chart']}", f"**Data:** {idea['data_needed']}",
                             f"**Dashboard:** {idea['dashboard']}", f"**Why now:** {idea['why_now']} {refs}".rstrip()])
         made.append(save(conn, "chart_idea", idea["title"], body, sources, result, body,
-                         {"note": "Approving adds it to the build backlog; nothing is built or published automatically."}))
+                         {"note": "Approving queues it: Codex builds it overnight on its own branch, and Claude reviews it before anything is published."}))
     return made
 
 
