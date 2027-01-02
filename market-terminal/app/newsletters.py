@@ -314,7 +314,7 @@ def check(answer: dict, text: str) -> tuple:
 
 def summarise(doc: dict, claude: bool = True, allow_fallback: bool = True):
     """Returns (result, Claude Code's error or None). Raises ClaudeUnavailable if no fallback is allowed."""
-    from app.llm import call_claude, call_codex, call_ollama, untrusted
+    from app.llm import call_claude, call_codex, call_gemini, call_ollama, untrusted
     from app.podcasts import ClaudeUnavailable
 
     note = " (public preview only; the full post is for subscribers)" if doc["metadata"].get("preview_only") else ""
@@ -335,6 +335,13 @@ def summarise(doc: dict, claude: bool = True, allow_fallback: bool = True):
         return result, reason
     except Exception as exc:  # noqa: BLE001
         reason = f"{reason}; Codex failed ({exc})"
+    # Gemini third: public episodes and posts only, which these are.
+    try:
+        result = call_gemini(prompt, SYSTEM, schema=SCHEMA)
+        result.fallback_reason = reason
+        return result, reason
+    except Exception as exc:  # noqa: BLE001
+        reason = f"{reason}; Gemini failed ({exc})"
     if not allow_fallback:
         raise ClaudeUnavailable(reason)
     result = call_ollama(prompt, SYSTEM, schema=SCHEMA, num_ctx=32768)

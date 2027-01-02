@@ -498,7 +498,7 @@ def summarise(doc: dict, segments: list, claude: bool = True, allow_fallback: bo
 
     Returns (result, claude_error or None).
     """
-    from app.llm import call_claude, call_codex, call_ollama, untrusted
+    from app.llm import call_claude, call_codex, call_gemini, call_ollama, untrusted
 
     prompt = "\n".join([
         f"Show: {doc['source']} ({doc['metadata'].get('publisher', '')})",
@@ -526,6 +526,13 @@ def summarise(doc: dict, segments: list, claude: bool = True, allow_fallback: bo
         return result, reason
     except Exception as exc:  # noqa: BLE001
         reason = f"{reason}; Codex failed ({exc})"
+    # Gemini third: public episodes and posts only, which these are.
+    try:
+        result = call_gemini(prompt, SYSTEM, schema=SUMMARY_SCHEMA)
+        result.fallback_reason = reason
+        return result, reason
+    except Exception as exc:  # noqa: BLE001
+        reason = f"{reason}; Gemini failed ({exc})"
     if not allow_fallback:
         raise ClaudeUnavailable(reason)
     result = call_ollama(prompt, SYSTEM, schema=SUMMARY_SCHEMA, num_ctx=OLLAMA_CONTEXT)

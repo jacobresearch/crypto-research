@@ -853,12 +853,14 @@ def main(argv: Optional[list] = None) -> None:
             podcasts += group
 
         result = generate(build_prompt(news, moves, today, podcasts), system=SYSTEM, task="daily briefing",
-                          schema=RESPONSE_SCHEMA)
+                          schema=RESPONSE_SCHEMA, public=True)
         answer, dropped = check_answer(result.data or {}, news, moves, podcasts)
         if result.provider == "claude":
             written_by = f"Written by Claude ({result.model})."
         elif result.provider == "codex":
             written_by = f"Written by Codex ({result.model}) because Claude Code was unavailable ({result.fallback_reason})."
+        elif result.provider == "gemini":
+            written_by = f"Written by Gemini because Claude Code and Codex were unavailable ({result.fallback_reason})."
         else:
             written_by = (f"Written by the local model {result.model} because Claude Code was unavailable "
                           f"({result.fallback_reason}). Expect weaker judgement than usual.")

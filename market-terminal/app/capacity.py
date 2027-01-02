@@ -56,7 +56,7 @@ def database(conn) -> dict:
 
 
 def models(days: int = 7) -> dict:
-    from app.llm import CODEX_DAILY_CALL_CAP, calls_by_day
+    from app.llm import CODEX_DAILY_CALL_CAP, GEMINI_DAILY_CALL_CAP, calls_by_day
     usage = calls_by_day()
     recent = sorted(usage)[-days:]
-    return {"days": [{"date": d, **usage[d]} for d in reversed(recent)], "codex_cap": CODEX_DAILY_CALL_CAP}
+    return {"days": [{"date": d, **usage[d]} for d in reversed(recent)], "codex_cap": CODEX_DAILY_CALL_CAP, "gemini_cap": GEMINI_DAILY_CALL_CAP}

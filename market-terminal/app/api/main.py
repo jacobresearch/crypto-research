@@ -213,7 +213,7 @@ def counts_for_category(category: str, categories: list, tags: Optional[dict]) -
     return len(categories) <= MAX_CATEGORIES_FOR_OTHERS
 
 
-SHAREABLE_SQL = """(metadata->'summary'->>'provider') IN ('claude', 'codex')
+SHAREABLE_SQL = """(metadata->'summary'->>'provider') IN ('claude', 'codex', 'gemini')
                AND COALESCE((metadata->>'preview_only')::boolean, false) = false"""
 MAX_SEARCH_WORDS = 8
 

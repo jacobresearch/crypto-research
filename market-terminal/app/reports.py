@@ -301,7 +301,7 @@ def process(conn, doc: dict) -> str:
     prompt = "\n".join([f"Publisher: {doc['source']}", f"Report: {doc['title']}", "",
                         "Report text, with page markers:", untrusted("report", text_for_model(pages)), "",
                         "Return the summary as JSON in the required format."])
-    result = call_trusted(prompt, SYSTEM, schema=SCHEMA)  # no local fallback: report statistics need care
+    result = call_trusted(prompt, SYSTEM, schema=SCHEMA, public=True)  # public reports; no local fallback: report statistics need care
     answer, dropped = check(result.data or {}, pages)
     if not answer.get("summary"):
         raise RuntimeError("the model returned no summary")

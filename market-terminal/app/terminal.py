@@ -427,9 +427,9 @@ def capacity_html(database_up: bool) -> str:
             parts.append(f"<p class='meta'>Database figures unavailable: {esc(str(exc)[:160])}</p>")
     m = capacity.models()
     rows = "".join(f"<tr><td>{day['date']}</td><td>{day.get('claude', 0)}</td><td>{day.get('codex', 0)} of {m['codex_cap']}</td>"
-                   f"<td>{day.get('ollama', 0)}</td></tr>" for day in m["days"])
-    parts.append("<p class='meta'>Model calls a day (successful ones). Codex stops at its daily cap.</p>"
-                 f"<table><tr><th>Day</th><th>Claude</th><th>Codex</th><th>Local model</th></tr>{rows or '<tr><td colspan=4>None yet.</td></tr>'}</table>")
+                   f"<td>{day.get('gemini', 0)} of {m['gemini_cap']}</td><td>{day.get('ollama', 0)}</td></tr>" for day in m["days"])
+    parts.append("<p class='meta'>Model calls a day (successful ones). Codex and Gemini stop at their daily caps.</p>"
+                 f"<table><tr><th>Day</th><th>Claude</th><th>Codex</th><th>Gemini</th><th>Local model</th></tr>{rows or '<tr><td colspan=5>None yet.</td></tr>'}</table>")
     return "".join(parts)
 
 
