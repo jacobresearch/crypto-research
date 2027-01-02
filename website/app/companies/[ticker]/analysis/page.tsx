@@ -4,6 +4,7 @@ import { tokenizedProfileForTicker } from "@/lib/tokenizedEquities";
 import { TOKENIZED_EQUITIES_HREF } from "@/lib/sectors/views";
 import { notFound } from "next/navigation";
 import { ANALYSES, analysisFor } from "@/lib/analysis";
+import { profileFor } from "@/lib/profiles";
 import type { AnalysisSection, AnalysisTable } from "@/lib/analysis/types";
 
 export const dynamicParams = false;
@@ -114,12 +115,14 @@ export default async function AnalysisPage({ params }: Params) {
   return (
     <article className="max-w-3xl mx-auto px-6 py-10 lg:py-16">
       <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2">
-        <Link href={`/companies/${a.ticker.toLowerCase()}`} className="hover:underline">
-          {a.name} profile
-        </Link>
+        {profileFor(a.ticker) && (
+          <Link href={`/companies/${a.ticker.toLowerCase()}`} className="hover:underline">
+            {a.name} profile
+          </Link>
+        )}
         {tokenizedProfileForTicker(a.ticker) && (
           <>
-            {" · "}
+            {profileFor(a.ticker) && " · "}
             <Link href={`${TOKENIZED_EQUITIES_HREF}/${tokenizedProfileForTicker(a.ticker)!.slug}`} className="hover:underline">
               Tokenized equities profile
             </Link>
