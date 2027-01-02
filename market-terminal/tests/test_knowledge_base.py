@@ -19,3 +19,25 @@ def test_new_files_read_once_in_order(tmp_path):
 def test_schema_extends_the_report_schema():
     assert {"publisher", "published", "datasets", "dashboard_ideas"} <= set(kb.SCHEMA["required"])
     assert "summary" in kb.SCHEMA["required"] and "datasets" not in kb.reports.SCHEMA["properties"]
+
+
+def test_hashes_are_remembered_between_runs(tmp_path):
+    from unittest import mock
+    (tmp_path / "unsorted").mkdir()
+    (tmp_path / "unsorted" / "Report.PDF").write_bytes(b"%PDF one")
+    first = kb.new_files(tmp_path, set())
+    assert [p.name for _, p, _ in first] == ["Report.PDF"]  # upper-case extensions count
+    assert (tmp_path / kb.HASH_CACHE).exists()
+    with mock.patch.object(kb, "sha256", side_effect=AssertionError("hashed again")):
+        assert kb.new_files(tmp_path, set()) == first
+
+
+def test_search_matches_every_word_and_stays_private():
+    from unittest import mock
+    cur = mock.MagicMock()
+    cur.fetchall.return_value = []
+    conn = mock.MagicMock()
+    conn.cursor.return_value.__enter__.return_value = cur
+    assert kb.search(conn, ["stablecoin", "reserves"]) == []
+    sql, params = cur.execute.call_args.args
+    assert params[0] == kb.KIND and params.count("%reserves%") == 4

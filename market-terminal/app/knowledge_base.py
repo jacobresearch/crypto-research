@@ -3,8 +3,10 @@
     python -m app.run app.knowledge_base             # read new reports (within the run budget)
     python -m app.knowledge_base --limit 5           # at most five
     python -m app.knowledge_base --dry-run           # list what would be read
+    python -m app.knowledge_base --search "stablecoin reserves"   # look through what has been read
 
-Put PDFs in market-terminal/data/knowledge_base/<sector>/, the sector being one of the
+Put PDFs in market-terminal/data/knowledge_base/<sector>/ (or unsorted/, when the sector is not
+known: the model tags each report with the sectors it covers), the sector being one of the
 website's sector slugs (ai, macro, robotics, crypto, stablecoins, tokenization, fintech,
 payments, quantum-computing, cybersecurity, space-economy, biotech, energy); any other
 folder name is kept as a tag. Each new file (by SHA-256, so a copy under another name
@@ -63,15 +65,56 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+HASH_CACHE = ".hashes.json"
+
+
 def new_files(folder: Path, done: set) -> list:
-    """(sector, path, sha) for PDFs not yet read, one per distinct content, in reading order."""
-    seen, out = set(done), []
+    """(sector, path, sha) for PDFs not yet read, one per distinct content, in reading order.
+
+    Hashes are remembered by path, size and modified time in HASH_CACHE, so a large folder
+    is not read in full on every run."""
+    cache_path = folder / HASH_CACHE
+    try:
+        cache = json.loads(cache_path.read_text())
+    except (OSError, ValueError):
+        cache = {}
+    fresh, seen, out = {}, set(done), []
     for sector_dir in sorted(p for p in folder.iterdir() if p.is_dir()) if folder.exists() else []:
-        for path in sorted(sector_dir.rglob("*.pdf"), key=lambda p: p.stat().st_mtime):
-            digest = sha256(path)
+        for path in sorted((p for p in sector_dir.rglob("*") if p.suffix.lower() == ".pdf"), key=lambda p: p.stat().st_mtime):
+            stat = path.stat()
+            key = str(path.relative_to(folder))
+            known = cache.get(key)
+            digest = known["sha256"] if known and known.get("size") == stat.st_size and known.get("mtime") == stat.st_mtime else sha256(path)
+            fresh[key] = {"size": stat.st_size, "mtime": stat.st_mtime, "sha256": digest}
             if digest not in seen:
                 seen.add(digest)
                 out.append((sector_dir.name, path, digest))
+    if folder.exists() and fresh != cache:
+        cache_path.write_text(json.dumps(fresh))
+    return out
+
+
+def search(conn, words: list, limit: int = 10) -> list:
+    """Knowledge-base reports matching every word in the title, publisher, summary or a finding.
+    Private: for the terminal and the analyst, never the website."""
+    sql = """SELECT d.id, d.title, d.source, d.metadata->>'published', d.summary, d.categories
+             FROM documents d WHERE d.kind = %s AND d.status = 'summarised'"""
+    params: list = [KIND]
+    for w in words:
+        like = f"%{w}%"
+        sql += """ AND (d.title ILIKE %s OR d.source ILIKE %s OR d.summary ILIKE %s OR EXISTS (
+                    SELECT 1 FROM items i WHERE i.document_id = d.id AND i.text ILIKE %s))"""
+        params += [like, like, like, like]
+    sql += " ORDER BY d.updated_at DESC LIMIT %s;"
+    params.append(limit)
+    with conn.cursor() as cur:
+        cur.execute(sql, params)
+        rows = cur.fetchall()
+        out = []
+        for doc_id, title, source, published, summary, categories in rows:
+            cur.execute("SELECT kind, text, location FROM items WHERE document_id = %s AND kind IN ('finding', 'statistic') ORDER BY id;", (doc_id,))
+            out.append({"title": title, "publisher": source, "published": published, "summary": summary,
+                        "categories": categories, "items": [{"kind": k, "text": t, "page": loc} for k, t, loc in cur.fetchall()]})
     return out
 
 
@@ -140,7 +183,21 @@ def main(argv: Optional[list] = None) -> None:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--folder", type=Path, default=FOLDER)
+    parser.add_argument("--search", help="words to look for in the reports already read (private)")
     args = parser.parse_args(argv)
+
+    if args.search:
+        from app.ingestion.agentic import connect
+        conn = connect()
+        try:
+            for r in search(conn, [w for w in args.search.split() if len(w) >= 2], args.limit or 10):
+                print(f"\n{r['title']} — {r['publisher']}, {r['published'] or 'undated'} [{', '.join(r['categories'])}]")
+                print(f"  {r['summary']}")
+                for item in r["items"][:8]:
+                    print(f"  - {item['text']} ({item['page']})")
+        finally:
+            conn.close()
+        return
 
     conn = None
     done: set = set()
@@ -174,6 +231,10 @@ def main(argv: Optional[list] = None) -> None:
                 failed.append(f"{sector}/{path.name}: {exc}")
                 continue
             except Exception as exc:  # noqa: BLE001 - e.g. Claude unavailable: retried next run
+                from app.backfill import models_out
+                if models_out(exc):
+                    print(f"Claude Code and Codex are both out of usage; the rest are read next run ({exc}).")
+                    break
                 failed.append(f"{sector}/{path.name}: {exc}")
                 continue
             store(conn, sector, path, digest, pages, answer, dropped, provider=provider)
