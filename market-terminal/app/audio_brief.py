@@ -375,7 +375,27 @@ def latest_briefing(day: Optional[date] = None) -> tuple:
     return row
 
 
+KEEP_BRIEFS_DAYS = 30
+
+
+def prune_old_briefs(days: int = KEEP_BRIEFS_DAYS) -> int:
+    """The private audio briefs (MP3, script, checks) are kept for 30 days."""
+    from datetime import timedelta
+    cutoff = date.today() - timedelta(days=days)
+    removed = 0
+    for path in OUT_DIR.glob("*") if OUT_DIR.exists() else []:
+        try:
+            day = date.fromisoformat(path.name[:10])
+        except ValueError:
+            continue
+        if day < cutoff:
+            path.unlink(missing_ok=True)
+            removed += 1
+    return removed
+
+
 def main(argv: Optional[list] = None) -> None:
+    prune_old_briefs()
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--date", type=date.fromisoformat)
     parser.add_argument("--voice-backend", choices=list(DEFAULTS), default=os.environ.get("BRIEF_VOICE_BACKEND", "say"))

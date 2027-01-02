@@ -650,8 +650,22 @@ def process(conn, doc: dict, claude: bool = True, allow_fallback: bool = True) -
     return summarise_and_store(conn, doc, claude=claude, allow_fallback=allow_fallback)
 
 
+def clear_leftover_audio(older_than_hours: int = 6) -> int:
+    """Audio is deleted after each transcription; a run stopped part-way can leave a file behind.
+    Removes any older than a few hours (so a transcription in progress is never touched)."""
+    import time
+    removed = 0
+    for path in AUDIO_DIR.glob("*.audio*") if AUDIO_DIR.exists() else []:
+        if time.time() - path.stat().st_mtime > older_than_hours * 3600:
+            path.unlink(missing_ok=True)
+            removed += 1
+    return removed
+
+
 def main(argv: Optional[list] = None) -> None:
     from app.ingestion.agentic import connect
+
+    clear_leftover_audio()
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--discover-only", action="store_true")
