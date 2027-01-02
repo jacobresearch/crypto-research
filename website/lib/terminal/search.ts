@@ -2,10 +2,9 @@
 // research. Server-only (research is read from disk). No model writes anything: results are the
 // site's own pages, ranked by how many of the search words they contain.
 import { categories } from "@/lib/categories";
-import { landscapes } from "@/lib/landscapes";
 import { getLibrary } from "@/lib/market";
 import type { LibraryItem, LibraryKind } from "@/lib/library";
-import { PROFILES, profileHref } from "@/lib/profiles";
+import { directory } from "@/lib/companies/directory";
 import { allArticles } from "@/lib/published";
 import { briefings } from "@/lib/briefings";
 import { chartId } from "@/lib/share";
@@ -77,35 +76,11 @@ function entries(): Entry[] {
       add({ kind: "dashboard", title: `${c.name}: ${s.name}`, href: sectionHref(c.slug, s.id), context: s.description ?? `${c.name} dashboards` });
     }
   }
-  const profiled = new Set<string>();
-  for (const p of PROFILES) {
-    profiled.add(p.name);
-    add({ kind: "company", title: p.name, href: `/companies/${p.ticker.toLowerCase()}`,
-      context: `Company profile · ${p.ticker} · ${p.sectors.map((s) => s.name).join(", ")}` });
-  }
-  const listed = new Map<string, Entry>();
-  for (const l of landscapes) {
-    for (const g of l.groups) {
-      for (const co of g.companies) {
-        if (profiled.has(co.name)) continue;
-        const where = `${sectorName(l.slug)}: ${g.name}`;
-        const prior = listed.get(co.name);
-        if (prior) {
-          prior.context += ` · ${where}`;
-          prior.text += ` ${norm(where)}`;
-          continue;
-        }
-        const hit: Entry = {
-          kind: "company",
-          title: co.name,
-          href: profileHref(co.name, co.ticker) ?? `/dashboards/${l.slug}/${LANDSCAPE_VIEW.id}`,
-          context: `${co.ticker ? `${co.ticker} · ` : ""}${where}`,
-          text: norm(`${co.name} ${co.ticker ?? ""} ${where}`),
-        };
-        listed.set(co.name, hit);
-        out.push(hit);
-      }
-    }
+  // Every company once, from the directory, linking to its hub page (analysis, profiles, deck figures).
+  for (const e of directory()) {
+    const kinds = e.links.map((l) => l.label).join(" · ");
+    add({ kind: "company", title: e.ticker ? `${e.name} (${e.ticker})` : e.name, href: `/company/${e.slug}`,
+      context: `${e.sectors.map((x) => x.name).join(", ")} · ${kinds}`.slice(0, 220) }, `${e.ticker ?? ""} ${e.summary}`);
   }
   for (const a of allArticles()) {
     const about = "standfirst" in a ? a.standfirst : (a.description ?? a.topics);

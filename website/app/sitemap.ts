@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { allReports, makeSlug, protocolResearch } from "@/app/reports/data";
 import { ANALYSES } from "@/lib/analysis";
+import { directory } from "@/lib/companies/directory";
+import { sectorProfiles, sectorsWithProfiles } from "@/lib/sectorProfiles";
+import { companies as tokenizedCompanies } from "@/lib/tokenizedEquities";
 import { briefings } from "@/lib/briefings";
 import { categories } from "@/lib/categories";
 import { PROFILES } from "@/lib/profiles";
@@ -21,6 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .flatMap((c) => [`/dashboards/${c.slug}`, ...sectorViews(c.slug).map((v) => `/dashboards/${c.slug}/${v.id}`)]),
     ...PROFILES.map((p) => `/companies/${p.ticker.toLowerCase()}`),
     ...Object.keys(ANALYSES).map((t) => `/companies/${t.toLowerCase()}/analysis`),
+    ...sectorsWithProfiles().flatMap((s) => sectorProfiles(s).map((c) => `/dashboards/${s}/companies/${c.slug}`)),
+    ...tokenizedCompanies.map((c) => `/dashboards/tokenization/tokenized-equities/${c.slug}`),
+    ...directory().map((e) => `/company/${e.slug}`),
     ...allReports().map((r) => `/reports/${makeSlug(r.series, r.month, r.year)}`),
     ...protocolResearch.map((r) => `/reports/${r.slug}`),
   ];
