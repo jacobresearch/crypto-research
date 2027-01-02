@@ -1,0 +1,4015 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "Total crypto market value is the price of all tokens times their supply. It fell by about 40% to 45% in 2026 while on-chain use held up better.",
+  "figures": [
+   {
+    "label": "Crypto market value",
+    "value": "About $1.76tn",
+    "note": "29 Dec 2026, about 40% lower year to date",
+    "url": "https://www.briefs.co/news/stablecoin-supplies-shrink-while-usdt-keeps-a-large-slice-of/",
+    "publisher": "CoinDesk data via Briefs"
+   },
+   {
+    "label": "Bitcoin in 2026",
+    "value": "−45%",
+    "note": "Tokenized assets +89%",
+    "url": "https://cryptorank.io/insights/reports/crypto-market-recap-2026",
+    "publisher": "CryptoRank"
+   },
+   {
+    "label": "US spot bitcoin ETF flows",
+    "value": "−$7.45bn",
+    "note": "2026 to 24 Dec; first year of outflows",
+    "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/",
+    "publisher": "Farside via Cryptonews"
+   },
+   {
+    "label": "Strategy's bitcoin",
+    "value": "855,000 BTC",
+    "note": "About 4% of supply, Dec 2026",
+    "url": "https://theblock.co/news/markets/2026-12-21-strategy-buys-1500-bitcoin-855000-btc-strive-bitmine-456324",
+    "publisher": "The Block"
+   }
+  ],
+  "outlook": []
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "bitcoin",
+   "name": "Bitcoin",
+   "group": "Base layers",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Bitcoin is the largest crypto asset, about half or more of the market's value. It fell about 45% in 2026 as the market shed value, and US spot bitcoin ETFs had their first year of net outflows.",
+   "aim": "Remain the reserve asset of crypto.",
+   "products": [
+    {
+     "name": "Bitcoin network",
+     "status": "Live",
+     "what": "Proof-of-work money network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-24",
+     "metric": "US spot bitcoin ETF net flows, 2026",
+     "value": "−$7.45bn",
+     "src": [
+      "etf"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest, most liquid crypto asset",
+     "Held in ETFs and company treasuries"
+    ],
+    "w": [
+     "Volatile; fell by almost half in 2026"
+    ],
+    "o": [
+     "Institutional allocation via ETFs"
+    ],
+    "t": [
+     "Quantum-computing risk debate",
+     "ETF outflows"
+    ]
+   },
+   "sources": [
+    "etf",
+    "recap",
+    "site_bitcoin"
+   ],
+   "updates": []
+  },
+  {
+   "num": "02",
+   "slug": "ethereum",
+   "name": "Ethereum",
+   "group": "Base layers",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Ethereum is the main smart-contract network and hosts most stablecoins, DeFi and tokenized assets, directly and through layer-2 networks.",
+   "aim": "Be the settlement layer for on-chain finance.",
+   "products": [
+    {
+     "name": "Ethereum",
+     "status": "Live",
+     "what": "Smart-contract base layer"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest DeFi and stablecoin base"
+    ],
+    "w": [
+     "Value leaks to layer 2s"
+    ],
+    "o": [
+     "Tokenized assets and institutions"
+    ],
+    "t": [
+     "Faster rival chains"
+    ]
+   },
+   "sources": [
+    "mstr",
+    "site_ethereum"
+   ],
+   "updates": []
+  },
+  {
+   "num": "03",
+   "slug": "solana",
+   "name": "Solana",
+   "group": "Base layers",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Solana is a high-throughput chain popular for trading, payments and tokenized stocks. It activated the Alpenglow upgrade in 2026, and DTCC plans to connect its tokenization service to it in 2027.",
+   "aim": "Be the fast, cheap chain for markets and payments.",
+   "products": [
+    {
+     "name": "Solana",
+     "status": "Live",
+     "what": "High-throughput base layer"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Speed and low fees",
+     "Consumer and trading activity"
+    ],
+    "w": [
+     "Past outages"
+    ],
+    "o": [
+     "DTCC and institutional assets"
+    ],
+    "t": [
+     "Competition from Ethereum L2s"
+    ]
+   },
+   "sources": [
+    "alpenglow",
+    "dtcc_sol",
+    "site_solana"
+   ],
+   "updates": []
+  },
+  {
+   "num": "04",
+   "slug": "bnb-chain",
+   "name": "BNB Chain",
+   "group": "Base layers",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "BNB Chain is the network closely tied to Binance, used for trading, stablecoins and Binance's bStocks.",
+   "aim": "Extend Binance's ecosystem on chain.",
+   "products": [
+    {
+     "name": "BNB Smart Chain",
+     "status": "Live",
+     "what": "EVM-compatible chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Binance distribution"
+    ],
+    "w": [
+     "Perceived dependence on Binance"
+    ],
+    "o": [
+     "Tokenized assets"
+    ],
+    "t": [
+     "Regulatory exposure of its sponsor"
+    ]
+   },
+   "sources": [
+    "site_bnb"
+   ],
+   "updates": []
+  },
+  {
+   "num": "05",
+   "slug": "avalanche",
+   "name": "Avalanche",
+   "group": "Base layers",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Avalanche is a chain that lets institutions run their own networks (L1s); Japan's Progmat moved its securities platform to one in 2026.",
+   "aim": "Win institutional custom chains.",
+   "products": [
+    {
+     "name": "Avalanche L1s",
+     "status": "Live",
+     "what": "Custom networks"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Institutional deployments"
+    ],
+    "w": [
+     "Smaller DeFi base"
+    ],
+    "o": [
+     "Tokenized securities"
+    ],
+    "t": [
+     "Many competing chains"
+    ]
+   },
+   "sources": [
+    "site_avalanche"
+   ],
+   "updates": []
+  },
+  {
+   "num": "06",
+   "slug": "tron",
+   "name": "Tron",
+   "group": "Base layers",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Tron carries a large share of USDT, used for cheap payments in emerging markets.",
+   "aim": "Stay the low-cost rail for USDT.",
+   "products": [
+    {
+     "name": "Tron",
+     "status": "Live",
+     "what": "Low-fee chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Huge USDT usage"
+    ],
+    "w": [
+     "Reliance on one token"
+    ],
+    "o": [
+     "Emerging-market payments"
+    ],
+    "t": [
+     "Payment-specific chains"
+    ]
+   },
+   "sources": [
+    "site_tron"
+   ],
+   "updates": []
+  },
+  {
+   "num": "07",
+   "slug": "sui",
+   "name": "Sui",
+   "group": "Base layers",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Sui is a fast layer 1 built by former Meta engineers (Mysten Labs), focused on consumer apps and DeFi.",
+   "aim": "Attract consumer applications.",
+   "products": [
+    {
+     "name": "Sui",
+     "status": "Live",
+     "what": "Object-based chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Performance"
+    ],
+    "w": [
+     "Smaller ecosystem"
+    ],
+    "o": [
+     "Gaming and consumer apps"
+    ],
+    "t": [
+     "Solana and others"
+    ]
+   },
+   "sources": [
+    "site_sui"
+   ],
+   "updates": []
+  },
+  {
+   "num": "08",
+   "slug": "aptos",
+   "name": "Aptos",
+   "group": "Base layers",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Aptos is a layer 1 from former Meta engineers, named among Bullish's network partners for tokenized shares.",
+   "aim": "Win institutional and payments use.",
+   "products": [
+    {
+     "name": "Aptos",
+     "status": "Live",
+     "what": "High-throughput chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Institutional partnerships"
+    ],
+    "w": [
+     "Limited DeFi depth"
+    ],
+    "o": [
+     "Tokenized assets"
+    ],
+    "t": [
+     "Competing chains"
+    ]
+   },
+   "sources": [
+    "site_aptos"
+   ],
+   "updates": []
+  },
+  {
+   "num": "09",
+   "slug": "hyperliquid",
+   "name": "Hyperliquid",
+   "group": "Base layers",
+   "hq": "Global network",
+   "layers": [
+    "Networks",
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Hyperliquid runs its own chain with an on-chain order book for perpetual futures. It held about 40% of decentralised perp volume at the end of 2026 and about $9bn of open interest, and its HIP-3 upgrade lets others list markets on stocks and commodities.",
+   "aim": "Become the on-chain venue for all derivatives.",
+   "products": [
+    {
+     "name": "HyperCore",
+     "status": "Live",
+     "what": "On-chain perps order book"
+    },
+    {
+     "name": "HIP-3",
+     "status": "Live",
+     "what": "Builder-deployed markets"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12",
+     "metric": "Share of perp DEX volume",
+     "value": "About 40%",
+     "src": [
+      "hl_share"
+     ]
+    },
+    {
+     "date": "2026",
+     "metric": "Open interest",
+     "value": "About $9.2bn",
+     "src": [
+      "hl_stats"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Deep on-chain liquidity",
+     "High revenue per dollar traded"
+    ],
+    "w": [
+     "Competition from incentive-driven rivals"
+    ],
+    "o": [
+     "Stocks and commodities via HIP-3"
+    ],
+    "t": [
+     "Centralised exchanges copying its markets"
+    ]
+   },
+   "sources": [
+    "hip3",
+    "hl_share",
+    "hl_stats",
+    "hl_tradfi",
+    "site_hyperliquid"
+   ],
+   "updates": []
+  },
+  {
+   "num": "10",
+   "slug": "arbitrum",
+   "name": "Arbitrum",
+   "group": "Ethereum scaling",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Arbitrum is the largest Ethereum layer 2 by DeFi activity; Robinhood Chain is built on its technology.",
+   "aim": "Be the main Ethereum scaling network.",
+   "products": [
+    {
+     "name": "Arbitrum One",
+     "status": "Live",
+     "what": "Optimistic rollup"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "DeFi depth"
+    ],
+    "w": [
+     "Competition from Base"
+    ],
+    "o": [
+     "Chains built on its stack"
+    ],
+    "t": [
+     "Fee pressure"
+    ]
+   },
+   "sources": [
+    "site_arbitrum"
+   ],
+   "updates": []
+  },
+  {
+   "num": "11",
+   "slug": "base",
+   "name": "Base",
+   "group": "Ethereum scaling",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Base is Coinbase's Ethereum layer 2, home to its tokenized stocks and many consumer apps.",
+   "aim": "Bring Coinbase users on chain.",
+   "products": [
+    {
+     "name": "Base",
+     "status": "Live",
+     "what": "Optimistic rollup"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Coinbase distribution"
+    ],
+    "w": [
+     "Centralised sequencer"
+    ],
+    "o": [
+     "Payments and tokenized assets"
+    ],
+    "t": [
+     "Other L2s"
+    ]
+   },
+   "sources": [
+    "site_base"
+   ],
+   "updates": [],
+   "aliases": [
+    "Base"
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "optimism",
+   "name": "Optimism",
+   "group": "Ethereum scaling",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Optimism builds the OP Stack, the technology behind Base and other layer 2s.",
+   "aim": "Be the standard stack for layer 2s.",
+   "products": [
+    {
+     "name": "OP Stack",
+     "status": "Live",
+     "what": "Rollup framework"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Used by Base"
+    ],
+    "w": [
+     "Value capture"
+    ],
+    "o": [
+     "More chains"
+    ],
+    "t": [
+     "Rival stacks"
+    ]
+   },
+   "sources": [
+    "site_optimism"
+   ],
+   "updates": []
+  },
+  {
+   "num": "13",
+   "slug": "zksync",
+   "name": "zkSync",
+   "group": "Ethereum scaling",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "zkSync is a zero-knowledge rollup for Ethereum aimed at institutions and custom chains.",
+   "aim": "Win institutional ZK chains.",
+   "products": [
+    {
+     "name": "ZKsync",
+     "status": "Live",
+     "what": "ZK rollup"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "ZK technology"
+    ],
+    "w": [
+     "Lower adoption"
+    ],
+    "o": [
+     "Institutional chains"
+    ],
+    "t": [
+     "Other ZK rollups"
+    ]
+   },
+   "sources": [
+    "site_zksync"
+   ],
+   "updates": []
+  },
+  {
+   "num": "14",
+   "slug": "starknet",
+   "name": "Starknet",
+   "group": "Ethereum scaling",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Starknet is a zero-knowledge rollup using its own Cairo language.",
+   "aim": "Scale Ethereum with ZK proofs.",
+   "products": [
+    {
+     "name": "Starknet",
+     "status": "Live",
+     "what": "ZK rollup"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Proof technology"
+    ],
+    "w": [
+     "Different language"
+    ],
+    "o": [
+     "Bitcoin scaling"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_starknet"
+   ],
+   "updates": []
+  },
+  {
+   "num": "15",
+   "slug": "polygon",
+   "name": "Polygon",
+   "group": "Ethereum scaling",
+   "hq": "Global",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Polygon runs a proof-of-stake chain and scaling tools used for payments and tokenized assets.",
+   "aim": "Focus on payments and real-world assets.",
+   "products": [
+    {
+     "name": "Polygon PoS",
+     "status": "Live",
+     "what": "Sidechain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise relationships"
+    ],
+    "w": [
+     "Lost share to L2s"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "L2s"
+    ]
+   },
+   "sources": [
+    "site_polygon"
+   ],
+   "updates": []
+  },
+  {
+   "num": "16",
+   "slug": "binance",
+   "name": "Binance",
+   "group": "Exchanges",
+   "hq": "Global",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Binance is the largest crypto exchange. MGX invested $2bn in 2025, and in 2026 it launched bStocks tokenized equities and stock trading.",
+   "aim": "Be the super-app for crypto and, increasingly, traditional assets.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Spot and derivatives"
+    },
+    {
+     "name": "bStocks",
+     "status": "Live",
+     "what": "Tokenized stocks"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-03-12",
+     "kind": "Investment",
+     "text": "MGX invested $2bn",
+     "src": [
+      "mgx"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-11",
+     "metric": "Share of traditional-asset perps volume",
+     "value": "59%",
+     "src": [
+      "hl_tradfi"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest liquidity and users"
+    ],
+    "w": [
+     "Regulatory history"
+    ],
+    "o": [
+     "Stocks and traditional-asset perps"
+    ],
+    "t": [
+     "Regulation in major markets"
+    ]
+   },
+   "sources": [
+    "hl_tradfi",
+    "mgx",
+    "site_binance"
+   ],
+   "updates": []
+  },
+  {
+   "num": "17",
+   "slug": "coinbase",
+   "name": "Coinbase",
+   "group": "Exchanges",
+   "hq": "US",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Coinbase is the largest US-listed exchange. Q3 2026 revenue was $1.22bn, down 35% on a year earlier, with subscription and services at 49% of net revenue, and prediction markets passed $200m of annualised revenue.",
+   "aim": "Become the 'everything exchange' and on-chain platform.",
+   "products": [
+    {
+     "name": "Exchange and Advanced",
+     "status": "Live",
+     "what": "Spot and derivatives"
+    },
+    {
+     "name": "Prediction markets",
+     "status": "Live",
+     "what": "Over $200m annualised revenue"
+    },
+    {
+     "name": "Base",
+     "status": "Live",
+     "what": "Its own layer 2"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-Q3",
+     "metric": "Revenue",
+     "value": "$1.22bn (−35%)",
+     "src": [
+      "coin_q3"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Trading volume market share",
+     "value": "10.7%",
+     "src": [
+      "coin_q3"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Subscription and services share of net revenue",
+     "value": "49%",
+     "src": [
+      "coin_q3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Regulated US leader",
+     "Diversified subscription revenue"
+    ],
+    "w": [
+     "Revenue falls with crypto volumes"
+    ],
+    "o": [
+     "Derivatives, prediction markets, stablecoins"
+    ],
+    "t": [
+     "Price competition and Robinhood"
+    ]
+   },
+   "sources": [
+    "coin_ir",
+    "coin_q3"
+   ],
+   "updates": [],
+   "ticker": "COIN"
+  },
+  {
+   "num": "18",
+   "slug": "kraken",
+   "name": "Kraken",
+   "group": "Exchanges",
+   "hq": "US",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Kraken, owned by Payward, is a major exchange that bought Backed (xStocks) and NinjaTrader and is expanding into stocks and futures.",
+   "aim": "Build a full-stack trading platform across crypto and traditional assets.",
+   "products": [
+    {
+     "name": "Kraken",
+     "status": "Live",
+     "what": "Spot and derivatives"
+    },
+    {
+     "name": "xStocks",
+     "status": "Live",
+     "what": "Tokenized stocks"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Licences and brand"
+    ],
+    "w": [
+     "Smaller than Binance"
+    ],
+    "o": [
+     "Tokenized equities"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "kraken_fin"
+   ],
+   "updates": []
+  },
+  {
+   "num": "19",
+   "slug": "okx",
+   "name": "OKX",
+   "group": "Exchanges",
+   "hq": "Global",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "OKX is a top exchange; ICE invested at a $25bn valuation in March 2026 and they launched a US tokenized securities venue.",
+   "aim": "Combine global distribution with a regulated US presence.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Spot and derivatives"
+    },
+    {
+     "name": "X Layer",
+     "status": "Live",
+     "what": "Its own chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2026-03-05",
+     "kind": "Investment",
+     "text": "ICE invested at a $25bn valuation",
+     "src": [
+      "okx_ice"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Global reach",
+     "ICE backing"
+    ],
+    "w": [
+     "US history"
+    ],
+    "o": [
+     "Tokenized securities"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "okx_ice",
+    "site_okx"
+   ],
+   "updates": []
+  },
+  {
+   "num": "20",
+   "slug": "bybit",
+   "name": "Bybit",
+   "group": "Exchanges",
+   "hq": "Dubai",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Bybit is a large derivatives-led exchange with over 90 million registered users and an EU licence under MiCA.",
+   "aim": "Expand from crypto derivatives into traditional markets.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Derivatives and spot"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "MiCA authorisation for Bybit EU GmbH (Austria)",
+     "src": [
+      "bybit_fma"
+     ]
+    }
+   ],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-11",
+     "metric": "Registered users",
+     "value": "90 million",
+     "src": [
+      "bybit_users"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Derivatives liquidity"
+    ],
+    "w": [
+     "2025 hack history"
+    ],
+    "o": [
+     "Stocks and TradFi perps"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "bybit_fma",
+    "bybit_users"
+   ],
+   "updates": []
+  },
+  {
+   "num": "21",
+   "slug": "bullish",
+   "name": "Bullish",
+   "group": "Exchanges",
+   "hq": "Cayman Islands",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Bullish runs an institutional exchange and owns CoinDesk; it has all approvals to buy transfer agent Equiniti, closing expected 6 January 2027.",
+   "aim": "Lead issuer-sponsored tokenized shares.",
+   "products": [
+    {
+     "name": "Bullish Exchange",
+     "status": "Live",
+     "what": "Institutional spot and derivatives"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Institutional focus"
+    ],
+    "w": [
+     "Small retail reach"
+    ],
+    "o": [
+     "Tokenized shares via Equiniti"
+    ],
+    "t": [
+     "Integration risk"
+    ]
+   },
+   "sources": [
+    "bullish_eq"
+   ],
+   "updates": [],
+   "ticker": "BLSH"
+  },
+  {
+   "num": "22",
+   "slug": "gemini",
+   "name": "Gemini",
+   "group": "Exchanges",
+   "hq": "US",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Gemini is a US-regulated exchange that listed in 2025 and launched prediction markets.",
+   "aim": "Be a regulated US exchange and card issuer.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Spot and derivatives"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulated brand"
+    ],
+    "w": [
+     "Small share"
+    ],
+    "o": [
+     "Prediction markets"
+    ],
+    "t": [
+     "Larger rivals"
+    ]
+   },
+   "sources": [
+    "site_gemini"
+   ],
+   "updates": [],
+   "ticker": "GEMI"
+  },
+  {
+   "num": "23",
+   "slug": "uniswap",
+   "name": "Uniswap",
+   "group": "DeFi",
+   "hq": "US / global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Uniswap is the largest decentralised exchange; in 2026 it launched permissioned pools used by tokenized-securities venues.",
+   "aim": "Be the on-chain trading engine for all assets.",
+   "products": [
+    {
+     "name": "Uniswap v4",
+     "status": "Live",
+     "what": "AMM"
+    },
+    {
+     "name": "Permissioned Pools",
+     "status": "Live",
+     "what": "Approved-wallet pools"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Most used DEX"
+    ],
+    "w": [
+     "Fee capture debate"
+    ],
+    "o": [
+     "Tokenized securities"
+    ],
+    "t": [
+     "Perps and CEX competition"
+    ]
+   },
+   "sources": [
+    "site_uniswap",
+    "uni_pp"
+   ],
+   "updates": []
+  },
+  {
+   "num": "24",
+   "slug": "aave",
+   "name": "Aave",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Aave is the largest DeFi lender; its Horizon market lends against tokenized funds.",
+   "aim": "Be the credit layer for crypto and real-world assets.",
+   "products": [
+    {
+     "name": "Aave",
+     "status": "Live",
+     "what": "Lending markets"
+    },
+    {
+     "name": "Horizon",
+     "status": "Live",
+     "what": "Institutional RWA lending"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest DeFi lender"
+    ],
+    "w": [
+     "Smart-contract risk"
+    ],
+    "o": [
+     "Tokenized collateral"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "horizon",
+    "site_aave"
+   ],
+   "updates": []
+  },
+  {
+   "num": "25",
+   "slug": "lido",
+   "name": "Lido",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "Lido is the largest liquid staking service for Ether, issuing stETH.",
+   "aim": "Keep the leading share of staked Ether.",
+   "products": [
+    {
+     "name": "stETH",
+     "status": "Live",
+     "what": "Liquid staked ETH"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest liquid staking"
+    ],
+    "w": [
+     "Concentration concerns"
+    ],
+    "o": [
+     "Staking in ETFs"
+    ],
+    "t": [
+     "ETF issuers staking directly"
+    ]
+   },
+   "sources": [
+    "site_lido"
+   ],
+   "updates": []
+  },
+  {
+   "num": "26",
+   "slug": "eigenlayer",
+   "name": "EigenLayer",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "EigenLayer lets staked Ether secure other services (restaking).",
+   "aim": "Build a market for shared security.",
+   "products": [
+    {
+     "name": "Restaking",
+     "status": "Live",
+     "what": "Shared security"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "First mover"
+    ],
+    "w": [
+     "Demand unproven"
+    ],
+    "o": [
+     "New services"
+    ],
+    "t": [
+     "Risk of cascading losses"
+    ]
+   },
+   "sources": [
+    "site_eigen"
+   ],
+   "updates": []
+  },
+  {
+   "num": "27",
+   "slug": "sky",
+   "name": "Sky (Maker)",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Sky, formerly MakerDAO, issues the USDS and DAI stablecoins backed by crypto and tokenized assets.",
+   "aim": "Offer a decentralised dollar with savings yield.",
+   "products": [
+    {
+     "name": "USDS / DAI",
+     "status": "Live",
+     "what": "Decentralised stablecoins"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Long track record"
+    ],
+    "w": [
+     "Governance complexity"
+    ],
+    "o": [
+     "Tokenized Treasuries"
+    ],
+    "t": [
+     "Regulated stablecoins"
+    ]
+   },
+   "sources": [
+    "site_sky"
+   ],
+   "updates": [],
+   "aliases": [
+    "Sky (Maker)"
+   ]
+  },
+  {
+   "num": "28",
+   "slug": "ethena",
+   "name": "Ethena",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Ethena issues USDe, a synthetic dollar hedged with futures; supply recovered above $5bn in December 2026.",
+   "aim": "Grow the largest DeFi-native dollar.",
+   "products": [
+    {
+     "name": "USDe",
+     "status": "Live",
+     "what": "Synthetic dollar"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-23",
+     "metric": "USDe supply",
+     "value": "$5.0bn",
+     "src": [
+      "usde"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Funding-rate yield"
+    ],
+    "w": [
+     "Yield falls in weak markets"
+    ],
+    "o": [
+     "New chains"
+    ],
+    "t": [
+     "Exchange counterparty risk"
+    ]
+   },
+   "sources": [
+    "site_ethena",
+    "usde"
+   ],
+   "updates": []
+  },
+  {
+   "num": "29",
+   "slug": "pendle",
+   "name": "Pendle",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Pendle splits yield-bearing tokens into principal and yield to trade fixed rates.",
+   "aim": "Be the fixed-income market of DeFi.",
+   "products": [
+    {
+     "name": "Pendle",
+     "status": "Live",
+     "what": "Yield trading"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Unique product"
+    ],
+    "w": [
+     "Depends on yield sources"
+    ],
+    "o": [
+     "Institutional fixed rate"
+    ],
+    "t": [
+     "Lower DeFi yields"
+    ]
+   },
+   "sources": [
+    "site_pendle"
+   ],
+   "updates": []
+  },
+  {
+   "num": "30",
+   "slug": "jupiter",
+   "name": "Jupiter",
+   "group": "DeFi",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Jupiter is Solana's main trading aggregator and perps venue.",
+   "aim": "Be the front door to Solana trading.",
+   "products": [
+    {
+     "name": "Jupiter",
+     "status": "Live",
+     "what": "Aggregator and perps"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Solana dominance"
+    ],
+    "w": [
+     "Tied to Solana activity"
+    ],
+    "o": [
+     "New products"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_jupiter"
+   ],
+   "updates": []
+  },
+  {
+   "num": "31",
+   "slug": "deribit",
+   "name": "Deribit (Coinbase)",
+   "group": "Derivatives and prediction markets",
+   "hq": "Global",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Deribit, bought by Coinbase, is the leading crypto options exchange.",
+   "aim": "Keep leadership in crypto options under Coinbase.",
+   "products": [
+    {
+     "name": "Options exchange",
+     "status": "Live",
+     "what": "BTC and ETH options"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Options leadership"
+    ],
+    "w": [
+     "Integration"
+    ],
+    "o": [
+     "US access"
+    ],
+    "t": [
+     "CME"
+    ]
+   },
+   "sources": [
+    "site_deribit"
+   ],
+   "updates": [],
+   "aliases": [
+    "Deribit (Coinbase)"
+   ]
+  },
+  {
+   "num": "32",
+   "slug": "cme",
+   "name": "CME Group",
+   "group": "Derivatives and prediction markets",
+   "hq": "US",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "CME offers regulated bitcoin, ether and other crypto futures and options used by institutions.",
+   "aim": "Be the regulated venue for crypto derivatives.",
+   "products": [
+    {
+     "name": "Crypto futures and options",
+     "status": "Live",
+     "what": "Regulated derivatives"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Institutional trust"
+    ],
+    "w": [
+     "No 24/7 trading until recently"
+    ],
+    "o": [
+     "24/7 trading"
+    ],
+    "t": [
+     "Offshore venues"
+    ]
+   },
+   "sources": [
+    "site_cme"
+   ],
+   "updates": [],
+   "ticker": "CME"
+  },
+  {
+   "num": "33",
+   "slug": "dydx",
+   "name": "dYdX",
+   "group": "Derivatives and prediction markets",
+   "hq": "Global",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "dYdX is a decentralised perps exchange on its own chain; its team built Arcus for Robinhood Chain.",
+   "aim": "Stay a leading decentralised perps venue.",
+   "products": [
+    {
+     "name": "dYdX Chain",
+     "status": "Live",
+     "what": "Perps exchange"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Lost share to Hyperliquid"
+    ],
+    "o": [
+     "New chains"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_dydx"
+   ],
+   "updates": []
+  },
+  {
+   "num": "34",
+   "slug": "polymarket",
+   "name": "Polymarket",
+   "group": "Derivatives and prediction markets",
+   "hq": "US / global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Polymarket is a crypto-based prediction market; it lost share to Kalshi in 2026 and raised $1bn at a $21bn valuation in August.",
+   "aim": "Be the global market for event contracts.",
+   "products": [
+    {
+     "name": "Polymarket",
+     "status": "Live",
+     "what": "Event contracts"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-09",
+     "metric": "Share of prediction-market volume",
+     "value": "16.4%",
+     "src": [
+      "pm_share"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Brand and data value"
+    ],
+    "w": [
+     "Share fell to about 16%"
+    ],
+    "o": [
+     "US re-entry"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "pm_share",
+    "site_polymarket"
+   ],
+   "updates": []
+  },
+  {
+   "num": "35",
+   "slug": "kalshi",
+   "name": "Kalshi",
+   "group": "Derivatives and prediction markets",
+   "hq": "US",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Kalshi is a CFTC-regulated prediction market that took about three quarters of volume in 2026 and raised $1bn at a $40bn valuation in October.",
+   "aim": "Be the regulated exchange for event contracts.",
+   "products": [
+    {
+     "name": "Kalshi",
+     "status": "Live",
+     "what": "Event contracts"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-09",
+     "metric": "Share of prediction-market volume",
+     "value": "76.5%",
+     "src": [
+      "pm_share"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Regulated in the US",
+     "Broker distribution"
+    ],
+    "w": [
+     "Reliance on sports"
+    ],
+    "o": [
+     "New markets"
+    ],
+    "t": [
+     "State lawsuits"
+    ]
+   },
+   "sources": [
+    "pm_share",
+    "pm_stats",
+    "site_kalshi"
+   ],
+   "updates": []
+  },
+  {
+   "num": "36",
+   "slug": "bitgo",
+   "name": "BitGo",
+   "group": "Custody and infrastructure",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "BitGo is a custodian with a national trust charter that listed on the NYSE in January 2026.",
+   "aim": "Add trading and credit around custody.",
+   "products": [
+    {
+     "name": "Custody",
+     "status": "Live",
+     "what": "Institutional custody"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Charter and public listing"
+    ],
+    "w": [
+     "Fee pressure"
+    ],
+    "o": [
+     "Prime services"
+    ],
+    "t": [
+     "Banks"
+    ]
+   },
+   "sources": [
+    "bitgo"
+   ],
+   "updates": [],
+   "ticker": "BTGO"
+  },
+  {
+   "num": "37",
+   "slug": "anchorage",
+   "name": "Anchorage Digital",
+   "group": "Custody and infrastructure",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Anchorage is a federally chartered crypto bank; Tether invested $100m at a $4.2bn valuation in 2026.",
+   "aim": "Be the bank for digital assets.",
+   "products": [
+    {
+     "name": "Custody and stablecoins",
+     "status": "Live",
+     "what": "Bank services"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Federal charter"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Stablecoin issuance"
+    ],
+    "t": [
+     "Big banks"
+    ]
+   },
+   "sources": [
+    "anchor"
+   ],
+   "updates": []
+  },
+  {
+   "num": "38",
+   "slug": "fireblocks",
+   "name": "Fireblocks",
+   "group": "Custody and infrastructure",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Fireblocks provides custody technology and wallets to institutions and bought TRES Finance in 2026.",
+   "aim": "Own the institutional workflow.",
+   "products": [
+    {
+     "name": "Wallets and policy engine",
+     "status": "Live",
+     "what": "Custody tech"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Wide adoption"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Payments and stablecoins"
+    ],
+    "t": [
+     "In-house builds"
+    ]
+   },
+   "sources": [
+    "fireblocks"
+   ],
+   "updates": []
+  },
+  {
+   "num": "39",
+   "slug": "copper",
+   "name": "Copper",
+   "group": "Custody and infrastructure",
+   "hq": "UK",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Copper provides custody and off-exchange settlement (ClearLoop) for institutions.",
+   "aim": "Reduce exchange counterparty risk.",
+   "products": [
+    {
+     "name": "ClearLoop",
+     "status": "Live",
+     "what": "Off-exchange settlement"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Settlement network"
+    ],
+    "w": [
+     "Smaller"
+    ],
+    "o": [
+     "Institutional trading"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_copper"
+   ],
+   "updates": []
+  },
+  {
+   "num": "40",
+   "slug": "ripple",
+   "name": "Ripple",
+   "group": "Custody and infrastructure",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Ripple runs payments, custody and the RLUSD stablecoin and backs the XRP Ledger.",
+   "aim": "Build institutional crypto infrastructure.",
+   "products": [
+    {
+     "name": "Payments and custody",
+     "status": "Live",
+     "what": "Institutional services"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank relationships"
+    ],
+    "w": [
+     "XRP dependence"
+    ],
+    "o": [
+     "Stablecoin growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_ripple"
+   ],
+   "updates": []
+  },
+  {
+   "num": "41",
+   "slug": "blackrock",
+   "name": "BlackRock (iShares)",
+   "group": "Funds and asset managers",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "BlackRock's iShares Bitcoin Trust (IBIT) is the largest bitcoin ETF at about $32bn in December 2026, though it led 2026's outflows.",
+   "aim": "Lead crypto ETFs and tokenized funds.",
+   "products": [
+    {
+     "name": "IBIT",
+     "status": "Live",
+     "what": "Spot bitcoin ETF"
+    },
+    {
+     "name": "ETHA",
+     "status": "Live",
+     "what": "Spot ether ETF"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-15",
+     "metric": "IBIT assets",
+     "value": "$31.9bn",
+     "src": [
+      "etf_aum"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest ETF"
+    ],
+    "w": [
+     "Outflows in 2026"
+    ],
+    "o": [
+     "Staking and new ETFs"
+    ],
+    "t": [
+     "Fee competition"
+    ]
+   },
+   "sources": [
+    "etf_aum",
+    "site_blackrock"
+   ],
+   "updates": [],
+   "ticker": "BLK",
+   "aliases": [
+    "BlackRock (iShares)"
+   ]
+  },
+  {
+   "num": "42",
+   "slug": "fidelity",
+   "name": "Fidelity Digital Assets",
+   "group": "Funds and asset managers",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Fidelity runs crypto custody and trading and the FBTC bitcoin ETF.",
+   "aim": "Serve institutions and Fidelity clients.",
+   "products": [
+    {
+     "name": "FBTC",
+     "status": "Live",
+     "what": "Bitcoin ETF"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Distribution"
+    ],
+    "w": [
+     "Outflows"
+    ],
+    "o": [
+     "Staking"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_fidelity"
+   ],
+   "updates": []
+  },
+  {
+   "num": "43",
+   "slug": "grayscale",
+   "name": "Grayscale",
+   "group": "Funds and asset managers",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Grayscale runs crypto trusts and ETFs; GBTC lost $3.29bn to outflows in 2026, the most of any fund.",
+   "aim": "Keep assets as fees fall.",
+   "products": [
+    {
+     "name": "GBTC and ETFs",
+     "status": "Live",
+     "what": "Crypto funds"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Early mover"
+    ],
+    "w": [
+     "High fees, outflows"
+    ],
+    "o": [
+     "Altcoin ETFs"
+    ],
+    "t": [
+     "Cheaper rivals"
+    ]
+   },
+   "sources": [
+    "etf",
+    "site_grayscale"
+   ],
+   "updates": []
+  },
+  {
+   "num": "44",
+   "slug": "bitwise",
+   "name": "Bitwise",
+   "group": "Funds and asset managers",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Bitwise runs crypto index funds and ETFs.",
+   "aim": "Be the crypto specialist manager.",
+   "products": [
+    {
+     "name": "Crypto ETFs",
+     "status": "Live",
+     "what": "Index and single-asset"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Specialist brand"
+    ],
+    "w": [
+     "Smaller"
+    ],
+    "o": [
+     "New ETFs"
+    ],
+    "t": [
+     "Giants"
+    ]
+   },
+   "sources": [
+    "site_bitwise"
+   ],
+   "updates": []
+  },
+  {
+   "num": "45",
+   "slug": "21shares",
+   "name": "21Shares",
+   "group": "Funds and asset managers",
+   "hq": "Switzerland",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "21Shares issues crypto exchange-traded products in Europe and the US.",
+   "aim": "Lead crypto ETPs in Europe.",
+   "products": [
+    {
+     "name": "Crypto ETPs",
+     "status": "Live",
+     "what": "Listed products"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "European reach"
+    ],
+    "w": [
+     "Fee pressure"
+    ],
+    "o": [
+     "New assets"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_21shares"
+   ],
+   "updates": []
+  },
+  {
+   "num": "46",
+   "slug": "galaxy",
+   "name": "Galaxy Digital",
+   "group": "Funds and asset managers",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Galaxy trades and manages crypto and builds AI data centres; Q3 2026 net income was $323m and adjusted EBITDA $455m, with its Helios campus leased to CoreWeave.",
+   "aim": "Combine digital-asset markets with AI infrastructure.",
+   "products": [
+    {
+     "name": "Digital assets",
+     "status": "Live",
+     "what": "Trading, asset management, staking"
+    },
+    {
+     "name": "Helios",
+     "status": "Live",
+     "what": "AI data-centre campus"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-Q3",
+     "metric": "Net income",
+     "value": "$323m",
+     "src": [
+      "glxy"
+     ]
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "Assets on platform",
+     "value": "$11bn",
+     "src": [
+      "glxy_q"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Two growth engines"
+    ],
+    "w": [
+     "Earnings swing with crypto prices"
+    ],
+    "o": [
+     "AI leasing"
+    ],
+    "t": [
+     "Crypto downturn"
+    ]
+   },
+   "sources": [
+    "glxy",
+    "glxy_q"
+   ],
+   "updates": [],
+   "ticker": "GLXY",
+   "aliases": [
+    "Galaxy Digital"
+   ]
+  },
+  {
+   "num": "47",
+   "slug": "strategy",
+   "name": "Strategy",
+   "group": "Treasury companies",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Strategy (formerly MicroStrategy) holds 855,000 bitcoin bought for about $64.4bn, about 4% of supply, funded with shares and preferred stock; the holding was below cost at December prices.",
+   "aim": "Accumulate bitcoin per share through capital markets.",
+   "products": [
+    {
+     "name": "Bitcoin treasury",
+     "status": "Live",
+     "what": "855,000 BTC"
+    },
+    {
+     "name": "Preferred stock",
+     "status": "Live",
+     "what": "STRC and others"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-27",
+     "metric": "Bitcoin held",
+     "value": "855,000 BTC",
+     "src": [
+      "mstr_usd"
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "metric": "USD assets",
+     "value": "$4.8bn",
+     "src": [
+      "mstr_usd"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest corporate holder"
+    ],
+    "w": [
+     "Holding below cost; relies on issuing securities"
+    ],
+    "o": [
+     "Bitcoin recovery"
+    ],
+    "t": [
+     "Premium to holdings collapsing"
+    ]
+   },
+   "sources": [
+    "mstr",
+    "mstr_site",
+    "mstr_usd"
+   ],
+   "updates": [],
+   "ticker": "MSTR"
+  },
+  {
+   "num": "48",
+   "slug": "metaplanet",
+   "name": "Metaplanet",
+   "group": "Treasury companies",
+   "hq": "Japan",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Metaplanet is a Japanese listed company that holds bitcoin as its treasury.",
+   "aim": "Be Asia's largest bitcoin treasury company.",
+   "products": [
+    {
+     "name": "Bitcoin treasury",
+     "status": "Live",
+     "what": "Corporate holdings"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Japanese market access"
+    ],
+    "w": [
+     "Concentrated exposure"
+    ],
+    "o": [
+     "Bitcoin recovery"
+    ],
+    "t": [
+     "Share premium falling"
+    ]
+   },
+   "sources": [
+    "site_metaplanet"
+   ],
+   "updates": []
+  },
+  {
+   "num": "49",
+   "slug": "twenty-one",
+   "name": "Twenty One Capital",
+   "group": "Treasury companies",
+   "hq": "Global",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Twenty One Capital is a bitcoin treasury company backed by Tether and others.",
+   "aim": "Build a bitcoin-native listed company.",
+   "products": [
+    {
+     "name": "Bitcoin treasury",
+     "status": "Live",
+     "what": "Corporate holdings"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large backers"
+    ],
+    "w": [
+     "New"
+    ],
+    "o": [
+     "Bitcoin services"
+    ],
+    "t": [
+     "Market downturn"
+    ]
+   },
+   "sources": [
+    "site_xxi"
+   ],
+   "updates": [],
+   "aliases": [
+    "Twenty One Capital"
+   ]
+  },
+  {
+   "num": "50",
+   "slug": "bitmine",
+   "name": "Bitmine Immersion",
+   "group": "Treasury companies",
+   "hq": "US",
+   "layers": [
+    "Institutions and treasuries"
+   ],
+   "models": [],
+   "summary": "Bitmine holds Ether as a treasury and reached its goal of 5% of ETH supply in December 2026.",
+   "aim": "Hold a large share of Ether.",
+   "products": [
+    {
+     "name": "Ether treasury",
+     "status": "Live",
+     "what": "Corporate holdings"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest ETH treasury"
+    ],
+    "w": [
+     "Concentrated exposure"
+    ],
+    "o": [
+     "Staking income"
+    ],
+    "t": [
+     "ETH price"
+    ]
+   },
+   "sources": [
+    "mstr",
+    "site_bmnr"
+   ],
+   "updates": [],
+   "ticker": "BMNR",
+   "aliases": [
+    "Bitmine Immersion"
+   ]
+  },
+  {
+   "num": "51",
+   "slug": "mara",
+   "name": "MARA Holdings",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "MARA is one of the largest bitcoin miners and a large bitcoin holder; in 2026 it sold bitcoin to fund a move into AI.",
+   "aim": "Balance mining with energy and AI.",
+   "products": [
+    {
+     "name": "Bitcoin mining",
+     "status": "Live",
+     "what": "Large fleet"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "High costs when prices fall"
+    ],
+    "o": [
+     "AI and energy"
+    ],
+    "t": [
+     "Hashprice lows"
+    ]
+   },
+   "sources": [
+    "miners_2025",
+    "miners_cs",
+    "site_mara"
+   ],
+   "updates": [],
+   "ticker": "MARA"
+  },
+  {
+   "num": "52",
+   "slug": "riot",
+   "name": "Riot Platforms",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "Riot mines bitcoin in Texas and is turning its power capacity toward AI and high-performance computing.",
+   "aim": "Use power sites for AI tenants.",
+   "products": [
+    {
+     "name": "Mining and power",
+     "status": "Live",
+     "what": "Texas campuses"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large approved power"
+    ],
+    "w": [
+     "Mining margins"
+    ],
+    "o": [
+     "AI leases"
+    ],
+    "t": [
+     "Bitcoin price"
+    ]
+   },
+   "sources": [
+    "miners_sp",
+    "site_riot"
+   ],
+   "updates": [],
+   "ticker": "RIOT"
+  },
+  {
+   "num": "53",
+   "slug": "cleanspark",
+   "name": "CleanSpark",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "CleanSpark is a US bitcoin miner.",
+   "aim": "Grow efficient mining capacity.",
+   "products": [
+    {
+     "name": "Mining",
+     "status": "Live",
+     "what": "US fleet"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Efficient fleet"
+    ],
+    "w": [
+     "Pure-play exposure"
+    ],
+    "o": [
+     "Power for AI"
+    ],
+    "t": [
+     "Hashprice"
+    ]
+   },
+   "sources": [
+    "site_clsk"
+   ],
+   "updates": [],
+   "ticker": "CLSK"
+  },
+  {
+   "num": "54",
+   "slug": "cipher",
+   "name": "Cipher Mining",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "Cipher is shifting from mining to AI data centres, with a $5.5bn hosting deal with Amazon and a Fluidstack agreement.",
+   "aim": "Become a data-centre operator.",
+   "products": [
+    {
+     "name": "AI hosting",
+     "status": "Building",
+     "what": "Bear Lake campus"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large contracts"
+    ],
+    "w": [
+     "Debt load"
+    ],
+    "o": [
+     "More AI tenants"
+    ],
+    "t": [
+     "Execution"
+    ]
+   },
+   "sources": [
+    "miners_2025",
+    "miners_ai",
+    "site_cifr"
+   ],
+   "updates": [],
+   "ticker": "CIFR",
+   "aliases": [
+    "Cipher Mining"
+   ]
+  },
+  {
+   "num": "55",
+   "slug": "iren",
+   "name": "IREN",
+   "group": "Miners",
+   "hq": "Australia / US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "IREN has moved almost entirely to AI cloud, including a Microsoft contract for NVIDIA GPUs, funded partly by $3.7bn of convertibles.",
+   "aim": "Become an AI cloud provider.",
+   "products": [
+    {
+     "name": "AI cloud",
+     "status": "Live",
+     "what": "GPU cloud"
+    },
+    {
+     "name": "Mining",
+     "status": "Live",
+     "what": "Legacy"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Microsoft contract"
+    ],
+    "w": [
+     "Debt"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "GPU price falls"
+    ]
+   },
+   "sources": [
+    "miners_2025",
+    "miners_cs",
+    "site_iren"
+   ],
+   "updates": [],
+   "ticker": "IREN"
+  },
+  {
+   "num": "56",
+   "slug": "core-scientific",
+   "name": "Core Scientific",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "Core Scientific hosts AI for CoreWeave under contracts worth $10.2bn over 12 years.",
+   "aim": "Be an AI hosting company.",
+   "products": [
+    {
+     "name": "AI hosting",
+     "status": "Live",
+     "what": "CoreWeave contracts"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Long contracts"
+    ],
+    "w": [
+     "Customer concentration"
+    ],
+    "o": [
+     "More capacity"
+    ],
+    "t": [
+     "CoreWeave risk"
+    ]
+   },
+   "sources": [
+    "miners_ai",
+    "site_corz"
+   ],
+   "updates": [],
+   "ticker": "CORZ"
+  },
+  {
+   "num": "57",
+   "slug": "terawulf",
+   "name": "TeraWulf",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "TeraWulf has $12.8bn of contracted AI revenue across 522 MW and about $5.8bn of debt.",
+   "aim": "Be an AI data-centre developer.",
+   "products": [
+    {
+     "name": "AI hosting",
+     "status": "Building",
+     "what": "HPC campuses"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large contracted revenue"
+    ],
+    "w": [
+     "Heavy debt"
+    ],
+    "o": [
+     "More tenants"
+    ],
+    "t": [
+     "Delays"
+    ]
+   },
+   "sources": [
+    "miners_ai",
+    "site_wulf",
+    "wulf"
+   ],
+   "updates": [],
+   "ticker": "WULF"
+  },
+  {
+   "num": "58",
+   "slug": "hut-8",
+   "name": "Hut 8",
+   "group": "Miners",
+   "hq": "US",
+   "layers": [
+    "Mining and staking"
+   ],
+   "models": [],
+   "summary": "Hut 8 signed a $7bn, 15-year AI lease at River Bend and runs mining via American Bitcoin.",
+   "aim": "Build power-first AI campuses.",
+   "products": [
+    {
+     "name": "AI infrastructure",
+     "status": "Building",
+     "what": "River Bend"
+    },
+    {
+     "name": "Mining",
+     "status": "Live",
+     "what": "American Bitcoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Long lease"
+    ],
+    "w": [
+     "Execution risk"
+    ],
+    "o": [
+     "Power assets"
+    ],
+    "t": [
+     "Bitcoin price"
+    ]
+   },
+   "sources": [
+    "miners_ai",
+    "site_hut"
+   ],
+   "updates": [],
+   "ticker": "HUT"
+  },
+  {
+   "num": "59",
+   "slug": "metamask",
+   "name": "MetaMask (Consensys)",
+   "group": "Wallets and infrastructure",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "MetaMask is the most used self-custody wallet for Ethereum.",
+   "aim": "Be the gateway to Ethereum apps.",
+   "products": [
+    {
+     "name": "MetaMask",
+     "status": "Live",
+     "what": "Self-custody wallet"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "User base"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Payments and cards"
+    ],
+    "t": [
+     "Exchange wallets"
+    ]
+   },
+   "sources": [
+    "site_metamask"
+   ],
+   "updates": [],
+   "aliases": [
+    "MetaMask (Consensys)"
+   ]
+  },
+  {
+   "num": "60",
+   "slug": "phantom",
+   "name": "Phantom",
+   "group": "Wallets and infrastructure",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Phantom is the leading Solana wallet, now multi-chain.",
+   "aim": "Be the consumer wallet for trading.",
+   "products": [
+    {
+     "name": "Phantom",
+     "status": "Live",
+     "what": "Wallet"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Solana users"
+    ],
+    "w": [
+     "Reliance on trading"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_phantom"
+   ],
+   "updates": []
+  },
+  {
+   "num": "61",
+   "slug": "ledger",
+   "name": "Ledger",
+   "group": "Wallets and infrastructure",
+   "hq": "France",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Ledger makes hardware wallets for self-custody.",
+   "aim": "Own secure self-custody.",
+   "products": [
+    {
+     "name": "Ledger devices",
+     "status": "Live",
+     "what": "Hardware wallets"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Hardware cycles"
+    ],
+    "o": [
+     "Institutional custody"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_ledger"
+   ],
+   "updates": []
+  },
+  {
+   "num": "62",
+   "slug": "chainlink",
+   "name": "Chainlink",
+   "group": "Wallets and infrastructure",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Chainlink provides price data and messaging; Chainlink 24/7 launched in October 2026 for round-the-clock prices on real-world assets.",
+   "aim": "Be the data layer for on-chain finance.",
+   "products": [
+    {
+     "name": "Data feeds",
+     "status": "Live",
+     "what": "Oracles"
+    },
+    {
+     "name": "Chainlink 24/7",
+     "status": "Live",
+     "what": "Always-on prices"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Default oracle"
+    ],
+    "w": [
+     "Token value capture"
+    ],
+    "o": [
+     "Tokenized assets"
+    ],
+    "t": [
+     "Competing oracles"
+    ]
+   },
+   "sources": [
+    "cl247",
+    "site_chainlink"
+   ],
+   "updates": []
+  },
+  {
+   "num": "63",
+   "slug": "alchemy",
+   "name": "Alchemy",
+   "group": "Wallets and infrastructure",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Alchemy provides developer infrastructure and node access.",
+   "aim": "Be the AWS for blockchain developers.",
+   "products": [
+    {
+     "name": "APIs",
+     "status": "Live",
+     "what": "Node and data services"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer base"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Enterprise chains"
+    ],
+    "t": [
+     "Cloud providers"
+    ]
+   },
+   "sources": [
+    "site_alchemy"
+   ],
+   "updates": []
+  },
+  {
+   "num": "64",
+   "slug": "circle-internet",
+   "name": "Circle Internet",
+   "group": "Wallets and infrastructure",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Circle issues USDC and launched its own chain, Arc, in 2026 (see its Stablecoins profile).",
+   "aim": "Be the regulated dollar for crypto.",
+   "products": [
+    {
+     "name": "USDC",
+     "status": "Live",
+     "what": "Stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulated"
+    ],
+    "w": [
+     "Rate-sensitive"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Tether"
+    ]
+   },
+   "sources": [
+    "site_circle"
+   ],
+   "updates": [],
+   "ticker": "CRCL",
+   "aliases": [
+    "Circle Internet"
+   ]
+  },
+  {
+   "num": "65",
+   "slug": "helium",
+   "name": "Helium",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Helium is a decentralised wireless network whose mobile service is sold to consumers and carriers.",
+   "aim": "Build wireless coverage with token incentives.",
+   "products": [
+    {
+     "name": "Helium Mobile",
+     "status": "Live",
+     "what": "Wireless network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Real subscribers"
+    ],
+    "w": [
+     "Token economics"
+    ],
+    "o": [
+     "Carrier offload"
+    ],
+    "t": [
+     "Telco competition"
+    ]
+   },
+   "sources": [
+    "site_helium"
+   ],
+   "updates": []
+  },
+  {
+   "num": "66",
+   "slug": "render",
+   "name": "Render Network",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Render is a decentralised GPU network for rendering and AI.",
+   "aim": "Sell spare GPU capacity.",
+   "products": [
+    {
+     "name": "Render",
+     "status": "Live",
+     "what": "GPU marketplace"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Creative user base"
+    ],
+    "w": [
+     "Small versus clouds"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "GPU price falls"
+    ]
+   },
+   "sources": [
+    "site_render"
+   ],
+   "updates": []
+  },
+  {
+   "num": "67",
+   "slug": "filecoin",
+   "name": "Filecoin",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Filecoin is a decentralised storage network.",
+   "aim": "Compete in data storage.",
+   "products": [
+    {
+     "name": "Filecoin",
+     "status": "Live",
+     "what": "Storage network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large capacity"
+    ],
+    "w": [
+     "Low paid usage"
+    ],
+    "o": [
+     "AI data"
+    ],
+    "t": [
+     "Cloud pricing"
+    ]
+   },
+   "sources": [
+    "site_filecoin"
+   ],
+   "updates": []
+  },
+  {
+   "num": "68",
+   "slug": "geodnet",
+   "name": "GEODNET",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "GEODNET runs a network of GNSS reference stations for precise positioning.",
+   "aim": "Supply positioning data to robots and vehicles.",
+   "products": [
+    {
+     "name": "GEODNET",
+     "status": "Live",
+     "what": "RTK network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Real demand"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Robotics and drones"
+    ],
+    "t": [
+     "Incumbents"
+    ]
+   },
+   "sources": [
+    "site_geodnet"
+   ],
+   "updates": []
+  },
+  {
+   "num": "69",
+   "slug": "grass",
+   "name": "Grass",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Grass pays users for spare bandwidth used to gather web data for AI.",
+   "aim": "Supply AI training data.",
+   "products": [
+    {
+     "name": "Grass",
+     "status": "Live",
+     "what": "Bandwidth network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large user base"
+    ],
+    "w": [
+     "Legal questions"
+    ],
+    "o": [
+     "AI data"
+    ],
+    "t": [
+     "Scraping rules"
+    ]
+   },
+   "sources": [
+    "site_grass"
+   ],
+   "updates": []
+  },
+  {
+   "num": "70",
+   "slug": "hivemapper",
+   "name": "Hivemapper",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Hivemapper builds street maps from dashcams paid in tokens.",
+   "aim": "Build fresh maps for AI and logistics.",
+   "products": [
+    {
+     "name": "Hivemapper",
+     "status": "Live",
+     "what": "Mapping network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Fresh data"
+    ],
+    "w": [
+     "Coverage gaps"
+    ],
+    "o": [
+     "Autonomous driving"
+    ],
+    "t": [
+     "Big map providers"
+    ]
+   },
+   "sources": [
+    "site_hivemapper"
+   ],
+   "updates": []
+  },
+  {
+   "num": "71",
+   "slug": "io-net",
+   "name": "io.net",
+   "group": "DePIN",
+   "hq": "Global",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "io.net is a decentralised GPU cloud.",
+   "aim": "Sell cheaper GPU compute.",
+   "products": [
+    {
+     "name": "io.net",
+     "status": "Live",
+     "what": "GPU cloud"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Price"
+    ],
+    "w": [
+     "Reliability"
+    ],
+    "o": [
+     "AI demand"
+    ],
+    "t": [
+     "Clouds"
+    ]
+   },
+   "sources": [
+    "site_ionet"
+   ],
+   "updates": []
+  },
+  {
+   "num": "72",
+   "slug": "venice",
+   "name": "Venice",
+   "group": "Crypto and AI",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Venice is a privacy-focused AI service with a crypto token.",
+   "aim": "Offer private AI access.",
+   "products": [
+    {
+     "name": "Venice",
+     "status": "Live",
+     "what": "AI app"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Privacy angle"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Agent payments"
+    ],
+    "t": [
+     "Big AI labs"
+    ]
+   },
+   "sources": [
+    "site_venice"
+   ],
+   "updates": []
+  },
+  {
+   "num": "73",
+   "slug": "bittensor",
+   "name": "Bittensor",
+   "group": "Crypto and AI",
+   "hq": "Global",
+   "layers": [
+    "Applications"
+   ],
+   "models": [],
+   "summary": "Bittensor is a network of AI subnets rewarded with TAO tokens.",
+   "aim": "Build an open market for AI models.",
+   "products": [
+    {
+     "name": "Bittensor",
+     "status": "Live",
+     "what": "AI subnets"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Active ecosystem"
+    ],
+    "w": [
+     "Quality varies"
+    ],
+    "o": [
+     "Decentralised AI"
+    ],
+    "t": [
+     "Centralised labs"
+    ]
+   },
+   "sources": [
+    "site_bittensor"
+   ],
+   "updates": []
+  },
+  {
+   "num": "74",
+   "slug": "robinhood",
+   "name": "Robinhood",
+   "group": "Exchanges",
+   "hq": "US",
+   "layers": [
+    "Exchanges and brokers"
+   ],
+   "models": [],
+   "summary": "Robinhood sells crypto through its app and Bitstamp, runs Robinhood Chain and Stock Tokens; crypto revenue fell 55% to $120m in Q3 2026.",
+   "aim": "Bring crypto and tokenized stocks to retail worldwide.",
+   "products": [
+    {
+     "name": "Robinhood Crypto and Bitstamp",
+     "status": "Live",
+     "what": "Crypto trading"
+    },
+    {
+     "name": "Robinhood Chain",
+     "status": "Live",
+     "what": "Its own chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Retail distribution"
+    ],
+    "w": [
+     "Crypto revenue volatile"
+    ],
+    "o": [
+     "Tokenization"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "hood_q3"
+   ],
+   "updates": [],
+   "ticker": "HOOD"
+  }
+ ],
+ "sources": {
+  "recap": {
+   "url": "https://cryptorank.io/insights/reports/crypto-market-recap-2026",
+   "publisher": "CryptoRank",
+   "date": "2026-12",
+   "title": "Crypto market recap 2026: tokenized assets grew 89% as bitcoin fell 45%"
+  },
+  "etf": {
+   "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/",
+   "publisher": "Cryptonews (Farside data)",
+   "date": "2026-12-24",
+   "title": "US spot bitcoin ETFs head for first year of net outflows after $7.45bn exit"
+  },
+  "etf_aum": {
+   "url": "https://www.benzinga.com/node/64319998",
+   "publisher": "Benzinga",
+   "date": "2026-12-18",
+   "title": "US bitcoin ETFs post $7.1bn outflow in 2026; IBIT $31.9bn"
+  },
+  "coin_q3": {
+   "url": "https://quartr.com/events/coinbase-global-coin-q3-2026_3erzpY06",
+   "publisher": "Quartr",
+   "date": "2026-10-29",
+   "title": "Coinbase Q3 2026 earnings summary"
+  },
+  "coin_ir": {
+   "url": "https://investor.coinbase.com/news/news-details/2026/Coinbase-Q3-2026-Earnings-Show-All-time-high-Coinbase-One-Subscribers-and-Prediction-Markets-Surpassing-200-Million-in-Annualized-Revenue/default.aspx",
+   "publisher": "Coinbase",
+   "date": "2026-10-29",
+   "title": "Coinbase Q3 2026 earnings"
+  },
+  "mstr": {
+   "url": "https://theblock.co/news/markets/2026-12-21-strategy-buys-1500-bitcoin-855000-btc-strive-bitmine-456324",
+   "publisher": "The Block",
+   "date": "2026-12-21",
+   "title": "Strategy buys 1,500 BTC, lifting holdings to 855,000; Bitmine reaches 5% of ETH supply"
+  },
+  "mstr_site": {
+   "url": "https://www.strategy.com/en",
+   "publisher": "Strategy",
+   "date": "2026-12",
+   "title": "Strategy bitcoin dashboard"
+  },
+  "mstr_usd": {
+   "url": "https://bitbo.io/news/strategy-repurchases-243m-strc/",
+   "publisher": "Bitbo",
+   "date": "2026-12-28",
+   "title": "Strategy buys back $243M of STRC, holds 855,000 BTC"
+  },
+  "miners_ai": {
+   "url": "https://www.coindesk.com/markets/2026/03/27/bitcoin-miners-are-becoming-ai-companies-and-selling-their-btc-to-fund-the-transition",
+   "publisher": "CoinDesk",
+   "date": "2026-03-27",
+   "title": "Bitcoin miners are becoming AI companies"
+  },
+  "miners_cs": {
+   "url": "https://www.theblock.co/post/395259",
+   "publisher": "The Block (CoinShares)",
+   "date": "2026-03-26",
+   "title": "Bitcoin miners face breakeven pressure as AI pivot accelerates"
+  },
+  "miners_sp": {
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/02/bitcoin-miners-pivot-to-ai-and-hpc-as-cryptocurrency-market-slumps",
+   "publisher": "S&P Global Market Intelligence",
+   "date": "2026-02-25",
+   "title": "Bitcoin miners pivot to AI and HPC"
+  },
+  "miners_2025": {
+   "url": "https://finance.yahoo.com/news/bitcoin-mining-stock-prices-diverge-155206033.html",
+   "publisher": "Yahoo Finance",
+   "date": "2026-01",
+   "title": "Bitcoin mining stocks diverge as AI pivots drive gains"
+  },
+  "wulf": {
+   "url": "https://uk.marketscreener.com/news/the-great-pivot-bitcoin-miners-shift-towards-artificial-intelligence-ce7f5ddadd8ff020",
+   "publisher": "MarketScreener",
+   "date": "2026",
+   "title": "The great pivot: bitcoin miners shift towards AI"
+  },
+  "pm_share": {
+   "url": "https://www.benzinga.com/node/64442618",
+   "publisher": "Benzinga (CoinGecko data)",
+   "date": "2026-12",
+   "title": "Kalshi's share of prediction market volume; Kalshi and Polymarket valuations"
+  },
+  "pm_stats": {
+   "url": "https://www.coinperps.com/learn/prediction-market-statistics",
+   "publisher": "Coinperps (DeFi Rate data)",
+   "date": "2026-12",
+   "title": "Prediction market statistics, November 2026"
+  },
+  "hl_share": {
+   "url": "https://cryptonews.net/news/market/33959249/",
+   "publisher": "Cryptonews.net (DefiLlama)",
+   "date": "2026-12-28",
+   "title": "Hyperliquid reaches 40% of perp DEX volume"
+  },
+  "hl_stats": {
+   "url": "https://www.datawallet.com/crypto/hyperliquid-statistics",
+   "publisher": "Datawallet (DefiLlama)",
+   "date": "2026",
+   "title": "Hyperliquid statistics 2026"
+  },
+  "hl_tradfi": {
+   "url": "https://cryptoslate.com/hyperliquid-helped-create-a-1-trillion-market-that-binance-is-now-dominating/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12",
+   "title": "Binance took 59% of November's $1.1tn traditional-asset perps market"
+  },
+  "hip3": {
+   "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals",
+   "publisher": "Hyperliquid",
+   "date": "",
+   "title": "HIP-3: builder-deployed perpetuals"
+  },
+  "glxy": {
+   "url": "https://finviz.com/news/408549/galaxy-announces-third-quarter-2026-financial-results",
+   "publisher": "Galaxy",
+   "date": "2026-10-27",
+   "title": "Galaxy announces third quarter 2026 results"
+  },
+  "glxy_q": {
+   "url": "https://quartr.com/events/galaxy-digital-inc-glxy-q3-2026_3PI5i9rf",
+   "publisher": "Quartr",
+   "date": "2026-11-09",
+   "title": "Galaxy Q3 2026 earnings summary"
+  },
+  "mgx": {
+   "url": "https://www.mediaoffice.abudhabi/en/economy/mgx-invests-in-binance-cryptocurrency-exchange-in-landmark-us2bn-deal/",
+   "publisher": "Abu Dhabi Media Office",
+   "date": "2025-03-12",
+   "title": "MGX invests in Binance in US$2bn deal"
+  },
+  "okx_ice": {
+   "url": "https://ir.theice.com/press/news-details/2026/ICE-Makes-Investment-in-OKX-Establishing-Strategic-Relationship/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-03-05",
+   "title": "ICE makes investment in OKX"
+  },
+  "bybit_fma": {
+   "url": "https://www.fma.gv.at/en/granting-of-authorisation-bybit-eu-gmbh/",
+   "publisher": "Austrian FMA",
+   "date": "2025-05-28",
+   "title": "Granting of authorisation: Bybit EU GmbH"
+  },
+  "bybit_users": {
+   "url": "https://www.bybit.com/en/press/post/bybits-global-user-base-surpasses-90-million-as-company-expands-into-traditional-finance-bbcb040e3914074e31b",
+   "publisher": "Bybit",
+   "date": "2026-11",
+   "title": "Bybit's user base surpasses 90 million"
+  },
+  "kraken_fin": {
+   "url": "https://blog.kraken.com/news/kraken-2025-financials",
+   "publisher": "Kraken",
+   "date": "2026",
+   "title": "Kraken 2025 full-year financial highlights"
+  },
+  "bitgo": {
+   "url": "https://www.bitgo.com/press/bitgo-becomes-the-first-public-federally-chartered-digital-asset-infrastructure-company/",
+   "publisher": "BitGo",
+   "date": "2026-01",
+   "title": "BitGo becomes a public, federally chartered digital asset infrastructure company"
+  },
+  "anchor": {
+   "url": "https://www.anchorage.com/press-room/anchorage-digital-announces-100-million-strategic-investment-from-tether-first-ever-employee-tender-offer-4-2-billion-valuation",
+   "publisher": "Anchorage Digital",
+   "date": "2026-02-05",
+   "title": "Tether invests $100m in Anchorage at $4.2bn valuation"
+  },
+  "fireblocks": {
+   "url": "https://www.prnewswire.com/news-releases/fireblocks-acquires-tres-finance-to-deliver-the-first-unified-operating-system-for-digital-assets-302654983.html",
+   "publisher": "Fireblocks",
+   "date": "2026-01-08",
+   "title": "Fireblocks acquires TRES Finance"
+  },
+  "alpenglow": {
+   "url": "https://solana.com/uk/upgrades/alpenglow",
+   "publisher": "Solana",
+   "date": "2026",
+   "title": "Alpenglow upgrade"
+  },
+  "dtcc_sol": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-to-connect-with-solana",
+   "publisher": "DTCC",
+   "date": "2026-11-12",
+   "title": "DTCC Tokenization Service to connect with Solana"
+  },
+  "horizon": {
+   "url": "https://aave.com/blog/horizon-launch",
+   "publisher": "Aave",
+   "date": "2025-08-26",
+   "title": "Aave Horizon launches"
+  },
+  "cl247": {
+   "url": "https://chain.link/blog/introducing-chainlink-24-7",
+   "publisher": "Chainlink",
+   "date": "2026-10-29",
+   "title": "Introducing Chainlink 24/7"
+  },
+  "uni_pp": {
+   "url": "https://blog.uniswap.org/introducing-permissioned-pools-on-uniswap-v4",
+   "publisher": "Uniswap",
+   "date": "2026-07",
+   "title": "Introducing Permissioned Pools on Uniswap v4"
+  },
+  "usde": {
+   "url": "https://cryptonews.net/news/altcoins/33939528",
+   "publisher": "BSC News",
+   "date": "2026-12-23",
+   "title": "Ethena USDe supply climbs back to $5B"
+  },
+  "hood_q3": {
+   "url": "https://investors.robinhood.com/news-releases/news-release-details/robinhood-reports-third-quarter-2026-results",
+   "publisher": "Robinhood",
+   "date": "2026-10-27",
+   "title": "Robinhood reports third quarter 2026 results"
+  },
+  "bullish_eq": {
+   "url": "https://crypto.news/bullish-equiniti-acquisition-regulatory-approval/",
+   "publisher": "crypto.news",
+   "date": "2026-12-17",
+   "title": "Bullish wins regulatory approval for Equiniti acquisition"
+  },
+  "site_bitcoin": {
+   "url": "https://bitcoin.org",
+   "publisher": "Bitcoin.org",
+   "date": "",
+   "title": "Bitcoin.org official site"
+  },
+  "site_ethereum": {
+   "url": "https://ethereum.org",
+   "publisher": "Ethereum Foundation",
+   "date": "",
+   "title": "Ethereum Foundation official site"
+  },
+  "site_bnb": {
+   "url": "https://www.bnbchain.org",
+   "publisher": "BNB Chain",
+   "date": "",
+   "title": "BNB Chain official site"
+  },
+  "site_avalanche": {
+   "url": "https://www.avax.network",
+   "publisher": "Avalanche",
+   "date": "",
+   "title": "Avalanche official site"
+  },
+  "site_tron": {
+   "url": "https://tron.network",
+   "publisher": "TRON",
+   "date": "",
+   "title": "TRON official site"
+  },
+  "site_sui": {
+   "url": "https://sui.io",
+   "publisher": "Sui",
+   "date": "",
+   "title": "Sui official site"
+  },
+  "site_aptos": {
+   "url": "https://aptosfoundation.org",
+   "publisher": "Aptos Foundation",
+   "date": "",
+   "title": "Aptos Foundation official site"
+  },
+  "site_arbitrum": {
+   "url": "https://arbitrum.io",
+   "publisher": "Arbitrum",
+   "date": "",
+   "title": "Arbitrum official site"
+  },
+  "site_base": {
+   "url": "https://base.org",
+   "publisher": "Base",
+   "date": "",
+   "title": "Base official site"
+  },
+  "site_optimism": {
+   "url": "https://www.optimism.io",
+   "publisher": "Optimism",
+   "date": "",
+   "title": "Optimism official site"
+  },
+  "site_zksync": {
+   "url": "https://zksync.io",
+   "publisher": "ZKsync",
+   "date": "",
+   "title": "ZKsync official site"
+  },
+  "site_starknet": {
+   "url": "https://www.starknet.io",
+   "publisher": "Starknet",
+   "date": "",
+   "title": "Starknet official site"
+  },
+  "site_polygon": {
+   "url": "https://polygon.technology",
+   "publisher": "Polygon",
+   "date": "",
+   "title": "Polygon official site"
+  },
+  "site_gemini": {
+   "url": "https://www.gemini.com",
+   "publisher": "Gemini",
+   "date": "",
+   "title": "Gemini official site"
+  },
+  "site_lido": {
+   "url": "https://lido.fi",
+   "publisher": "Lido",
+   "date": "",
+   "title": "Lido official site"
+  },
+  "site_eigen": {
+   "url": "https://www.eigenlayer.xyz",
+   "publisher": "EigenLayer",
+   "date": "",
+   "title": "EigenLayer official site"
+  },
+  "site_sky": {
+   "url": "https://sky.money",
+   "publisher": "Sky",
+   "date": "",
+   "title": "Sky official site"
+  },
+  "site_pendle": {
+   "url": "https://www.pendle.finance",
+   "publisher": "Pendle",
+   "date": "",
+   "title": "Pendle official site"
+  },
+  "site_jupiter": {
+   "url": "https://jup.ag",
+   "publisher": "Jupiter",
+   "date": "",
+   "title": "Jupiter official site"
+  },
+  "site_deribit": {
+   "url": "https://www.deribit.com",
+   "publisher": "Deribit",
+   "date": "",
+   "title": "Deribit official site"
+  },
+  "site_cme": {
+   "url": "https://www.cmegroup.com/markets/cryptocurrencies.html",
+   "publisher": "CME Group",
+   "date": "",
+   "title": "CME Group official site"
+  },
+  "site_dydx": {
+   "url": "https://dydx.exchange",
+   "publisher": "dYdX",
+   "date": "",
+   "title": "dYdX official site"
+  },
+  "site_copper": {
+   "url": "https://copper.co",
+   "publisher": "Copper",
+   "date": "",
+   "title": "Copper official site"
+  },
+  "site_ripple": {
+   "url": "https://ripple.com",
+   "publisher": "Ripple",
+   "date": "",
+   "title": "Ripple official site"
+  },
+  "site_blackrock": {
+   "url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
+   "publisher": "iShares",
+   "date": "",
+   "title": "iShares official site"
+  },
+  "site_fidelity": {
+   "url": "https://www.fidelitydigitalassets.com",
+   "publisher": "Fidelity Digital Assets",
+   "date": "",
+   "title": "Fidelity Digital Assets official site"
+  },
+  "site_grayscale": {
+   "url": "https://www.grayscale.com",
+   "publisher": "Grayscale",
+   "date": "",
+   "title": "Grayscale official site"
+  },
+  "site_bitwise": {
+   "url": "https://bitwiseinvestments.com",
+   "publisher": "Bitwise",
+   "date": "",
+   "title": "Bitwise official site"
+  },
+  "site_21shares": {
+   "url": "https://www.21shares.com",
+   "publisher": "21Shares",
+   "date": "",
+   "title": "21Shares official site"
+  },
+  "site_mara": {
+   "url": "https://www.mara.com",
+   "publisher": "MARA Holdings",
+   "date": "",
+   "title": "MARA Holdings official site"
+  },
+  "site_metaplanet": {
+   "url": "https://metaplanet.jp",
+   "publisher": "Metaplanet",
+   "date": "",
+   "title": "Metaplanet official site"
+  },
+  "site_xxi": {
+   "url": "https://xxi.money",
+   "publisher": "Twenty One Capital",
+   "date": "",
+   "title": "Twenty One Capital official site"
+  },
+  "site_riot": {
+   "url": "https://www.riotplatforms.com",
+   "publisher": "Riot Platforms",
+   "date": "",
+   "title": "Riot Platforms official site"
+  },
+  "site_clsk": {
+   "url": "https://www.cleanspark.com",
+   "publisher": "CleanSpark",
+   "date": "",
+   "title": "CleanSpark official site"
+  },
+  "site_cifr": {
+   "url": "https://www.cipherdigital.com",
+   "publisher": "Cipher Digital",
+   "date": "",
+   "title": "Cipher Digital official site"
+  },
+  "site_iren": {
+   "url": "https://iren.com",
+   "publisher": "IREN",
+   "date": "",
+   "title": "IREN official site"
+  },
+  "site_corz": {
+   "url": "https://corescientific.com",
+   "publisher": "Core Scientific",
+   "date": "",
+   "title": "Core Scientific official site"
+  },
+  "site_wulf": {
+   "url": "https://www.terawulf.com",
+   "publisher": "TeraWulf",
+   "date": "",
+   "title": "TeraWulf official site"
+  },
+  "site_hut": {
+   "url": "https://hut8.com",
+   "publisher": "Hut 8",
+   "date": "",
+   "title": "Hut 8 official site"
+  },
+  "site_metamask": {
+   "url": "https://metamask.io",
+   "publisher": "MetaMask",
+   "date": "",
+   "title": "MetaMask official site"
+  },
+  "site_phantom": {
+   "url": "https://phantom.com",
+   "publisher": "Phantom",
+   "date": "",
+   "title": "Phantom official site"
+  },
+  "site_ledger": {
+   "url": "https://www.ledger.com",
+   "publisher": "Ledger",
+   "date": "",
+   "title": "Ledger official site"
+  },
+  "site_chainlink": {
+   "url": "https://chain.link",
+   "publisher": "Chainlink",
+   "date": "",
+   "title": "Chainlink official site"
+  },
+  "site_alchemy": {
+   "url": "https://www.alchemy.com",
+   "publisher": "Alchemy",
+   "date": "",
+   "title": "Alchemy official site"
+  },
+  "site_circle": {
+   "url": "https://www.circle.com",
+   "publisher": "Circle",
+   "date": "",
+   "title": "Circle official site"
+  },
+  "site_helium": {
+   "url": "https://www.helium.com",
+   "publisher": "Helium",
+   "date": "",
+   "title": "Helium official site"
+  },
+  "site_render": {
+   "url": "https://rendernetwork.com",
+   "publisher": "Render Network",
+   "date": "",
+   "title": "Render Network official site"
+  },
+  "site_filecoin": {
+   "url": "https://filecoin.io",
+   "publisher": "Filecoin",
+   "date": "",
+   "title": "Filecoin official site"
+  },
+  "site_geodnet": {
+   "url": "https://geodnet.com",
+   "publisher": "GEODNET",
+   "date": "",
+   "title": "GEODNET official site"
+  },
+  "site_grass": {
+   "url": "https://www.grass.io",
+   "publisher": "Grass",
+   "date": "",
+   "title": "Grass official site"
+  },
+  "site_hivemapper": {
+   "url": "https://hivemapper.com",
+   "publisher": "Hivemapper",
+   "date": "",
+   "title": "Hivemapper official site"
+  },
+  "site_ionet": {
+   "url": "https://io.net",
+   "publisher": "io.net",
+   "date": "",
+   "title": "io.net official site"
+  },
+  "site_venice": {
+   "url": "https://venice.ai",
+   "publisher": "Venice",
+   "date": "",
+   "title": "Venice official site"
+  },
+  "site_bittensor": {
+   "url": "https://bittensor.com",
+   "publisher": "Bittensor",
+   "date": "",
+   "title": "Bittensor official site"
+  },
+  "site_binance": {
+   "url": "https://www.binance.com",
+   "publisher": "Binance",
+   "date": "",
+   "title": "Binance official site"
+  },
+  "site_okx": {
+   "url": "https://www.okx.com",
+   "publisher": "OKX",
+   "date": "",
+   "title": "OKX official site"
+  },
+  "site_bmnr": {
+   "url": "https://www.bitminetech.io",
+   "publisher": "Bitmine Immersion",
+   "date": "",
+   "title": "Bitmine Immersion official site"
+  },
+  "site_polymarket": {
+   "url": "https://polymarket.com",
+   "publisher": "Polymarket",
+   "date": "",
+   "title": "Polymarket official site"
+  },
+  "site_kalshi": {
+   "url": "https://kalshi.com",
+   "publisher": "Kalshi",
+   "date": "",
+   "title": "Kalshi official site"
+  },
+  "site_uniswap": {
+   "url": "https://uniswap.org",
+   "publisher": "Uniswap",
+   "date": "",
+   "title": "Uniswap official site"
+  },
+  "site_aave": {
+   "url": "https://aave.com",
+   "publisher": "Aave",
+   "date": "",
+   "title": "Aave official site"
+  },
+  "site_ethena": {
+   "url": "https://ethena.fi",
+   "publisher": "Ethena",
+   "date": "",
+   "title": "Ethena official site"
+  },
+  "site_solana": {
+   "url": "https://solana.com",
+   "publisher": "Solana Foundation",
+   "date": "",
+   "title": "Solana Foundation official site"
+  },
+  "site_hyperliquid": {
+   "url": "https://hyperliquid.xyz",
+   "publisher": "Hyperliquid",
+   "date": "",
+   "title": "Hyperliquid official site"
+  }
+ }
+}

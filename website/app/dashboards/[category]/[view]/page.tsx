@@ -122,7 +122,19 @@ function Companies({ slug }: { slug: string }) {
           <h2 className="text-2xl mb-1" style={serif}>
             All company profiles
           </h2>
-          <p className="text-sm text-ink-3 mb-4">What each company does in this sector, with products, deals, adoption, a SWOT and sources.</p>
+          <p className="text-sm text-ink-3 mb-4">
+            What each company does in this sector, with products, deals, adoption, a SWOT and sources.
+            {slug === "tokenization" && (
+              <>
+                {" "}
+                Fifty more are profiled under{" "}
+                <Link href="/dashboards/tokenization/tokenized-equities" className="text-accent hover:underline">
+                  Tokenized Equities
+                </Link>
+                .
+              </>
+            )}
+          </p>
           <ul className="grid gap-px bg-line border border-line sm:grid-cols-2">
             {sectorProfiles(slug).map((p) => (
               <li key={p.slug} className="bg-bg">

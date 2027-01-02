@@ -1,0 +1,1301 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "Distributed tokenized assets are real-world assets, excluding stablecoins, that can move between wallets. A wider 'represented' measure counts assets recorded on chain but not freely transferable.",
+  "figures": [
+   {
+    "label": "Distributed tokenized assets",
+    "value": "$42.85bn",
+    "note": "9 Dec 2026",
+    "url": "https://gofaizen-sherle.com/blog/rwa-market-in-2026-statistics-and-trends",
+    "publisher": "RWA.xyz via Gofaizen & Sherle"
+   },
+   {
+    "label": "Represented assets",
+    "value": "$462.7bn",
+    "note": "9 Dec 2026, wider measure",
+    "url": "https://gofaizen-sherle.com/blog/rwa-market-in-2026-statistics-and-trends",
+    "publisher": "RWA.xyz via Gofaizen & Sherle"
+   },
+   {
+    "label": "Tokenized Treasuries",
+    "value": "$14.2bn",
+    "note": "Nov 2026, about 34% of distributed assets",
+    "url": "https://www.fxstreet.com/cryptocurrencies/news/on-chain-capital-markets-2026-rise-of-tokenized-real-world-assets-202612080900",
+    "publisher": "RWA.xyz via FXStreet"
+   },
+   {
+    "label": "Tokenized credit",
+    "value": "$7.9bn",
+    "note": "9 Dec 2026, distributed",
+    "url": "https://gofaizen-sherle.com/blog/rwa-market-in-2026-statistics-and-trends",
+    "publisher": "RWA.xyz via Gofaizen & Sherle"
+   }
+  ],
+  "outlook": [
+   {
+    "text": "McKinsey's base case is about $2 trillion of tokenized assets by 2030, excluding crypto and stablecoins, with a range of $1 trillion to $4 trillion.",
+    "url": "https://www.mckinsey.com/industries/financial-services/our-insights/from-ripples-to-waves-the-transformational-power-of-tokenizing-assets",
+    "publisher": "McKinsey"
+   },
+   {
+    "text": "Citi's base case is $5.5 trillion by 2030, with a bull case of about $8 trillion.",
+    "url": "https://www.citigroup.com/global/insights/tokenization-2030",
+    "publisher": "Citi"
+   },
+   {
+    "text": "BCG and Ripple's 2025 update puts tokenized assets at $9.4 trillion by 2030 and $18.9 trillion by 2033.",
+    "url": "https://coinpaprika.com/education/the-16-trillion-tokenization-market-forecast-explained/",
+    "publisher": "Coinpaprika"
+   }
+  ]
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "blackrock-buidl",
+   "name": "BlackRock BUIDL",
+   "group": "Tokenised funds",
+   "hq": "US",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "BUIDL is BlackRock's tokenized money-market fund, issued with Securitize, used as collateral and to back stablecoins; it held roughly $2.1bn to $2.25bn in late 2026.",
+   "aim": "Make tokenized cash funds standard collateral on chain.",
+   "products": [
+    {
+     "name": "BUIDL",
+     "status": "Live",
+     "what": "Tokenized Treasury money fund"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026",
+     "metric": "BUIDL assets",
+     "value": "About $2.1bn to $2.25bn",
+     "src": [
+      "tbills"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "BlackRock brand",
+     "Used as collateral"
+    ],
+    "w": [
+     "Institutional minimums"
+    ],
+    "o": [
+     "Stablecoin reserves"
+    ],
+    "t": [
+     "Bank tokenized deposits"
+    ]
+   },
+   "sources": [
+    "site_blackrock",
+    "tbills"
+   ],
+   "updates": [],
+   "ticker": "BLK",
+   "aliases": [
+    "BlackRock BUIDL",
+    "BlackRock"
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "franklin-benji",
+   "name": "Franklin Templeton BENJI",
+   "group": "Tokenised funds",
+   "hq": "US",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "Franklin Templeton's BENJI suite of tokenized funds grew from about $900m early in 2026 to over $3bn, around 21% of tokenized Treasuries.",
+   "aim": "Lead retail and institutional tokenized funds.",
+   "products": [
+    {
+     "name": "BENJI / FOBXX",
+     "status": "Live",
+     "what": "Tokenized government money fund"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026",
+     "metric": "BENJI suite assets",
+     "value": "Over $3bn",
+     "src": [
+      "tbills"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Early mover since 2021",
+     "Low minimums"
+    ],
+    "w": [
+     "Smaller than BUIDL in DeFi use"
+    ],
+    "o": [
+     "Multi-chain distribution"
+    ],
+    "t": [
+     "Competition from BlackRock and Circle"
+    ]
+   },
+   "sources": [
+    "site_franklin",
+    "tbills"
+   ],
+   "updates": [],
+   "ticker": "BEN",
+   "aliases": [
+    "Franklin Templeton BENJI",
+    "Franklin Templeton"
+   ]
+  },
+  {
+   "num": "03",
+   "slug": "wisdomtree",
+   "name": "WisdomTree",
+   "group": "Tokenised funds",
+   "hq": "US",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "WisdomTree runs tokenized funds through its Prime and Connect apps; the SEC staff let it issue a 500-company ETF in both ordinary and token form in December 2026.",
+   "aim": "Bring ETFs on chain.",
+   "products": [
+    {
+     "name": "WisdomTree Connect",
+     "status": "Live",
+     "what": "Tokenized funds"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulatory first"
+    ],
+    "w": [
+     "Small scale"
+    ],
+    "o": [
+     "Tokenized ETFs"
+    ],
+    "t": [
+     "Larger managers"
+    ]
+   },
+   "sources": [
+    "site_wisdomtree"
+   ],
+   "updates": [],
+   "ticker": "WT"
+  },
+  {
+   "num": "04",
+   "slug": "fidelity",
+   "name": "Fidelity",
+   "group": "Tokenised funds",
+   "hq": "US",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "Fidelity has launched tokenized money-market fund share classes on public chains.",
+   "aim": "Offer tokenized versions of its funds.",
+   "products": [
+    {
+     "name": "Tokenized fund share class",
+     "status": "Live",
+     "what": "On-chain share class"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Distribution"
+    ],
+    "w": [
+     "Late mover"
+    ],
+    "o": [
+     "Collateral use"
+    ],
+    "t": [
+     "BlackRock"
+    ]
+   },
+   "sources": [
+    "site_fidelity"
+   ],
+   "updates": []
+  },
+  {
+   "num": "05",
+   "slug": "centrifuge",
+   "name": "Centrifuge",
+   "group": "Platforms",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Centrifuge tokenizes credit, Treasuries and funds, including Apollo and Janus Henderson products, across many chains; it held about $720m of tokenized credit in December 2026.",
+   "aim": "Be the infrastructure for asset managers going on chain.",
+   "products": [
+    {
+     "name": "Centrifuge platform",
+     "status": "Live",
+     "what": "Tokenization and fund infrastructure"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12",
+     "metric": "Tokenized credit on Centrifuge",
+     "value": "$719.7m",
+     "src": [
+      "credit_tbl"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Institutional partners",
+     "Long track record"
+    ],
+    "w": [
+     "Small versus managers' own platforms"
+    ],
+    "o": [
+     "New chains"
+    ],
+    "t": [
+     "Securitize and in-house builds"
+    ]
+   },
+   "sources": [
+    "cfg_monad",
+    "credit_tbl",
+    "site_centrifuge"
+   ],
+   "updates": []
+  },
+  {
+   "num": "06",
+   "slug": "libre",
+   "name": "Libre",
+   "group": "Platforms",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Libre tokenizes funds from managers such as BlackRock and Brevan Howard for professional investors.",
+   "aim": "Distribute institutional funds on chain.",
+   "products": [
+    {
+     "name": "Libre",
+     "status": "Live",
+     "what": "Fund tokenization"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Manager relationships"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Collateral use"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_libre"
+   ],
+   "updates": []
+  },
+  {
+   "num": "07",
+   "slug": "midas",
+   "name": "Midas",
+   "group": "Platforms",
+   "hq": "Germany",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Midas issues tokenized certificates tracking Treasuries and strategies for DeFi.",
+   "aim": "Offer yield tokens to DeFi users.",
+   "products": [
+    {
+     "name": "mTBILL and others",
+     "status": "Live",
+     "what": "Tokenized certificates"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "DeFi integrations"
+    ],
+    "w": [
+     "Regulatory limits"
+    ],
+    "o": [
+     "New strategies"
+    ],
+    "t": [
+     "Larger issuers"
+    ]
+   },
+   "sources": [
+    "site_midas"
+   ],
+   "updates": []
+  },
+  {
+   "num": "08",
+   "slug": "maple",
+   "name": "Maple Finance",
+   "group": "Private credit",
+   "hq": "Global",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "Maple is an on-chain credit manager; it reported $4.8bn of assets under management in September 2026, while its freely transferable tokenized assets were about $988m in December.",
+   "aim": "Be the crypto-native credit hub.",
+   "products": [
+    {
+     "name": "syrupUSDC",
+     "status": "Live",
+     "what": "Yield-bearing pool"
+    },
+    {
+     "name": "Institutional pools",
+     "status": "Live",
+     "what": "Secured lending"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-09",
+     "metric": "Assets under management",
+     "value": "$4.8bn",
+     "src": [
+      "maple_aum"
+     ]
+    },
+    {
+     "date": "2026-12-22",
+     "metric": "Distributed tokenized assets",
+     "value": "$988m (−33% y/y)",
+     "src": [
+      "maple_rwa"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Fast growth in lending"
+    ],
+    "w": [
+     "Credit risk to crypto borrowers"
+    ],
+    "o": [
+     "DeFi distribution"
+    ],
+    "t": [
+     "Defaults in a downturn"
+    ]
+   },
+   "sources": [
+    "maple_aum",
+    "maple_rwa",
+    "site_maple"
+   ],
+   "updates": [],
+   "aliases": [
+    "Maple Finance"
+   ]
+  },
+  {
+   "num": "09",
+   "slug": "goldfinch",
+   "name": "Goldfinch",
+   "group": "Private credit",
+   "hq": "Global",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "Goldfinch funds private credit to lenders in emerging markets.",
+   "aim": "Connect global capital to emerging-market credit.",
+   "products": [
+    {
+     "name": "Goldfinch",
+     "status": "Live",
+     "what": "Credit pools"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Real-world borrowers"
+    ],
+    "w": [
+     "Past defaults"
+    ],
+    "o": [
+     "Prime pools"
+    ],
+    "t": [
+     "Credit losses"
+    ]
+   },
+   "sources": [
+    "site_goldfinch"
+   ],
+   "updates": []
+  },
+  {
+   "num": "10",
+   "slug": "apollo",
+   "name": "Apollo",
+   "group": "Private credit",
+   "hq": "US",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "Apollo tokenized its diversified credit fund as ACRED with Securitize and in 2026 agreed to buy up to 90 million MORPHO tokens over four years.",
+   "aim": "Distribute private credit through tokenized feeders.",
+   "products": [
+    {
+     "name": "ACRED",
+     "status": "Live",
+     "what": "Tokenized credit fund feeder"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large credit platform"
+    ],
+    "w": [
+     "Tokenized share still small"
+    ],
+    "o": [
+     "DeFi collateral"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "acred",
+    "credit",
+    "site_apollo"
+   ],
+   "updates": [],
+   "ticker": "APO"
+  },
+  {
+   "num": "11",
+   "slug": "hsbc-orion",
+   "name": "HSBC Orion",
+   "group": "Bank and market infrastructure",
+   "hq": "UK",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "HSBC Orion is HSBC's platform for issuing digital bonds.",
+   "aim": "Digitise bond issuance.",
+   "products": [
+    {
+     "name": "Orion",
+     "status": "Live",
+     "what": "Digital bond platform"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Issuer base"
+    ],
+    "w": [
+     "Closed network"
+    ],
+    "o": [
+     "Public-chain links"
+    ],
+    "t": [
+     "Other bank platforms"
+    ]
+   },
+   "sources": [
+    "site_hsbc"
+   ],
+   "updates": [],
+   "aliases": [
+    "HSBC Orion"
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "ethereum",
+   "name": "Ethereum",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Ethereum holds the largest share of tokenized real-world assets, though it fell from over 90% in early 2025 to about 46% by August 2026 as issuance spread to other chains.",
+   "aim": "Stay the main chain for tokenized assets.",
+   "products": [
+    {
+     "name": "Ethereum",
+     "status": "Live",
+     "what": "Base layer"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-08-06",
+     "metric": "Share of distributed RWA value",
+     "value": "45.8%",
+     "src": [
+      "rwa_chain"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest share"
+    ],
+    "w": [
+     "Fees"
+    ],
+    "o": [
+     "Institutional issuance"
+    ],
+    "t": [
+     "Multi-chain issuance"
+    ]
+   },
+   "sources": [
+    "rwa_chain",
+    "site_ethereum"
+   ],
+   "updates": []
+  },
+  {
+   "num": "13",
+   "slug": "polygon",
+   "name": "Polygon",
+   "group": "Chains",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Polygon hosts tokenized funds and bonds, including early Franklin Templeton issuance.",
+   "aim": "Win payments and tokenized assets.",
+   "products": [
+    {
+     "name": "Polygon PoS",
+     "status": "Live",
+     "what": "Chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Institutional pilots"
+    ],
+    "w": [
+     "Lost share"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_polygon"
+   ],
+   "updates": []
+  },
+  {
+   "num": "14",
+   "slug": "avalanche",
+   "name": "Avalanche",
+   "group": "Chains",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Avalanche runs custom chains for institutions, including Japan's Progmat.",
+   "aim": "Win institutional chains.",
+   "products": [
+    {
+     "name": "Avalanche L1s",
+     "status": "Live",
+     "what": "Custom chains"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Institutional deals"
+    ],
+    "w": [
+     "DeFi depth"
+    ],
+    "o": [
+     "Securities platforms"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_avalanche"
+   ],
+   "updates": []
+  },
+  {
+   "num": "15",
+   "slug": "stellar",
+   "name": "Stellar",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Stellar hosts Franklin Templeton's BENJI and held about 8% of distributed tokenized assets in August 2026.",
+   "aim": "Be the chain for regulated assets and payments.",
+   "products": [
+    {
+     "name": "Stellar",
+     "status": "Live",
+     "what": "Payments chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-08-06",
+     "metric": "Share of distributed RWA value",
+     "value": "8.2%",
+     "src": [
+      "rwa_chain"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Regulated issuers"
+    ],
+    "w": [
+     "Limited DeFi"
+    ],
+    "o": [
+     "Tokenized funds"
+    ],
+    "t": [
+     "Bigger chains"
+    ]
+   },
+   "sources": [
+    "rwa_chain",
+    "site_stellar"
+   ],
+   "updates": []
+  },
+  {
+   "num": "16",
+   "slug": "provenance",
+   "name": "Provenance",
+   "group": "Chains",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Provenance is the blockchain built by Figure for loans and securities.",
+   "aim": "Run Figure's lending marketplace.",
+   "products": [
+    {
+     "name": "Provenance",
+     "status": "Live",
+     "what": "Financial chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Real loan volume"
+    ],
+    "w": [
+     "Tied to Figure"
+    ],
+    "o": [
+     "More issuers"
+    ],
+    "t": [
+     "Other chains"
+    ]
+   },
+   "sources": [
+    "site_provenance"
+   ],
+   "updates": []
+  },
+  {
+   "num": "17",
+   "slug": "archax",
+   "name": "Archax",
+   "group": "Exchanges",
+   "hq": "UK",
+   "layers": [
+    "Distribution and trading"
+   ],
+   "models": [],
+   "summary": "Archax is a UK-regulated exchange and custodian for digital securities.",
+   "aim": "Be the regulated venue for tokenized assets in the UK.",
+   "products": [
+    {
+     "name": "Archax",
+     "status": "Live",
+     "what": "Exchange and custody"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "FCA regulation"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "UK tokenization"
+    ],
+    "t": [
+     "Larger exchanges"
+    ]
+   },
+   "sources": [
+    "site_archax"
+   ],
+   "updates": []
+  },
+  {
+   "num": "18",
+   "slug": "rwa-xyz",
+   "name": "RWA.xyz",
+   "group": "Oracles and data",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "RWA.xyz tracks tokenized real-world assets; its data is widely used for market figures.",
+   "aim": "Be the data source for tokenized assets.",
+   "products": [
+    {
+     "name": "RWA.xyz",
+     "status": "Live",
+     "what": "Analytics"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Standard reference"
+    ],
+    "w": [
+     "Data gaps"
+    ],
+    "o": [
+     "Institutional data"
+    ],
+    "t": [
+     "Competitors"
+    ]
+   },
+   "sources": [
+    "rwa",
+    "site_rwaxyz"
+   ],
+   "updates": [],
+   "aliases": [
+    "RWA.xyz"
+   ]
+  },
+  {
+   "num": "19",
+   "slug": "pyth",
+   "name": "Pyth Network",
+   "group": "Oracles and data",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Pyth supplies market prices from trading firms to blockchains.",
+   "aim": "Be the fastest price feed.",
+   "products": [
+    {
+     "name": "Pyth",
+     "status": "Live",
+     "what": "Price oracle"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "First-party data"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Equities data"
+    ],
+    "t": [
+     "Chainlink"
+    ]
+   },
+   "sources": [
+    "site_pyth"
+   ],
+   "updates": [],
+   "aliases": [
+    "Pyth Network"
+   ]
+  },
+  {
+   "num": "20",
+   "slug": "chronicle",
+   "name": "Chronicle",
+   "group": "Oracles and data",
+   "hq": "Global",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Chronicle is an oracle that grew out of MakerDAO, used for RWA data.",
+   "aim": "Serve RWA price and proof data.",
+   "products": [
+    {
+     "name": "Chronicle",
+     "status": "Live",
+     "what": "Oracle"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Sky heritage"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "RWA proofs"
+    ],
+    "t": [
+     "Larger oracles"
+    ]
+   },
+   "sources": [
+    "site_chronicle"
+   ],
+   "updates": []
+  },
+  {
+   "num": "21",
+   "slug": "bny",
+   "name": "BNY",
+   "group": "Custody",
+   "hq": "US",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "BNY custodies reserves and digital assets and works with tokenized funds and stablecoin issuers.",
+   "aim": "Be the custodian for tokenized finance.",
+   "products": [
+    {
+     "name": "Digital asset custody",
+     "status": "Live",
+     "what": "Custody"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest custodian"
+    ],
+    "w": [
+     "Slow product cycles"
+    ],
+    "o": [
+     "Reserve custody"
+    ],
+    "t": [
+     "Crypto custodians"
+    ]
+   },
+   "sources": [
+    "site_bny"
+   ],
+   "updates": [],
+   "ticker": "BK"
+  },
+  {
+   "num": "22",
+   "slug": "zodia",
+   "name": "Zodia Custody",
+   "group": "Custody",
+   "hq": "UK",
+   "layers": [
+    "Platforms and infrastructure"
+   ],
+   "models": [],
+   "summary": "Zodia is a custodian backed by Standard Chartered.",
+   "aim": "Serve institutions in the UK, EU and Asia.",
+   "products": [
+    {
+     "name": "Custody",
+     "status": "Live",
+     "what": "Institutional custody"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank backing"
+    ],
+    "w": [
+     "Smaller"
+    ],
+    "o": [
+     "Tokenized assets"
+    ],
+    "t": [
+     "Larger custodians"
+    ]
+   },
+   "sources": [
+    "site_zodia"
+   ],
+   "updates": [],
+   "aliases": [
+    "Zodia Custody"
+   ]
+  },
+  {
+   "num": "23",
+   "slug": "paxos",
+   "name": "Paxos",
+   "group": "Tokenised funds",
+   "hq": "US",
+   "layers": [
+    "Issuers and asset managers"
+   ],
+   "models": [],
+   "summary": "Paxos issues tokenized gold (PAXG) and stablecoins for partners.",
+   "aim": "Be a regulated issuer of tokenized assets.",
+   "products": [
+    {
+     "name": "PAXG",
+     "status": "Live",
+     "what": "Tokenized gold"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulated"
+    ],
+    "w": [
+     "Partner dependence"
+    ],
+    "o": [
+     "Gold demand"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_paxos"
+   ],
+   "updates": []
+  }
+ ],
+ "sources": {
+  "rwa": {
+   "url": "https://gofaizen-sherle.com/blog/rwa-market-in-2026-statistics-and-trends",
+   "publisher": "Gofaizen & Sherle (RWA.xyz data)",
+   "date": "2026-12-09",
+   "title": "RWA market in 2026: statistics and tokenized Treasuries"
+  },
+  "tbills": {
+   "url": "https://cryptobriefing.com/buidl-usyc-ibenji-tokenized-treasury-inflows/",
+   "publisher": "Crypto Briefing (Token Terminal)",
+   "date": "2026",
+   "title": "BUIDL, USYC and iBENJI add $712.9m in a week"
+  },
+  "credit": {
+   "url": "https://blockeden.xyz/blog/2026/05/04/tokenized-private-credit-54-percent-rwa-apollo-centrifuge-maple/",
+   "publisher": "BlockEden",
+   "date": "2026-05-04",
+   "title": "How tokenized private credit became RWA's dominant asset class"
+  },
+  "maple_rwa": {
+   "url": "https://app.rwa.xyz/platforms/maple-finance",
+   "publisher": "RWA.xyz",
+   "date": "2026-12-22",
+   "title": "Maple Finance tokenized assets"
+  },
+  "maple_aum": {
+   "url": "https://kucoin.com/news/flash/maple-finance-hits-4-8b-aum-and-7-4b-ytd-originations-in-2026",
+   "publisher": "KuCoin (Maple AMA)",
+   "date": "2026-09",
+   "title": "Maple Finance hits $4.8B AUM and $7.4B YTD originations"
+  },
+  "credit_tbl": {
+   "url": "https://app.rwa.xyz/credit",
+   "publisher": "RWA.xyz",
+   "date": "2026-12",
+   "title": "Tokenized credit platforms"
+  },
+  "cfg_monad": {
+   "url": "https://cointelegraph.com/news/centrifuge-brings-tokenized-credit-and-treasury-products-to-monad",
+   "publisher": "Cointelegraph",
+   "date": "2026-04-30",
+   "title": "Centrifuge brings Apollo, Janus tokenized credit to Monad"
+  },
+  "acred": {
+   "url": "https://defillama.com/rwa/category/private-credit",
+   "publisher": "DefiLlama",
+   "date": "2026-12",
+   "title": "Private credit RWAs (ACRED)"
+  },
+  "rwa_chain": {
+   "url": "https://coinpaprika.com/education/rwa-crypto-market-size/",
+   "publisher": "Coinpaprika (RWA.xyz)",
+   "date": "2026-08",
+   "title": "RWA crypto market size: by chain"
+  },
+  "site_blackrock": {
+   "url": "https://www.blackrock.com",
+   "publisher": "BlackRock",
+   "date": "",
+   "title": "BlackRock official site"
+  },
+  "site_franklin": {
+   "url": "https://www.franklintempleton.com",
+   "publisher": "Franklin Templeton",
+   "date": "",
+   "title": "Franklin Templeton official site"
+  },
+  "site_wisdomtree": {
+   "url": "https://www.wisdomtree.com",
+   "publisher": "WisdomTree",
+   "date": "",
+   "title": "WisdomTree official site"
+  },
+  "site_fidelity": {
+   "url": "https://www.fidelity.com",
+   "publisher": "Fidelity",
+   "date": "",
+   "title": "Fidelity official site"
+  },
+  "site_centrifuge": {
+   "url": "https://centrifuge.io",
+   "publisher": "Centrifuge",
+   "date": "",
+   "title": "Centrifuge official site"
+  },
+  "site_libre": {
+   "url": "https://www.librecapital.com",
+   "publisher": "Libre",
+   "date": "",
+   "title": "Libre official site"
+  },
+  "site_midas": {
+   "url": "https://midas.app",
+   "publisher": "Midas",
+   "date": "",
+   "title": "Midas official site"
+  },
+  "site_maple": {
+   "url": "https://maple.finance",
+   "publisher": "Maple Finance",
+   "date": "",
+   "title": "Maple Finance official site"
+  },
+  "site_goldfinch": {
+   "url": "https://goldfinch.finance",
+   "publisher": "Goldfinch",
+   "date": "",
+   "title": "Goldfinch official site"
+  },
+  "site_apollo": {
+   "url": "https://www.apollo.com",
+   "publisher": "Apollo",
+   "date": "",
+   "title": "Apollo official site"
+  },
+  "site_hsbc": {
+   "url": "https://www.hsbc.com",
+   "publisher": "HSBC",
+   "date": "",
+   "title": "HSBC official site"
+  },
+  "site_ethereum": {
+   "url": "https://ethereum.org",
+   "publisher": "Ethereum Foundation",
+   "date": "",
+   "title": "Ethereum Foundation official site"
+  },
+  "site_polygon": {
+   "url": "https://polygon.technology",
+   "publisher": "Polygon",
+   "date": "",
+   "title": "Polygon official site"
+  },
+  "site_avalanche": {
+   "url": "https://www.avax.network",
+   "publisher": "Avalanche",
+   "date": "",
+   "title": "Avalanche official site"
+  },
+  "site_stellar": {
+   "url": "https://stellar.org",
+   "publisher": "Stellar Development Foundation",
+   "date": "",
+   "title": "Stellar Development Foundation official site"
+  },
+  "site_provenance": {
+   "url": "https://provenance.io",
+   "publisher": "Provenance Blockchain",
+   "date": "",
+   "title": "Provenance Blockchain official site"
+  },
+  "site_archax": {
+   "url": "https://www.archax.com",
+   "publisher": "Archax",
+   "date": "",
+   "title": "Archax official site"
+  },
+  "site_rwaxyz": {
+   "url": "https://rwa.xyz",
+   "publisher": "RWA.xyz",
+   "date": "",
+   "title": "RWA.xyz official site"
+  },
+  "site_pyth": {
+   "url": "https://www.pyth.network",
+   "publisher": "Pyth Network",
+   "date": "",
+   "title": "Pyth Network official site"
+  },
+  "site_chronicle": {
+   "url": "https://chroniclelabs.org",
+   "publisher": "Chronicle",
+   "date": "",
+   "title": "Chronicle official site"
+  },
+  "site_bny": {
+   "url": "https://www.bny.com",
+   "publisher": "BNY",
+   "date": "",
+   "title": "BNY official site"
+  },
+  "site_zodia": {
+   "url": "https://zodia-custody.com",
+   "publisher": "Zodia Custody",
+   "date": "",
+   "title": "Zodia Custody official site"
+  },
+  "site_paxos": {
+   "url": "https://paxos.com",
+   "publisher": "Paxos",
+   "date": "",
+   "title": "Paxos official site"
+  }
+ }
+}
