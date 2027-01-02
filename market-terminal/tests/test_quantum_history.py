@@ -83,12 +83,28 @@ def reconcile(ticker, q, row):
     assert row == dict(file=deck["file"], **{k: v["value"] for k, v in result.items()})
 
 
-@pytest.mark.parametrize("ticker", list(HISTORY))
-def test_local_releases(ticker):
+def need_archive(ticker):
     if "QUANTUM_FILINGS_DIR" not in os.environ and not (ROOT / ticker).is_dir():
         pytest.skip("Private SEC archive not installed")
-    for q, row in HISTORY[ticker].items():
-        reconcile(ticker, q, row)
+
+
+def release(ticker, q):
+    return ROOT / ticker / q / Path(HISTORY[ticker][q]["file"]).name
+
+
+@pytest.mark.parametrize("ticker, q", [(ticker, q) for ticker in HISTORY for q in HISTORY[ticker]])
+def test_local_releases(ticker, q):
+    """The filings job keeps about two years, so older releases may not be on this machine."""
+    need_archive(ticker)
+    if not release(ticker, q).is_file():
+        pytest.skip(f"{ticker} {q} release not in the archive: {release(ticker, q).name}")
+    reconcile(ticker, q, HISTORY[ticker][q])
+
+
+@pytest.mark.parametrize("ticker", list(HISTORY))
+def test_some_release_can_be_checked(ticker):
+    need_archive(ticker)
+    assert any(release(ticker, q).is_file() for q in HISTORY[ticker]), f"no {ticker} release could be checked"
 
 
 def test_production_share():

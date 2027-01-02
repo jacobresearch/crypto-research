@@ -87,8 +87,9 @@ class Fallback(unittest.TestCase):
         codex = mock.Mock(side_effect=None if codex_works else RuntimeError("Codex not found"),
                           return_value=LLMResult("z", "codex", "gpt", data={}))
         ollama = mock.Mock(return_value=LLMResult("y", "ollama", "qwen3:8b", data={}))
+        gemini = mock.Mock(side_effect=RuntimeError("Gemini not found"))  # else a Mac with agy installed really calls it
         with mock.patch("app.llm.call_claude", claude), mock.patch("app.llm.call_codex", codex), \
-             mock.patch("app.llm.call_ollama", ollama):
+             mock.patch("app.llm.call_gemini", gemini), mock.patch("app.llm.call_ollama", ollama):
             return podcasts.summarise(DOC, SEGMENTS, **kwargs), claude, ollama
 
     def test_codex_before_the_local_model(self):
