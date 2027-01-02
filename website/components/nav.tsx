@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 const links = [
   { href: "/dashboards", label: "Market Intelligence" },
   { href: "/terminal", label: "Terminal" },
+  { href: "/calendar", label: "Calendar" },
   { href: "/research", label: "Research" },
   { href: "/reports", label: "Reports" },
   { href: "/media", label: "Media" },

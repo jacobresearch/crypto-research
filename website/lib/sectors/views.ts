@@ -117,11 +117,18 @@ export const LANDSCAPE_VIEW: SectorView = {
 };
 export const hasLandscape = (slug: string): boolean => Boolean(landscapeFor(slug));
 
+export const CALENDAR_VIEW: SectorView = {
+  id: "calendar",
+  name: "Calendar",
+  description: "Confirmed dates that can move the sector, each linked to the official source.",
+};
+
 export const dashboardViews = (slug: string): SectorView[] => DASHBOARD_VIEWS[slug] ?? [];
 
 /** Every page under a sector after its overview, in tab order. */
 export const sectorViews = (slug: string): SectorView[] => [
   ...(hasLandscape(slug) ? [LANDSCAPE_VIEW] : []),
+  CALENDAR_VIEW,
   ...(dashboardViews(slug).length > 1 ? [DIRECTORY_VIEW] : []),
   ...dashboardViews(slug),
   COMPANIES_VIEW,

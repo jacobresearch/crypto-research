@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { COMPANIES_VIEW, DIRECTORY_VIEW, LANDSCAPE_VIEW, MEDIA_VIEW, hasLandscape, SECTOR_SECTIONS, dashboardViews, dashboardsHref } from "@/lib/sectors/views";
+import { CALENDAR_VIEW, COMPANIES_VIEW, DIRECTORY_VIEW, LANDSCAPE_VIEW, MEDIA_VIEW, hasLandscape, SECTOR_SECTIONS, dashboardViews, dashboardsHref } from "@/lib/sectors/views";
 
 const pillClass = (active: boolean) =>
   `shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors ${
@@ -15,7 +15,7 @@ const tabClass = (active: boolean) =>
     active ? "border-accent text-ink font-medium" : "border-transparent text-ink-3 hover:text-ink"
   }`;
 
-// The sector's tabs: Overview, Landscape, Dashboards, Companies, Research & Media. Under
+// The sector's tabs: Overview, Landscape, Calendar, Dashboards, Companies, Research & Media. Under
 // Dashboards, a second row: the pages a sector's dashboards are split into (AI), or
 // the sections of a single dashboards page, linked by anchor.
 export default function SectorTabs({ slug, directoryLabel }: { slug: string; directoryLabel: string }) {
@@ -50,6 +50,13 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
             {LANDSCAPE_VIEW.name}
           </Link>
         )}
+        <Link
+          href={`${base}/${CALENDAR_VIEW.id}`}
+          className={tabClass(current === CALENDAR_VIEW.id)}
+          aria-current={current === CALENDAR_VIEW.id ? "page" : undefined}
+        >
+          {CALENDAR_VIEW.name}
+        </Link>
         {dashHref ? (
           <Link href={dashHref} className={tabClass(onDashboard)} aria-current={onDashboard ? "page" : undefined}>
             Dashboards

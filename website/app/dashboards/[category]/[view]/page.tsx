@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import LibraryList from "@/components/sector/LibraryList";
 import Landscape from "@/components/sector/Landscape";
+import CatalystList from "@/components/catalysts/CatalystList";
+import { fetchCatalysts, upcoming } from "@/lib/catalysts";
 import { landscapeFor } from "@/lib/landscapes";
 import Subscribe from "@/components/Subscribe";
 import { categories, type Category } from "@/lib/categories";
@@ -16,6 +18,7 @@ import {
   COMPANIES_VIEW,
   DIRECTORY_VIEW,
   LANDSCAPE_VIEW,
+  CALENDAR_VIEW,
   MEDIA_VIEW,
   SECTOR_SECTIONS,
   chartHref,
@@ -211,6 +214,25 @@ async function Media({ slug, name }: { slug: string; name: string }) {
   );
 }
 
+async function SectorCalendar({ slug, name }: { slug: string; name: string }) {
+  const events = upcoming(await fetchCatalysts(), slug);
+  return (
+    <>
+      <p className="text-sm text-ink-2 leading-relaxed max-w-2xl mb-8">
+        Confirmed dates that can move {name}, each linked to the official page that announced it. Unannounced dates are left
+        out rather than estimated. <a href="/calendar" className="text-accent hover:underline">Full catalyst calendar →</a>
+      </p>
+      {events.length ? (
+        <CatalystList events={events} showSectors={false} />
+      ) : (
+        <p className="border border-dashed border-line px-8 py-12 text-center text-sm text-ink-3 mb-10">
+          No confirmed {name} dates yet. They appear here as companies and regulators announce them.
+        </p>
+      )}
+    </>
+  );
+}
+
 export default async function SectorViewPage({ params }: Params) {
   const { category: slug, view } = await params;
   const category = categories.find((c) => c.slug === slug);
@@ -220,6 +242,7 @@ export default async function SectorViewPage({ params }: Params) {
     if (!data) notFound();
     return <Landscape data={data} sectorName={category.name} />;
   }
+  if (view === CALENDAR_VIEW.id) return <SectorCalendar slug={slug} name={category.name} />;
   if (view === COMPANIES_VIEW.id) return <Companies slug={slug} />;
   if (view === MEDIA_VIEW.id) return <Media slug={slug} name={category.name} />;
   if (view === DIRECTORY_VIEW.id) return <Directory slug={slug} />;
