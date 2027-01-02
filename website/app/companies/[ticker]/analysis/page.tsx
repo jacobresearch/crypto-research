@@ -116,25 +116,21 @@ export default async function AnalysisPage({ params }: Params) {
 
   return (
     <article className="max-w-3xl mx-auto px-6 py-10 lg:py-16">
-      <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2">
-        {profileFor(a.ticker) && (
-          <Link href={`/companies/${a.ticker.toLowerCase()}`} className="hover:underline">
-            {a.name} profile
-          </Link>
-        )}
-        {tokenizedProfileForTicker(a.ticker) && (
-          <>
-            {profileFor(a.ticker) && " · "}
-            <Link href={`${TOKENIZED_EQUITIES_HREF}/${tokenizedProfileForTicker(a.ticker)!.slug}`} className="hover:underline">
-              Tokenized equities profile
-            </Link>
-          </>
-        )}
-        {sectorProfilesForTicker(a.ticker).map(({ sector, profile }) => (
-          <span key={sector + profile.slug}>
-            {" · "}
-            <Link href={`/dashboards/${sector}/companies/${profile.slug}`} className="hover:underline">
-              {categories.find((c) => c.slug === sector)?.name ?? sector} profile
+      <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2 flex flex-wrap gap-x-2">
+        {[
+          ...(profileFor(a.ticker) ? [{ href: `/companies/${a.ticker.toLowerCase()}`, label: `${a.name} profile` }] : []),
+          ...(tokenizedProfileForTicker(a.ticker)
+            ? [{ href: `${TOKENIZED_EQUITIES_HREF}/${tokenizedProfileForTicker(a.ticker)!.slug}`, label: "Tokenized equities profile" }]
+            : []),
+          ...sectorProfilesForTicker(a.ticker).map(({ sector, profile }) => ({
+            href: `/dashboards/${sector}/companies/${profile.slug}`,
+            label: `${categories.find((c) => c.slug === sector)?.name ?? sector} profile`,
+          })),
+        ].map((l, i) => (
+          <span key={l.href}>
+            {i > 0 && <span className="mr-2 text-ink-4">·</span>}
+            <Link href={l.href} className="hover:underline">
+              {l.label}
             </Link>
           </span>
         ))}
