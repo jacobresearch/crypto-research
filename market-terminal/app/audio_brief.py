@@ -73,7 +73,9 @@ def speakable(text: str) -> str:
     def amount(match: re.Match) -> str:
         unit = units.get((match.group(3) or "").lower(), (match.group(3) or "").lower())
         return " ".join(p for p in (match.group(2), unit, money[match.group(1)]) if p)
-    text = re.sub(r"([$£€])(\d[\d,]*(?:\.\d+)?)\s?(bn|tn|trillion|billion|million|[bmkt])?\b", amount, text, flags=re.I)
+    text = re.sub(r"([$£€])(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s?(bn|tn|trillion|billion|million|[bmkt])\b)?", amount, text, flags=re.I)
+    text = re.sub(r"\(-(\d)", r"(down \1", text)
+    text = re.sub(r"\(\+(\d)", r"(up \1", text)
     text = re.sub(r"(\d)\s?%", r"\1 per cent", text)
     text = re.sub(r"(\d)\s?bp\b", r"\1 basis points", text)
     for short, long in (("YoY", "year on year"), ("QoQ", "quarter on quarter"), (" vs ", " versus "), ("&", "and"),

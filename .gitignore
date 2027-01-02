@@ -147,3 +147,7 @@ market-terminal/data/
 # Chatterbox Nano for the audio brief: its own venv and model files, on the Mac only
 .venv-nano/
 state/
+
+# Kokoro voice for the public audio brief (scripts/setup_kokoro.py)
+.venv-kokoro/
+.venv-kokoro

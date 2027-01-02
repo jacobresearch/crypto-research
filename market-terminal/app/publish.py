@@ -20,6 +20,7 @@ import html
 import json
 import re
 import subprocess
+import sys
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -146,7 +147,22 @@ def publish(conn, draft_id: int, dry_run: bool = False) -> str:
                     (json.dumps({"slug": piece["slug"], "url": piece["url"], "published_on": piece["published"]}), draft_id))
     conn.commit()
     drafts.set_status(conn, draft_id, "published")
+    if draft["kind"] == "briefing":
+        start_public_audio(piece["slug"])
     return piece["url"]
+
+
+def start_public_audio(day: str) -> None:
+    """Reads the just-published briefing aloud for the website, in the background (it takes a
+    minute or two), and commits the MP3 separately. A failure never affects the publish."""
+    log = REPO / "pipeline/logs/public_audio.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        subprocess.Popen([sys.executable, "-m", "app.public_audio", "--date", day, "--commit"],
+                         cwd=str(REPO / "market-terminal"), stdout=open(log, "a"), stderr=subprocess.STDOUT,
+                         start_new_session=True)
+    except OSError:
+        pass
 
 
 def main(argv: Optional[list] = None) -> None:
