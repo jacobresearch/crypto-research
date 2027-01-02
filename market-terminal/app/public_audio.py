@@ -82,13 +82,13 @@ def script_from_public(briefing: dict, day: date) -> str:
     return speakable(" ".join(p.strip() for p in parts if p.strip()))
 
 
-def render(texts: list, workdir: Path) -> list:
+def render(texts: list, workdir: Path, voice: str = VOICE) -> list:
     if not Path(KOKORO_PYTHON).exists():
         # First run on this machine: set the voice up (about 350 MB, once).
         subprocess.run([sys.executable, str(ROOT / "scripts/setup_kokoro.py")], check=True, timeout=3600)
     env = dict(os.environ, OMP_NUM_THREADS="2")
     done = subprocess.run([KOKORO_PYTHON, str(KOKORO_SCRIPT), "--out", str(workdir), "--models", KOKORO_MODELS,
-                           "--voice", VOICE], input=json.dumps(texts), capture_output=True, text=True,
+                           "--voice", voice], input=json.dumps(texts), capture_output=True, text=True,
                           timeout=3600, env=env)
     if done.returncode != 0:
         raise RuntimeError(f"Kokoro failed: {(done.stderr or done.stdout).strip()[-400:]}")

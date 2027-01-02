@@ -8,7 +8,7 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
 ./venv/bin/python -m app.run app.briefing
 briefed=$?
 # The audio brief: the same briefing read aloud for the terminal (British voice by default;
-# BRIEF_VOICE_BACKEND=nano once scripts/setup_nano.py has run). A failure here never fails the briefing.
+# the Kokoro voice George by default, the Mac voice Daniel if Kokoro fails). A failure here never fails the briefing.
 [ $briefed -eq 0 ] && ./venv/bin/python -m app.run app.audio_brief
 # The public audio brief: any recently published briefing without audio is read aloud for the
 # website (Kokoro voice; app.publish also starts this right after a briefing is published).

@@ -11,8 +11,9 @@ Writes pipeline/audio_out/briefs/<date>.mp3 with the script (.txt) and a record 
 beside it. Private: it reads the private briefing, including "How to talk about today", and is
 served only by the terminal. Nothing here is published.
 
-Voices. The default is the Mac's British English voice, Daniel (an enhanced version can be added in
-System Settings > Accessibility > Spoken Content), because Jacob is also learning British English.
+Voices. The default is Kokoro's British voice George (bm_george), the same voice as the public audio
+brief on the website, because Jacob is also learning British English. If Kokoro fails, the Mac's
+British voice Daniel reads it instead.
 Chatterbox Nano (Resemble AI, MIT licence, runs offline on two CPU threads) is available after
 scripts/setup_nano.py; its built-in voice is not British. espeak-ng is the Linux fallback.
 
@@ -45,8 +46,10 @@ NANO_PYTHON = os.environ.get("NANO_PYTHON", str(ROOT / ".venv-nano/bin/python"))
 NANO_MODELS = os.environ.get("NANO_MODELS", str(ROOT / "state/chatterbox-nano"))
 NANO_VOICE_ID = "chatterbox-nano-default-native-v1"
 FFMPEG = shutil.which("ffmpeg") or str(Path.home() / ".local/bin/ffmpeg")
-DEFAULTS = {"say": "Daniel", "nano": NANO_VOICE_ID, "espeak-ng": "en-gb"}
-CHUNK_WORDS = {"nano": 40, "say": 120, "espeak-ng": 120}  # Nano drops or repeats speech in long chunks
+# Kokoro's British voice "George" is the default, the same voice as the public audio brief on the
+# website (app.public_audio, set up by scripts/setup_kokoro.py). The Mac's Daniel is the fallback.
+DEFAULTS = {"kokoro": "bm_george", "say": "Daniel", "nano": NANO_VOICE_ID, "espeak-ng": "en-gb"}
+CHUNK_WORDS = {"kokoro": 60, "nano": 40, "say": 120, "espeak-ng": 120}  # Nano drops or repeats speech in long chunks
 SAMPLE_RATE = 24000
 GAP_SECONDS = 0.35
 MIN_RMS = 150          # of 32767: quieter than this is silence
@@ -307,7 +310,7 @@ def transcribe(path: Path) -> str:
 
 # --- Making the brief -------------------------------------------------------------------
 
-def make(text: str, day: date, backend: str = "say", voice: Optional[str] = None, verify_asr: bool = False,
+def make(text: str, day: date, backend: str = "kokoro", voice: Optional[str] = None, verify_asr: bool = False,
          out_dir: Path = OUT_DIR) -> dict:
     voice = voice or DEFAULTS[backend]
     texts = chunks(text, CHUNK_WORDS[backend])
@@ -315,7 +318,13 @@ def make(text: str, day: date, backend: str = "say", voice: Optional[str] = None
                     "words": len(text.split()), "checks": []}
     with tempfile.TemporaryDirectory(prefix="brief-") as tmp:
         work = Path(tmp)
-        raws = render_nano(texts, work) if backend == "nano" else render_system(backend, voice, texts, work)
+        if backend == "kokoro":
+            from app.public_audio import render as render_kokoro
+            raws = render_kokoro(texts, work, voice)
+        elif backend == "nano":
+            raws = render_nano(texts, work)
+        else:
+            raws = render_system(backend, voice, texts, work)
         if len(raws) != len(texts) or not all(p.exists() for p in raws):
             raise RuntimeError("a text chunk produced no audio")
         parts, expected = [], 0
@@ -398,11 +407,11 @@ def main(argv: Optional[list] = None) -> None:
     prune_old_briefs()
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--date", type=date.fromisoformat)
-    parser.add_argument("--voice-backend", choices=list(DEFAULTS), default=os.environ.get("BRIEF_VOICE_BACKEND", "say"))
+    parser.add_argument("--voice-backend", choices=list(DEFAULTS), default=os.environ.get("BRIEF_VOICE_BACKEND", "kokoro"))
     parser.add_argument("--voice", default=os.environ.get("BRIEF_VOICE"))
     parser.add_argument("--verify-asr", action="store_true")
     parser.add_argument("--script-only", action="store_true")
-    parser.add_argument("--no-fallback", action="store_true", help="fail instead of using the system voice if Nano fails")
+    parser.add_argument("--no-fallback", action="store_true", help="fail instead of using the Mac voice if Kokoro or Nano fails")
     args = parser.parse_args(argv)
     day, markdown = latest_briefing(args.date)
     text = script_from_briefing(markdown, day)
