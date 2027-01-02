@@ -44,6 +44,10 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') Energy and Space Economy quarterly figure
 # Prepares a review only; nothing reaches the website without the user.
 ./venv/bin/python -m app.run app.dashboard_updates
 quarterly=$?
+echo "=== $(date '+%Y-%m-%d %H:%M:%S') catalyst calendar ==="
+# Confirmed dates for the website's Calendar: central banks, data releases, earnings from company
+# investor sites, SEC crypto ETF deadlines, FDA meetings. Recorded in agent_runs; does not fail the job.
+./venv/bin/python -m app.run app.catalysts
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') knowledge base ==="
 ./venv/bin/python -m app.run app.knowledge_base
 known=$?

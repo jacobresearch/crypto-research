@@ -1,0 +1,98 @@
+# Confirmed dates for the catalyst calendar, each as announced by the body that sets it, with the
+# page it came from. Only dates an official source has published: no estimates. Earnings dates,
+# US SEC crypto ETF decision deadlines and FDA advisory committee meetings are added automatically
+# by app/catalysts.py; this file holds the dates that are set once a year or by law.
+#
+# Fields: date (YYYY-MM-DD, the day of the decision or release), title, kind (central_bank, macro,
+# regulation, crypto, biotech, launch), sectors (website slugs), source, url, and optionally time
+# (local time as the source states it) and note.
+# Checked against the sources on 2 January 2027.
+
+events:
+  # --- Federal Reserve: FOMC decisions (second day of each meeting; statement at 2:00 p.m. ET) ---
+  - {date: 2027-01-27, time: "14:00 ET", title: "Fed rate decision (FOMC)", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
+  - {date: 2027-03-17, time: "14:00 ET", title: "Fed rate decision (FOMC) and projections", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", note: "With the Summary of Economic Projections"}
+  - {date: 2027-04-28, time: "14:00 ET", title: "Fed rate decision (FOMC)", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
+  - {date: 2027-06-09, time: "14:00 ET", title: "Fed rate decision (FOMC) and projections", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", note: "With the Summary of Economic Projections"}
+  - {date: 2027-07-28, time: "14:00 ET", title: "Fed rate decision (FOMC)", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
+  - {date: 2027-09-15, time: "14:00 ET", title: "Fed rate decision (FOMC) and projections", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", note: "With the Summary of Economic Projections"}
+  - {date: 2027-10-27, time: "14:00 ET", title: "Fed rate decision (FOMC)", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", note: "Also a monetary policy strategy meeting"}
+  - {date: 2027-11-17, time: "14:00 ET", title: "Fed rate decision (FOMC) and projections", kind: central_bank, sectors: [macro], source: Federal Reserve, url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", note: "With the Summary of Economic Projections"}
+
+  # --- European Central Bank: monetary policy decisions (Governing Council meetings with a press conference) ---
+  - {date: 2027-02-04, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {date: 2027-03-18, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {date: 2027-04-29, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {date: 2027-06-10, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {date: 2027-07-22, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {date: 2027-09-09, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+  - {date: 2027-10-28, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html", note: "Hosted by the Bulgarian National Bank"}
+  - {date: 2027-12-16, title: "ECB rate decision", kind: central_bank, sectors: [macro], source: European Central Bank, url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"}
+
+  # --- Bank of England: MPC announcements ---
+  - {date: 2027-02-04, title: "Bank of England rate decision and Monetary Policy Report", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-03-18, title: "Bank of England rate decision", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-04-29, title: "Bank of England rate decision and Monetary Policy Report", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-06-17, title: "Bank of England rate decision", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-07-29, title: "Bank of England rate decision and Monetary Policy Report", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-09-16, title: "Bank of England rate decision", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-11-04, title: "Bank of England rate decision and Monetary Policy Report", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+  - {date: 2027-12-16, title: "Bank of England rate decision", kind: central_bank, sectors: [macro], source: Bank of England, url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"}
+
+  # --- Bank of Japan: Monetary Policy Meetings (second day) ---
+  - {date: 2027-01-22, title: "Bank of Japan rate decision and Outlook Report", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-03-18, title: "Bank of Japan rate decision", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-04-28, title: "Bank of Japan rate decision and Outlook Report", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-06-11, title: "Bank of Japan rate decision", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-07-22, title: "Bank of Japan rate decision and Outlook Report", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-09-22, title: "Bank of Japan rate decision", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-10-29, title: "Bank of Japan rate decision and Outlook Report", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+  - {date: 2027-12-17, title: "Bank of Japan rate decision", kind: central_bank, sectors: [macro], source: Bank of Japan, url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"}
+
+  # --- US inflation: CPI (BLS, 8:30 a.m. ET) ---
+  - {date: 2027-01-13, time: "08:30 ET", title: "US CPI (December 2026)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-02-11, time: "08:30 ET", title: "US CPI (January)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-03-10, time: "08:30 ET", title: "US CPI (February)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-04-13, time: "08:30 ET", title: "US CPI (March)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-05-12, time: "08:30 ET", title: "US CPI (April)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-06-10, time: "08:30 ET", title: "US CPI (May)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-07-14, time: "08:30 ET", title: "US CPI (June)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-08-11, time: "08:30 ET", title: "US CPI (July)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-09-14, time: "08:30 ET", title: "US CPI (August)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-10-14, time: "08:30 ET", title: "US CPI (September)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-11-10, time: "08:30 ET", title: "US CPI (October)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+  - {date: 2027-12-10, time: "08:30 ET", title: "US CPI (November)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/cpi.htm"}
+
+  # --- US jobs: Employment Situation (BLS, 8:30 a.m. ET) ---
+  - {date: 2027-01-08, time: "08:30 ET", title: "US jobs report (December 2026)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-02-05, time: "08:30 ET", title: "US jobs report (January)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-03-05, time: "08:30 ET", title: "US jobs report (February)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-04-02, time: "08:30 ET", title: "US jobs report (March)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-05-07, time: "08:30 ET", title: "US jobs report (April)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-06-04, time: "08:30 ET", title: "US jobs report (May)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-07-02, time: "08:30 ET", title: "US jobs report (June)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-08-06, time: "08:30 ET", title: "US jobs report (July)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-09-03, time: "08:30 ET", title: "US jobs report (August)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-10-08, time: "08:30 ET", title: "US jobs report (September)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-11-05, time: "08:30 ET", title: "US jobs report (October)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+  - {date: 2027-12-03, time: "08:30 ET", title: "US jobs report (November)", kind: macro, sectors: [macro], source: US Bureau of Labor Statistics, url: "https://www.bls.gov/schedule/news_release/empsit.htm"}
+
+  # --- US GDP (advance estimates) and PCE inflation (BEA, 8:30 a.m. ET) ---
+  - {date: 2027-01-28, time: "08:30 ET", title: "US GDP, Q4 2026 (advance) and PCE inflation (December)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-02-25, time: "08:30 ET", title: "US PCE inflation (January) and GDP second estimate", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-03-31, time: "08:30 ET", title: "US PCE inflation (February)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-04-29, time: "08:30 ET", title: "US GDP, Q1 (advance) and PCE inflation (March)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-05-27, time: "08:30 ET", title: "US PCE inflation (April)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-06-25, time: "08:30 ET", title: "US PCE inflation (May)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-07-29, time: "08:30 ET", title: "US GDP, Q2 (advance) and PCE inflation (June)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-08-25, time: "08:30 ET", title: "US PCE inflation (July)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-09-30, time: "08:30 ET", title: "US PCE inflation (August)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-10-28, time: "08:30 ET", title: "US GDP, Q3 (advance) and PCE inflation (September)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-11-24, time: "08:30 ET", title: "US PCE inflation (October)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+  - {date: 2027-12-22, time: "08:30 ET", title: "US PCE inflation (November)", kind: macro, sectors: [macro], source: US Bureau of Economic Analysis, url: "https://www.bea.gov/news/schedule"}
+
+  # --- Regulation: dates set in law or by the regulator ---
+  - {date: 2027-01-18, title: "US GENIUS Act stablecoin law takes effect", kind: regulation, sectors: [stablecoins, crypto, payments], source: "GENIUS Act, Public Law 119-27", url: "https://www.congress.gov/bill/119th-congress/senate-bill/1582", note: "18 months after enactment; regulators had not issued final rules that would have brought it in earlier"}
+  - {date: 2027-02-28, title: "UK: FCA crypto authorisation window closes", kind: regulation, sectors: [crypto, stablecoins], source: Financial Conduct Authority, url: "https://www.fca.org.uk/news/press-releases/fca-sets-landmark-crypto-rules-cement-uks-place-global-hub", note: "Firms that want to operate when the regime starts must apply by this date"}
+  - {date: 2027-10-25, title: "UK cryptoasset regime comes into force", kind: regulation, sectors: [crypto, stablecoins], source: Financial Conduct Authority, url: "https://www.fca.org.uk/firms/new-regime-cryptoasset-regulation"}
+  - {date: 2027-12-02, title: "EU AI Act: high-risk AI obligations apply (Annex III systems)", kind: regulation, sectors: [ai], source: "EU AI Act, as amended by the Digital Omnibus on AI", url: "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under", note: "Moved from 2 August 2026; AI in regulated products follows on 2 August 2028"}
