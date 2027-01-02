@@ -1,0 +1,3054 @@
+{
+ "ai": [
+  {
+   "name": "OpenAI",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Anthropic",
+   "ticker": "ANT",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Google DeepMind",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Meta",
+   "ticker": "META",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "xAI (SpaceX)",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Mistral AI",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "DeepSeek",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Moonshot AI",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Alibaba Qwen",
+   "group": "Frontier model labs"
+  },
+  {
+   "name": "Cohere",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "AI21 Labs",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "Reka",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "Black Forest Labs",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "Stability AI",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "Midjourney",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "ElevenLabs",
+   "group": "Open-weight and specialist models"
+  },
+  {
+   "name": "NVIDIA",
+   "ticker": "NVDA",
+   "group": "AI chips"
+  },
+  {
+   "name": "AMD",
+   "ticker": "AMD",
+   "group": "AI chips"
+  },
+  {
+   "name": "Broadcom",
+   "ticker": "AVGO",
+   "group": "AI chips"
+  },
+  {
+   "name": "Marvell",
+   "ticker": "MRVL",
+   "group": "AI chips"
+  },
+  {
+   "name": "Intel",
+   "ticker": "INTC",
+   "group": "AI chips"
+  },
+  {
+   "name": "Cerebras",
+   "ticker": "CBRS",
+   "group": "AI chips"
+  },
+  {
+   "name": "Groq",
+   "group": "AI chips"
+  },
+  {
+   "name": "Tenstorrent",
+   "group": "AI chips"
+  },
+  {
+   "name": "TSMC",
+   "ticker": "TSM",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "SK Hynix",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "Samsung Electronics",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "Micron",
+   "ticker": "MU",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "ASML",
+   "ticker": "ASML",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "Applied Materials",
+   "ticker": "AMAT",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "Lam Research",
+   "ticker": "LRCX",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "SanDisk",
+   "ticker": "SNDK",
+   "group": "Foundries, memory and equipment"
+  },
+  {
+   "name": "Microsoft",
+   "ticker": "MSFT",
+   "group": "Hyperscale clouds"
+  },
+  {
+   "name": "Amazon",
+   "ticker": "AMZN",
+   "group": "Hyperscale clouds"
+  },
+  {
+   "name": "Alphabet",
+   "ticker": "GOOGL",
+   "group": "Hyperscale clouds"
+  },
+  {
+   "name": "Oracle",
+   "ticker": "ORCL",
+   "group": "Hyperscale clouds"
+  },
+  {
+   "name": "Alibaba Cloud",
+   "group": "Hyperscale clouds"
+  },
+  {
+   "name": "CoreWeave",
+   "ticker": "CRWV",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "Nebius",
+   "ticker": "NBIS",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "IREN",
+   "ticker": "IREN",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "Lambda",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "Crusoe",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "Together AI",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "Vultr",
+   "group": "GPU clouds"
+  },
+  {
+   "name": "Equinix",
+   "ticker": "EQIX",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Digital Realty",
+   "ticker": "DLR",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Vertiv",
+   "ticker": "VRT",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Schneider Electric",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Eaton",
+   "ticker": "ETN",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Applied Digital",
+   "ticker": "APLD",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "TeraWulf",
+   "ticker": "WULF",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Hut 8",
+   "ticker": "HUT",
+   "group": "Data centres, power and cooling"
+  },
+  {
+   "name": "Arista Networks",
+   "ticker": "ANET",
+   "group": "Networking"
+  },
+  {
+   "name": "Cisco",
+   "ticker": "CSCO",
+   "group": "Networking"
+  },
+  {
+   "name": "Celestica",
+   "ticker": "CLS",
+   "group": "Networking"
+  },
+  {
+   "name": "Coherent",
+   "ticker": "COHR",
+   "group": "Networking"
+  },
+  {
+   "name": "Credo",
+   "ticker": "CRDO",
+   "group": "Networking"
+  },
+  {
+   "name": "Lumentum (agreed sale to Marvell)",
+   "ticker": "LITE",
+   "group": "Networking"
+  },
+  {
+   "name": "Databricks",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "Snowflake",
+   "ticker": "SNOW",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "Scale AI",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "Hugging Face",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "Pinecone",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "LangChain",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "Weights & Biases (CoreWeave)",
+   "group": "Data and developer tools"
+  },
+  {
+   "name": "Cursor (Anysphere)",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Perplexity",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Harvey",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Glean",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Sierra",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Cognition",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Palantir",
+   "ticker": "PLTR",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "ServiceNow",
+   "ticker": "NOW",
+   "group": "AI applications and agents"
+  },
+  {
+   "name": "Bittensor",
+   "group": "Decentralised compute and AI networks"
+  },
+  {
+   "name": "io.net",
+   "group": "Decentralised compute and AI networks"
+  },
+  {
+   "name": "Akash Network",
+   "group": "Decentralised compute and AI networks"
+  },
+  {
+   "name": "Render Network",
+   "group": "Decentralised compute and AI networks"
+  },
+  {
+   "name": "Gensyn",
+   "group": "Decentralised compute and AI networks"
+  },
+  {
+   "name": "Aethir",
+   "group": "Decentralised compute and AI networks"
+  }
+ ],
+ "robotics": [
+  {
+   "name": "Figure",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Tesla Optimus",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "1X",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Apptronik",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Agility Robotics",
+   "ticker": "AGLT",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Boston Dynamics",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "NEURA Robotics",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Unitree",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "AGIBOT",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "UBTech",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "XPeng Robotics",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Galbot",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Humanoid",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Sunday",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "The Bot Company",
+   "group": "Humanoids and home robots"
+  },
+  {
+   "name": "Physical Intelligence",
+   "group": "Robot AI models"
+  },
+  {
+   "name": "Skild AI",
+   "group": "Robot AI models"
+  },
+  {
+   "name": "Generalist",
+   "group": "Robot AI models"
+  },
+  {
+   "name": "Genesis AI",
+   "group": "Robot AI models"
+  },
+  {
+   "name": "Google DeepMind",
+   "group": "Robot AI models"
+  },
+  {
+   "name": "NVIDIA GR00T",
+   "group": "Robot AI models"
+  },
+  {
+   "name": "OpenAI",
+   "group": "General AI models now running robots"
+  },
+  {
+   "name": "Anthropic",
+   "ticker": "ANT",
+   "group": "General AI models now running robots"
+  },
+  {
+   "name": "NVIDIA Isaac",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "MuJoCo",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Applied Intuition",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "World Labs",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Moonlake AI",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Lightwheel",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Antioch",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Rumio",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Robocurve",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Foxglove",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Viam",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Formant",
+   "group": "Simulation, testing and dev tools"
+  },
+  {
+   "name": "Scale AI",
+   "group": "Training data and teleoperation"
+  },
+  {
+   "name": "XDOF",
+   "group": "Training data and teleoperation"
+  },
+  {
+   "name": "Mecka",
+   "group": "Training data and teleoperation"
+  },
+  {
+   "name": "microagi",
+   "group": "Training data and teleoperation"
+  },
+  {
+   "name": "Micro1",
+   "group": "Training data and teleoperation"
+  },
+  {
+   "name": "Encord",
+   "group": "Training data and teleoperation"
+  },
+  {
+   "name": "Mind Robotics",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Agile Robots",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Dyna Robotics",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Eka",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Rhoda AI",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Tutor Intelligence",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Locus Robotics",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Symbotic",
+   "ticker": "SYM",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Formic",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "FANUC",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "ABB",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "KUKA",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Yaskawa",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Watney",
+   "group": "Factories, warehouses and services"
+  },
+  {
+   "name": "Bedrock Robotics",
+   "group": "Construction, mining, food and farms"
+  },
+  {
+   "name": "Atoms",
+   "group": "Construction, mining, food and farms"
+  },
+  {
+   "name": "Field AI",
+   "group": "Construction, mining, food and farms"
+  },
+  {
+   "name": "Carbon Robotics",
+   "group": "Construction, mining, food and farms"
+  },
+  {
+   "name": "John Deere",
+   "ticker": "DE",
+   "group": "Construction, mining, food and farms"
+  },
+  {
+   "name": "Bonsai Robotics",
+   "group": "Construction, mining, food and farms"
+  },
+  {
+   "name": "Waymo",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Aurora Innovation",
+   "ticker": "AUR",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Zoox",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Wayve",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Pony.ai",
+   "ticker": "PONY",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Baidu Apollo Go",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Zipline",
+   "group": "Self-driving and delivery"
+  },
+  {
+   "name": "Anduril",
+   "group": "Defence"
+  },
+  {
+   "name": "Shield AI",
+   "group": "Defence"
+  },
+  {
+   "name": "Saronic",
+   "group": "Defence"
+  },
+  {
+   "name": "Helsing",
+   "group": "Defence"
+  },
+  {
+   "name": "Quantum Systems",
+   "group": "Defence"
+  },
+  {
+   "name": "Tekever",
+   "group": "Defence"
+  },
+  {
+   "name": "Harmonic Drive Systems",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "Nabtesco",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "Sanhua",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "Tuopu",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "Hesai",
+   "ticker": "HSAI",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "RoboSense",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "PaXini",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "LinkerBot",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "NVIDIA",
+   "ticker": "NVDA",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "Qualcomm",
+   "ticker": "QCOM",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "Horizon Robotics",
+   "group": "Joints, hands, sensors and chips"
+  },
+  {
+   "name": "FF EAI Robotics (FFR)",
+   "group": "Schools and hobbyists"
+  },
+  {
+   "name": "Pollen Robotics",
+   "group": "Schools and hobbyists"
+  },
+  {
+   "name": "Booster Robotics",
+   "group": "Schools and hobbyists"
+  }
+ ],
+ "crypto": [
+  {
+   "name": "Bitcoin",
+   "group": "Base layers"
+  },
+  {
+   "name": "Ethereum",
+   "group": "Base layers"
+  },
+  {
+   "name": "Solana",
+   "group": "Base layers"
+  },
+  {
+   "name": "BNB Chain",
+   "group": "Base layers"
+  },
+  {
+   "name": "Avalanche",
+   "group": "Base layers"
+  },
+  {
+   "name": "Tron",
+   "group": "Base layers"
+  },
+  {
+   "name": "Sui",
+   "group": "Base layers"
+  },
+  {
+   "name": "Aptos",
+   "group": "Base layers"
+  },
+  {
+   "name": "Hyperliquid",
+   "group": "Base layers"
+  },
+  {
+   "name": "Arbitrum",
+   "group": "Ethereum scaling (layer 2s)"
+  },
+  {
+   "name": "Base",
+   "group": "Ethereum scaling (layer 2s)"
+  },
+  {
+   "name": "Optimism",
+   "group": "Ethereum scaling (layer 2s)"
+  },
+  {
+   "name": "zkSync",
+   "group": "Ethereum scaling (layer 2s)"
+  },
+  {
+   "name": "Starknet",
+   "group": "Ethereum scaling (layer 2s)"
+  },
+  {
+   "name": "Polygon",
+   "group": "Ethereum scaling (layer 2s)"
+  },
+  {
+   "name": "Binance",
+   "group": "Exchanges"
+  },
+  {
+   "name": "Coinbase",
+   "ticker": "COIN",
+   "group": "Exchanges"
+  },
+  {
+   "name": "Kraken",
+   "group": "Exchanges"
+  },
+  {
+   "name": "OKX",
+   "group": "Exchanges"
+  },
+  {
+   "name": "Bybit",
+   "group": "Exchanges"
+  },
+  {
+   "name": "Bullish",
+   "ticker": "BLSH",
+   "group": "Exchanges"
+  },
+  {
+   "name": "Gemini",
+   "ticker": "GEMI",
+   "group": "Exchanges"
+  },
+  {
+   "name": "Uniswap",
+   "group": "DeFi"
+  },
+  {
+   "name": "Aave",
+   "group": "DeFi"
+  },
+  {
+   "name": "Lido",
+   "group": "DeFi"
+  },
+  {
+   "name": "EigenLayer",
+   "group": "DeFi"
+  },
+  {
+   "name": "Sky (Maker)",
+   "group": "DeFi"
+  },
+  {
+   "name": "Ethena",
+   "group": "DeFi"
+  },
+  {
+   "name": "Pendle",
+   "group": "DeFi"
+  },
+  {
+   "name": "Jupiter",
+   "group": "DeFi"
+  },
+  {
+   "name": "Hyperliquid",
+   "group": "Derivatives and prediction markets"
+  },
+  {
+   "name": "Deribit (Coinbase)",
+   "group": "Derivatives and prediction markets"
+  },
+  {
+   "name": "CME Group",
+   "ticker": "CME",
+   "group": "Derivatives and prediction markets"
+  },
+  {
+   "name": "dYdX",
+   "group": "Derivatives and prediction markets"
+  },
+  {
+   "name": "Polymarket",
+   "group": "Derivatives and prediction markets"
+  },
+  {
+   "name": "Kalshi",
+   "group": "Derivatives and prediction markets"
+  },
+  {
+   "name": "BitGo",
+   "group": "Custody and institutional infrastructure"
+  },
+  {
+   "name": "Anchorage Digital",
+   "group": "Custody and institutional infrastructure"
+  },
+  {
+   "name": "Fireblocks",
+   "group": "Custody and institutional infrastructure"
+  },
+  {
+   "name": "Copper",
+   "group": "Custody and institutional infrastructure"
+  },
+  {
+   "name": "Ripple",
+   "group": "Custody and institutional infrastructure"
+  },
+  {
+   "name": "BlackRock (iShares)",
+   "ticker": "BLK",
+   "group": "Funds and asset managers"
+  },
+  {
+   "name": "Fidelity Digital Assets",
+   "group": "Funds and asset managers"
+  },
+  {
+   "name": "Grayscale",
+   "group": "Funds and asset managers"
+  },
+  {
+   "name": "Bitwise",
+   "group": "Funds and asset managers"
+  },
+  {
+   "name": "21Shares",
+   "group": "Funds and asset managers"
+  },
+  {
+   "name": "Galaxy Digital",
+   "ticker": "GLXY",
+   "group": "Funds and asset managers"
+  },
+  {
+   "name": "Strategy",
+   "ticker": "MSTR",
+   "group": "Bitcoin treasury companies"
+  },
+  {
+   "name": "MARA Holdings",
+   "ticker": "MARA",
+   "group": "Bitcoin treasury companies"
+  },
+  {
+   "name": "Metaplanet",
+   "group": "Bitcoin treasury companies"
+  },
+  {
+   "name": "Twenty One Capital",
+   "group": "Bitcoin treasury companies"
+  },
+  {
+   "name": "Bitmine Immersion",
+   "ticker": "BMNR",
+   "group": "Bitcoin treasury companies"
+  },
+  {
+   "name": "MARA Holdings",
+   "ticker": "MARA",
+   "group": "Miners"
+  },
+  {
+   "name": "Riot Platforms",
+   "ticker": "RIOT",
+   "group": "Miners"
+  },
+  {
+   "name": "CleanSpark",
+   "ticker": "CLSK",
+   "group": "Miners"
+  },
+  {
+   "name": "Cipher Mining",
+   "ticker": "CIFR",
+   "group": "Miners"
+  },
+  {
+   "name": "IREN",
+   "ticker": "IREN",
+   "group": "Miners"
+  },
+  {
+   "name": "Core Scientific",
+   "ticker": "CORZ",
+   "group": "Miners"
+  },
+  {
+   "name": "TeraWulf",
+   "ticker": "WULF",
+   "group": "Miners"
+  },
+  {
+   "name": "Hut 8",
+   "ticker": "HUT",
+   "group": "Miners"
+  },
+  {
+   "name": "MetaMask (Consensys)",
+   "group": "Wallets and infrastructure"
+  },
+  {
+   "name": "Phantom",
+   "group": "Wallets and infrastructure"
+  },
+  {
+   "name": "Ledger",
+   "group": "Wallets and infrastructure"
+  },
+  {
+   "name": "Chainlink",
+   "group": "Wallets and infrastructure"
+  },
+  {
+   "name": "Alchemy",
+   "group": "Wallets and infrastructure"
+  },
+  {
+   "name": "Circle Internet",
+   "ticker": "CRCL",
+   "group": "Wallets and infrastructure"
+  },
+  {
+   "name": "Helium",
+   "group": "DePIN"
+  },
+  {
+   "name": "Render Network",
+   "group": "DePIN"
+  },
+  {
+   "name": "Filecoin",
+   "group": "DePIN"
+  },
+  {
+   "name": "GEODNET",
+   "group": "DePIN"
+  },
+  {
+   "name": "Grass",
+   "group": "DePIN"
+  },
+  {
+   "name": "Hivemapper",
+   "group": "DePIN"
+  },
+  {
+   "name": "io.net",
+   "group": "DePIN"
+  }
+ ],
+ "stablecoins": [
+  {
+   "name": "Tether (USDT)",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "Circle (USDC)",
+   "ticker": "CRCL",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "Paxos",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "PayPal (PYUSD)",
+   "ticker": "PYPL",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "Ripple (RLUSD)",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "First Digital",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "World Liberty (USD1)",
+   "group": "Dollar stablecoin issuers"
+  },
+  {
+   "name": "Sky (USDS, DAI)",
+   "group": "Synthetic and crypto-backed dollars"
+  },
+  {
+   "name": "Ethena (USDe)",
+   "group": "Synthetic and crypto-backed dollars"
+  },
+  {
+   "name": "Frax",
+   "group": "Synthetic and crypto-backed dollars"
+  },
+  {
+   "name": "Liquity",
+   "group": "Synthetic and crypto-backed dollars"
+  },
+  {
+   "name": "Circle (EURC)",
+   "group": "Euro and other currencies"
+  },
+  {
+   "name": "Société Générale-FORGE",
+   "group": "Euro and other currencies"
+  },
+  {
+   "name": "Monerium",
+   "group": "Euro and other currencies"
+  },
+  {
+   "name": "StablR",
+   "group": "Euro and other currencies"
+  },
+  {
+   "name": "Schuman Financial",
+   "group": "Euro and other currencies"
+  },
+  {
+   "name": "JPMorgan Kinexys",
+   "ticker": "JPM",
+   "group": "Bank-issued and tokenised deposits"
+  },
+  {
+   "name": "Citi Token Services",
+   "ticker": "C",
+   "group": "Bank-issued and tokenised deposits"
+  },
+  {
+   "name": "HSBC",
+   "group": "Bank-issued and tokenised deposits"
+  },
+  {
+   "name": "BNY",
+   "ticker": "BK",
+   "group": "Bank-issued and tokenised deposits"
+  },
+  {
+   "name": "BlackRock",
+   "ticker": "BLK",
+   "group": "Reserve managers and custodians"
+  },
+  {
+   "name": "BNY",
+   "ticker": "BK",
+   "group": "Reserve managers and custodians"
+  },
+  {
+   "name": "Cantor Fitzgerald",
+   "group": "Reserve managers and custodians"
+  },
+  {
+   "name": "State Street",
+   "ticker": "STT",
+   "group": "Reserve managers and custodians"
+  },
+  {
+   "name": "Bridge (Stripe)",
+   "group": "Stablecoin infrastructure and APIs"
+  },
+  {
+   "name": "BVNK",
+   "group": "Stablecoin infrastructure and APIs"
+  },
+  {
+   "name": "Brale",
+   "group": "Stablecoin infrastructure and APIs"
+  },
+  {
+   "name": "Agora",
+   "group": "Stablecoin infrastructure and APIs"
+  },
+  {
+   "name": "M^0",
+   "group": "Stablecoin infrastructure and APIs"
+  },
+  {
+   "name": "Zerohash",
+   "group": "Stablecoin infrastructure and APIs"
+  },
+  {
+   "name": "Visa",
+   "ticker": "V",
+   "group": "Payments networks using stablecoins"
+  },
+  {
+   "name": "Mastercard",
+   "ticker": "MA",
+   "group": "Payments networks using stablecoins"
+  },
+  {
+   "name": "Stripe",
+   "group": "Payments networks using stablecoins"
+  },
+  {
+   "name": "PayPal",
+   "ticker": "PYPL",
+   "group": "Payments networks using stablecoins"
+  },
+  {
+   "name": "Worldpay (Global Payments)",
+   "group": "Payments networks using stablecoins"
+  },
+  {
+   "name": "Tron",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "Ethereum",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "Solana",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "Plasma",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "Stable",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "Arc (Circle)",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "Tempo (Stripe)",
+   "group": "Chains built for stablecoins"
+  },
+  {
+   "name": "MoonPay",
+   "group": "On and off ramps"
+  },
+  {
+   "name": "Coinbase",
+   "ticker": "COIN",
+   "group": "On and off ramps"
+  },
+  {
+   "name": "Kraken",
+   "group": "On and off ramps"
+  },
+  {
+   "name": "Transak",
+   "group": "On and off ramps"
+  },
+  {
+   "name": "Yellow Card",
+   "group": "On and off ramps"
+  }
+ ],
+ "tokenization": [
+  {
+   "name": "BlackRock BUIDL",
+   "ticker": "BLK",
+   "group": "Tokenised Treasury and money funds"
+  },
+  {
+   "name": "Franklin Templeton BENJI",
+   "ticker": "BEN",
+   "group": "Tokenised Treasury and money funds"
+  },
+  {
+   "name": "Ondo Finance",
+   "group": "Tokenised Treasury and money funds"
+  },
+  {
+   "name": "WisdomTree",
+   "ticker": "WT",
+   "group": "Tokenised Treasury and money funds"
+  },
+  {
+   "name": "Superstate",
+   "group": "Tokenised Treasury and money funds"
+  },
+  {
+   "name": "Fidelity",
+   "group": "Tokenised Treasury and money funds"
+  },
+  {
+   "name": "Securitize",
+   "group": "Tokenisation platforms"
+  },
+  {
+   "name": "Ondo Finance",
+   "group": "Tokenisation platforms"
+  },
+  {
+   "name": "Centrifuge",
+   "group": "Tokenisation platforms"
+  },
+  {
+   "name": "Tokeny (Apex Group)",
+   "group": "Tokenisation platforms"
+  },
+  {
+   "name": "Libre",
+   "group": "Tokenisation platforms"
+  },
+  {
+   "name": "Midas",
+   "group": "Tokenisation platforms"
+  },
+  {
+   "name": "Robinhood",
+   "ticker": "HOOD",
+   "group": "Tokenised stocks"
+  },
+  {
+   "name": "Kraken xStocks",
+   "group": "Tokenised stocks"
+  },
+  {
+   "name": "Dinari",
+   "group": "Tokenised stocks"
+  },
+  {
+   "name": "Ondo Global Markets",
+   "group": "Tokenised stocks"
+  },
+  {
+   "name": "Figure Technology",
+   "ticker": "FIGR",
+   "group": "Private credit and real-world assets"
+  },
+  {
+   "name": "Maple Finance",
+   "group": "Private credit and real-world assets"
+  },
+  {
+   "name": "Goldfinch",
+   "group": "Private credit and real-world assets"
+  },
+  {
+   "name": "Centrifuge",
+   "group": "Private credit and real-world assets"
+  },
+  {
+   "name": "Apollo",
+   "ticker": "APO",
+   "group": "Private credit and real-world assets"
+  },
+  {
+   "name": "JPMorgan Kinexys",
+   "ticker": "JPM",
+   "group": "Bank and market-infrastructure platforms"
+  },
+  {
+   "name": "Broadridge DLR",
+   "ticker": "BR",
+   "group": "Bank and market-infrastructure platforms"
+  },
+  {
+   "name": "DTCC",
+   "group": "Bank and market-infrastructure platforms"
+  },
+  {
+   "name": "Euroclear",
+   "group": "Bank and market-infrastructure platforms"
+  },
+  {
+   "name": "HSBC Orion",
+   "group": "Bank and market-infrastructure platforms"
+  },
+  {
+   "name": "Canton Network",
+   "group": "Bank and market-infrastructure platforms"
+  },
+  {
+   "name": "Ethereum",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "Polygon",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "Solana",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "Avalanche",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "Stellar",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "Canton",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "Provenance",
+   "group": "Chains used for tokenised assets"
+  },
+  {
+   "name": "tZERO",
+   "group": "Regulated exchanges and transfer agents"
+  },
+  {
+   "name": "SIX Digital Exchange",
+   "group": "Regulated exchanges and transfer agents"
+  },
+  {
+   "name": "Archax",
+   "group": "Regulated exchanges and transfer agents"
+  },
+  {
+   "name": "Nasdaq",
+   "ticker": "NDAQ",
+   "group": "Regulated exchanges and transfer agents"
+  },
+  {
+   "name": "Chainlink",
+   "group": "Oracles and data"
+  },
+  {
+   "name": "RWA.xyz",
+   "group": "Oracles and data"
+  },
+  {
+   "name": "Pyth Network",
+   "group": "Oracles and data"
+  },
+  {
+   "name": "Chronicle",
+   "group": "Oracles and data"
+  },
+  {
+   "name": "BNY",
+   "ticker": "BK",
+   "group": "Custody"
+  },
+  {
+   "name": "Anchorage Digital",
+   "group": "Custody"
+  },
+  {
+   "name": "Coinbase Custody",
+   "ticker": "COIN",
+   "group": "Custody"
+  },
+  {
+   "name": "Fireblocks",
+   "group": "Custody"
+  },
+  {
+   "name": "Zodia Custody",
+   "group": "Custody"
+  }
+ ],
+ "fintech": [
+  {
+   "name": "Nubank",
+   "ticker": "NU",
+   "group": "Neobanks"
+  },
+  {
+   "name": "Revolut",
+   "group": "Neobanks"
+  },
+  {
+   "name": "Chime",
+   "ticker": "CHYM",
+   "group": "Neobanks"
+  },
+  {
+   "name": "Monzo",
+   "group": "Neobanks"
+  },
+  {
+   "name": "SoFi",
+   "ticker": "SOFI",
+   "group": "Neobanks"
+  },
+  {
+   "name": "Wise",
+   "group": "Neobanks"
+  },
+  {
+   "name": "Starling",
+   "group": "Neobanks"
+  },
+  {
+   "name": "Robinhood",
+   "ticker": "HOOD",
+   "group": "Brokers and trading apps"
+  },
+  {
+   "name": "Interactive Brokers",
+   "ticker": "IBKR",
+   "group": "Brokers and trading apps"
+  },
+  {
+   "name": "eToro",
+   "ticker": "ETOR",
+   "group": "Brokers and trading apps"
+  },
+  {
+   "name": "Webull",
+   "ticker": "BULL",
+   "group": "Brokers and trading apps"
+  },
+  {
+   "name": "Public",
+   "group": "Brokers and trading apps"
+  },
+  {
+   "name": "Trading 212",
+   "group": "Brokers and trading apps"
+  },
+  {
+   "name": "Coinbase",
+   "ticker": "COIN",
+   "group": "Crypto-first super apps"
+  },
+  {
+   "name": "Kraken",
+   "group": "Crypto-first super apps"
+  },
+  {
+   "name": "Binance",
+   "group": "Crypto-first super apps"
+  },
+  {
+   "name": "Bybit",
+   "group": "Crypto-first super apps"
+  },
+  {
+   "name": "OKX",
+   "group": "Crypto-first super apps"
+  },
+  {
+   "name": "Klarna",
+   "ticker": "KLAR",
+   "group": "Buy now, pay later"
+  },
+  {
+   "name": "Affirm",
+   "ticker": "AFRM",
+   "group": "Buy now, pay later"
+  },
+  {
+   "name": "Afterpay (Block)",
+   "group": "Buy now, pay later"
+  },
+  {
+   "name": "Zip",
+   "group": "Buy now, pay later"
+  },
+  {
+   "name": "Upstart",
+   "ticker": "UPST",
+   "group": "Lending and credit"
+  },
+  {
+   "name": "LendingClub",
+   "ticker": "LC",
+   "group": "Lending and credit"
+  },
+  {
+   "name": "Pagaya",
+   "ticker": "PGY",
+   "group": "Lending and credit"
+  },
+  {
+   "name": "Figure Technology",
+   "ticker": "FIGR",
+   "group": "Lending and credit"
+  },
+  {
+   "name": "Betterment",
+   "group": "Wealth and savings"
+  },
+  {
+   "name": "Wealthfront",
+   "group": "Wealth and savings"
+  },
+  {
+   "name": "Acorns",
+   "group": "Wealth and savings"
+  },
+  {
+   "name": "Moneybox",
+   "group": "Wealth and savings"
+  },
+  {
+   "name": "Stash",
+   "group": "Wealth and savings"
+  },
+  {
+   "name": "Thought Machine",
+   "group": "Banking-as-a-service and core banking"
+  },
+  {
+   "name": "Mambu",
+   "group": "Banking-as-a-service and core banking"
+  },
+  {
+   "name": "Unit",
+   "group": "Banking-as-a-service and core banking"
+  },
+  {
+   "name": "Synctera",
+   "group": "Banking-as-a-service and core banking"
+  },
+  {
+   "name": "Temenos",
+   "group": "Banking-as-a-service and core banking"
+  },
+  {
+   "name": "nCino",
+   "ticker": "NCNO",
+   "group": "Banking-as-a-service and core banking"
+  },
+  {
+   "name": "Brex",
+   "group": "Business finance"
+  },
+  {
+   "name": "Ramp",
+   "group": "Business finance"
+  },
+  {
+   "name": "Mercury",
+   "group": "Business finance"
+  },
+  {
+   "name": "Bill.com",
+   "ticker": "BILL",
+   "group": "Business finance"
+  },
+  {
+   "name": "Tide",
+   "group": "Business finance"
+  },
+  {
+   "name": "Plaid",
+   "group": "Data, identity and fraud"
+  },
+  {
+   "name": "Experian",
+   "group": "Data, identity and fraud"
+  },
+  {
+   "name": "Alloy",
+   "group": "Data, identity and fraud"
+  },
+  {
+   "name": "Socure",
+   "group": "Data, identity and fraud"
+  },
+  {
+   "name": "Persona",
+   "group": "Data, identity and fraud"
+  },
+  {
+   "name": "Onfido (Entrust)",
+   "group": "Data, identity and fraud"
+  },
+  {
+   "name": "Grab",
+   "ticker": "GRAB",
+   "group": "Emerging-market super apps"
+  },
+  {
+   "name": "Sea (SeaMoney)",
+   "ticker": "SE",
+   "group": "Emerging-market super apps"
+  },
+  {
+   "name": "Mercado Pago (MercadoLibre)",
+   "ticker": "MELI",
+   "group": "Emerging-market super apps"
+  },
+  {
+   "name": "Paytm",
+   "group": "Emerging-market super apps"
+  },
+  {
+   "name": "M-Pesa (Safaricom)",
+   "group": "Emerging-market super apps"
+  }
+ ],
+ "payments": [
+  {
+   "name": "Visa",
+   "ticker": "V",
+   "group": "Card networks"
+  },
+  {
+   "name": "Mastercard",
+   "ticker": "MA",
+   "group": "Card networks"
+  },
+  {
+   "name": "American Express",
+   "ticker": "AXP",
+   "group": "Card networks"
+  },
+  {
+   "name": "UnionPay",
+   "group": "Card networks"
+  },
+  {
+   "name": "Discover (Capital One)",
+   "ticker": "COF",
+   "group": "Card networks"
+  },
+  {
+   "name": "Fiserv",
+   "group": "Merchant acquirers and processors"
+  },
+  {
+   "name": "Global Payments (Worldpay)",
+   "ticker": "GPN",
+   "group": "Merchant acquirers and processors"
+  },
+  {
+   "name": "Nexi",
+   "group": "Merchant acquirers and processors"
+  },
+  {
+   "name": "Worldline",
+   "group": "Merchant acquirers and processors"
+  },
+  {
+   "name": "Elavon (U.S. Bank)",
+   "group": "Merchant acquirers and processors"
+  },
+  {
+   "name": "Stripe",
+   "group": "Online payment platforms"
+  },
+  {
+   "name": "Adyen",
+   "group": "Online payment platforms"
+  },
+  {
+   "name": "PayPal",
+   "ticker": "PYPL",
+   "group": "Online payment platforms"
+  },
+  {
+   "name": "Checkout.com",
+   "group": "Online payment platforms"
+  },
+  {
+   "name": "Block",
+   "ticker": "XYZ",
+   "group": "Online payment platforms"
+  },
+  {
+   "name": "Shopify Payments",
+   "ticker": "SHOP",
+   "group": "Online payment platforms"
+  },
+  {
+   "name": "Apple Pay",
+   "ticker": "AAPL",
+   "group": "Wallets"
+  },
+  {
+   "name": "Google Pay",
+   "group": "Wallets"
+  },
+  {
+   "name": "Alipay (Ant Group)",
+   "group": "Wallets"
+  },
+  {
+   "name": "WeChat Pay (Tencent)",
+   "group": "Wallets"
+  },
+  {
+   "name": "Paytm",
+   "group": "Wallets"
+  },
+  {
+   "name": "Pix (Banco Central do Brasil)",
+   "group": "Real-time and account-to-account"
+  },
+  {
+   "name": "UPI (NPCI)",
+   "group": "Real-time and account-to-account"
+  },
+  {
+   "name": "FedNow",
+   "group": "Real-time and account-to-account"
+  },
+  {
+   "name": "Zelle (Early Warning)",
+   "group": "Real-time and account-to-account"
+  },
+  {
+   "name": "Open banking: TrueLayer, Tink",
+   "group": "Real-time and account-to-account"
+  },
+  {
+   "name": "Wise",
+   "group": "Cross-border and remittance"
+  },
+  {
+   "name": "Remitly",
+   "ticker": "RELY",
+   "group": "Cross-border and remittance"
+  },
+  {
+   "name": "Western Union",
+   "ticker": "WU",
+   "group": "Cross-border and remittance"
+  },
+  {
+   "name": "Ripple",
+   "group": "Cross-border and remittance"
+  },
+  {
+   "name": "Airwallex",
+   "group": "Cross-border and remittance"
+  },
+  {
+   "name": "dLocal",
+   "ticker": "DLO",
+   "group": "Cross-border and remittance"
+  },
+  {
+   "name": "Marqeta",
+   "ticker": "MQ",
+   "group": "Card issuing and processing"
+  },
+  {
+   "name": "Lithic",
+   "group": "Card issuing and processing"
+  },
+  {
+   "name": "Galileo (SoFi)",
+   "group": "Card issuing and processing"
+  },
+  {
+   "name": "Highnote",
+   "group": "Card issuing and processing"
+  },
+  {
+   "name": "Thredd",
+   "group": "Card issuing and processing"
+  },
+  {
+   "name": "Bill.com",
+   "ticker": "BILL",
+   "group": "Business payments and AP"
+  },
+  {
+   "name": "AvidXchange",
+   "group": "Business payments and AP"
+  },
+  {
+   "name": "Corpay",
+   "ticker": "CPAY",
+   "group": "Business payments and AP"
+  },
+  {
+   "name": "Flywire",
+   "ticker": "FLYW",
+   "group": "Business payments and AP"
+  },
+  {
+   "name": "Payoneer",
+   "ticker": "PAYO",
+   "group": "Business payments and AP"
+  },
+  {
+   "name": "Circle",
+   "ticker": "CRCL",
+   "group": "Stablecoin and crypto payments"
+  },
+  {
+   "name": "Bridge (Stripe)",
+   "group": "Stablecoin and crypto payments"
+  },
+  {
+   "name": "BVNK",
+   "group": "Stablecoin and crypto payments"
+  },
+  {
+   "name": "BitPay",
+   "group": "Stablecoin and crypto payments"
+  },
+  {
+   "name": "Coinbase Payments",
+   "ticker": "COIN",
+   "group": "Stablecoin and crypto payments"
+  },
+  {
+   "name": "Forter",
+   "group": "Fraud, risk and tokens"
+  },
+  {
+   "name": "Riskified",
+   "ticker": "RSKD",
+   "group": "Fraud, risk and tokens"
+  },
+  {
+   "name": "Sift",
+   "group": "Fraud, risk and tokens"
+  },
+  {
+   "name": "Featurespace (Visa)",
+   "group": "Fraud, risk and tokens"
+  },
+  {
+   "name": "Sardine",
+   "group": "Fraud, risk and tokens"
+  }
+ ],
+ "quantum-computing": [
+  {
+   "name": "IBM",
+   "ticker": "IBM",
+   "group": "Superconducting qubits"
+  },
+  {
+   "name": "Google Quantum AI",
+   "group": "Superconducting qubits"
+  },
+  {
+   "name": "Rigetti",
+   "ticker": "RGTI",
+   "group": "Superconducting qubits"
+  },
+  {
+   "name": "IQM",
+   "group": "Superconducting qubits"
+  },
+  {
+   "name": "Alice & Bob",
+   "group": "Superconducting qubits"
+  },
+  {
+   "name": "Anyon Systems",
+   "group": "Superconducting qubits"
+  },
+  {
+   "name": "IonQ",
+   "ticker": "IONQ",
+   "group": "Trapped ions"
+  },
+  {
+   "name": "Quantinuum",
+   "group": "Trapped ions"
+  },
+  {
+   "name": "AQT",
+   "group": "Trapped ions"
+  },
+  {
+   "name": "eleQtron",
+   "group": "Trapped ions"
+  },
+  {
+   "name": "QuEra",
+   "group": "Neutral atoms"
+  },
+  {
+   "name": "Pasqal",
+   "group": "Neutral atoms"
+  },
+  {
+   "name": "Atom Computing",
+   "group": "Neutral atoms"
+  },
+  {
+   "name": "Infleqtion",
+   "group": "Neutral atoms"
+  },
+  {
+   "name": "planqc",
+   "group": "Neutral atoms"
+  },
+  {
+   "name": "PsiQuantum",
+   "group": "Photonics"
+  },
+  {
+   "name": "Xanadu",
+   "group": "Photonics"
+  },
+  {
+   "name": "Quandela",
+   "group": "Photonics"
+  },
+  {
+   "name": "ORCA Computing",
+   "group": "Photonics"
+  },
+  {
+   "name": "QuiX Quantum",
+   "group": "Photonics"
+  },
+  {
+   "name": "Microsoft Quantum",
+   "ticker": "MSFT",
+   "group": "Spin, topological and other qubits"
+  },
+  {
+   "name": "Intel",
+   "ticker": "INTC",
+   "group": "Spin, topological and other qubits"
+  },
+  {
+   "name": "Diraq",
+   "group": "Spin, topological and other qubits"
+  },
+  {
+   "name": "Quantum Motion",
+   "group": "Spin, topological and other qubits"
+  },
+  {
+   "name": "Silicon Quantum Computing",
+   "group": "Spin, topological and other qubits"
+  },
+  {
+   "name": "D-Wave",
+   "ticker": "QBTS",
+   "group": "Quantum annealing"
+  },
+  {
+   "name": "Amazon Braket",
+   "ticker": "AMZN",
+   "group": "Cloud access"
+  },
+  {
+   "name": "Azure Quantum",
+   "ticker": "MSFT",
+   "group": "Cloud access"
+  },
+  {
+   "name": "IBM Quantum Platform",
+   "ticker": "IBM",
+   "group": "Cloud access"
+  },
+  {
+   "name": "qBraid",
+   "group": "Cloud access"
+  },
+  {
+   "name": "Classiq",
+   "group": "Software and algorithms"
+  },
+  {
+   "name": "Q-CTRL",
+   "group": "Software and algorithms"
+  },
+  {
+   "name": "Phasecraft",
+   "group": "Software and algorithms"
+  },
+  {
+   "name": "Riverlane",
+   "group": "Software and algorithms"
+  },
+  {
+   "name": "NVIDIA CUDA-Q",
+   "ticker": "NVDA",
+   "group": "Software and algorithms"
+  },
+  {
+   "name": "Bluefors",
+   "group": "Components and cryogenics"
+  },
+  {
+   "name": "Oxford Instruments",
+   "group": "Components and cryogenics"
+  },
+  {
+   "name": "Quantum Machines",
+   "group": "Components and cryogenics"
+  },
+  {
+   "name": "Zurich Instruments",
+   "group": "Components and cryogenics"
+  },
+  {
+   "name": "Qblox",
+   "group": "Components and cryogenics"
+  },
+  {
+   "name": "PQShield",
+   "group": "Post-quantum security and sensing"
+  },
+  {
+   "name": "SandboxAQ",
+   "group": "Post-quantum security and sensing"
+  },
+  {
+   "name": "ID Quantique",
+   "group": "Post-quantum security and sensing"
+  },
+  {
+   "name": "Quantum Computing Inc.",
+   "ticker": "QUBT",
+   "group": "Post-quantum security and sensing"
+  },
+  {
+   "name": "Q-CTRL",
+   "group": "Post-quantum security and sensing"
+  }
+ ],
+ "cybersecurity": [
+  {
+   "name": "Palo Alto Networks",
+   "ticker": "PANW",
+   "group": "Network security and firewalls"
+  },
+  {
+   "name": "Fortinet",
+   "ticker": "FTNT",
+   "group": "Network security and firewalls"
+  },
+  {
+   "name": "Check Point",
+   "ticker": "CHKP",
+   "group": "Network security and firewalls"
+  },
+  {
+   "name": "Cisco",
+   "ticker": "CSCO",
+   "group": "Network security and firewalls"
+  },
+  {
+   "name": "Juniper (HPE)",
+   "group": "Network security and firewalls"
+  },
+  {
+   "name": "CrowdStrike",
+   "ticker": "CRWD",
+   "group": "Endpoint and extended detection"
+  },
+  {
+   "name": "SentinelOne",
+   "ticker": "S",
+   "group": "Endpoint and extended detection"
+  },
+  {
+   "name": "Microsoft Defender",
+   "ticker": "MSFT",
+   "group": "Endpoint and extended detection"
+  },
+  {
+   "name": "Sophos",
+   "group": "Endpoint and extended detection"
+  },
+  {
+   "name": "Trend Micro",
+   "group": "Endpoint and extended detection"
+  },
+  {
+   "name": "Wiz (Google)",
+   "group": "Cloud security"
+  },
+  {
+   "name": "Orca Security",
+   "group": "Cloud security"
+  },
+  {
+   "name": "Lacework (Fortinet)",
+   "group": "Cloud security"
+  },
+  {
+   "name": "Aqua Security",
+   "group": "Cloud security"
+  },
+  {
+   "name": "Upwind",
+   "group": "Cloud security"
+  },
+  {
+   "name": "Okta",
+   "ticker": "OKTA",
+   "group": "Identity and access"
+  },
+  {
+   "name": "CyberArk (Palo Alto Networks)",
+   "group": "Identity and access"
+  },
+  {
+   "name": "Ping Identity",
+   "group": "Identity and access"
+  },
+  {
+   "name": "SailPoint",
+   "ticker": "SAIL",
+   "group": "Identity and access"
+  },
+  {
+   "name": "Microsoft Entra",
+   "ticker": "MSFT",
+   "group": "Identity and access"
+  },
+  {
+   "name": "Zscaler",
+   "ticker": "ZS",
+   "group": "Zero trust and secure access"
+  },
+  {
+   "name": "Cloudflare",
+   "ticker": "NET",
+   "group": "Zero trust and secure access"
+  },
+  {
+   "name": "Netskope",
+   "ticker": "NTSK",
+   "group": "Zero trust and secure access"
+  },
+  {
+   "name": "Cato Networks",
+   "group": "Zero trust and secure access"
+  },
+  {
+   "name": "Splunk (Cisco)",
+   "group": "Security operations and data"
+  },
+  {
+   "name": "Google Security Operations",
+   "group": "Security operations and data"
+  },
+  {
+   "name": "Rapid7",
+   "ticker": "RPD",
+   "group": "Security operations and data"
+  },
+  {
+   "name": "Arctic Wolf",
+   "group": "Security operations and data"
+  },
+  {
+   "name": "Cribl",
+   "group": "Security operations and data"
+  },
+  {
+   "name": "Proofpoint",
+   "group": "Email and human risk"
+  },
+  {
+   "name": "Mimecast",
+   "group": "Email and human risk"
+  },
+  {
+   "name": "Abnormal Security",
+   "group": "Email and human risk"
+  },
+  {
+   "name": "KnowBe4",
+   "group": "Email and human risk"
+  },
+  {
+   "name": "Snyk",
+   "group": "Application and code security"
+  },
+  {
+   "name": "Veracode",
+   "group": "Application and code security"
+  },
+  {
+   "name": "Checkmarx",
+   "group": "Application and code security"
+  },
+  {
+   "name": "GitHub Advanced Security",
+   "group": "Application and code security"
+  },
+  {
+   "name": "HiddenLayer",
+   "group": "AI security"
+  },
+  {
+   "name": "Noma Security",
+   "group": "AI security"
+  },
+  {
+   "name": "Protect AI (Palo Alto Networks)",
+   "group": "AI security"
+  },
+  {
+   "name": "Lakera (Check Point)",
+   "group": "AI security"
+  },
+  {
+   "name": "Prompt Security (SentinelOne)",
+   "group": "AI security"
+  },
+  {
+   "name": "Google Mandiant",
+   "group": "Threat intelligence and incident response"
+  },
+  {
+   "name": "Recorded Future (Mastercard)",
+   "group": "Threat intelligence and incident response"
+  },
+  {
+   "name": "Unit 42 (Palo Alto)",
+   "group": "Threat intelligence and incident response"
+  },
+  {
+   "name": "Kroll",
+   "group": "Threat intelligence and incident response"
+  },
+  {
+   "name": "Chainalysis",
+   "group": "Crypto and Web3 security"
+  },
+  {
+   "name": "TRM Labs",
+   "group": "Crypto and Web3 security"
+  },
+  {
+   "name": "Elliptic",
+   "group": "Crypto and Web3 security"
+  },
+  {
+   "name": "CertiK",
+   "group": "Crypto and Web3 security"
+  },
+  {
+   "name": "Trail of Bits",
+   "group": "Crypto and Web3 security"
+  }
+ ],
+ "space-economy": [
+  {
+   "name": "SpaceX",
+   "ticker": "SPCX",
+   "group": "Launch"
+  },
+  {
+   "name": "Rocket Lab",
+   "ticker": "RKLB",
+   "group": "Launch"
+  },
+  {
+   "name": "Blue Origin",
+   "group": "Launch"
+  },
+  {
+   "name": "United Launch Alliance",
+   "group": "Launch"
+  },
+  {
+   "name": "Arianespace",
+   "group": "Launch"
+  },
+  {
+   "name": "Firefly Aerospace",
+   "ticker": "FLY",
+   "group": "Launch"
+  },
+  {
+   "name": "Relativity Space",
+   "group": "Launch"
+  },
+  {
+   "name": "Starlink (SpaceX)",
+   "group": "Satellite broadband"
+  },
+  {
+   "name": "Amazon Kuiper",
+   "ticker": "AMZN",
+   "group": "Satellite broadband"
+  },
+  {
+   "name": "Eutelsat OneWeb",
+   "group": "Satellite broadband"
+  },
+  {
+   "name": "SES",
+   "group": "Satellite broadband"
+  },
+  {
+   "name": "Viasat",
+   "ticker": "VSAT",
+   "group": "Satellite broadband"
+  },
+  {
+   "name": "AST SpaceMobile",
+   "ticker": "ASTS",
+   "group": "Direct to phone"
+  },
+  {
+   "name": "Starlink Direct to Cell",
+   "group": "Direct to phone"
+  },
+  {
+   "name": "Globalstar",
+   "ticker": "GSAT",
+   "group": "Direct to phone"
+  },
+  {
+   "name": "Iridium",
+   "ticker": "IRDM",
+   "group": "Direct to phone"
+  },
+  {
+   "name": "Lynk Global",
+   "group": "Direct to phone"
+  },
+  {
+   "name": "Planet Labs",
+   "ticker": "PL",
+   "group": "Earth observation"
+  },
+  {
+   "name": "Vantor (formerly Maxar)",
+   "group": "Earth observation"
+  },
+  {
+   "name": "BlackSky",
+   "ticker": "BKSY",
+   "group": "Earth observation"
+  },
+  {
+   "name": "ICEYE",
+   "group": "Earth observation"
+  },
+  {
+   "name": "Capella Space",
+   "group": "Earth observation"
+  },
+  {
+   "name": "Satellogic",
+   "ticker": "SATL",
+   "group": "Earth observation"
+  },
+  {
+   "name": "Airbus Defence and Space",
+   "group": "Satellite makers and parts"
+  },
+  {
+   "name": "Thales Alenia Space",
+   "group": "Satellite makers and parts"
+  },
+  {
+   "name": "York Space Systems",
+   "group": "Satellite makers and parts"
+  },
+  {
+   "name": "Apex",
+   "group": "Satellite makers and parts"
+  },
+  {
+   "name": "Redwire",
+   "ticker": "RDW",
+   "group": "Satellite makers and parts"
+  },
+  {
+   "name": "Axiom Space",
+   "group": "Space stations and in-space services"
+  },
+  {
+   "name": "Vast",
+   "group": "Space stations and in-space services"
+  },
+  {
+   "name": "Voyager Technologies",
+   "ticker": "VOYG",
+   "group": "Space stations and in-space services"
+  },
+  {
+   "name": "Astroscale",
+   "group": "Space stations and in-space services"
+  },
+  {
+   "name": "Varda Space",
+   "group": "Space stations and in-space services"
+  },
+  {
+   "name": "Intuitive Machines",
+   "ticker": "LUNR",
+   "group": "Moon and deep space"
+  },
+  {
+   "name": "Firefly Aerospace",
+   "ticker": "FLY",
+   "group": "Moon and deep space"
+  },
+  {
+   "name": "ispace",
+   "group": "Moon and deep space"
+  },
+  {
+   "name": "Astrobotic",
+   "group": "Moon and deep space"
+  },
+  {
+   "name": "KSAT",
+   "group": "Ground stations and data"
+  },
+  {
+   "name": "AWS Ground Station",
+   "ticker": "AMZN",
+   "group": "Ground stations and data"
+  },
+  {
+   "name": "Spire Global",
+   "ticker": "SPIR",
+   "group": "Ground stations and data"
+  },
+  {
+   "name": "HawkEye 360",
+   "group": "Ground stations and data"
+  },
+  {
+   "name": "BETA Technologies",
+   "ticker": "BETA",
+   "group": "Electric aircraft and air mobility"
+  },
+  {
+   "name": "Joby Aviation",
+   "ticker": "JOBY",
+   "group": "Electric aircraft and air mobility"
+  },
+  {
+   "name": "Archer Aviation",
+   "ticker": "ACHR",
+   "group": "Electric aircraft and air mobility"
+  },
+  {
+   "name": "Lockheed Martin",
+   "ticker": "LMT",
+   "group": "Defence space"
+  },
+  {
+   "name": "Northrop Grumman",
+   "ticker": "NOC",
+   "group": "Defence space"
+  },
+  {
+   "name": "L3Harris",
+   "ticker": "LHX",
+   "group": "Defence space"
+  },
+  {
+   "name": "Anduril",
+   "group": "Defence space"
+  },
+  {
+   "name": "True Anomaly",
+   "group": "Defence space"
+  }
+ ],
+ "biotech": [
+  {
+   "name": "Eli Lilly",
+   "ticker": "LLY",
+   "group": "Large pharma"
+  },
+  {
+   "name": "Novo Nordisk",
+   "ticker": "NVO",
+   "group": "Large pharma"
+  },
+  {
+   "name": "Johnson & Johnson",
+   "ticker": "JNJ",
+   "group": "Large pharma"
+  },
+  {
+   "name": "Merck",
+   "ticker": "MRK",
+   "group": "Large pharma"
+  },
+  {
+   "name": "Pfizer",
+   "ticker": "PFE",
+   "group": "Large pharma"
+  },
+  {
+   "name": "AbbVie",
+   "ticker": "ABBV",
+   "group": "Large pharma"
+  },
+  {
+   "name": "AstraZeneca",
+   "ticker": "AZN",
+   "group": "Large pharma"
+  },
+  {
+   "name": "Roche",
+   "group": "Large pharma"
+  },
+  {
+   "name": "Amgen",
+   "ticker": "AMGN",
+   "group": "Large biotech"
+  },
+  {
+   "name": "Gilead",
+   "ticker": "GILD",
+   "group": "Large biotech"
+  },
+  {
+   "name": "Regeneron",
+   "ticker": "REGN",
+   "group": "Large biotech"
+  },
+  {
+   "name": "Vertex",
+   "ticker": "VRTX",
+   "group": "Large biotech"
+  },
+  {
+   "name": "Biogen",
+   "ticker": "BIIB",
+   "group": "Large biotech"
+  },
+  {
+   "name": "Recursion",
+   "ticker": "RXRX",
+   "group": "AI drug discovery"
+  },
+  {
+   "name": "Isomorphic Labs",
+   "group": "AI drug discovery"
+  },
+  {
+   "name": "Insilico Medicine",
+   "group": "AI drug discovery"
+  },
+  {
+   "name": "Xaira Therapeutics",
+   "group": "AI drug discovery"
+  },
+  {
+   "name": "Iambic Therapeutics",
+   "group": "AI drug discovery"
+  },
+  {
+   "name": "Generate Biomedicines",
+   "group": "AI drug discovery"
+  },
+  {
+   "name": "CRISPR Therapeutics",
+   "ticker": "CRSP",
+   "group": "Gene editing and gene therapy"
+  },
+  {
+   "name": "Intellia",
+   "ticker": "NTLA",
+   "group": "Gene editing and gene therapy"
+  },
+  {
+   "name": "Beam Therapeutics",
+   "ticker": "BEAM",
+   "group": "Gene editing and gene therapy"
+  },
+  {
+   "name": "Prime Medicine",
+   "ticker": "PRME",
+   "group": "Gene editing and gene therapy"
+  },
+  {
+   "name": "Sarepta",
+   "ticker": "SRPT",
+   "group": "Gene editing and gene therapy"
+  },
+  {
+   "name": "Kite (Gilead)",
+   "group": "Cell therapy"
+  },
+  {
+   "name": "Legend Biotech",
+   "ticker": "LEGN",
+   "group": "Cell therapy"
+  },
+  {
+   "name": "Arcellx",
+   "ticker": "ACLX",
+   "group": "Cell therapy"
+  },
+  {
+   "name": "Allogene",
+   "ticker": "ALLO",
+   "group": "Cell therapy"
+  },
+  {
+   "name": "Moderna",
+   "ticker": "MRNA",
+   "group": "RNA medicines and vaccines"
+  },
+  {
+   "name": "BioNTech",
+   "ticker": "BNTX",
+   "group": "RNA medicines and vaccines"
+  },
+  {
+   "name": "Alnylam",
+   "ticker": "ALNY",
+   "group": "RNA medicines and vaccines"
+  },
+  {
+   "name": "Ionis",
+   "ticker": "IONS",
+   "group": "RNA medicines and vaccines"
+  },
+  {
+   "name": "Arrowhead",
+   "ticker": "ARWR",
+   "group": "RNA medicines and vaccines"
+  },
+  {
+   "name": "Eli Lilly",
+   "ticker": "LLY",
+   "group": "Obesity and metabolism"
+  },
+  {
+   "name": "Novo Nordisk",
+   "ticker": "NVO",
+   "group": "Obesity and metabolism"
+  },
+  {
+   "name": "Viking Therapeutics",
+   "ticker": "VKTX",
+   "group": "Obesity and metabolism"
+  },
+  {
+   "name": "Structure Therapeutics",
+   "ticker": "GPCR",
+   "group": "Obesity and metabolism"
+  },
+  {
+   "name": "Thermo Fisher",
+   "ticker": "TMO",
+   "group": "Tools, sequencing and lab automation"
+  },
+  {
+   "name": "Danaher",
+   "ticker": "DHR",
+   "group": "Tools, sequencing and lab automation"
+  },
+  {
+   "name": "Illumina",
+   "ticker": "ILMN",
+   "group": "Tools, sequencing and lab automation"
+  },
+  {
+   "name": "10x Genomics",
+   "ticker": "TXG",
+   "group": "Tools, sequencing and lab automation"
+  },
+  {
+   "name": "Ginkgo Bioworks",
+   "ticker": "DNA",
+   "group": "Tools, sequencing and lab automation"
+  },
+  {
+   "name": "IQVIA",
+   "ticker": "IQV",
+   "group": "Contract research and manufacturing"
+  },
+  {
+   "name": "Lonza",
+   "group": "Contract research and manufacturing"
+  },
+  {
+   "name": "Samsung Biologics",
+   "group": "Contract research and manufacturing"
+  },
+  {
+   "name": "WuXi AppTec",
+   "group": "Contract research and manufacturing"
+  },
+  {
+   "name": "Catalent (Novo Holdings)",
+   "group": "Contract research and manufacturing"
+  },
+  {
+   "name": "Pulse Biosciences",
+   "ticker": "PLSE",
+   "group": "Medical devices"
+  },
+  {
+   "name": "Intuitive Surgical",
+   "ticker": "ISRG",
+   "group": "Medical devices"
+  },
+  {
+   "name": "Boston Scientific",
+   "ticker": "BSX",
+   "group": "Medical devices"
+  },
+  {
+   "name": "Medtronic",
+   "ticker": "MDT",
+   "group": "Medical devices"
+  },
+  {
+   "name": "VitaDAO",
+   "group": "DeSci"
+  },
+  {
+   "name": "BIO Protocol",
+   "group": "DeSci"
+  },
+  {
+   "name": "Molecule",
+   "group": "DeSci"
+  },
+  {
+   "name": "ResearchHub",
+   "group": "DeSci"
+  },
+  {
+   "name": "Pump.science",
+   "group": "DeSci"
+  }
+ ],
+ "energy": [
+  {
+   "name": "ExxonMobil",
+   "ticker": "XOM",
+   "group": "Oil and gas majors"
+  },
+  {
+   "name": "Chevron",
+   "ticker": "CVX",
+   "group": "Oil and gas majors"
+  },
+  {
+   "name": "Shell",
+   "ticker": "SHEL",
+   "group": "Oil and gas majors"
+  },
+  {
+   "name": "BP",
+   "ticker": "BP",
+   "group": "Oil and gas majors"
+  },
+  {
+   "name": "TotalEnergies",
+   "ticker": "TTE",
+   "group": "Oil and gas majors"
+  },
+  {
+   "name": "Saudi Aramco",
+   "group": "Oil and gas majors"
+  },
+  {
+   "name": "NextEra Energy",
+   "ticker": "NEE",
+   "group": "Utilities"
+  },
+  {
+   "name": "Duke Energy",
+   "ticker": "DUK",
+   "group": "Utilities"
+  },
+  {
+   "name": "Southern Company",
+   "ticker": "SO",
+   "group": "Utilities"
+  },
+  {
+   "name": "Dominion Energy",
+   "ticker": "D",
+   "group": "Utilities"
+  },
+  {
+   "name": "Iberdrola",
+   "group": "Utilities"
+  },
+  {
+   "name": "Enel",
+   "group": "Utilities"
+  },
+  {
+   "name": "Constellation Energy",
+   "ticker": "CEG",
+   "group": "Power producers selling to data centres"
+  },
+  {
+   "name": "Vistra",
+   "ticker": "VST",
+   "group": "Power producers selling to data centres"
+  },
+  {
+   "name": "Talen Energy",
+   "ticker": "TLN",
+   "group": "Power producers selling to data centres"
+  },
+  {
+   "name": "NRG Energy",
+   "ticker": "NRG",
+   "group": "Power producers selling to data centres"
+  },
+  {
+   "name": "Cameco",
+   "ticker": "CCJ",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "Centrus Energy",
+   "ticker": "LEU",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "Westinghouse",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "Oklo",
+   "ticker": "OKLO",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "NuScale",
+   "ticker": "SMR",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "Kairos Power",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "TerraPower",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "X-energy",
+   "ticker": "XE",
+   "group": "Nuclear and fuel"
+  },
+  {
+   "name": "Commonwealth Fusion Systems",
+   "group": "Fusion"
+  },
+  {
+   "name": "Helion",
+   "group": "Fusion"
+  },
+  {
+   "name": "TAE Technologies",
+   "group": "Fusion"
+  },
+  {
+   "name": "Tokamak Energy",
+   "group": "Fusion"
+  },
+  {
+   "name": "First Solar",
+   "ticker": "FSLR",
+   "group": "Solar and wind"
+  },
+  {
+   "name": "LONGi",
+   "group": "Solar and wind"
+  },
+  {
+   "name": "Vestas",
+   "group": "Solar and wind"
+  },
+  {
+   "name": "Ørsted",
+   "group": "Solar and wind"
+  },
+  {
+   "name": "GE Vernova",
+   "ticker": "GEV",
+   "group": "Solar and wind"
+  },
+  {
+   "name": "Enphase",
+   "ticker": "ENPH",
+   "group": "Solar and wind"
+  },
+  {
+   "name": "GE Vernova",
+   "ticker": "GEV",
+   "group": "Gas turbines and grid equipment"
+  },
+  {
+   "name": "Siemens Energy",
+   "group": "Gas turbines and grid equipment"
+  },
+  {
+   "name": "Mitsubishi Heavy Industries",
+   "group": "Gas turbines and grid equipment"
+  },
+  {
+   "name": "Hitachi Energy",
+   "group": "Gas turbines and grid equipment"
+  },
+  {
+   "name": "Eaton",
+   "ticker": "ETN",
+   "group": "Gas turbines and grid equipment"
+  },
+  {
+   "name": "Quanta Services",
+   "ticker": "PWR",
+   "group": "Gas turbines and grid equipment"
+  },
+  {
+   "name": "CATL",
+   "group": "Batteries and storage"
+  },
+  {
+   "name": "BYD",
+   "group": "Batteries and storage"
+  },
+  {
+   "name": "LG Energy Solution",
+   "group": "Batteries and storage"
+  },
+  {
+   "name": "Tesla Energy",
+   "ticker": "TSLA",
+   "group": "Batteries and storage"
+  },
+  {
+   "name": "Fluence",
+   "ticker": "FLNC",
+   "group": "Batteries and storage"
+  },
+  {
+   "name": "Form Energy",
+   "group": "Batteries and storage"
+  },
+  {
+   "name": "Fervo Energy",
+   "ticker": "FRVO",
+   "group": "Geothermal and other clean firm power"
+  },
+  {
+   "name": "Ormat",
+   "ticker": "ORA",
+   "group": "Geothermal and other clean firm power"
+  },
+  {
+   "name": "Quaise Energy",
+   "group": "Geothermal and other clean firm power"
+  },
+  {
+   "name": "Bloom Energy",
+   "ticker": "BE",
+   "group": "Geothermal and other clean firm power"
+  },
+  {
+   "name": "MARA Holdings",
+   "ticker": "MARA",
+   "group": "Energy for bitcoin mining"
+  },
+  {
+   "name": "Riot Platforms",
+   "ticker": "RIOT",
+   "group": "Energy for bitcoin mining"
+  },
+  {
+   "name": "IREN",
+   "ticker": "IREN",
+   "group": "Energy for bitcoin mining"
+  },
+  {
+   "name": "TeraWulf",
+   "ticker": "WULF",
+   "group": "Energy for bitcoin mining"
+  },
+  {
+   "name": "Cipher Mining",
+   "ticker": "CIFR",
+   "group": "Energy for bitcoin mining"
+  }
+ ]
+}

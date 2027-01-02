@@ -9,6 +9,9 @@ export PYTHONUNBUFFERED=1
 # Delete this line to go back to Claude first.
 export LLM_CODEX_FIRST=1
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
+# Company analyses and sector profiles drafted by Gemini (or Codex) onto the company-drafts
+# branch, for Claude to check and publish. Never Claude; never blocks the backfill.
+./venv/bin/python -m app.company_writer || true
 ./venv/bin/python -m app.run app.backfill --days 90 --minutes 240
 filled=$?
 # Sector tags for what the backfill found (local model, quick).
