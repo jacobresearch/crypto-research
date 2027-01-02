@@ -50,6 +50,8 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 DECKS_DIR = ROOT / "data" / "investor_pdfs"
 SOURCES_PATH = ROOT / "app" / "config" / "deck_sources.yaml"
+AUTO_PATH = ROOT / "app" / "config" / "deck_companies_auto.yaml"
+AUTO_START_YEAR = 2025  # the SEC route: about two years of quarters per company
 MANIFEST = ".sources.json"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 TIMEOUT_SECONDS = 60
@@ -197,9 +199,16 @@ def template_urls(template: str, start_year: int, today: Optional[date] = None) 
     return out
 
 
-def find(company: dict, http: requests.Session, start_year: int) -> tuple:
+def find(company: dict, http: requests.Session, start_year: int, ticker: str = "", root: Path = DECKS_DIR) -> tuple:
     """([(url, subfolder, period)], how they were found, whether a missing file is expected)."""
     documents = company.get("documents") or []
+    if company.get("sec"):
+        from app import sec_decks
+        by_period = {}
+        for url, kind, period in sec_decks.find(ticker, http, start_year, root / ticker):
+            by_period.setdefault(period, []).append((url, kind, url.rsplit("/", 1)[-1]))
+        found = [(url, sub, period) for period, docs in by_period.items() for url, sub in choose(docs, documents)]
+        return found, "SEC 8-K exhibits", False
     if company.get("files"):
         found = [(url, "", period) for template in company["files"] for url, period in template_urls(template, start_year)]
         return found, "addresses by quarter", True
@@ -319,12 +328,14 @@ def collect(ticker: str, company: dict, http: requests.Session, start_year: int,
     folder = root / ticker
     manifest = read_manifest(folder)
     known_urls = {entry["url"] for entry in manifest.values()}
-    found, how, missing_ok = find(company, http, start_year)
+    found, how, missing_ok = find(company, http, start_year, ticker, root)
     result = {"found": len(found), "how": how, "downloaded": [], "failed": []}
     have, changed = None, False
     for url, sub, period in found:
         target = folder / sub if sub else folder
         name = file_name(url)
+        if how == "SEC 8-K exhibits":  # exhibit names repeat across filings ("ex99-1.htm"): date them
+            name = f"{period.rsplit(' ', 1)[-1]}_{name}"
         if url in known_urls or (not missing_ok and (target / name).exists()):
             continue
         if dry_run:
@@ -370,17 +381,26 @@ def main(argv: Optional[list] = None) -> None:
     parser.add_argument("--ticker", help="one company")
     parser.add_argument("--dry-run", action="store_true", help="list what would be downloaded; save nothing")
     parser.add_argument("--root", type=Path, default=DECKS_DIR)
+    parser.add_argument("--no-auto", action="store_true", help="only the hand-set companies in deck_sources.yaml")
     args = parser.parse_args(argv)
 
     sources = load_sources()
     start_year = int(sources.get("start_year", 2023))
+    companies = dict(sources["companies"])
+    if AUTO_PATH.exists() and not args.no_auto:
+        for t, c in (load_sources(AUTO_PATH).get("companies") or {}).items():
+            companies.setdefault(t, {**c, "sec": True, "start_year": AUTO_START_YEAR})
     http = session()
-    failures, total = [], 0
-    for ticker, company in sources["companies"].items():
+    failures, total, skipped = [], 0, []
+    from app.sec_decks import NotAnSecFiler
+    for ticker, company in companies.items():
         if (args.ticker and ticker != args.ticker) or company.get("enabled") is False:
             continue
         try:
-            result = collect(ticker, company, http, start_year, args.root, args.dry_run)
+            result = collect(ticker, company, http, int(company.get("start_year", start_year)), args.root, args.dry_run)
+        except NotAnSecFiler as exc:
+            skipped.append(ticker)
+            continue
         except Exception as exc:  # noqa: BLE001 - a blocked site must not stop the rest
             failures.append(f"{ticker}: {type(exc).__name__} {str(exc)[:160]}")
             print(f"{ticker}: could not read the site ({exc})")
@@ -393,7 +413,8 @@ def main(argv: Optional[list] = None) -> None:
         for failure in result["failed"]:
             print(f"  ! {failure}")
             failures.append(f"{ticker}: {failure}")
-    print(f"Done: {total} new documents{' (dry run)' if args.dry_run else ''}.")
+    print(f"Done: {total} new documents{' (dry run)' if args.dry_run else ''}."
+          + (f" Not SEC 8-K filers, skipped: {', '.join(skipped)}." if skipped else ""))
     if failures:
         print("Problems:\n  " + "\n  ".join(failures), file=sys.stderr)
 

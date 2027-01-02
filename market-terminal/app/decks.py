@@ -70,11 +70,38 @@ def units_for(company: dict) -> tuple:
 TEMPLATES_PATH = ROOT / "app" / "config" / "sector_templates.yaml"
 
 
-def load_config(path: Path = CONFIG_PATH, templates_path: Path = TEMPLATES_PATH) -> dict:
-    """Companies from deck_metrics.yaml, each with its sector template's metrics added
-    (the company's own definition of a key wins)."""
+AUTO_PATH = ROOT / "app" / "config" / "deck_companies_auto.yaml"
+# Decks from the SEC route (deck_companies_auto.yaml) read per run, newest first, so the first
+# pass over ~190 companies is spread over a few weeks and stays inside the daily model caps.
+MAX_AUTO_DECKS_PER_RUN = 40
+
+
+def auto_companies(root: Path = DECKS_DIR, path: Path = AUTO_PATH) -> dict:
+    """Companies added through the SEC route whose fiscal year the deck agent can name quarters for."""
+    import yaml
+    if not path.exists():
+        return {}
+    out = {}
+    for ticker, c in (yaml.safe_load(path.read_text()).get("companies") or {}).items():
+        sec = root / ticker / ".sec.json"
+        if not sec.exists():
+            continue
+        info = json.loads(sec.read_text())
+        if not info.get("periods"):
+            continue
+        out[ticker] = {"name": c["name"], "periods": info["periods"], "categories": c.get("categories", []),
+                       "template": c["template"], "auto": True}
+    return out
+
+
+def load_config(path: Path = CONFIG_PATH, templates_path: Path = TEMPLATES_PATH, auto: bool = True) -> dict:
+    """Companies from deck_metrics.yaml, then those added through the SEC route, each with its
+    sector template's metrics added (the company's own definition of a key wins)."""
     import yaml
     companies = yaml.safe_load(path.read_text())["companies"]
+    if auto:
+        for ticker, c in auto_companies().items():
+            companies.setdefault(ticker, c)
     templates = yaml.safe_load(templates_path.read_text())["templates"] if templates_path.exists() else {}
     for ticker, company in companies.items():
         if company.get("template"):
@@ -453,13 +480,16 @@ def decks_for(ticker: str, root: Path = DECKS_DIR, company: Optional[dict] = Non
     company = company or {}
     folder = root / ticker
     paths = [*folder.glob("*.pdf"), *folder.glob("*.pptx")]
+    if company.get("auto"):  # the SEC route saves earnings releases as HTML exhibits
+        paths += [*folder.glob("*.htm"), *folder.glob("*.html")]
     if company.get("filings"):
         pattern = re.compile(company["filings"], re.I)
         paths += [p for p in (filings / ticker).glob("*/*.htm") if pattern.search(p.name)]
     if company.get("enabled") == "sample":
         paths = sorted(paths, key=lambda p: recency(p, folder), reverse=True)[:SAMPLE_SIZE]
     seen, out = set(), []
-    for path in sorted(paths):
+    ordered = sorted(paths, key=lambda p: recency(p, folder), reverse=True) if company.get("auto") else sorted(paths)
+    for path in ordered:
         digest = sha256_of(path)
         if digest not in seen:
             seen.add(digest)
@@ -537,6 +567,7 @@ def main(argv: Optional[list] = None) -> None:
         done = read_shas(conn)
 
     processed, failures, unreadable = [], [], []
+    auto_read = 0
     for ticker, company in config.items():
         if (args.ticker and ticker != args.ticker) or company.get("enabled") is False:
             continue
@@ -544,6 +575,10 @@ def main(argv: Optional[list] = None) -> None:
             digest = sha256_of(path)
             if digest in done:
                 continue
+            if company.get("auto") and not args.ticker:
+                if auto_read >= MAX_AUTO_DECKS_PER_RUN:
+                    break
+                auto_read += 1
             started = time.monotonic()
             try:
                 if args.answers:
