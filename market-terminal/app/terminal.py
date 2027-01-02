@@ -167,9 +167,27 @@ def briefing():
     if public:
         queue += (f'<p class="card"><span class="pill {public[1]}">{public[1]}</span>'
                   f'<a href="/draft/{public[0]}">Website version of the latest briefing</a></p>')
+    ready = readiness_html()
     if not row:
-        return page("Briefing", queue + "<p>No briefing yet.</p>")
-    return page("Briefing", f'{audio_card(row[0])}{queue}<div class="body">{md(row[1])}</div>')
+        return page("Briefing", ready + queue + "<p>No briefing yet.</p>")
+    return page("Briefing", f'{ready}{audio_card(row[0])}{queue}<div class="body">{md(row[1])}</div>')
+
+
+def readiness_html() -> str:
+    """The morning readiness check (app.readiness): one card, worked out when the page opens."""
+    try:
+        from app import readiness
+        with db() as conn:
+            checks = readiness.run_checks(conn)
+    except Exception as exc:  # noqa: BLE001 - the page must still show
+        return f"<p class='card meta'>Readiness check unavailable: {html.escape(str(exc)[:160])}</p>"
+    rows = "".join(
+        f"<tr><td>{html.escape(c['name'])}</td><td><span class='pill {'published' if c['status'] == 'ok' else 'failed' if c['status'] == 'fail' else 'draft'}'>"
+        f"{c['status']}</span></td><td class='meta'>"
+        + (f"<a href='{c['href']}'>{html.escape(c['detail'])}</a>" if c["href"] else html.escape(c["detail"])) + "</td></tr>"
+        for c in checks)
+    return (f"<details class='card'><summary><strong>Morning readiness:</strong> {html.escape(readiness.summary(checks))}</summary>"
+            f"<table>{rows}</table></details>")
 
 
 def audio_card(day) -> str:
@@ -520,7 +538,7 @@ def health():
             backfill = backfill_html(progress)
         except Exception as exc:  # noqa: BLE001 - the health table must still show
             backfill = f"<p class='meta'>Backfill progress unavailable: {html.escape(str(exc)[:160])}</p>"
-    return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>{down}"
+    return page("Health", f"<h1>System health</h1>{readiness_html()}<p class='meta'>The latest run of each agent and import.</p>{down}"
                 f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>"
                 f"{backfill}{capacity_html(not down)}")
 
