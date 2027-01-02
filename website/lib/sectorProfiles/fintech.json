@@ -1,0 +1,2718 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "Fintech covers digital banks, brokers, lenders, payment apps and the infrastructure behind them. It is still a small slice of financial services revenue but is growing far faster than incumbents.",
+  "figures": [
+   {
+    "label": "Global fintech revenue, 2025",
+    "value": "$504bn",
+    "note": "+22% (BCG and FT Partners)",
+    "url": "https://gfmag.com/news/report-fintech-growth-returns-2026/",
+    "publisher": "Global Finance"
+   },
+   {
+    "label": "Share of financial-services revenue",
+    "value": "~4%",
+    "note": "Up from about 3% a year earlier",
+    "url": "https://www.bcg.com/press/1june2026-global-fintech-revenues-surpass-half-trillion-dollars",
+    "publisher": "BCG"
+   },
+   {
+    "label": "Alternative estimate, 2025",
+    "value": "~$650bn",
+    "note": "McKinsey, using a wider definition",
+    "url": "https://www.mckinsey.com/industries/financial-services/our-insights/the-next-age-of-fintech-ai-digital-assets-and-new-paths-to-success",
+    "publisher": "McKinsey"
+   },
+   {
+    "label": "Payments, the largest vertical",
+    "value": "~$250bn",
+    "note": "McKinsey, 2025",
+    "url": "https://www.mckinsey.com/industries/financial-services/our-insights/the-next-age-of-fintech-ai-digital-assets-and-new-paths-to-success",
+    "publisher": "McKinsey"
+   }
+  ],
+  "outlook": [
+   {
+    "text": "BCG and QED Investors have forecast fintech revenue of about $1.5 trillion by 2030, around 7% of financial services.",
+    "url": "https://bcg.com/press/3may2023-fintech-1-5-trillion-industry-by-2030",
+    "publisher": "BCG"
+   }
+  ]
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "nubank",
+   "name": "Nubank",
+   "group": "Neobanks",
+   "hq": "Brazil",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "Nubank is Latin America's largest digital bank, serving customers in Brazil, Mexico and Colombia.",
+   "aim": "Bank Latin America digitally.",
+   "products": [
+    {
+     "name": "Accounts, cards, loans",
+     "status": "Live",
+     "what": "Bank Latin America digitally."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Low cost to serve"
+    ],
+    "w": [
+     "Credit risk"
+    ],
+    "o": [
+     "Mexico growth"
+    ],
+    "t": [
+     "Rate cycles"
+    ]
+   },
+   "sources": [
+    "site_nubank"
+   ],
+   "updates": [],
+   "ticker": "NU",
+   "aliases": [
+    "Nubank"
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "revolut",
+   "name": "Revolut",
+   "group": "Neobanks",
+   "hq": "UK",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "Revolut is a UK-based finance app with accounts, cards, trading and crypto in many countries.",
+   "aim": "Build a global financial super app.",
+   "products": [
+    {
+     "name": "Revolut app",
+     "status": "Live",
+     "what": "Build a global financial super app."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale and product range"
+    ],
+    "w": [
+     "Regulatory scrutiny"
+    ],
+    "o": [
+     "Full UK banking"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_revolut"
+   ],
+   "updates": [],
+   "aliases": [
+    "Revolut"
+   ]
+  },
+  {
+   "num": "03",
+   "slug": "chime",
+   "name": "Chime",
+   "group": "Neobanks",
+   "hq": "US",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "Chime is a US digital bank account provider earning mainly from card fees.",
+   "aim": "Serve everyday US consumers.",
+   "products": [
+    {
+     "name": "Accounts, early pay",
+     "status": "Live",
+     "what": "Serve everyday US consumers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Large user base"
+    ],
+    "w": [
+     "Reliance on interchange"
+    ],
+    "o": [
+     "Credit products"
+    ],
+    "t": [
+     "Fee rules"
+    ]
+   },
+   "sources": [
+    "site_chime"
+   ],
+   "updates": [],
+   "ticker": "CHYM",
+   "aliases": [
+    "Chime"
+   ]
+  },
+  {
+   "num": "04",
+   "slug": "monzo",
+   "name": "Monzo",
+   "group": "Neobanks",
+   "hq": "UK",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "Monzo is a UK digital bank.",
+   "aim": "Be the UK's main bank app.",
+   "products": [
+    {
+     "name": "Current accounts",
+     "status": "Live",
+     "what": "Be the UK's main bank app."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Smaller abroad"
+    ],
+    "o": [
+     "Europe and US"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_monzo"
+   ],
+   "updates": [],
+   "aliases": [
+    "Monzo"
+   ]
+  },
+  {
+   "num": "05",
+   "slug": "sofi",
+   "name": "SoFi Technologies",
+   "group": "Neobanks",
+   "hq": "US",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "SoFi is a US digital bank offering loans, accounts, investing and the Galileo platform.",
+   "aim": "Be a one-stop digital bank.",
+   "products": [
+    {
+     "name": "Loans, accounts, Galileo",
+     "status": "Live",
+     "what": "Be a one-stop digital bank."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank charter"
+    ],
+    "w": [
+     "Credit exposure"
+    ],
+    "o": [
+     "Cross-selling"
+    ],
+    "t": [
+     "Credit cycles"
+    ]
+   },
+   "sources": [
+    "site_sofi"
+   ],
+   "updates": [],
+   "ticker": "SOFI",
+   "aliases": [
+    "SoFi Technologies"
+   ]
+  },
+  {
+   "num": "06",
+   "slug": "wise",
+   "name": "Wise",
+   "group": "Neobanks",
+   "hq": "UK",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "Wise moves money across borders cheaply and offers multi-currency accounts.",
+   "aim": "Make international money cheap and fast.",
+   "products": [
+    {
+     "name": "Transfers, accounts",
+     "status": "Live",
+     "what": "Make international money cheap and fast."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Low costs"
+    ],
+    "w": [
+     "Pricing pressure"
+    ],
+    "o": [
+     "Platform deals"
+    ],
+    "t": [
+     "Stablecoins and banks"
+    ]
+   },
+   "sources": [
+    "site_wise"
+   ],
+   "updates": [],
+   "aliases": [
+    "Wise"
+   ]
+  },
+  {
+   "num": "07",
+   "slug": "starling",
+   "name": "Starling Bank",
+   "group": "Neobanks",
+   "hq": "UK",
+   "layers": [
+    "Neobanks"
+   ],
+   "models": [],
+   "summary": "Starling is a UK digital bank that sells its Engine banking software abroad.",
+   "aim": "Sell its bank software globally.",
+   "products": [
+    {
+     "name": "Accounts, Engine",
+     "status": "Live",
+     "what": "Sell its bank software globally."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Profitable"
+    ],
+    "w": [
+     "Smaller scale"
+    ],
+    "o": [
+     "Engine clients"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_starling"
+   ],
+   "updates": [],
+   "aliases": [
+    "Starling Bank"
+   ]
+  },
+  {
+   "num": "08",
+   "slug": "robinhood",
+   "name": "Robinhood",
+   "group": "Brokers and trading apps",
+   "hq": "US",
+   "layers": [
+    "Brokers and trading apps"
+   ],
+   "models": [],
+   "summary": "Robinhood is a trading app for stocks, options, crypto and prediction markets; see its full business analysis.",
+   "aim": "Build a global financial super app.",
+   "products": [
+    {
+     "name": "Trading, Gold, crypto",
+     "status": "Live",
+     "what": "Build a global financial super app."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Product speed"
+    ],
+    "w": [
+     "Trading-volume swings"
+    ],
+    "o": [
+     "Tokenized stocks"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_robinhood"
+   ],
+   "updates": [],
+   "ticker": "HOOD",
+   "aliases": [
+    "Robinhood"
+   ]
+  },
+  {
+   "num": "09",
+   "slug": "interactive-brokers",
+   "name": "Interactive Brokers",
+   "group": "Brokers and trading apps",
+   "hq": "US",
+   "layers": [
+    "Brokers and trading apps"
+   ],
+   "models": [],
+   "summary": "Interactive Brokers is a low-cost global broker for active and professional traders.",
+   "aim": "Offer the cheapest global access to markets.",
+   "products": [
+    {
+     "name": "Brokerage",
+     "status": "Live",
+     "what": "Offer the cheapest global access to markets."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Automation and low costs"
+    ],
+    "w": [
+     "Founder dependence"
+    ],
+    "o": [
+     "Global accounts"
+    ],
+    "t": [
+     "Rate cuts"
+    ]
+   },
+   "sources": [
+    "site_interactive-brokers"
+   ],
+   "updates": [],
+   "ticker": "IBKR",
+   "aliases": [
+    "Interactive Brokers"
+   ]
+  },
+  {
+   "num": "10",
+   "slug": "etoro",
+   "name": "eToro",
+   "group": "Brokers and trading apps",
+   "hq": "Israel",
+   "layers": [
+    "Brokers and trading apps"
+   ],
+   "models": [],
+   "summary": "eToro is a social trading app for stocks and crypto.",
+   "aim": "Make investing social.",
+   "products": [
+    {
+     "name": "Trading app",
+     "status": "Live",
+     "what": "Make investing social."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Social features"
+    ],
+    "w": [
+     "Crypto exposure"
+    ],
+    "o": [
+     "Europe"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_etoro"
+   ],
+   "updates": [],
+   "ticker": "ETOR",
+   "aliases": [
+    "eToro"
+   ]
+  },
+  {
+   "num": "11",
+   "slug": "webull",
+   "name": "Webull",
+   "group": "Brokers and trading apps",
+   "hq": "US",
+   "layers": [
+    "Brokers and trading apps"
+   ],
+   "models": [],
+   "summary": "Webull is a trading app for active retail investors.",
+   "aim": "Serve active traders.",
+   "products": [
+    {
+     "name": "Trading app",
+     "status": "Live",
+     "what": "Serve active traders."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Tools"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "Global expansion"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_webull"
+   ],
+   "updates": [],
+   "ticker": "BULL",
+   "aliases": [
+    "Webull"
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "public",
+   "name": "Public",
+   "group": "Brokers and trading apps",
+   "hq": "US",
+   "layers": [
+    "Brokers and trading apps"
+   ],
+   "models": [],
+   "summary": "Public is a US investing app with stocks, bonds and crypto.",
+   "aim": "Offer multi-asset investing.",
+   "products": [
+    {
+     "name": "Investing app",
+     "status": "Live",
+     "what": "Offer multi-asset investing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Product range"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Bond and yield products"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_public"
+   ],
+   "updates": [],
+   "aliases": [
+    "Public"
+   ]
+  },
+  {
+   "num": "13",
+   "slug": "trading-212",
+   "name": "Trading 212",
+   "group": "Brokers and trading apps",
+   "hq": "UK",
+   "layers": [
+    "Brokers and trading apps"
+   ],
+   "models": [],
+   "summary": "Trading 212 is a commission-free trading app popular in Europe.",
+   "aim": "Grow in Europe.",
+   "products": [
+    {
+     "name": "Trading app",
+     "status": "Live",
+     "what": "Grow in Europe."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Low cost"
+    ],
+    "w": [
+     "Thin margins"
+    ],
+    "o": [
+     "ISA users"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_trading-212"
+   ],
+   "updates": [],
+   "aliases": [
+    "Trading 212"
+   ]
+  },
+  {
+   "num": "14",
+   "slug": "coinbase",
+   "name": "Coinbase",
+   "group": "Crypto-first super apps",
+   "hq": "US",
+   "layers": [
+    "Crypto-first super apps"
+   ],
+   "models": [],
+   "summary": "Coinbase is the largest US crypto exchange and custodian; see its full business analysis.",
+   "aim": "Be the trusted crypto platform.",
+   "products": [
+    {
+     "name": "Exchange, custody, Base",
+     "status": "Live",
+     "what": "Be the trusted crypto platform."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulatory standing"
+    ],
+    "w": [
+     "Volume swings"
+    ],
+    "o": [
+     "Stablecoin income"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_coinbase"
+   ],
+   "updates": [],
+   "ticker": "COIN",
+   "aliases": [
+    "Coinbase"
+   ]
+  },
+  {
+   "num": "15",
+   "slug": "kraken",
+   "name": "Kraken",
+   "group": "Crypto-first super apps",
+   "hq": "US",
+   "layers": [
+    "Crypto-first super apps"
+   ],
+   "models": [],
+   "summary": "Kraken is a crypto exchange expanding into tokenized stocks and futures.",
+   "aim": "Become a multi-asset platform.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Become a multi-asset platform."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Security record"
+    ],
+    "w": [
+     "Smaller than Coinbase"
+    ],
+    "o": [
+     "xStocks"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_kraken"
+   ],
+   "updates": [],
+   "aliases": [
+    "Kraken"
+   ]
+  },
+  {
+   "num": "16",
+   "slug": "binance",
+   "name": "Binance",
+   "group": "Crypto-first super apps",
+   "hq": "Global",
+   "layers": [
+    "Crypto-first super apps"
+   ],
+   "models": [],
+   "summary": "Binance is the largest crypto exchange by trading volume.",
+   "aim": "Stay the largest crypto exchange.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Stay the largest crypto exchange."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Liquidity"
+    ],
+    "w": [
+     "Regulatory history"
+    ],
+    "o": [
+     "Growth markets"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_binance"
+   ],
+   "updates": [],
+   "aliases": [
+    "Binance"
+   ]
+  },
+  {
+   "num": "17",
+   "slug": "bybit",
+   "name": "Bybit",
+   "group": "Crypto-first super apps",
+   "hq": "UAE",
+   "layers": [
+    "Crypto-first super apps"
+   ],
+   "models": [],
+   "summary": "Bybit is a large crypto derivatives exchange based in Dubai.",
+   "aim": "Grow beyond derivatives.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Grow beyond derivatives."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Derivatives liquidity"
+    ],
+    "w": [
+     "2025 hack"
+    ],
+    "o": [
+     "Licensing"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_bybit"
+   ],
+   "updates": [],
+   "aliases": [
+    "Bybit"
+   ]
+  },
+  {
+   "num": "18",
+   "slug": "okx",
+   "name": "OKX",
+   "group": "Crypto-first super apps",
+   "hq": "Global",
+   "layers": [
+    "Crypto-first super apps"
+   ],
+   "models": [],
+   "summary": "OKX is a global crypto exchange with a self-custody wallet.",
+   "aim": "Combine exchange and wallet.",
+   "products": [
+    {
+     "name": "Exchange, wallet",
+     "status": "Live",
+     "what": "Combine exchange and wallet."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Wallet"
+    ],
+    "w": [
+     "US limits"
+    ],
+    "o": [
+     "US relaunch"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_okx"
+   ],
+   "updates": [],
+   "aliases": [
+    "OKX"
+   ]
+  },
+  {
+   "num": "19",
+   "slug": "klarna",
+   "name": "Klarna",
+   "group": "Buy now, pay later",
+   "hq": "Sweden",
+   "layers": [
+    "Buy now, pay later"
+   ],
+   "models": [],
+   "summary": "Klarna is a buy-now-pay-later and shopping app, listed in New York in 2025.",
+   "aim": "Become a shopping and banking app.",
+   "products": [
+    {
+     "name": "BNPL, card",
+     "status": "Live",
+     "what": "Become a shopping and banking app."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Merchant network"
+    ],
+    "w": [
+     "Credit losses"
+    ],
+    "o": [
+     "Banking products"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_klarna"
+   ],
+   "updates": [],
+   "ticker": "KLAR",
+   "aliases": [
+    "Klarna"
+   ]
+  },
+  {
+   "num": "20",
+   "slug": "affirm",
+   "name": "Affirm",
+   "group": "Buy now, pay later",
+   "hq": "US",
+   "layers": [
+    "Buy now, pay later"
+   ],
+   "models": [],
+   "summary": "Affirm offers point-of-sale loans and the Affirm Card.",
+   "aim": "Replace credit cards with fair loans.",
+   "products": [
+    {
+     "name": "Pay-over-time loans",
+     "status": "Live",
+     "what": "Replace credit cards with fair loans."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Partners such as Amazon"
+    ],
+    "w": [
+     "Funding costs"
+    ],
+    "o": [
+     "Card growth"
+    ],
+    "t": [
+     "Credit cycles"
+    ]
+   },
+   "sources": [
+    "site_affirm"
+   ],
+   "updates": [],
+   "ticker": "AFRM",
+   "aliases": [
+    "Affirm"
+   ]
+  },
+  {
+   "num": "21",
+   "slug": "afterpay",
+   "name": "Afterpay (Block)",
+   "group": "Buy now, pay later",
+   "hq": "Australia / US",
+   "layers": [
+    "Buy now, pay later"
+   ],
+   "models": [],
+   "summary": "Afterpay is Block's buy-now-pay-later service, linked to Cash App.",
+   "aim": "Drive spending through Cash App.",
+   "products": [
+    {
+     "name": "BNPL",
+     "status": "Live",
+     "what": "Drive spending through Cash App."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Cash App link"
+    ],
+    "w": [
+     "Lower growth"
+    ],
+    "o": [
+     "Cash App card"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_afterpay"
+   ],
+   "updates": [],
+   "ticker": "XYZ",
+   "aliases": [
+    "Afterpay (Block)"
+   ]
+  },
+  {
+   "num": "22",
+   "slug": "zip",
+   "name": "Zip",
+   "group": "Buy now, pay later",
+   "hq": "Australia",
+   "layers": [
+    "Buy now, pay later"
+   ],
+   "models": [],
+   "summary": "Zip offers buy-now-pay-later in Australia and the US.",
+   "aim": "Grow in the US.",
+   "products": [
+    {
+     "name": "BNPL",
+     "status": "Live",
+     "what": "Grow in the US."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "US growth"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "US market"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_zip"
+   ],
+   "updates": [],
+   "aliases": [
+    "Zip"
+   ]
+  },
+  {
+   "num": "23",
+   "slug": "upstart",
+   "name": "Upstart",
+   "group": "Lending and credit",
+   "hq": "US",
+   "layers": [
+    "Lending and credit"
+   ],
+   "models": [],
+   "summary": "Upstart uses AI to approve loans that banks and funds then buy.",
+   "aim": "Price credit with AI.",
+   "products": [
+    {
+     "name": "Lending marketplace",
+     "status": "Live",
+     "what": "Price credit with AI."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Models"
+    ],
+    "w": [
+     "Funding dependence"
+    ],
+    "o": [
+     "Auto and home loans"
+    ],
+    "t": [
+     "Credit cycles"
+    ]
+   },
+   "sources": [
+    "site_upstart"
+   ],
+   "updates": [],
+   "ticker": "UPST",
+   "aliases": [
+    "Upstart"
+   ]
+  },
+  {
+   "num": "24",
+   "slug": "lendingclub",
+   "name": "LendingClub",
+   "group": "Lending and credit",
+   "hq": "US",
+   "layers": [
+    "Lending and credit"
+   ],
+   "models": [],
+   "summary": "LendingClub is a digital bank focused on personal loans.",
+   "aim": "Refinance card debt.",
+   "products": [
+    {
+     "name": "Personal loans",
+     "status": "Live",
+     "what": "Refinance card debt."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank charter"
+    ],
+    "w": [
+     "Narrow"
+    ],
+    "o": [
+     "Deposits"
+    ],
+    "t": [
+     "Credit"
+    ]
+   },
+   "sources": [
+    "site_lendingclub"
+   ],
+   "updates": [],
+   "ticker": "LC",
+   "aliases": [
+    "LendingClub"
+   ]
+  },
+  {
+   "num": "25",
+   "slug": "pagaya",
+   "name": "Pagaya",
+   "group": "Lending and credit",
+   "hq": "US / Israel",
+   "layers": [
+    "Lending and credit"
+   ],
+   "models": [],
+   "summary": "Pagaya provides AI underwriting to lenders and sells the loans to investors.",
+   "aim": "Help lenders approve more borrowers.",
+   "products": [
+    {
+     "name": "Underwriting network",
+     "status": "Live",
+     "what": "Help lenders approve more borrowers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Partners"
+    ],
+    "w": [
+     "Funding markets"
+    ],
+    "o": [
+     "New partners"
+    ],
+    "t": [
+     "Credit"
+    ]
+   },
+   "sources": [
+    "site_pagaya"
+   ],
+   "updates": [],
+   "ticker": "PGY",
+   "aliases": [
+    "Pagaya"
+   ]
+  },
+  {
+   "num": "26",
+   "slug": "figure",
+   "name": "Figure Technology",
+   "group": "Lending and credit",
+   "hq": "US",
+   "layers": [
+    "Lending and credit"
+   ],
+   "models": [],
+   "summary": "Figure originates home-equity loans on a blockchain and runs tokenized markets.",
+   "aim": "Move lending onto blockchain.",
+   "products": [
+    {
+     "name": "HELOCs, Provenance",
+     "status": "Live",
+     "what": "Move lending onto blockchain."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Speed and cost"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Tokenized credit"
+    ],
+    "t": [
+     "Rates"
+    ]
+   },
+   "sources": [
+    "site_figure"
+   ],
+   "updates": [],
+   "ticker": "FIGR",
+   "aliases": [
+    "Figure Technology"
+   ]
+  },
+  {
+   "num": "27",
+   "slug": "betterment",
+   "name": "Betterment",
+   "group": "Wealth and savings",
+   "hq": "US",
+   "layers": [
+    "Wealth and savings"
+   ],
+   "models": [],
+   "summary": "Betterment is a US robo-adviser.",
+   "aim": "Automate investing.",
+   "products": [
+    {
+     "name": "Robo-advice",
+     "status": "Live",
+     "what": "Automate investing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Fee pressure"
+    ],
+    "o": [
+     "Advisers"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_betterment"
+   ],
+   "updates": [],
+   "aliases": [
+    "Betterment"
+   ]
+  },
+  {
+   "num": "28",
+   "slug": "wealthfront",
+   "name": "Wealthfront",
+   "group": "Wealth and savings",
+   "hq": "US",
+   "layers": [
+    "Wealth and savings"
+   ],
+   "models": [],
+   "summary": "Wealthfront offers automated investing and cash accounts.",
+   "aim": "Automate wealth building.",
+   "products": [
+    {
+     "name": "Robo-advice, cash",
+     "status": "Live",
+     "what": "Automate wealth building."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Cash product"
+    ],
+    "w": [
+     "Rate sensitivity"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_wealthfront"
+   ],
+   "updates": [],
+   "ticker": "WLTH",
+   "aliases": [
+    "Wealthfront"
+   ]
+  },
+  {
+   "num": "29",
+   "slug": "acorns",
+   "name": "Acorns",
+   "group": "Wealth and savings",
+   "hq": "US",
+   "layers": [
+    "Wealth and savings"
+   ],
+   "models": [],
+   "summary": "Acorns rounds up spending into investments.",
+   "aim": "Help people start investing.",
+   "products": [
+    {
+     "name": "Round-ups",
+     "status": "Live",
+     "what": "Help people start investing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Subscribers"
+    ],
+    "w": [
+     "Small balances"
+    ],
+    "o": [
+     "Family products"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_acorns"
+   ],
+   "updates": [],
+   "aliases": [
+    "Acorns"
+   ]
+  },
+  {
+   "num": "30",
+   "slug": "moneybox",
+   "name": "Moneybox",
+   "group": "Wealth and savings",
+   "hq": "UK",
+   "layers": [
+    "Wealth and savings"
+   ],
+   "models": [],
+   "summary": "Moneybox is a UK savings and investing app.",
+   "aim": "Help UK savers.",
+   "products": [
+    {
+     "name": "ISAs, pensions",
+     "status": "Live",
+     "what": "Help UK savers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "UK focus"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Pensions"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_moneybox"
+   ],
+   "updates": [],
+   "aliases": [
+    "Moneybox"
+   ]
+  },
+  {
+   "num": "31",
+   "slug": "stash",
+   "name": "Stash",
+   "group": "Wealth and savings",
+   "hq": "US",
+   "layers": [
+    "Wealth and savings"
+   ],
+   "models": [],
+   "summary": "Stash offers subscription investing and banking.",
+   "aim": "Teach people to invest.",
+   "products": [
+    {
+     "name": "Investing app",
+     "status": "Live",
+     "what": "Teach people to invest."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Subscriptions"
+    ],
+    "w": [
+     "Growth"
+    ],
+    "o": [
+     "Advice"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_stash"
+   ],
+   "updates": [],
+   "aliases": [
+    "Stash"
+   ]
+  },
+  {
+   "num": "32",
+   "slug": "thought-machine",
+   "name": "Thought Machine",
+   "group": "Banking-as-a-service and core banking",
+   "hq": "UK",
+   "layers": [
+    "Banking-as-a-service and core banking"
+   ],
+   "models": [],
+   "summary": "Thought Machine sells cloud core banking software to large banks.",
+   "aim": "Replace banks' core systems.",
+   "products": [
+    {
+     "name": "Vault Core",
+     "status": "Live",
+     "what": "Replace banks' core systems."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Big-bank clients"
+    ],
+    "w": [
+     "Long sales cycles"
+    ],
+    "o": [
+     "Core modernisation"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_thought-machine"
+   ],
+   "updates": [],
+   "aliases": [
+    "Thought Machine"
+   ]
+  },
+  {
+   "num": "33",
+   "slug": "mambu",
+   "name": "Mambu",
+   "group": "Banking-as-a-service and core banking",
+   "hq": "Germany",
+   "layers": [
+    "Banking-as-a-service and core banking"
+   ],
+   "models": [],
+   "summary": "Mambu sells cloud banking software.",
+   "aim": "Power digital lenders and banks.",
+   "products": [
+    {
+     "name": "Core banking",
+     "status": "Live",
+     "what": "Power digital lenders and banks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Clients"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Modernisation"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_mambu"
+   ],
+   "updates": [],
+   "aliases": [
+    "Mambu"
+   ]
+  },
+  {
+   "num": "34",
+   "slug": "unit",
+   "name": "Unit",
+   "group": "Banking-as-a-service and core banking",
+   "hq": "US",
+   "layers": [
+    "Banking-as-a-service and core banking"
+   ],
+   "models": [],
+   "summary": "Unit lets software companies offer bank accounts and cards.",
+   "aim": "Embed banking in software.",
+   "products": [
+    {
+     "name": "Embedded banking",
+     "status": "Live",
+     "what": "Embed banking in software."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer tools"
+    ],
+    "w": [
+     "Partner-bank rules"
+    ],
+    "o": [
+     "Embedded finance"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_unit"
+   ],
+   "updates": [],
+   "aliases": [
+    "Unit"
+   ]
+  },
+  {
+   "num": "35",
+   "slug": "synctera",
+   "name": "Synctera",
+   "group": "Banking-as-a-service and core banking",
+   "hq": "US",
+   "layers": [
+    "Banking-as-a-service and core banking"
+   ],
+   "models": [],
+   "summary": "Synctera connects fintechs with partner banks.",
+   "aim": "Simplify banking partnerships.",
+   "products": [
+    {
+     "name": "BaaS platform",
+     "status": "Live",
+     "what": "Simplify banking partnerships."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Tools"
+    ],
+    "w": [
+     "Regulation"
+    ],
+    "o": [
+     "Embedded finance"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_synctera"
+   ],
+   "updates": [],
+   "aliases": [
+    "Synctera"
+   ]
+  },
+  {
+   "num": "36",
+   "slug": "temenos",
+   "name": "Temenos",
+   "group": "Banking-as-a-service and core banking",
+   "hq": "Switzerland",
+   "layers": [
+    "Banking-as-a-service and core banking"
+   ],
+   "models": [],
+   "summary": "Temenos sells banking software to banks worldwide.",
+   "aim": "Move banks to its cloud.",
+   "products": [
+    {
+     "name": "Core banking",
+     "status": "Live",
+     "what": "Move banks to its cloud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Installed base"
+    ],
+    "w": [
+     "Slow growth"
+    ],
+    "o": [
+     "Cloud"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_temenos"
+   ],
+   "updates": [],
+   "aliases": [
+    "Temenos"
+   ]
+  },
+  {
+   "num": "37",
+   "slug": "ncino",
+   "name": "nCino",
+   "group": "Banking-as-a-service and core banking",
+   "hq": "US",
+   "layers": [
+    "Banking-as-a-service and core banking"
+   ],
+   "models": [],
+   "summary": "nCino sells cloud software for bank lending.",
+   "aim": "Digitise bank lending.",
+   "products": [
+    {
+     "name": "Lending software",
+     "status": "Live",
+     "what": "Digitise bank lending."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank clients"
+    ],
+    "w": [
+     "Bank budgets"
+    ],
+    "o": [
+     "AI"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_ncino"
+   ],
+   "updates": [],
+   "ticker": "NCNO",
+   "aliases": [
+    "nCino"
+   ]
+  },
+  {
+   "num": "38",
+   "slug": "brex",
+   "name": "Brex",
+   "group": "Business finance",
+   "hq": "US",
+   "layers": [
+    "Business finance"
+   ],
+   "models": [],
+   "summary": "Brex offers corporate cards and spend management.",
+   "aim": "Run business spending.",
+   "products": [
+    {
+     "name": "Cards, software",
+     "status": "Live",
+     "what": "Run business spending."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Product"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Enterprise"
+    ],
+    "t": [
+     "Ramp"
+    ]
+   },
+   "sources": [
+    "site_brex"
+   ],
+   "updates": [],
+   "aliases": [
+    "Brex"
+   ]
+  },
+  {
+   "num": "39",
+   "slug": "ramp",
+   "name": "Ramp",
+   "group": "Business finance",
+   "hq": "US",
+   "layers": [
+    "Business finance"
+   ],
+   "models": [],
+   "summary": "Ramp offers corporate cards and finance automation.",
+   "aim": "Save businesses time and money.",
+   "products": [
+    {
+     "name": "Cards, AP",
+     "status": "Live",
+     "what": "Save businesses time and money."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Growth"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "AI agents"
+    ],
+    "t": [
+     "Brex and banks"
+    ]
+   },
+   "sources": [
+    "site_ramp"
+   ],
+   "updates": [],
+   "aliases": [
+    "Ramp"
+   ]
+  },
+  {
+   "num": "40",
+   "slug": "mercury",
+   "name": "Mercury",
+   "group": "Business finance",
+   "hq": "US",
+   "layers": [
+    "Business finance"
+   ],
+   "models": [],
+   "summary": "Mercury offers banking for startups.",
+   "aim": "Be the startup bank.",
+   "products": [
+    {
+     "name": "Business accounts",
+     "status": "Live",
+     "what": "Be the startup bank."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Founder base"
+    ],
+    "w": [
+     "Partner-bank reliance"
+    ],
+    "o": [
+     "Charter"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_mercury"
+   ],
+   "updates": [],
+   "aliases": [
+    "Mercury"
+   ]
+  },
+  {
+   "num": "41",
+   "slug": "bill-com",
+   "name": "Bill.com",
+   "group": "Business finance",
+   "hq": "US",
+   "layers": [
+    "Business finance"
+   ],
+   "models": [],
+   "summary": "Bill.com automates bills and payments for small businesses.",
+   "aim": "Automate SMB finance.",
+   "products": [
+    {
+     "name": "AP and AR",
+     "status": "Live",
+     "what": "Automate SMB finance."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Network"
+    ],
+    "w": [
+     "Slower growth"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_bill-com"
+   ],
+   "updates": [],
+   "ticker": "BILL",
+   "aliases": [
+    "Bill.com"
+   ]
+  },
+  {
+   "num": "42",
+   "slug": "tide",
+   "name": "Tide",
+   "group": "Business finance",
+   "hq": "UK",
+   "layers": [
+    "Business finance"
+   ],
+   "models": [],
+   "summary": "Tide offers business accounts in the UK and India.",
+   "aim": "Serve small businesses.",
+   "products": [
+    {
+     "name": "Business accounts",
+     "status": "Live",
+     "what": "Serve small businesses."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "SMB base"
+    ],
+    "w": [
+     "Scale"
+    ],
+    "o": [
+     "India"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_tide"
+   ],
+   "updates": [],
+   "aliases": [
+    "Tide"
+   ]
+  },
+  {
+   "num": "43",
+   "slug": "plaid",
+   "name": "Plaid",
+   "group": "Data, identity and fraud",
+   "hq": "US",
+   "layers": [
+    "Data, identity and fraud"
+   ],
+   "models": [],
+   "summary": "Plaid connects apps to bank accounts.",
+   "aim": "Be the data network for finance.",
+   "products": [
+    {
+     "name": "Account linking",
+     "status": "Live",
+     "what": "Be the data network for finance."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Network"
+    ],
+    "w": [
+     "Bank data fees"
+    ],
+    "o": [
+     "Open banking"
+    ],
+    "t": [
+     "Rule changes"
+    ]
+   },
+   "sources": [
+    "site_plaid"
+   ],
+   "updates": [],
+   "aliases": [
+    "Plaid"
+   ]
+  },
+  {
+   "num": "44",
+   "slug": "experian",
+   "name": "Experian",
+   "group": "Data, identity and fraud",
+   "hq": "Ireland",
+   "layers": [
+    "Data, identity and fraud"
+   ],
+   "models": [],
+   "summary": "Experian is a global credit bureau and data company.",
+   "aim": "Supply credit and identity data.",
+   "products": [
+    {
+     "name": "Credit data",
+     "status": "Live",
+     "what": "Supply credit and identity data."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Data scale"
+    ],
+    "w": [
+     "Regulation"
+    ],
+    "o": [
+     "Fraud tools"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_experian"
+   ],
+   "updates": [],
+   "aliases": [
+    "Experian"
+   ]
+  },
+  {
+   "num": "45",
+   "slug": "alloy",
+   "name": "Alloy",
+   "group": "Data, identity and fraud",
+   "hq": "US",
+   "layers": [
+    "Data, identity and fraud"
+   ],
+   "models": [],
+   "summary": "Alloy provides identity and fraud decisioning for banks.",
+   "aim": "Stop fraud at onboarding.",
+   "products": [
+    {
+     "name": "Identity platform",
+     "status": "Live",
+     "what": "Stop fraud at onboarding."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Integrations"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Fraud growth"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_alloy"
+   ],
+   "updates": [],
+   "aliases": [
+    "Alloy"
+   ]
+  },
+  {
+   "num": "46",
+   "slug": "socure",
+   "name": "Socure",
+   "group": "Data, identity and fraud",
+   "hq": "US",
+   "layers": [
+    "Data, identity and fraud"
+   ],
+   "models": [],
+   "summary": "Socure verifies identities with AI.",
+   "aim": "Verify everyone online.",
+   "products": [
+    {
+     "name": "Identity verification",
+     "status": "Live",
+     "what": "Verify everyone online."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Data"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Deepfake fraud"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_socure"
+   ],
+   "updates": [],
+   "aliases": [
+    "Socure"
+   ]
+  },
+  {
+   "num": "47",
+   "slug": "persona",
+   "name": "Persona",
+   "group": "Data, identity and fraud",
+   "hq": "US",
+   "layers": [
+    "Data, identity and fraud"
+   ],
+   "models": [],
+   "summary": "Persona offers identity verification tools.",
+   "aim": "Verify identity online.",
+   "products": [
+    {
+     "name": "Identity platform",
+     "status": "Live",
+     "what": "Verify identity online."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Flexibility"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "AI fraud"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_persona"
+   ],
+   "updates": [],
+   "aliases": [
+    "Persona"
+   ]
+  },
+  {
+   "num": "48",
+   "slug": "onfido",
+   "name": "Onfido (Entrust)",
+   "group": "Data, identity and fraud",
+   "hq": "UK",
+   "layers": [
+    "Data, identity and fraud"
+   ],
+   "models": [],
+   "summary": "Onfido, owned by Entrust, verifies identity documents.",
+   "aim": "Verify documents and faces.",
+   "products": [
+    {
+     "name": "ID verification",
+     "status": "Live",
+     "what": "Verify documents and faces."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Coverage"
+    ],
+    "w": [
+     "Part of Entrust"
+    ],
+    "o": [
+     "Regulation"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_onfido"
+   ],
+   "updates": [],
+   "aliases": [
+    "Onfido (Entrust)"
+   ]
+  },
+  {
+   "num": "49",
+   "slug": "grab",
+   "name": "Grab",
+   "group": "Emerging-market super apps",
+   "hq": "Singapore",
+   "layers": [
+    "Emerging-market super apps"
+   ],
+   "models": [],
+   "summary": "Grab is a Southeast Asian super app with rides, delivery and GXS digital banks.",
+   "aim": "Be Southeast Asia's super app.",
+   "products": [
+    {
+     "name": "Rides, payments, banks",
+     "status": "Live",
+     "what": "Be Southeast Asia's super app."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Thin margins"
+    ],
+    "o": [
+     "Digital banks"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_grab"
+   ],
+   "updates": [],
+   "ticker": "GRAB",
+   "aliases": [
+    "Grab"
+   ]
+  },
+  {
+   "num": "50",
+   "slug": "sea-seamoney",
+   "name": "Sea (Monee)",
+   "group": "Emerging-market super apps",
+   "hq": "Singapore",
+   "layers": [
+    "Emerging-market super apps"
+   ],
+   "models": [],
+   "summary": "Sea runs Shopee and Monee, its digital finance arm.",
+   "aim": "Lend and pay across Shopee.",
+   "products": [
+    {
+     "name": "Monee credit",
+     "status": "Live",
+     "what": "Lend and pay across Shopee."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Shopee base"
+    ],
+    "w": [
+     "Credit risk"
+    ],
+    "o": [
+     "Lending"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_sea-seamoney"
+   ],
+   "updates": [],
+   "ticker": "SE",
+   "aliases": [
+    "Sea (Monee)"
+   ]
+  },
+  {
+   "num": "51",
+   "slug": "mercado-pago",
+   "name": "Mercado Pago (MercadoLibre)",
+   "group": "Emerging-market super apps",
+   "hq": "Argentina",
+   "layers": [
+    "Emerging-market super apps"
+   ],
+   "models": [],
+   "summary": "Mercado Pago is MercadoLibre's payments and lending arm in Latin America.",
+   "aim": "Be Latin America's digital bank.",
+   "products": [
+    {
+     "name": "Wallet, credit",
+     "status": "Live",
+     "what": "Be Latin America's digital bank."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Marketplace base"
+    ],
+    "w": [
+     "Credit risk"
+    ],
+    "o": [
+     "Bank licences"
+    ],
+    "t": [
+     "Nubank"
+    ]
+   },
+   "sources": [
+    "site_mercado-pago"
+   ],
+   "updates": [],
+   "ticker": "MELI",
+   "aliases": [
+    "Mercado Pago (MercadoLibre)"
+   ]
+  },
+  {
+   "num": "52",
+   "slug": "paytm",
+   "name": "Paytm",
+   "group": "Emerging-market super apps",
+   "hq": "India",
+   "layers": [
+    "Emerging-market super apps"
+   ],
+   "models": [],
+   "summary": "Paytm is an Indian payments and financial services app.",
+   "aim": "Serve Indian consumers and merchants.",
+   "products": [
+    {
+     "name": "Payments, devices",
+     "status": "Live",
+     "what": "Serve Indian consumers and merchants."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Merchant base"
+    ],
+    "w": [
+     "Regulatory setbacks"
+    ],
+    "o": [
+     "UPI lending"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_paytm"
+   ],
+   "updates": [],
+   "aliases": [
+    "Paytm"
+   ]
+  },
+  {
+   "num": "53",
+   "slug": "m-pesa",
+   "name": "M-Pesa (Safaricom)",
+   "group": "Emerging-market super apps",
+   "hq": "Kenya",
+   "layers": [
+    "Emerging-market super apps"
+   ],
+   "models": [],
+   "summary": "M-Pesa is East Africa's dominant mobile money service.",
+   "aim": "Serve East Africa.",
+   "products": [
+    {
+     "name": "Mobile money",
+     "status": "Live",
+     "what": "Serve East Africa."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Ubiquity"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Lending"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_m-pesa"
+   ],
+   "updates": [],
+   "aliases": [
+    "M-Pesa (Safaricom)"
+   ]
+  }
+ ],
+ "sources": {
+  "site_nubank": {
+   "url": "https://international.nubank.com.br",
+   "publisher": "Nubank",
+   "date": "",
+   "title": "Nubank official site"
+  },
+  "site_revolut": {
+   "url": "https://www.revolut.com",
+   "publisher": "Revolut",
+   "date": "",
+   "title": "Revolut official site"
+  },
+  "site_chime": {
+   "url": "https://www.chime.com",
+   "publisher": "Chime",
+   "date": "",
+   "title": "Chime official site"
+  },
+  "site_monzo": {
+   "url": "https://monzo.com",
+   "publisher": "Monzo",
+   "date": "",
+   "title": "Monzo official site"
+  },
+  "site_sofi": {
+   "url": "https://www.sofi.com",
+   "publisher": "SoFi Technologies",
+   "date": "",
+   "title": "SoFi Technologies official site"
+  },
+  "site_wise": {
+   "url": "https://wise.com",
+   "publisher": "Wise",
+   "date": "",
+   "title": "Wise official site"
+  },
+  "site_starling": {
+   "url": "https://www.starlingbank.com",
+   "publisher": "Starling Bank",
+   "date": "",
+   "title": "Starling Bank official site"
+  },
+  "site_robinhood": {
+   "url": "https://robinhood.com",
+   "publisher": "Robinhood",
+   "date": "",
+   "title": "Robinhood official site"
+  },
+  "site_interactive-brokers": {
+   "url": "https://www.interactivebrokers.com",
+   "publisher": "Interactive Brokers",
+   "date": "",
+   "title": "Interactive Brokers official site"
+  },
+  "site_etoro": {
+   "url": "https://www.etoro.com",
+   "publisher": "eToro",
+   "date": "",
+   "title": "eToro official site"
+  },
+  "site_webull": {
+   "url": "https://www.webull.com",
+   "publisher": "Webull",
+   "date": "",
+   "title": "Webull official site"
+  },
+  "site_public": {
+   "url": "https://public.com",
+   "publisher": "Public",
+   "date": "",
+   "title": "Public official site"
+  },
+  "site_trading-212": {
+   "url": "https://www.trading212.com",
+   "publisher": "Trading 212",
+   "date": "",
+   "title": "Trading 212 official site"
+  },
+  "site_coinbase": {
+   "url": "https://www.coinbase.com",
+   "publisher": "Coinbase",
+   "date": "",
+   "title": "Coinbase official site"
+  },
+  "site_kraken": {
+   "url": "https://www.kraken.com",
+   "publisher": "Kraken",
+   "date": "",
+   "title": "Kraken official site"
+  },
+  "site_binance": {
+   "url": "https://www.binance.com",
+   "publisher": "Binance",
+   "date": "",
+   "title": "Binance official site"
+  },
+  "site_bybit": {
+   "url": "https://www.bybit.com",
+   "publisher": "Bybit",
+   "date": "",
+   "title": "Bybit official site"
+  },
+  "site_okx": {
+   "url": "https://www.okx.com",
+   "publisher": "OKX",
+   "date": "",
+   "title": "OKX official site"
+  },
+  "site_klarna": {
+   "url": "https://www.klarna.com",
+   "publisher": "Klarna",
+   "date": "",
+   "title": "Klarna official site"
+  },
+  "site_affirm": {
+   "url": "https://www.affirm.com",
+   "publisher": "Affirm",
+   "date": "",
+   "title": "Affirm official site"
+  },
+  "site_afterpay": {
+   "url": "https://www.afterpay.com",
+   "publisher": "Afterpay",
+   "date": "",
+   "title": "Afterpay official site"
+  },
+  "site_zip": {
+   "url": "https://zip.co",
+   "publisher": "Zip",
+   "date": "",
+   "title": "Zip official site"
+  },
+  "site_upstart": {
+   "url": "https://www.upstart.com",
+   "publisher": "Upstart",
+   "date": "",
+   "title": "Upstart official site"
+  },
+  "site_lendingclub": {
+   "url": "https://www.lendingclub.com",
+   "publisher": "LendingClub",
+   "date": "",
+   "title": "LendingClub official site"
+  },
+  "site_pagaya": {
+   "url": "https://pagaya.com",
+   "publisher": "Pagaya",
+   "date": "",
+   "title": "Pagaya official site"
+  },
+  "site_figure": {
+   "url": "https://www.figure.com",
+   "publisher": "Figure Technology",
+   "date": "",
+   "title": "Figure Technology official site"
+  },
+  "site_betterment": {
+   "url": "https://www.betterment.com",
+   "publisher": "Betterment",
+   "date": "",
+   "title": "Betterment official site"
+  },
+  "site_wealthfront": {
+   "url": "https://www.wealthfront.com",
+   "publisher": "Wealthfront",
+   "date": "",
+   "title": "Wealthfront official site"
+  },
+  "site_acorns": {
+   "url": "https://www.acorns.com",
+   "publisher": "Acorns",
+   "date": "",
+   "title": "Acorns official site"
+  },
+  "site_moneybox": {
+   "url": "https://www.moneyboxapp.com",
+   "publisher": "Moneybox",
+   "date": "",
+   "title": "Moneybox official site"
+  },
+  "site_stash": {
+   "url": "https://www.stash.com",
+   "publisher": "Stash",
+   "date": "",
+   "title": "Stash official site"
+  },
+  "site_thought-machine": {
+   "url": "https://www.thoughtmachine.net",
+   "publisher": "Thought Machine",
+   "date": "",
+   "title": "Thought Machine official site"
+  },
+  "site_mambu": {
+   "url": "https://mambu.com",
+   "publisher": "Mambu",
+   "date": "",
+   "title": "Mambu official site"
+  },
+  "site_unit": {
+   "url": "https://www.unit.co",
+   "publisher": "Unit",
+   "date": "",
+   "title": "Unit official site"
+  },
+  "site_synctera": {
+   "url": "https://www.synctera.com",
+   "publisher": "Synctera",
+   "date": "",
+   "title": "Synctera official site"
+  },
+  "site_temenos": {
+   "url": "https://www.temenos.com",
+   "publisher": "Temenos",
+   "date": "",
+   "title": "Temenos official site"
+  },
+  "site_ncino": {
+   "url": "https://www.ncino.com",
+   "publisher": "nCino",
+   "date": "",
+   "title": "nCino official site"
+  },
+  "site_brex": {
+   "url": "https://www.brex.com",
+   "publisher": "Brex",
+   "date": "",
+   "title": "Brex official site"
+  },
+  "site_ramp": {
+   "url": "https://ramp.com",
+   "publisher": "Ramp",
+   "date": "",
+   "title": "Ramp official site"
+  },
+  "site_mercury": {
+   "url": "https://mercury.com",
+   "publisher": "Mercury",
+   "date": "",
+   "title": "Mercury official site"
+  },
+  "site_bill-com": {
+   "url": "https://www.bill.com",
+   "publisher": "Bill.com",
+   "date": "",
+   "title": "Bill.com official site"
+  },
+  "site_tide": {
+   "url": "https://www.tide.co",
+   "publisher": "Tide",
+   "date": "",
+   "title": "Tide official site"
+  },
+  "site_plaid": {
+   "url": "https://plaid.com",
+   "publisher": "Plaid",
+   "date": "",
+   "title": "Plaid official site"
+  },
+  "site_experian": {
+   "url": "https://www.experianplc.com",
+   "publisher": "Experian",
+   "date": "",
+   "title": "Experian official site"
+  },
+  "site_alloy": {
+   "url": "https://www.alloy.com",
+   "publisher": "Alloy",
+   "date": "",
+   "title": "Alloy official site"
+  },
+  "site_socure": {
+   "url": "https://www.socure.com",
+   "publisher": "Socure",
+   "date": "",
+   "title": "Socure official site"
+  },
+  "site_persona": {
+   "url": "https://withpersona.com",
+   "publisher": "Persona",
+   "date": "",
+   "title": "Persona official site"
+  },
+  "site_onfido": {
+   "url": "https://onfido.com",
+   "publisher": "Onfido",
+   "date": "",
+   "title": "Onfido official site"
+  },
+  "site_grab": {
+   "url": "https://www.grab.com",
+   "publisher": "Grab",
+   "date": "",
+   "title": "Grab official site"
+  },
+  "site_sea-seamoney": {
+   "url": "https://www.sea.com",
+   "publisher": "Sea",
+   "date": "",
+   "title": "Sea official site"
+  },
+  "site_mercado-pago": {
+   "url": "https://www.mercadopago.com",
+   "publisher": "Mercado Pago",
+   "date": "",
+   "title": "Mercado Pago official site"
+  },
+  "site_paytm": {
+   "url": "https://paytm.com",
+   "publisher": "Paytm",
+   "date": "",
+   "title": "Paytm official site"
+  },
+  "site_m-pesa": {
+   "url": "https://www.safaricom.co.ke",
+   "publisher": "M-Pesa",
+   "date": "",
+   "title": "M-Pesa official site"
+  }
+ }
+}

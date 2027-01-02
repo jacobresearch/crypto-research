@@ -1,0 +1,2566 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "Payments is the largest revenue pool in financial services, earned from card fees, account interest, cross-border and merchant services. Growth is slowing as instant payments and new rails cut fees.",
+  "figures": [
+   {
+    "label": "Global payments revenue, 2025",
+    "value": "~$2.0tn",
+    "note": "BCG definition",
+    "url": "https://www.bcg.com/publications/2026/global-payments-market-outlook-2030",
+    "publisher": "BCG"
+   },
+   {
+    "label": "Alternative estimate, 2025",
+    "value": "$2.6tn",
+    "note": "McKinsey, wider definition; +3% on 2024",
+    "url": "https://paymentsdive.com/news/payments-income-bolsters-banks/832378",
+    "publisher": "Payments Dive"
+   },
+   {
+    "label": "Stablecoin payments, 2025",
+    "value": "$390bn",
+    "note": "0.02% of global payments (McKinsey and Artemis)",
+    "url": "https://www.mckinsey.com/featured-insights/charts/stablecoins-find-their-niche",
+    "publisher": "McKinsey"
+   }
+  ],
+  "outlook": [
+   {
+    "text": "BCG expects payments revenue of about $2.6 trillion by 2030, growing about 5% a year.",
+    "url": "https://www.bcg.com/press/23september2026-global-payments-growth-slow",
+    "publisher": "BCG"
+   },
+   {
+    "text": "McKinsey expects payments revenue to reach about $3.2 trillion by 2030.",
+    "url": "https://paymentsdive.com/news/payments-income-bolsters-banks/832378",
+    "publisher": "Payments Dive"
+   }
+  ]
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "visa",
+   "name": "Visa",
+   "group": "Card networks",
+   "hq": "US",
+   "layers": [
+    "Card networks"
+   ],
+   "models": [],
+   "summary": "Visa runs the largest card network, earning fees on payments without taking credit risk.",
+   "aim": "Stay the network for all money movement.",
+   "products": [
+    {
+     "name": "Card network, Visa Direct",
+     "status": "Live",
+     "what": "Stay the network for all money movement."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Global acceptance"
+    ],
+    "w": [
+     "Fee regulation"
+    ],
+    "o": [
+     "Stablecoin settlement, agentic payments"
+    ],
+    "t": [
+     "Real-time payments"
+    ]
+   },
+   "sources": [
+    "site_visa"
+   ],
+   "updates": [],
+   "ticker": "V",
+   "aliases": [
+    "Visa"
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "mastercard",
+   "name": "Mastercard",
+   "group": "Card networks",
+   "hq": "US",
+   "layers": [
+    "Card networks"
+   ],
+   "models": [],
+   "summary": "Mastercard runs the second-largest card network plus data and security services.",
+   "aim": "Grow beyond cards into all flows.",
+   "products": [
+    {
+     "name": "Network, services",
+     "status": "Live",
+     "what": "Grow beyond cards into all flows."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Acceptance and services"
+    ],
+    "w": [
+     "Fee regulation"
+    ],
+    "o": [
+     "Agentic payments"
+    ],
+    "t": [
+     "A2A payments"
+    ]
+   },
+   "sources": [
+    "site_mastercard"
+   ],
+   "updates": [],
+   "ticker": "MA",
+   "aliases": [
+    "Mastercard"
+   ]
+  },
+  {
+   "num": "03",
+   "slug": "american-express",
+   "name": "American Express",
+   "group": "Card networks",
+   "hq": "US",
+   "layers": [
+    "Card networks"
+   ],
+   "models": [],
+   "summary": "American Express issues premium cards and runs its own network.",
+   "aim": "Serve premium spenders.",
+   "products": [
+    {
+     "name": "Cards and network",
+     "status": "Live",
+     "what": "Serve premium spenders."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Affluent customers"
+    ],
+    "w": [
+     "Narrower acceptance"
+    ],
+    "o": [
+     "Younger members"
+    ],
+    "t": [
+     "Credit cycles"
+    ]
+   },
+   "sources": [
+    "site_american-express"
+   ],
+   "updates": [],
+   "ticker": "AXP",
+   "aliases": [
+    "American Express"
+   ]
+  },
+  {
+   "num": "04",
+   "slug": "unionpay",
+   "name": "UnionPay",
+   "group": "Card networks",
+   "hq": "China",
+   "layers": [
+    "Card networks"
+   ],
+   "models": [],
+   "summary": "UnionPay is China's card network.",
+   "aim": "Serve Chinese cardholders worldwide.",
+   "products": [
+    {
+     "name": "Card network",
+     "status": "Live",
+     "what": "Serve Chinese cardholders worldwide."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "China scale"
+    ],
+    "w": [
+     "Wallets at home"
+    ],
+    "o": [
+     "Cross-border"
+    ],
+    "t": [
+     "Alipay and WeChat"
+    ]
+   },
+   "sources": [
+    "site_unionpay"
+   ],
+   "updates": [],
+   "aliases": [
+    "UnionPay"
+   ]
+  },
+  {
+   "num": "05",
+   "slug": "capital-one-discover",
+   "name": "Discover (Capital One)",
+   "group": "Card networks",
+   "hq": "US",
+   "layers": [
+    "Card networks"
+   ],
+   "models": [],
+   "summary": "Capital One bought Discover in 2025, gaining its own card network.",
+   "aim": "Move cards onto its network.",
+   "products": [
+    {
+     "name": "Discover network",
+     "status": "Live",
+     "what": "Move cards onto its network."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Owned network"
+    ],
+    "w": [
+     "Integration"
+    ],
+    "o": [
+     "Network migration"
+    ],
+    "t": [
+     "Visa and Mastercard"
+    ]
+   },
+   "sources": [
+    "site_capital-one-discover"
+   ],
+   "updates": [],
+   "ticker": "COF",
+   "aliases": [
+    "Discover (Capital One)"
+   ]
+  },
+  {
+   "num": "06",
+   "slug": "fiserv",
+   "name": "Fiserv",
+   "group": "Merchant acquirers and processors",
+   "hq": "US",
+   "layers": [
+    "Merchant acquirers and processors"
+   ],
+   "models": [],
+   "summary": "Fiserv processes payments for banks and merchants and owns Clover.",
+   "aim": "Serve banks and merchants.",
+   "products": [
+    {
+     "name": "Clover, processing",
+     "status": "Live",
+     "what": "Serve banks and merchants."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank relationships"
+    ],
+    "w": [
+     "Clover slowdown"
+    ],
+    "o": [
+     "Reset plan"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_fiserv"
+   ],
+   "updates": [],
+   "aliases": [
+    "Fiserv"
+   ]
+  },
+  {
+   "num": "07",
+   "slug": "global-payments",
+   "name": "Global Payments (Worldpay)",
+   "group": "Merchant acquirers and processors",
+   "hq": "US",
+   "layers": [
+    "Merchant acquirers and processors"
+   ],
+   "models": [],
+   "summary": "Global Payments is combining with Worldpay in a deal announced in 2025, while selling its issuer business.",
+   "aim": "Focus on merchant payments.",
+   "products": [
+    {
+     "name": "Merchant acquiring",
+     "status": "Live",
+     "what": "Focus on merchant payments."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Integration risk"
+    ],
+    "o": [
+     "Worldpay deal"
+    ],
+    "t": [
+     "Stripe and Adyen"
+    ]
+   },
+   "sources": [
+    "site_global-payments"
+   ],
+   "updates": [],
+   "ticker": "GPN",
+   "aliases": [
+    "Global Payments (Worldpay)"
+   ]
+  },
+  {
+   "num": "08",
+   "slug": "nexi",
+   "name": "Nexi",
+   "group": "Merchant acquirers and processors",
+   "hq": "Italy",
+   "layers": [
+    "Merchant acquirers and processors"
+   ],
+   "models": [],
+   "summary": "Nexi is Europe's largest merchant acquirer.",
+   "aim": "Lead European acquiring.",
+   "products": [
+    {
+     "name": "Acquiring",
+     "status": "Live",
+     "what": "Lead European acquiring."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "European scale"
+    ],
+    "w": [
+     "Slow growth"
+    ],
+    "o": [
+     "SMBs"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_nexi"
+   ],
+   "updates": [],
+   "aliases": [
+    "Nexi"
+   ]
+  },
+  {
+   "num": "09",
+   "slug": "worldline",
+   "name": "Worldline",
+   "group": "Merchant acquirers and processors",
+   "hq": "France",
+   "layers": [
+    "Merchant acquirers and processors"
+   ],
+   "models": [],
+   "summary": "Worldline processes payments in Europe and is restructuring.",
+   "aim": "Restore growth.",
+   "products": [
+    {
+     "name": "Acquiring",
+     "status": "Live",
+     "what": "Restore growth."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Footprint"
+    ],
+    "w": [
+     "Losses"
+    ],
+    "o": [
+     "Disposals"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_worldline"
+   ],
+   "updates": [],
+   "aliases": [
+    "Worldline"
+   ]
+  },
+  {
+   "num": "10",
+   "slug": "elavon",
+   "name": "Elavon (U.S. Bank)",
+   "group": "Merchant acquirers and processors",
+   "hq": "US",
+   "layers": [
+    "Merchant acquirers and processors"
+   ],
+   "models": [],
+   "summary": "Elavon is U.S. Bank's merchant acquirer.",
+   "aim": "Serve merchants through banks.",
+   "products": [
+    {
+     "name": "Acquiring",
+     "status": "Live",
+     "what": "Serve merchants through banks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank backing"
+    ],
+    "w": [
+     "Slower tech"
+    ],
+    "o": [
+     "Bank cross-sell"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_elavon"
+   ],
+   "updates": [],
+   "aliases": [
+    "Elavon (U.S. Bank)"
+   ]
+  },
+  {
+   "num": "11",
+   "slug": "stripe",
+   "name": "Stripe",
+   "group": "Online payment platforms",
+   "hq": "US",
+   "layers": [
+    "Online payment platforms"
+   ],
+   "models": [],
+   "summary": "Stripe processes online payments for internet businesses and owns Bridge and Privy for stablecoins.",
+   "aim": "Build the economic infrastructure of the internet.",
+   "products": [
+    {
+     "name": "Payments, Bridge, Tempo",
+     "status": "Live",
+     "what": "Build the economic infrastructure of the internet."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer base"
+    ],
+    "w": [
+     "Private"
+    ],
+    "o": [
+     "Stablecoins and agents"
+    ],
+    "t": [
+     "Adyen"
+    ]
+   },
+   "sources": [
+    "site_stripe"
+   ],
+   "updates": [],
+   "aliases": [
+    "Stripe"
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "adyen",
+   "name": "Adyen",
+   "group": "Online payment platforms",
+   "hq": "Netherlands",
+   "layers": [
+    "Online payment platforms"
+   ],
+   "models": [],
+   "summary": "Adyen is a single global payment platform for large merchants.",
+   "aim": "Serve the largest merchants.",
+   "products": [
+    {
+     "name": "Unified commerce",
+     "status": "Live",
+     "what": "Serve the largest merchants."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Single platform"
+    ],
+    "w": [
+     "Price pressure"
+    ],
+    "o": [
+     "US growth"
+    ],
+    "t": [
+     "Stripe"
+    ]
+   },
+   "sources": [
+    "site_adyen"
+   ],
+   "updates": [],
+   "aliases": [
+    "Adyen"
+   ]
+  },
+  {
+   "num": "13",
+   "slug": "paypal",
+   "name": "PayPal",
+   "group": "Online payment platforms",
+   "hq": "US",
+   "layers": [
+    "Online payment platforms"
+   ],
+   "models": [],
+   "summary": "PayPal runs online checkout, Venmo and Braintree, and issues the PYUSD stablecoin.",
+   "aim": "Regain growth in checkout.",
+   "products": [
+    {
+     "name": "Checkout, Venmo, PYUSD",
+     "status": "Live",
+     "what": "Regain growth in checkout."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Brand"
+    ],
+    "w": [
+     "Share loss"
+    ],
+    "o": [
+     "Venmo monetisation"
+    ],
+    "t": [
+     "Apple Pay"
+    ]
+   },
+   "sources": [
+    "site_paypal"
+   ],
+   "updates": [],
+   "ticker": "PYPL",
+   "aliases": [
+    "PayPal"
+   ]
+  },
+  {
+   "num": "14",
+   "slug": "checkout-com",
+   "name": "Checkout.com",
+   "group": "Online payment platforms",
+   "hq": "UK",
+   "layers": [
+    "Online payment platforms"
+   ],
+   "models": [],
+   "summary": "Checkout.com processes online payments for large merchants.",
+   "aim": "Serve enterprise merchants.",
+   "products": [
+    {
+     "name": "Payments",
+     "status": "Live",
+     "what": "Serve enterprise merchants."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Enterprise clients"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Stablecoin settlement"
+    ],
+    "t": [
+     "Stripe and Adyen"
+    ]
+   },
+   "sources": [
+    "site_checkout-com"
+   ],
+   "updates": [],
+   "aliases": [
+    "Checkout.com"
+   ]
+  },
+  {
+   "num": "15",
+   "slug": "block",
+   "name": "Block",
+   "group": "Online payment platforms",
+   "hq": "US",
+   "layers": [
+    "Online payment platforms"
+   ],
+   "models": [],
+   "summary": "Block runs Square for merchants and Cash App for consumers.",
+   "aim": "Build bitcoin-friendly finance.",
+   "products": [
+    {
+     "name": "Square, Cash App",
+     "status": "Live",
+     "what": "Build bitcoin-friendly finance."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Two networks"
+    ],
+    "w": [
+     "Slower growth"
+    ],
+    "o": [
+     "Cash App lending"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_block"
+   ],
+   "updates": [],
+   "ticker": "XYZ",
+   "aliases": [
+    "Block"
+   ]
+  },
+  {
+   "num": "16",
+   "slug": "shopify-payments",
+   "name": "Shopify Payments",
+   "group": "Online payment platforms",
+   "hq": "Canada",
+   "layers": [
+    "Online payment platforms"
+   ],
+   "models": [],
+   "summary": "Shopify Payments processes payments for Shopify merchants.",
+   "aim": "Power commerce payments.",
+   "products": [
+    {
+     "name": "Shopify Payments",
+     "status": "Live",
+     "what": "Power commerce payments."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Merchant base"
+    ],
+    "w": [
+     "Reliance on Stripe"
+    ],
+    "o": [
+     "Stablecoin checkout"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_shopify-payments"
+   ],
+   "updates": [],
+   "ticker": "SHOP",
+   "aliases": [
+    "Shopify Payments"
+   ]
+  },
+  {
+   "num": "17",
+   "slug": "apple-pay",
+   "name": "Apple Pay",
+   "group": "Wallets",
+   "hq": "US",
+   "layers": [
+    "Wallets"
+   ],
+   "models": [],
+   "summary": "Apple Pay is the leading mobile wallet in many Western markets.",
+   "aim": "Keep payments on the iPhone.",
+   "products": [
+    {
+     "name": "Wallet",
+     "status": "Live",
+     "what": "Keep payments on the iPhone."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "iPhone base"
+    ],
+    "w": [
+     "NFC access rules"
+    ],
+    "o": [
+     "Pay Later features"
+    ],
+    "t": [
+     "Regulation"
+    ]
+   },
+   "sources": [
+    "site_apple-pay"
+   ],
+   "updates": [],
+   "ticker": "AAPL",
+   "aliases": [
+    "Apple Pay"
+   ]
+  },
+  {
+   "num": "18",
+   "slug": "google-pay",
+   "name": "Google Pay",
+   "group": "Wallets",
+   "hq": "US",
+   "layers": [
+    "Wallets"
+   ],
+   "models": [],
+   "summary": "Google Pay is Google's wallet for Android and the web.",
+   "aim": "Simplify checkout.",
+   "products": [
+    {
+     "name": "Wallet",
+     "status": "Live",
+     "what": "Simplify checkout."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Android base"
+    ],
+    "w": [
+     "Fragmented"
+    ],
+    "o": [
+     "UPI in India"
+    ],
+    "t": [
+     "Apple"
+    ]
+   },
+   "sources": [
+    "site_google-pay"
+   ],
+   "updates": [],
+   "ticker": "GOOGL",
+   "aliases": [
+    "Google Pay"
+   ]
+  },
+  {
+   "num": "19",
+   "slug": "alipay",
+   "name": "Alipay (Ant Group)",
+   "group": "Wallets",
+   "hq": "China",
+   "layers": [
+    "Wallets"
+   ],
+   "models": [],
+   "summary": "Alipay, run by Ant Group, is one of China's two big payment apps.",
+   "aim": "Serve China's consumers.",
+   "products": [
+    {
+     "name": "Wallet",
+     "status": "Live",
+     "what": "Serve China's consumers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Scale"
+    ],
+    "w": [
+     "Regulation"
+    ],
+    "o": [
+     "Cross-border"
+    ],
+    "t": [
+     "WeChat Pay"
+    ]
+   },
+   "sources": [
+    "site_alipay"
+   ],
+   "updates": [],
+   "aliases": [
+    "Alipay (Ant Group)"
+   ]
+  },
+  {
+   "num": "20",
+   "slug": "wechat-pay",
+   "name": "WeChat Pay (Tencent)",
+   "group": "Wallets",
+   "hq": "China",
+   "layers": [
+    "Wallets"
+   ],
+   "models": [],
+   "summary": "WeChat Pay is built into Tencent's WeChat.",
+   "aim": "Pay inside WeChat.",
+   "products": [
+    {
+     "name": "Wallet",
+     "status": "Live",
+     "what": "Pay inside WeChat."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "WeChat users"
+    ],
+    "w": [
+     "Regulation"
+    ],
+    "o": [
+     "Tourists"
+    ],
+    "t": [
+     "Alipay"
+    ]
+   },
+   "sources": [
+    "site_wechat-pay"
+   ],
+   "updates": [],
+   "aliases": [
+    "WeChat Pay (Tencent)"
+   ]
+  },
+  {
+   "num": "21",
+   "slug": "pix",
+   "name": "Pix (Banco Central do Brasil)",
+   "group": "Real-time and account-to-account",
+   "hq": "Brazil",
+   "layers": [
+    "Real-time and account-to-account"
+   ],
+   "models": [],
+   "summary": "Pix is Brazil's central-bank instant payment system.",
+   "aim": "Make payments instant and free.",
+   "products": [
+    {
+     "name": "Instant payments",
+     "status": "Live",
+     "what": "Make payments instant and free."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Mass adoption"
+    ],
+    "w": [
+     "Fraud"
+    ],
+    "o": [
+     "Installments"
+    ],
+    "t": [
+     "Card displacement"
+    ]
+   },
+   "sources": [
+    "site_pix"
+   ],
+   "updates": [],
+   "aliases": [
+    "Pix (Banco Central do Brasil)"
+   ]
+  },
+  {
+   "num": "22",
+   "slug": "upi",
+   "name": "UPI (NPCI)",
+   "group": "Real-time and account-to-account",
+   "hq": "India",
+   "layers": [
+    "Real-time and account-to-account"
+   ],
+   "models": [],
+   "summary": "UPI is India's real-time payment network, run by NPCI.",
+   "aim": "Digitise India's payments.",
+   "products": [
+    {
+     "name": "UPI",
+     "status": "Live",
+     "what": "Digitise India's payments."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Huge volumes"
+    ],
+    "w": [
+     "No merchant fees"
+    ],
+    "o": [
+     "Credit on UPI"
+    ],
+    "t": [
+     "Concentration"
+    ]
+   },
+   "sources": [
+    "site_upi"
+   ],
+   "updates": [],
+   "aliases": [
+    "UPI (NPCI)"
+   ]
+  },
+  {
+   "num": "23",
+   "slug": "fednow",
+   "name": "FedNow",
+   "group": "Real-time and account-to-account",
+   "hq": "US",
+   "layers": [
+    "Real-time and account-to-account"
+   ],
+   "models": [],
+   "summary": "FedNow is the Federal Reserve's instant payment service.",
+   "aim": "Bring instant payments to US banks.",
+   "products": [
+    {
+     "name": "Instant payments",
+     "status": "Live",
+     "what": "Bring instant payments to US banks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Fed backing"
+    ],
+    "w": [
+     "Slow adoption"
+    ],
+    "o": [
+     "Bank uptake"
+    ],
+    "t": [
+     "RTP network"
+    ]
+   },
+   "sources": [
+    "site_fednow"
+   ],
+   "updates": [],
+   "aliases": [
+    "FedNow"
+   ]
+  },
+  {
+   "num": "24",
+   "slug": "zelle",
+   "name": "Zelle (Early Warning)",
+   "group": "Real-time and account-to-account",
+   "hq": "US",
+   "layers": [
+    "Real-time and account-to-account"
+   ],
+   "models": [],
+   "summary": "Zelle is a bank-owned US person-to-person payment network.",
+   "aim": "Keep P2P with banks.",
+   "products": [
+    {
+     "name": "P2P payments",
+     "status": "Live",
+     "what": "Keep P2P with banks."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank distribution"
+    ],
+    "w": [
+     "Scam concerns"
+    ],
+    "o": [
+     "Business payments"
+    ],
+    "t": [
+     "Venmo"
+    ]
+   },
+   "sources": [
+    "site_zelle"
+   ],
+   "updates": [],
+   "aliases": [
+    "Zelle (Early Warning)"
+   ]
+  },
+  {
+   "num": "25",
+   "slug": "truelayer",
+   "name": "TrueLayer",
+   "group": "Real-time and account-to-account",
+   "hq": "UK",
+   "layers": [
+    "Real-time and account-to-account"
+   ],
+   "models": [],
+   "summary": "TrueLayer offers open-banking payments in the UK and Europe.",
+   "aim": "Make pay-by-bank mainstream.",
+   "products": [
+    {
+     "name": "Pay by bank",
+     "status": "Live",
+     "what": "Make pay-by-bank mainstream."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Coverage"
+    ],
+    "w": [
+     "Adoption"
+    ],
+    "o": [
+     "Variable recurring payments"
+    ],
+    "t": [
+     "Cards"
+    ]
+   },
+   "sources": [
+    "site_truelayer"
+   ],
+   "updates": [],
+   "aliases": [
+    "TrueLayer"
+   ]
+  },
+  {
+   "num": "26",
+   "slug": "tink",
+   "name": "Tink (Visa)",
+   "group": "Real-time and account-to-account",
+   "hq": "Sweden",
+   "layers": [
+    "Real-time and account-to-account"
+   ],
+   "models": [],
+   "summary": "Tink, owned by Visa, provides open-banking data and payments.",
+   "aim": "Power open banking.",
+   "products": [
+    {
+     "name": "Open banking",
+     "status": "Live",
+     "what": "Power open banking."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Visa backing"
+    ],
+    "w": [
+     "Adoption"
+    ],
+    "o": [
+     "Pay by bank"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_tink"
+   ],
+   "updates": [],
+   "aliases": [
+    "Tink (Visa)"
+   ]
+  },
+  {
+   "num": "27",
+   "slug": "remitly",
+   "name": "Remitly",
+   "group": "Cross-border and remittance",
+   "hq": "US",
+   "layers": [
+    "Cross-border and remittance"
+   ],
+   "models": [],
+   "summary": "Remitly sends money home for migrants via its app.",
+   "aim": "Digitise remittances.",
+   "products": [
+    {
+     "name": "Remittances",
+     "status": "Live",
+     "what": "Digitise remittances."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Growth"
+    ],
+    "w": [
+     "Pricing"
+    ],
+    "o": [
+     "Stablecoins"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_remitly"
+   ],
+   "updates": [],
+   "ticker": "RELY",
+   "aliases": [
+    "Remitly"
+   ]
+  },
+  {
+   "num": "28",
+   "slug": "western-union",
+   "name": "Western Union",
+   "group": "Cross-border and remittance",
+   "hq": "US",
+   "layers": [
+    "Cross-border and remittance"
+   ],
+   "models": [],
+   "summary": "Western Union is the largest legacy remittance company and plans a stablecoin.",
+   "aim": "Defend remittances.",
+   "products": [
+    {
+     "name": "Remittances",
+     "status": "Live",
+     "what": "Defend remittances."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Network"
+    ],
+    "w": [
+     "Decline"
+    ],
+    "o": [
+     "USDPT stablecoin"
+    ],
+    "t": [
+     "Digital rivals"
+    ]
+   },
+   "sources": [
+    "site_western-union"
+   ],
+   "updates": [],
+   "ticker": "WU",
+   "aliases": [
+    "Western Union"
+   ]
+  },
+  {
+   "num": "29",
+   "slug": "ripple",
+   "name": "Ripple",
+   "group": "Cross-border and remittance",
+   "hq": "US",
+   "layers": [
+    "Cross-border and remittance"
+   ],
+   "models": [],
+   "summary": "Ripple offers cross-border payments, custody and the RLUSD stablecoin.",
+   "aim": "Move value across borders.",
+   "products": [
+    {
+     "name": "Ripple Payments, RLUSD",
+     "status": "Live",
+     "what": "Move value across borders."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank network"
+    ],
+    "w": [
+     "XRP dependence"
+    ],
+    "o": [
+     "Stablecoin payments"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_ripple"
+   ],
+   "updates": [],
+   "aliases": [
+    "Ripple"
+   ]
+  },
+  {
+   "num": "30",
+   "slug": "airwallex",
+   "name": "Airwallex",
+   "group": "Cross-border and remittance",
+   "hq": "Singapore / Australia",
+   "layers": [
+    "Cross-border and remittance"
+   ],
+   "models": [],
+   "summary": "Airwallex offers global business accounts and payments.",
+   "aim": "Serve cross-border businesses.",
+   "products": [
+    {
+     "name": "Business accounts",
+     "status": "Live",
+     "what": "Serve cross-border businesses."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Licences"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "US growth"
+    ],
+    "t": [
+     "Wise"
+    ]
+   },
+   "sources": [
+    "site_airwallex"
+   ],
+   "updates": [],
+   "aliases": [
+    "Airwallex"
+   ]
+  },
+  {
+   "num": "31",
+   "slug": "dlocal",
+   "name": "dLocal",
+   "group": "Cross-border and remittance",
+   "hq": "Uruguay",
+   "layers": [
+    "Cross-border and remittance"
+   ],
+   "models": [],
+   "summary": "dLocal processes payments for global merchants in emerging markets.",
+   "aim": "Connect merchants to emerging markets.",
+   "products": [
+    {
+     "name": "Payments",
+     "status": "Live",
+     "what": "Connect merchants to emerging markets."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Local methods"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_dlocal"
+   ],
+   "updates": [],
+   "ticker": "DLO",
+   "aliases": [
+    "dLocal"
+   ]
+  },
+  {
+   "num": "32",
+   "slug": "marqeta",
+   "name": "Marqeta",
+   "group": "Card issuing and processing",
+   "hq": "US",
+   "layers": [
+    "Card issuing and processing"
+   ],
+   "models": [],
+   "summary": "Marqeta processes cards for fintechs such as Block.",
+   "aim": "Power modern card programmes.",
+   "products": [
+    {
+     "name": "Issuer processing",
+     "status": "Live",
+     "what": "Power modern card programmes."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Clients"
+    ],
+    "w": [
+     "Concentration"
+    ],
+    "o": [
+     "Europe"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_marqeta"
+   ],
+   "updates": [],
+   "ticker": "MQ",
+   "aliases": [
+    "Marqeta"
+   ]
+  },
+  {
+   "num": "33",
+   "slug": "lithic",
+   "name": "Lithic",
+   "group": "Card issuing and processing",
+   "hq": "US",
+   "layers": [
+    "Card issuing and processing"
+   ],
+   "models": [],
+   "summary": "Lithic offers card-issuing APIs.",
+   "aim": "Simplify card issuing.",
+   "products": [
+    {
+     "name": "Card APIs",
+     "status": "Live",
+     "what": "Simplify card issuing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Developer tools"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_lithic"
+   ],
+   "updates": [],
+   "aliases": [
+    "Lithic"
+   ]
+  },
+  {
+   "num": "34",
+   "slug": "galileo",
+   "name": "Galileo (SoFi)",
+   "group": "Card issuing and processing",
+   "hq": "US",
+   "layers": [
+    "Card issuing and processing"
+   ],
+   "models": [],
+   "summary": "Galileo is SoFi's issuer processing platform.",
+   "aim": "Serve fintech card programmes.",
+   "products": [
+    {
+     "name": "Processing",
+     "status": "Live",
+     "what": "Serve fintech card programmes."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "SoFi backing"
+    ],
+    "w": [
+     "Client losses"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_galileo"
+   ],
+   "updates": [],
+   "ticker": "SOFI",
+   "aliases": [
+    "Galileo (SoFi)"
+   ]
+  },
+  {
+   "num": "35",
+   "slug": "highnote",
+   "name": "Highnote",
+   "group": "Card issuing and processing",
+   "hq": "US",
+   "layers": [
+    "Card issuing and processing"
+   ],
+   "models": [],
+   "summary": "Highnote offers card issuing and processing.",
+   "aim": "Modernise card issuing.",
+   "products": [
+    {
+     "name": "Issuing platform",
+     "status": "Live",
+     "what": "Modernise card issuing."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Modern stack"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_highnote"
+   ],
+   "updates": [],
+   "aliases": [
+    "Highnote"
+   ]
+  },
+  {
+   "num": "36",
+   "slug": "thredd",
+   "name": "Thredd",
+   "group": "Card issuing and processing",
+   "hq": "UK",
+   "layers": [
+    "Card issuing and processing"
+   ],
+   "models": [],
+   "summary": "Thredd processes cards for fintechs in Europe.",
+   "aim": "Serve European fintech issuers.",
+   "products": [
+    {
+     "name": "Processing",
+     "status": "Live",
+     "what": "Serve European fintech issuers."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Clients"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_thredd"
+   ],
+   "updates": [],
+   "aliases": [
+    "Thredd"
+   ]
+  },
+  {
+   "num": "37",
+   "slug": "avidxchange",
+   "name": "AvidXchange",
+   "group": "Business payments and AP",
+   "hq": "US",
+   "layers": [
+    "Business payments and AP"
+   ],
+   "models": [],
+   "summary": "AvidXchange automates accounts payable for mid-size firms and was taken private in 2025.",
+   "aim": "Digitise B2B payments.",
+   "products": [
+    {
+     "name": "AP automation",
+     "status": "Live",
+     "what": "Digitise B2B payments."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Supplier network"
+    ],
+    "w": [
+     "Private"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_avidxchange"
+   ],
+   "updates": [],
+   "aliases": [
+    "AvidXchange"
+   ]
+  },
+  {
+   "num": "38",
+   "slug": "corpay",
+   "name": "Corpay",
+   "group": "Business payments and AP",
+   "hq": "US",
+   "layers": [
+    "Business payments and AP"
+   ],
+   "models": [],
+   "summary": "Corpay provides business payments, fuel cards and cross-border services.",
+   "aim": "Control business spending.",
+   "products": [
+    {
+     "name": "Payments, cards",
+     "status": "Live",
+     "what": "Control business spending."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Profitability"
+    ],
+    "w": [
+     "Legacy fuel"
+    ],
+    "o": [
+     "Cross-border"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_corpay"
+   ],
+   "updates": [],
+   "ticker": "CPAY",
+   "aliases": [
+    "Corpay"
+   ]
+  },
+  {
+   "num": "39",
+   "slug": "flywire",
+   "name": "Flywire",
+   "group": "Business payments and AP",
+   "hq": "US",
+   "layers": [
+    "Business payments and AP"
+   ],
+   "models": [],
+   "summary": "Flywire handles international payments for universities, hospitals and travel.",
+   "aim": "Handle complex payments.",
+   "products": [
+    {
+     "name": "Vertical payments",
+     "status": "Live",
+     "what": "Handle complex payments."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Niches"
+    ],
+    "w": [
+     "Visa policy exposure"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_flywire"
+   ],
+   "updates": [],
+   "ticker": "FLYW",
+   "aliases": [
+    "Flywire"
+   ]
+  },
+  {
+   "num": "40",
+   "slug": "payoneer",
+   "name": "Payoneer",
+   "group": "Business payments and AP",
+   "hq": "US",
+   "layers": [
+    "Business payments and AP"
+   ],
+   "models": [],
+   "summary": "Payoneer pays cross-border sellers and freelancers.",
+   "aim": "Serve global SMBs.",
+   "products": [
+    {
+     "name": "Accounts, payouts",
+     "status": "Live",
+     "what": "Serve global SMBs."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Reach"
+    ],
+    "w": [
+     "Pricing"
+    ],
+    "o": [
+     "SMB services"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_payoneer"
+   ],
+   "updates": [],
+   "ticker": "PAYO",
+   "aliases": [
+    "Payoneer"
+   ]
+  },
+  {
+   "num": "41",
+   "slug": "circle",
+   "name": "Circle",
+   "group": "Stablecoin and crypto payments",
+   "hq": "US",
+   "layers": [
+    "Stablecoin and crypto payments"
+   ],
+   "models": [],
+   "summary": "Circle issues USDC and runs payments and Arc; see its full business analysis.",
+   "aim": "Make USDC the internet dollar.",
+   "products": [
+    {
+     "name": "USDC, CPN",
+     "status": "Live",
+     "what": "Make USDC the internet dollar."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulated issuer"
+    ],
+    "w": [
+     "Rate sensitivity"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Tether"
+    ]
+   },
+   "sources": [
+    "site_circle"
+   ],
+   "updates": [],
+   "ticker": "CRCL",
+   "aliases": [
+    "Circle"
+   ]
+  },
+  {
+   "num": "42",
+   "slug": "bridge",
+   "name": "Bridge (Stripe)",
+   "group": "Stablecoin and crypto payments",
+   "hq": "US",
+   "layers": [
+    "Stablecoin and crypto payments"
+   ],
+   "models": [],
+   "summary": "Bridge, owned by Stripe, lets companies issue and move stablecoins.",
+   "aim": "Power stablecoin payments.",
+   "products": [
+    {
+     "name": "Stablecoin APIs",
+     "status": "Live",
+     "what": "Power stablecoin payments."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Stripe backing"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Issuance"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_bridge"
+   ],
+   "updates": [],
+   "aliases": [
+    "Bridge (Stripe)"
+   ]
+  },
+  {
+   "num": "43",
+   "slug": "bvnk",
+   "name": "BVNK",
+   "group": "Stablecoin and crypto payments",
+   "hq": "UK",
+   "layers": [
+    "Stablecoin and crypto payments"
+   ],
+   "models": [],
+   "summary": "BVNK provides stablecoin payment infrastructure.",
+   "aim": "Move money with stablecoins.",
+   "products": [
+    {
+     "name": "Stablecoin rails",
+     "status": "Live",
+     "what": "Move money with stablecoins."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Clients"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_bvnk"
+   ],
+   "updates": [],
+   "aliases": [
+    "BVNK"
+   ]
+  },
+  {
+   "num": "44",
+   "slug": "bitpay",
+   "name": "BitPay",
+   "group": "Stablecoin and crypto payments",
+   "hq": "US",
+   "layers": [
+    "Stablecoin and crypto payments"
+   ],
+   "models": [],
+   "summary": "BitPay processes crypto payments for merchants.",
+   "aim": "Enable crypto checkout.",
+   "products": [
+    {
+     "name": "Crypto payments",
+     "status": "Live",
+     "what": "Enable crypto checkout."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Experience"
+    ],
+    "w": [
+     "Low usage"
+    ],
+    "o": [
+     "Stablecoins"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_bitpay"
+   ],
+   "updates": [],
+   "aliases": [
+    "BitPay"
+   ]
+  },
+  {
+   "num": "45",
+   "slug": "coinbase-payments",
+   "name": "Coinbase Payments",
+   "group": "Stablecoin and crypto payments",
+   "hq": "US",
+   "layers": [
+    "Stablecoin and crypto payments"
+   ],
+   "models": [],
+   "summary": "Coinbase Payments lets merchants accept USDC on Base.",
+   "aim": "Bring stablecoins to checkout.",
+   "products": [
+    {
+     "name": "Stablecoin checkout",
+     "status": "Live",
+     "what": "Bring stablecoins to checkout."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Base network"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Shopify"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_coinbase-payments"
+   ],
+   "updates": [],
+   "ticker": "COIN",
+   "aliases": [
+    "Coinbase Payments"
+   ]
+  },
+  {
+   "num": "46",
+   "slug": "forter",
+   "name": "Forter",
+   "group": "Fraud, risk and tokens",
+   "hq": "US",
+   "layers": [
+    "Fraud, risk and tokens"
+   ],
+   "models": [],
+   "summary": "Forter provides fraud prevention for online merchants.",
+   "aim": "Stop online fraud.",
+   "products": [
+    {
+     "name": "Fraud platform",
+     "status": "Live",
+     "what": "Stop online fraud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Network data"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "Agentic commerce"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_forter"
+   ],
+   "updates": [],
+   "aliases": [
+    "Forter"
+   ]
+  },
+  {
+   "num": "47",
+   "slug": "riskified",
+   "name": "Riskified",
+   "group": "Fraud, risk and tokens",
+   "hq": "Israel",
+   "layers": [
+    "Fraud, risk and tokens"
+   ],
+   "models": [],
+   "summary": "Riskified guarantees e-commerce orders against fraud.",
+   "aim": "Approve more orders.",
+   "products": [
+    {
+     "name": "Chargeback guarantee",
+     "status": "Live",
+     "what": "Approve more orders."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Model"
+    ],
+    "w": [
+     "Slow growth"
+    ],
+    "o": [
+     "Policy tools"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_riskified"
+   ],
+   "updates": [],
+   "ticker": "RSKD",
+   "aliases": [
+    "Riskified"
+   ]
+  },
+  {
+   "num": "48",
+   "slug": "sift",
+   "name": "Sift",
+   "group": "Fraud, risk and tokens",
+   "hq": "US",
+   "layers": [
+    "Fraud, risk and tokens"
+   ],
+   "models": [],
+   "summary": "Sift provides AI fraud detection.",
+   "aim": "Prevent digital fraud.",
+   "products": [
+    {
+     "name": "Fraud platform",
+     "status": "Live",
+     "what": "Prevent digital fraud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Data"
+    ],
+    "w": [
+     "Competition"
+    ],
+    "o": [
+     "AI fraud"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_sift"
+   ],
+   "updates": [],
+   "aliases": [
+    "Sift"
+   ]
+  },
+  {
+   "num": "49",
+   "slug": "featurespace",
+   "name": "Featurespace (Visa)",
+   "group": "Fraud, risk and tokens",
+   "hq": "UK",
+   "layers": [
+    "Fraud, risk and tokens"
+   ],
+   "models": [],
+   "summary": "Featurespace, owned by Visa, detects financial crime with machine learning.",
+   "aim": "Detect fraud in real time.",
+   "products": [
+    {
+     "name": "ARIC",
+     "status": "Live",
+     "what": "Detect fraud in real time."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Visa backing"
+    ],
+    "w": [
+     "Integration"
+    ],
+    "o": [
+     "Real-time payments"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_featurespace"
+   ],
+   "updates": [],
+   "aliases": [
+    "Featurespace (Visa)"
+   ]
+  },
+  {
+   "num": "50",
+   "slug": "sardine",
+   "name": "Sardine",
+   "group": "Fraud, risk and tokens",
+   "hq": "US",
+   "layers": [
+    "Fraud, risk and tokens"
+   ],
+   "models": [],
+   "summary": "Sardine offers fraud and compliance tools for fintechs and crypto.",
+   "aim": "Stop payment fraud.",
+   "products": [
+    {
+     "name": "Risk platform",
+     "status": "Live",
+     "what": "Stop payment fraud."
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Crypto expertise"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Growth"
+    ],
+    "t": [
+     "Rivals"
+    ]
+   },
+   "sources": [
+    "site_sardine"
+   ],
+   "updates": [],
+   "aliases": [
+    "Sardine"
+   ]
+  }
+ ],
+ "sources": {
+  "site_visa": {
+   "url": "https://www.visa.com",
+   "publisher": "Visa",
+   "date": "",
+   "title": "Visa official site"
+  },
+  "site_mastercard": {
+   "url": "https://www.mastercard.com",
+   "publisher": "Mastercard",
+   "date": "",
+   "title": "Mastercard official site"
+  },
+  "site_american-express": {
+   "url": "https://www.americanexpress.com",
+   "publisher": "American Express",
+   "date": "",
+   "title": "American Express official site"
+  },
+  "site_unionpay": {
+   "url": "https://www.unionpayintl.com",
+   "publisher": "UnionPay",
+   "date": "",
+   "title": "UnionPay official site"
+  },
+  "site_capital-one-discover": {
+   "url": "https://www.capitalone.com",
+   "publisher": "Discover",
+   "date": "",
+   "title": "Discover official site"
+  },
+  "site_fiserv": {
+   "url": "https://www.fiserv.com",
+   "publisher": "Fiserv",
+   "date": "",
+   "title": "Fiserv official site"
+  },
+  "site_global-payments": {
+   "url": "https://www.globalpayments.com",
+   "publisher": "Global Payments",
+   "date": "",
+   "title": "Global Payments official site"
+  },
+  "site_nexi": {
+   "url": "https://www.nexi.it",
+   "publisher": "Nexi",
+   "date": "",
+   "title": "Nexi official site"
+  },
+  "site_worldline": {
+   "url": "https://worldline.com",
+   "publisher": "Worldline",
+   "date": "",
+   "title": "Worldline official site"
+  },
+  "site_elavon": {
+   "url": "https://www.elavon.com",
+   "publisher": "Elavon",
+   "date": "",
+   "title": "Elavon official site"
+  },
+  "site_stripe": {
+   "url": "https://stripe.com",
+   "publisher": "Stripe",
+   "date": "",
+   "title": "Stripe official site"
+  },
+  "site_adyen": {
+   "url": "https://www.adyen.com",
+   "publisher": "Adyen",
+   "date": "",
+   "title": "Adyen official site"
+  },
+  "site_paypal": {
+   "url": "https://www.paypal.com",
+   "publisher": "PayPal",
+   "date": "",
+   "title": "PayPal official site"
+  },
+  "site_checkout-com": {
+   "url": "https://www.checkout.com",
+   "publisher": "Checkout.com",
+   "date": "",
+   "title": "Checkout.com official site"
+  },
+  "site_block": {
+   "url": "https://block.xyz",
+   "publisher": "Block",
+   "date": "",
+   "title": "Block official site"
+  },
+  "site_shopify-payments": {
+   "url": "https://www.shopify.com/payments",
+   "publisher": "Shopify Payments",
+   "date": "",
+   "title": "Shopify Payments official site"
+  },
+  "site_apple-pay": {
+   "url": "https://www.apple.com/apple-pay",
+   "publisher": "Apple Pay",
+   "date": "",
+   "title": "Apple Pay official site"
+  },
+  "site_google-pay": {
+   "url": "https://pay.google.com",
+   "publisher": "Google Pay",
+   "date": "",
+   "title": "Google Pay official site"
+  },
+  "site_alipay": {
+   "url": "https://www.alipay.com",
+   "publisher": "Alipay",
+   "date": "",
+   "title": "Alipay official site"
+  },
+  "site_wechat-pay": {
+   "url": "https://pay.weixin.qq.com",
+   "publisher": "WeChat Pay",
+   "date": "",
+   "title": "WeChat Pay official site"
+  },
+  "site_pix": {
+   "url": "https://www.bcb.gov.br/en/financialstability/pix_en",
+   "publisher": "Pix",
+   "date": "",
+   "title": "Pix official site"
+  },
+  "site_upi": {
+   "url": "https://www.npci.org.in",
+   "publisher": "UPI",
+   "date": "",
+   "title": "UPI official site"
+  },
+  "site_fednow": {
+   "url": "https://www.frbservices.org/financial-services/fednow",
+   "publisher": "FedNow",
+   "date": "",
+   "title": "FedNow official site"
+  },
+  "site_zelle": {
+   "url": "https://www.zellepay.com",
+   "publisher": "Zelle",
+   "date": "",
+   "title": "Zelle official site"
+  },
+  "site_truelayer": {
+   "url": "https://truelayer.com",
+   "publisher": "TrueLayer",
+   "date": "",
+   "title": "TrueLayer official site"
+  },
+  "site_tink": {
+   "url": "https://tink.com",
+   "publisher": "Tink",
+   "date": "",
+   "title": "Tink official site"
+  },
+  "site_remitly": {
+   "url": "https://www.remitly.com",
+   "publisher": "Remitly",
+   "date": "",
+   "title": "Remitly official site"
+  },
+  "site_western-union": {
+   "url": "https://www.westernunion.com",
+   "publisher": "Western Union",
+   "date": "",
+   "title": "Western Union official site"
+  },
+  "site_ripple": {
+   "url": "https://ripple.com",
+   "publisher": "Ripple",
+   "date": "",
+   "title": "Ripple official site"
+  },
+  "site_airwallex": {
+   "url": "https://www.airwallex.com",
+   "publisher": "Airwallex",
+   "date": "",
+   "title": "Airwallex official site"
+  },
+  "site_dlocal": {
+   "url": "https://dlocal.com",
+   "publisher": "dLocal",
+   "date": "",
+   "title": "dLocal official site"
+  },
+  "site_marqeta": {
+   "url": "https://www.marqeta.com",
+   "publisher": "Marqeta",
+   "date": "",
+   "title": "Marqeta official site"
+  },
+  "site_lithic": {
+   "url": "https://www.lithic.com",
+   "publisher": "Lithic",
+   "date": "",
+   "title": "Lithic official site"
+  },
+  "site_galileo": {
+   "url": "https://www.galileo-ft.com",
+   "publisher": "Galileo",
+   "date": "",
+   "title": "Galileo official site"
+  },
+  "site_highnote": {
+   "url": "https://highnote.com",
+   "publisher": "Highnote",
+   "date": "",
+   "title": "Highnote official site"
+  },
+  "site_thredd": {
+   "url": "https://www.thredd.com",
+   "publisher": "Thredd",
+   "date": "",
+   "title": "Thredd official site"
+  },
+  "site_avidxchange": {
+   "url": "https://www.avidxchange.com",
+   "publisher": "AvidXchange",
+   "date": "",
+   "title": "AvidXchange official site"
+  },
+  "site_corpay": {
+   "url": "https://www.corpay.com",
+   "publisher": "Corpay",
+   "date": "",
+   "title": "Corpay official site"
+  },
+  "site_flywire": {
+   "url": "https://www.flywire.com",
+   "publisher": "Flywire",
+   "date": "",
+   "title": "Flywire official site"
+  },
+  "site_payoneer": {
+   "url": "https://www.payoneer.com",
+   "publisher": "Payoneer",
+   "date": "",
+   "title": "Payoneer official site"
+  },
+  "site_circle": {
+   "url": "https://www.circle.com",
+   "publisher": "Circle",
+   "date": "",
+   "title": "Circle official site"
+  },
+  "site_bridge": {
+   "url": "https://www.bridge.xyz",
+   "publisher": "Bridge",
+   "date": "",
+   "title": "Bridge official site"
+  },
+  "site_bvnk": {
+   "url": "https://www.bvnk.com",
+   "publisher": "BVNK",
+   "date": "",
+   "title": "BVNK official site"
+  },
+  "site_bitpay": {
+   "url": "https://bitpay.com",
+   "publisher": "BitPay",
+   "date": "",
+   "title": "BitPay official site"
+  },
+  "site_coinbase-payments": {
+   "url": "https://www.coinbase.com/payments",
+   "publisher": "Coinbase Payments",
+   "date": "",
+   "title": "Coinbase Payments official site"
+  },
+  "site_forter": {
+   "url": "https://www.forter.com",
+   "publisher": "Forter",
+   "date": "",
+   "title": "Forter official site"
+  },
+  "site_riskified": {
+   "url": "https://www.riskified.com",
+   "publisher": "Riskified",
+   "date": "",
+   "title": "Riskified official site"
+  },
+  "site_sift": {
+   "url": "https://sift.com",
+   "publisher": "Sift",
+   "date": "",
+   "title": "Sift official site"
+  },
+  "site_featurespace": {
+   "url": "https://www.featurespace.com",
+   "publisher": "Featurespace",
+   "date": "",
+   "title": "Featurespace official site"
+  },
+  "site_sardine": {
+   "url": "https://www.sardine.ai",
+   "publisher": "Sardine",
+   "date": "",
+   "title": "Sardine official site"
+  }
+ }
+}

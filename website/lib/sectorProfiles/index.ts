@@ -9,6 +9,8 @@ import crypto from "./crypto.json";
 import tokenization from "./tokenization.json";
 import ai from "./ai.json";
 import energy from "./energy.json";
+import fintech from "./fintech.json";
+import payments from "./payments.json";
 
 export type MarketFigure = { label: string; value: string; note: string; url: string; publisher: string };
 export type SectorMarket = {
@@ -34,6 +36,8 @@ const FILES: Record<string, SectorFile> = {
   tokenization: tokenization as SectorFile,
   ai: ai as SectorFile,
   energy: energy as SectorFile,
+  fintech: fintech as SectorFile,
+  payments: payments as SectorFile,
 };
 
 export const sectorsWithProfiles = () => Object.keys(FILES);
