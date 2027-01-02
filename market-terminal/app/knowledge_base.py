@@ -160,7 +160,8 @@ def store(conn, sector: str, path: Path, digest: str, pages: list, answer: Optio
     categories = sorted({sector} | set((answer or {}).get("categories", [])))
     meta = {"sha256": digest, "file": str(path.relative_to(FOLDER)), "sector_folder": sector, "topic": topic_of(path), "pages": len(pages),
             "private": True, "publisher": (answer or {}).get("publisher"), "published": (answer or {}).get("published"),
-            "datasets": (answer or {}).get("datasets", []), "summary": {"provider": provider, "dropped": dropped}}
+            "datasets": (answer or {}).get("datasets", []),
+            "summary": {"provider": provider, "dropped": dropped, "talk": (answer or {}).get("talk")}}
     with conn.cursor() as cur:
         for statement in documents.SCHEMA_STATEMENTS:
             cur.execute(statement)

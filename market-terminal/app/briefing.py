@@ -32,6 +32,8 @@ from pathlib import Path
 from statistics import pstdev
 from typing import Optional
 
+from app import frameworks
+
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -452,14 +454,31 @@ Rules:
 - For data moves, say what the change means for the narrative its chart tracks, and connect it to
   news or other moves where they bear on each other. Put a notable dashboard move in "priority"
   when it matters more than the day's news.
-- If little matters today, say so and return fewer entries."""
+- If little matters today, say so and return fewer entries.
+- "talking_points": up to three topics from today the analyst is most likely to be asked about, each
+  as a short spoken answer in one framework: PREP (Point, Reason, Example, Point) for a view to defend;
+  WSN (What, So what, Now what) for news or a data move; SCQA (Situation, Complication, Question,
+  Answer) for a longer story; PSB (Problem, Solution, Benefit) for a company, product or policy.
+  One part per label, in order, each one or two plain spoken sentences. "Now what" is what to watch
+  or ask next, framed as a hypothesis, never advice."""
 
 RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["headline", "priority", "news", "podcasts", "newsletters", "reports", "moves", "research_ideas", "chart_idea"],
+    "required": ["headline", "priority", "talking_points", "news", "podcasts", "newsletters", "reports", "moves",
+                 "research_ideas", "chart_idea"],
     "properties": {
         "headline": {"type": "string", "description": "One sentence: what matters most today."},
+        "talking_points": {
+            "type": "array", "maxItems": 3,
+            "description": "The day's topics the analyst is most likely to be asked about, each as a short spoken "
+                           "answer in one speaking framework.",
+            "items": {"type": "object", "additionalProperties": False, "required": ["topic", "framework", "parts", "cites"],
+                      "properties": {"topic": {"type": "string", "description": "A few words, as someone would ask it."},
+                                     "framework": frameworks.TALK_SCHEMA["properties"]["framework"],
+                                     "parts": frameworks.TALK_SCHEMA["properties"]["parts"],
+                                     "cites": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+        },
         "priority": {
             "type": "array", "maxItems": 3,
             "description": "Developments needing the analyst's attention today.",
@@ -600,6 +619,13 @@ def check_answer(answer: dict, news: list, moves: list, podcasts: Optional[list]
     if headline_missing:
         dropped.append(f"headline: stated {', '.join(sorted(headline_missing))}, not in any source")
         clean["headline"] = ""
+    clean["talking_points"] = []
+    for point in answer.get("talking_points", []):
+        talk, reason = frameworks.clean(point, [texts[i] for i in point.get("cites", []) if i in texts])
+        if reason:
+            dropped.append(f"talking point {point.get('topic', '')[:40]}: {reason}")
+        elif talk and keep(point, "talking point", point.get("cites", []), point.get("topic", "")):
+            clean["talking_points"].append(dict(talk, topic=point.get("topic", "").strip(), cites=point["cites"]))
     clean["priority"] = [p for p in answer.get("priority", [])
                          if keep(p, "priority", p.get("cites", []), f"{p.get('title', '')} {p.get('detail', '')}")]
     seen_news = set()
@@ -676,6 +702,14 @@ def render(today: date, answer: dict, news: list, moves: list, health: dict, fai
     if answer["priority"]:
         out += ["## Needs your attention", ""]
         out += [f"- **{md(p['title'])}** {md(p['detail'])} ({cite(p['cites'])})" for p in answer["priority"]]
+        out.append("")
+
+    if answer.get("talking_points"):
+        # Private: not in public_briefing.PUBLIC_SECTIONS, so it never reaches the website.
+        out += ["## How to talk about today", ""]
+        for point in answer["talking_points"]:
+            out.append(f"- **{md(point['topic'])}** ({cite(point['cites'])})")
+            out += frameworks.markdown(point, escape=md)
         out.append("")
 
     out += ["## News", ""]

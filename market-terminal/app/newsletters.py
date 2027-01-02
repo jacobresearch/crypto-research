@@ -32,6 +32,7 @@ from typing import Optional
 
 import requests
 
+from app import frameworks
 from app import documents
 from app.llm import trusted
 from app.podcasts import CATEGORIES, locate
@@ -268,11 +269,14 @@ Rules:
 - These are the author's views: attribute them, do not present them as fact.
 - If the text is only a preview, summarise what it says and no more."""
 
+SYSTEM += frameworks.GUIDE
+
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["thesis", "summary", "categories", "evidence", "predictions", "companies", "research_ideas"],
+    "required": ["thesis", "summary", "categories", "evidence", "predictions", "companies", "research_ideas", "talk"],
     "properties": {
+        "talk": frameworks.TALK_SCHEMA,
         "thesis": {"type": "string", "description": "One sentence: the author's central argument."},
         "summary": {"type": "string", "description": "Two to four sentences."},
         "categories": {"type": "array", "items": {"type": "string", "enum": CATEGORIES}},
@@ -309,6 +313,8 @@ def check(answer: dict, text: str) -> tuple:
                 kept.append(entry)
         clean[field] = kept
     clean["categories"] = [c for c in answer.get("categories", []) if c in CATEGORIES]
+    clean["talk"], reason = frameworks.clean(answer.get("talk"), [text])
+    dropped += [reason] if reason else []
     return clean, dropped
 
 
@@ -368,6 +374,7 @@ def store(conn, doc: dict, answer: dict, result, dropped: list) -> None:
         meta = {"summary": {"provider": result.provider, "model": result.model, "fallback_reason": result.fallback_reason,
                             "provisional": not trusted(result), "thesis": answer["thesis"],
                             "companies": answer.get("companies", []), "dropped": dropped,
+                            "talk": answer.get("talk"),
                             "cost_usd_equivalent": result.cost_usd_equivalent}}
         cur.execute("""
             UPDATE documents SET status = 'summarised', summary = %s, categories = %s, error = NULL,

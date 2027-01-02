@@ -40,6 +40,7 @@ from typing import Optional
 
 import requests
 
+from app import frameworks
 from app import documents
 from app.llm import trusted
 
@@ -389,11 +390,14 @@ Rules:
 - Do not state any number that is not in the quote.
 - Speakers' claims are their views, not facts: attribute them."""
 
+SYSTEM += frameworks.GUIDE
+
 SUMMARY_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["summary", "speakers", "categories", "insights", "research_ideas"],
+    "required": ["summary", "speakers", "categories", "insights", "research_ideas", "talk"],
     "properties": {
+        "talk": frameworks.TALK_SCHEMA,
         "summary": {"type": "string", "description": "Three to five sentences: who spoke and the central argument."},
         "speakers": {"type": "array", "items": {"type": "string"}, "description": "Hosts and guests, with affiliations where stated."},
         "categories": {"type": "array", "items": {"type": "string", "enum": CATEGORIES}},
@@ -486,7 +490,9 @@ def check_summary(answer: dict, segments: list) -> tuple:
             continue
         kept.append(dict(insight, seconds=at))
     categories = [c for c in answer.get("categories", []) if c in CATEGORIES]
-    return dict(answer, insights=kept, categories=categories), dropped
+    talk, reason = frameworks.clean(answer.get("talk"), [" ".join(s.get("text", "") for s in segments)])
+    dropped += [reason] if reason else []
+    return dict(answer, insights=kept, categories=categories, talk=talk), dropped
 
 
 class ClaudeUnavailable(RuntimeError):
@@ -558,7 +564,7 @@ def store_summary(conn, doc: dict, answer: dict, result, dropped: list) -> None:
                         (doc["id"], idea, categories))
         summary_meta = {"provider": result.provider, "model": result.model, "fallback_reason": result.fallback_reason,
                         "provisional": not trusted(result),
-                        "speakers": answer.get("speakers", []), "dropped": dropped,
+                        "speakers": answer.get("speakers", []), "dropped": dropped, "talk": answer.get("talk"),
                         "cost_usd_equivalent": result.cost_usd_equivalent}
         cur.execute("""
             UPDATE documents SET status = 'summarised', summary = %s, categories = %s, error = NULL,

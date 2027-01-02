@@ -109,6 +109,24 @@ class SourceCheck(unittest.TestCase):
         self.assertIn("## Other podcast episodes", text)
         self.assertIn("- Iced Coffee Hour: [Is college worth it?](https://ich)", text)
 
+    def test_talking_points_are_checked_rendered_and_kept_private(self):
+        from app import public_briefing
+        answer = {"headline": "", "priority": [], "news": [], "moves": [], "research_ideas": [], "chart_idea": None,
+                  "talking_points": [
+                      {"topic": "Coinbase results", "framework": "WSN", "cites": ["n1"],
+                       "parts": ["Revenue rose 45%.", "Trading is recovering.", "Watch whether it holds."]},
+                      {"topic": "Invented", "framework": "WSN", "cites": ["n1"],
+                       "parts": ["Volumes hit $9.7bn.", "So what.", "Now what."]},
+                      {"topic": "Wrong shape", "framework": "PREP", "cites": ["n1"], "parts": ["Only", "three", "parts"]}]}
+        clean, dropped = briefing.check_answer(answer, self.news, self.moves)
+        self.assertEqual([t["topic"] for t in clean["talking_points"]], ["Coinbase results"])
+        self.assertEqual(len(dropped), 2)
+        health = {"failed_runs": [], "stopped_signals": [], "current_signals": 3}
+        text = briefing.render(date(2026, 12, 31), clean, self.news, self.moves, health, [], "w", [])
+        self.assertIn("## How to talk about today", text)
+        self.assertIn("    - **So what:** Trading is recovering.", text)
+        self.assertNotIn("talk about", public_briefing.public_version(text, "Headline"))
+
     def test_render_links_and_escapes(self):
         clean, _ = briefing.check_answer({"headline": "Quiet [day]", "priority": [], "news": [
             {"id": "n1", "why_it_matters": "Matters <b>a lot</b>."}], "moves": [], "research_ideas": [],

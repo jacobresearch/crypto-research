@@ -34,6 +34,7 @@ from urllib.parse import urljoin
 
 import requests
 
+from app import frameworks
 from app import documents
 from app.podcasts import CATEGORIES, locate
 
@@ -233,10 +234,13 @@ Rules:
 - Say whether each statistic is an actual (measured), a forecast or an estimate.
 - These are the authors' findings: attribute them."""
 
+SYSTEM += frameworks.GUIDE
+
 SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["summary", "categories", "findings", "statistics", "research_ideas"],
+    "required": ["summary", "categories", "findings", "statistics", "research_ideas", "talk"],
     "properties": {
+        "talk": frameworks.TALK_SCHEMA,
         "summary": {"type": "string", "description": "Three to five sentences: question, method, main result."},
         "categories": {"type": "array", "items": {"type": "string", "enum": CATEGORIES}},
         "findings": {"type": "array", "maxItems": 5, "items": {
@@ -276,6 +280,8 @@ def check(answer: dict, pages: list) -> tuple:
                 kept.append(dict(entry, page=found))
         clean[field] = kept
     clean["categories"] = [c for c in answer.get("categories", []) if c in CATEGORIES]
+    clean["talk"], reason = frameworks.clean(answer.get("talk"), ["\n".join(pages)])
+    dropped += [reason] if reason else []
     return clean, dropped
 
 
@@ -321,7 +327,7 @@ def process(conn, doc: dict) -> str:
         cur.execute("""UPDATE documents SET status = 'summarised', summary = %s, categories = %s, error = NULL,
                        metadata = metadata || %s, updated_at = NOW() WHERE id = %s;""",
                     (answer["summary"], categories, json.dumps({"summary": {
-                        "provider": result.provider, "model": result.model, "dropped": dropped,
+                        "provider": result.provider, "model": result.model, "dropped": dropped, "talk": answer.get("talk"),
                         "cost_usd_equivalent": result.cost_usd_equivalent}}), doc["id"]))
     conn.commit()
     return f"{len(pages)} pages; {len(answer['findings'])} findings and {len(answer['statistics'])} statistics kept, {len(dropped)} dropped"

@@ -34,26 +34,61 @@ KIND_NAMES = {"article": "Article", "briefing": "Daily briefing", "newsletter": 
               "report": "Monthly report", "podcast_script": "Podcast script", "video_script": "Video script"}
 
 STYLE = """
-:root { --navy:#14213d; --cream:#f7f3ea; --ink:#1d1d1d; --ink3:#6b6b6b; --line:#ddd5c4; --accent:#9b2c2c; --ok:#2f6b3a; }
+/* The website's colour tokens and type (website/app/globals.css), so the terminal reads as the same product. */
+:root { --bg:#EEF2F8; --surface:#FFFFFF; --surface-2:#DDE4EF; --ink:#141A26; --ink-2:#3E4656; --ink-3:#6B7487;
+  --ink-4:#929BAE; --line:#C9D4E6; --accent:#2F5BB7; --accent-2:#85A8E9; --pos:#2F7A4D; --warn:#B07A0B; --neg:#B3463D;
+  --shadow:0 1px 2px rgb(25 40 70 / .05), 0 8px 24px -12px rgb(25 40 70 / .18); color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#061B1D; --surface:#0A2629; --surface-2:#0F3033; --ink:#ECE9E2;
+  --ink-2:#BFD3D4; --ink-3:#8AA6A8; --ink-4:#668587; --line:#1A4145; --accent:#6AC9DE; --accent-2:#0F8F7D;
+  --pos:#5BBF84; --warn:#E0A84A; --neg:#E07468; --shadow:0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .5); color-scheme:dark; } }
 * { box-sizing:border-box; }
-body { margin:0; font:16px/1.55 -apple-system, "Inter", system-ui, sans-serif; background:var(--cream); color:var(--ink); }
-header { background:var(--navy); color:var(--cream); padding:14px 20px; display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
-header b { font-family: Georgia, serif; font-size:19px; font-weight:normal; margin-right:10px; }
-header a { color:var(--cream); text-decoration:none; opacity:.85; } header a:hover { opacity:1; }
-main { max-width:900px; margin:0 auto; padding:24px 20px 80px; }
-h1, h2 { font-family: Georgia, serif; font-weight:normal; } h1 { font-size:28px; } h2 { font-size:21px; margin-top:32px; }
-.card { background:#fff; border:1px solid var(--line); padding:16px 18px; margin:12px 0; }
-.meta { color:var(--ink3); font-size:13px; }
-.pill { display:inline-block; font-size:12px; padding:1px 8px; border:1px solid var(--line); border-radius:10px; margin-right:6px; }
-.pill.draft { border-color:#c9a227; } .pill.approved, .pill.scheduled { border-color:var(--ok); color:var(--ok); }
-.pill.rejected { border-color:var(--accent); color:var(--accent); } .pill.failed { border-color:var(--accent); color:var(--accent); }
-textarea, input[type=text], input[type=date] { width:100%; font:15px/1.5 ui-monospace, Menlo, monospace; padding:10px; border:1px solid var(--line); background:#fff; }
+body { margin:0; font:15.5px/1.6 "Inter", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+header { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.bar { max-width:1040px; margin:0 auto; padding:12px 24px; display:flex; gap:6px 20px; align-items:center; flex-wrap:wrap; }
+.brand { font-family:"DM Serif Display", Georgia, serif; font-size:21px; color:var(--ink); margin-right:14px; white-space:nowrap; }
+.brand span { color:var(--ink-3); font-family:"Inter", sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-left:8px; }
+nav { display:flex; gap:4px; flex-wrap:wrap; }
+nav a { color:var(--ink-3); font-size:14px; padding:6px 10px; border-radius:8px; }
+nav a:hover { color:var(--ink); background:var(--surface-2); text-decoration:none; }
+nav a.active { color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent); font-weight:500; }
+.notice { max-width:1040px; margin:0 auto; padding:8px 24px 0; font-size:12.5px; color:var(--ink-3); }
+main { max-width:1040px; margin:0 auto; padding:28px 24px 96px; }
+h1, h2, h3 { font-family:"DM Serif Display", Georgia, serif; font-weight:400; color:var(--ink); letter-spacing:-.01em; }
+h1 { font-size:36px; line-height:1.15; margin:6px 0 14px; } h2 { font-size:24px; margin:36px 0 12px; } h3 { font-size:19px; }
+.eyebrow { font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:12px 0;
+  box-shadow:var(--shadow); }
+.card > b, .card a b { color:var(--ink); }
+.meta { color:var(--ink-3); font-size:13px; }
+.pill { display:inline-block; font-size:11.5px; font-weight:500; padding:2px 9px; border:1px solid var(--line);
+  border-radius:999px; margin:0 6px 4px 0; color:var(--ink-2); background:var(--surface); }
+.pill.draft { border-color:var(--warn); color:var(--warn); } .pill.approved, .pill.scheduled { border-color:var(--pos); color:var(--pos); }
+.pill.rejected, .pill.failed { border-color:var(--neg); color:var(--neg); }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+.chips a { font-size:13px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; color:var(--ink-2); background:var(--surface); }
+.chips a.on { background:var(--accent); border-color:var(--accent); color:var(--surface); }
+textarea, input[type=text], input[type=date] { width:100%; font:14.5px/1.5 ui-monospace, Menlo, monospace; padding:10px 12px;
+  border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
 textarea { min-height:420px; }
-button { font:15px inherit; padding:9px 16px; margin:8px 8px 0 0; border:1px solid var(--navy); background:var(--navy); color:var(--cream); cursor:pointer; }
-button.secondary { background:#fff; color:var(--navy); } button.reject { background:#fff; color:var(--accent); border-color:var(--accent); }
-table { width:100%; border-collapse:collapse; font-size:14px; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-a { color:var(--navy); }
-.body h1 { font-size:22px; } .body h2 { font-size:18px; }
+button { font:500 14px "Inter", sans-serif; padding:9px 16px; margin:8px 8px 0 0; border:1px solid var(--accent);
+  background:var(--accent); color:var(--surface); border-radius:8px; cursor:pointer; }
+button.secondary { background:var(--surface); color:var(--accent); } button.reject { background:var(--surface); color:var(--neg); border-color:var(--neg); }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:13.5px; background:var(--surface);
+  border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); margin:10px 0 18px; }
+td, th { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:600; background:var(--surface-2); }
+tr:last-child td { border-bottom:0; }
+.body { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px 28px 24px; box-shadow:var(--shadow); }
+.body h1 { font-size:30px; } .body h2 { font-size:22px; padding-top:18px; border-top:1px solid var(--line); }
+.body li { margin:4px 0; } .body strong { color:var(--ink); }
+.talk { border-left:3px solid var(--accent); }
+.talk dl { margin:10px 0 0; display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; }
+.talk dt { font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; padding-top:3px; }
+.talk dd { margin:0; color:var(--ink-2); }
+@media (max-width:640px) { .talk dl { grid-template-columns:1fr; } .talk dd { margin-bottom:6px; } h1 { font-size:30px; } }
 """
 
 _schema_lock = threading.Lock()
@@ -79,14 +114,21 @@ def db():
         conn.close()
 
 
+NAV = (("/", "Briefing"), ("/talk", "Talk"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"),
+       ("/alerts", "Alerts"), ("/data", "Data"), ("/health", "Health"))
+ACTIVE = {"Hypothesis": "Research", "Draft": "Queue", "Publishing calendar": "Calendar"}
+
+
 def page(title: str, content: str) -> HTMLResponse:
-    nav = "".join(f'<a href="{href}">{name}</a>' for href, name in (
-        ("/", "Briefing"), ("/research", "Research"), ("/queue", "Queue"), ("/calendar", "Calendar"), ("/alerts", "Alerts"),
-        ("/data", "Data"), ("/health", "Health")))
+    current = ACTIVE.get(title, title)
+    nav = "".join(f'<a href="{href}"{" class=active" if name == current else ""}>{name}</a>' for href, name in NAV)
     return HTMLResponse(f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} · Terminal</title>
-<style>{STYLE}</style></head><body><header><b>Research terminal</b>{nav}</header>
-<p style="margin:0;padding:6px 20px;background:#efe7d6;font-size:13px">Nothing is posted automatically. Drafts go nowhere until you approve them, and you post approved Substack articles and X threads yourself.</p>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>{STYLE}</style></head><body>
+<header><div class="bar"><span class="brand">Jacob Joseph<span>Terminal</span></span><nav>{nav}</nav></div></header>
+<p class="notice">Private. Nothing is posted automatically: drafts go nowhere until you approve them, and you post approved Substack articles and X threads yourself.</p>
 <main>{content}</main>
 <script>function selectBox(id){{var r=document.createRange();r.selectNodeContents(document.getElementById(id));var s=window.getSelection();s.removeAllRanges();s.addRange(r);}}</script>
 </body></html>""")
@@ -125,6 +167,57 @@ def briefing():
     if not row:
         return page("Briefing", queue + "<p>No briefing yet.</p>")
     return page("Briefing", f'{queue}<div class="body">{md(row[1])}</div>')
+
+
+TALK_KINDS = {"podcast_episode": "Podcast", "newsletter_post": "Newsletter", "report": "Report",
+              "knowledge_report": "Knowledge base"}
+
+
+def talk_card(kind: str, source: str, title: str, url: str, when, sectors: list, talk: dict) -> str:
+    from app import frameworks
+    pairs = frameworks.labelled(talk)
+    if not pairs:
+        return ""
+    name = frameworks.FRAMEWORKS[talk["framework"]]["name"]
+    heading = f'<a href="{html.escape(url)}"><b>{html.escape(title)}</b></a>' if url else f"<b>{html.escape(title)}</b>"
+    rows = "".join(f"<dt>{html.escape(label)}</dt><dd>{html.escape(text)}</dd>" for label, text in pairs)
+    tags = "".join(f'<span class="pill">{html.escape(s)}</span>' for s in sectors[:3])
+    return (f'<div class="card talk"><div class="eyebrow">{html.escape(name)}</div>{heading}'
+            f'<div class="meta">{TALK_KINDS.get(kind, kind)} · {html.escape(source or "")}'
+            f'{f" · {when:%d %b}" if when else ""}</div>{tags}<dl>{rows}</dl></div>')
+
+
+@app.get("/talk", response_class=HTMLResponse)
+def talk(sector: str = "", days: int = 14):
+    """Each recent summary as a short spoken answer in a speaking framework, filterable by sector."""
+    from app.tagging import load_sectors
+    sectors, _ = load_sectors()
+    names = {s["slug"]: s["name"] for s in sectors}
+    days = max(1, min(days, 90))
+    sql = """SELECT kind, source, title, COALESCE(url, ''), COALESCE(published_at, created_at),
+                    COALESCE(metadata->'tags'->'sectors', to_jsonb(categories)), metadata->'summary'->'talk'
+             FROM documents
+             WHERE kind = ANY(%s) AND metadata->'summary'->'talk' IS NOT NULL
+               AND jsonb_typeof(metadata->'summary'->'talk') = 'object'
+               AND COALESCE(published_at, created_at) > NOW() - make_interval(days => %s)"""
+    params: list = [list(TALK_KINDS), days]
+    if sector in names:
+        sql += " AND (metadata->'tags'->'sectors' ? %s OR %s = ANY(categories))"
+        params += [sector, sector]
+    sql += " ORDER BY COALESCE(published_at, created_at) DESC LIMIT 60;"
+    with db() as conn, conn.cursor() as cur:
+        cur.execute(sql, params)
+        rows = cur.fetchall()
+    chips = "".join(f'<a href="/talk{f"?sector={slug}" if slug else ""}"{" class=on" if slug == sector else ""}>{html.escape(name)}</a>'
+                    for slug, name in [("", "All")] + list(names.items()))
+    cards = "".join(talk_card(k, src, t, u, w, [names.get(x, x) for x in (secs or []) if isinstance(x, str)], tk)
+                    for k, src, t, u, w, secs, tk in rows)
+    intro = ("<p class='meta'>Every summary as a short answer you could give out loud: PREP for a view to defend, "
+             "What · So what · Now what for news, SCQA for a report or long argument, Problem · Solution · Benefit "
+             f"for a company or product. Last {days} days.</p>")
+    empty = "<div class='card'>None yet. Summaries written from now on include one; the briefing's <i>How to talk about today</i> has the day's top three.</div>"
+    return page("Talk", f"<div class='eyebrow'>Speaking practice</div><h1>How to talk about it</h1>{intro}"
+                f"<div class='chips'>{chips}</div>{cards or empty}")
 
 
 @app.get("/queue", response_class=HTMLResponse)
