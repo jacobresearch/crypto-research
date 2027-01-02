@@ -166,7 +166,39 @@ def briefing():
                   f'<a href="/draft/{public[0]}">Website version of the latest briefing</a></p>')
     if not row:
         return page("Briefing", queue + "<p>No briefing yet.</p>")
-    return page("Briefing", f'{queue}<div class="body">{md(row[1])}</div>')
+    return page("Briefing", f'{audio_card(row[0])}{queue}<div class="body">{md(row[1])}</div>')
+
+
+def audio_card(day) -> str:
+    """The day's audio brief, if it has been made (app.audio_brief)."""
+    from app.audio_brief import OUT_DIR
+    mp3, info = OUT_DIR / f"{day.isoformat()}.mp3", OUT_DIR / f"{day.isoformat()}.json"
+    if not mp3.exists():
+        return ""
+    try:
+        record = json.loads(info.read_text())
+    except (OSError, ValueError):
+        record = {}
+    minutes = f"{int(record.get('seconds', 0) // 60)} min {int(record.get('seconds', 0) % 60)} s" if record.get("seconds") else ""
+    voice = html.escape(str(record.get("voice", "")))
+    note = " · fell back to the Mac voice" if record.get("fallback_reason") else ""
+    return (f'<div class="card talk"><div class="eyebrow">Audio brief</div><b>Listen to today\'s briefing</b>'
+            f'<div class="meta">{minutes}{f" · voice {voice}" if voice else ""}{note}</div>'
+            f'<audio controls preload="none" src="/audio-brief/{day.isoformat()}" style="width:100%;margin-top:10px"></audio></div>')
+
+
+@app.get("/audio-brief/{day}")
+def audio_brief_file(day: str):
+    from fastapi.responses import FileResponse
+    from app.audio_brief import OUT_DIR
+    try:
+        parsed = date.fromisoformat(day)
+    except ValueError:
+        raise HTTPException(404)
+    path = OUT_DIR / f"{parsed.isoformat()}.mp3"
+    if not path.exists():
+        raise HTTPException(404)
+    return FileResponse(path, media_type="audio/mpeg")
 
 
 TALK_KINDS = {"podcast_episode": "Podcast", "newsletter_post": "Newsletter", "report": "Report",
