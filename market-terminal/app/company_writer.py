@@ -304,8 +304,10 @@ def push(paths: list, message: str) -> None:
 
 # --- Run ----------------------------------------------------------------------------------
 
-def run(analyses: int, sectors: int, dry_run: bool = False) -> list:
+def run(analyses: int, sectors: int, dry_run: bool = False, minutes: Optional[int] = None) -> list:
+    import time
     today = date.today()
+    deadline = time.monotonic() + minutes * 60 if minutes else None
     if not dry_run:
         ensure_worktree()
     saved, report = [], []
@@ -313,6 +315,9 @@ def run(analyses: int, sectors: int, dry_run: bool = False) -> list:
             for t, n, s in next_analyses(analyses)]
     jobs += [("sectors", s, sector_prompt(s, today), lambda d, s=s: check_sector(d, s), {"sector": s}) for s in next_sectors(sectors)]
     for kind, key, prompt, check, info in jobs:
+        if deadline and time.monotonic() > deadline:
+            report.append(f"time budget of {minutes} minutes used; the rest waits for the next run")
+            break
         if dry_run:
             report.append(f"would draft {'analysis' if kind == 'analyses' else 'sector'} {key}")
             continue
@@ -346,11 +351,12 @@ def main(argv: Optional[list] = None) -> None:
     p.add_argument("--sectors", type=int, default=SECTORS_PER_RUN)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--status", action="store_true")
+    p.add_argument("--minutes", type=int, help="start no new draft after this many minutes")
     a = p.parse_args(argv)
     if a.status:
         print(status())
         return
-    for line in run(a.analyses, a.sectors, a.dry_run):
+    for line in run(a.analyses, a.sectors, a.dry_run, a.minutes):
         print(line)
     print(status())
 

@@ -1,18 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Installed as ~/Library/LaunchAgents/net.jacobjoseph.news.plist.
-     News then newsletters, twice a day at 03:00 and 15:00; the 03:00 run feeds the 07:30 briefing. -->
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>net.jacobjoseph.news</string>
-  <key>ProgramArguments</key>
-  <array><string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_news.sh</string></array>
-  <key>StartCalendarInterval</key>
-  <array>
-    <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>0</integer></dict>
-    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
-  </array>
-  <key>StandardOutPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/news.log</string>
-  <key>StandardErrorPath</key><string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/news.log</string>
+	<key>Label</key>
+	<string>net.jacobjoseph.news</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/lab/Lab/crypto-research-lab/pipeline/scripts/run_news.sh</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/news.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/lab/Lab/crypto-research-lab/pipeline/logs/news.log</string>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Hour</key>
+			<integer>2</integer>
+			<key>Minute</key>
+			<integer>30</integer>
+		</dict>
+		<dict>
+			<key>Hour</key>
+			<integer>15</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+	</array>
 </dict>
 </plist>

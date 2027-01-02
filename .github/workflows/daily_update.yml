@@ -2,7 +2,7 @@ name: Daily Update
 
 on:
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '30 0 * * *'  # 00:30 UTC: done well before the Mac's 04:00 briefing, even if GitHub starts it late
   workflow_dispatch: {}
 
 # Every step runs even if an earlier one failed, so one broken source cannot
