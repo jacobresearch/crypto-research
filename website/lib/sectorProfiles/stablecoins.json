@@ -1,0 +1,2642 @@
+{
+ "as_of": "2027-01-02",
+ "market": {
+  "intro": "Stablecoin supply is the value of dollar and other currency tokens in circulation, tracked on chain. It peaked in May 2026 and ended the year about 7% lower, while payment uses kept growing.",
+  "figures": [
+   {
+    "label": "Stablecoin supply",
+    "value": "$277bn",
+    "note": "25 Dec 2026",
+    "url": "https://defillama.com/stablecoins?date=20261225",
+    "publisher": "DefiLlama"
+   },
+   {
+    "label": "USDT and USDC share",
+    "value": "86%",
+    "note": "USDT 61.1%, USDC 24.9%",
+    "url": "https://defillama.com/stablecoins?date=20261225",
+    "publisher": "DefiLlama"
+   },
+   {
+    "label": "Change over the year",
+    "value": "−6.7%",
+    "note": "1 Dec 2025 to 1 Dec 2026; peak 17 May 2026",
+    "url": "https://reap.global/blog/stablecoin-statistics-2026",
+    "publisher": "Reap (DefiLlama)"
+   },
+   {
+    "label": "Visa stablecoin settlement",
+    "value": "Over $25bn",
+    "note": "Annualised, Nov 2026, about 10x a year earlier",
+    "url": "https://cryptobriefing.com/visa-stablecoin-settlement-run-rate-25-billion/",
+    "publisher": "Crypto Briefing"
+   }
+  ],
+  "outlook": [
+   {
+    "text": "Standard Chartered expects stablecoin supply to reach $2 trillion by 2030, two years later than it first forecast.",
+    "url": "https://cointelegraph.com/news/standard-chartered-stablecoin-forecast-2030-market-growth",
+    "publisher": "Cointelegraph"
+   },
+   {
+    "text": "Citi's base case is $1.9 trillion of issuance by 2030, with $4 trillion in its bull case.",
+    "url": "https://cointelegraph.com/news/citi-forecasts-4-trillion-stablecoin-2030",
+    "publisher": "Cointelegraph"
+   },
+   {
+    "text": "BCG forecasts about $2 trillion by 2030.",
+    "url": "https://en.sedaily.com/finance/2026/06/18/bcg-sees-stablecoin-market-cap-hitting-2-trillion-by-2030",
+    "publisher": "Seoul Economic Daily"
+   },
+   {
+    "text": "Bloomberg Intelligence puts stablecoin payment flows at $56.6 trillion by 2030, from $2.9 trillion in 2025.",
+    "url": "https://coinmarketcap.com/academy/article/stablecoin-payments-could-hit-dollar566t-by-2030-bloomberg-says",
+    "publisher": "CoinMarketCap"
+   },
+   {
+    "text": "S&P sees euro stablecoins at €570bn in its base case and up to €1.1tn by 2030.",
+    "url": "https://www.theblock.co/amp/post/388247/sp-projects-1600x-upper-bound-increase-in-euro-stablecoin-issuance-to-1-3-trillion-by-2030",
+    "publisher": "The Block"
+   }
+  ]
+ },
+ "companies": [
+  {
+   "num": "01",
+   "slug": "tether",
+   "name": "Tether (USDT)",
+   "group": "Issuers",
+   "hq": "El Salvador; global",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Tether issues USDT, the largest stablecoin with about 61% of supply. It reported $1.5bn of net operating profit in Q3 2026 and $191.5bn of reserve assets against $183.5bn of liabilities, mostly US Treasury bills, plus bitcoin and gold.",
+   "aim": "Keep USDT the default dollar for trading and emerging-market savers, while launching USAT for the regulated US market.",
+   "products": [
+    {
+     "name": "USDT",
+     "status": "Live",
+     "what": "Dollar stablecoin on Tron, Ethereum and other chains"
+    },
+    {
+     "name": "USAT",
+     "status": "Announced 2025",
+     "what": "US-regulated dollar token"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-25",
+     "metric": "USDT supply",
+     "value": "$169.5bn",
+     "src": [
+      "dl"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "metric": "Share of stablecoin supply",
+     "value": "61.1%",
+     "src": [
+      "dl"
+     ]
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "Reserve assets",
+     "value": "$191.45bn",
+     "src": [
+      "tether_q3"
+     ]
+    },
+    {
+     "date": "2026-09-30",
+     "metric": "Excess reserves",
+     "value": "$7.95bn",
+     "src": [
+      "tether_q3"
+     ]
+    },
+    {
+     "date": "2026",
+     "metric": "Net operating profit, first nine months",
+     "value": "$4.5bn",
+     "src": [
+      "tether_btc"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest supply and deepest liquidity",
+     "Very high profits and excess reserves"
+    ],
+    "w": [
+     "Attestations, not a full audit",
+     "Not compliant with US GENIUS Act rules for USDT"
+    ],
+    "o": [
+     "Emerging-market savings and payments",
+     "USAT in the US"
+    ],
+    "t": [
+     "Regulatory restrictions in the US and EU",
+     "Concentration in bitcoin and gold on the balance sheet"
+    ]
+   },
+   "sources": [
+    "charters",
+    "dl",
+    "tether_btc",
+    "tether_q3"
+   ],
+   "updates": [],
+   "aliases": [
+    "Tether (USDT)",
+    "Tether"
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "circle",
+   "name": "Circle (USDC)",
+   "group": "Issuers",
+   "hq": "US",
+   "layers": [
+    "Issuance",
+    "Infrastructure",
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Circle issues USDC, the second-largest stablecoin and the main regulated one, and EURC. Q3 2026 revenue was $865m, mostly reserve income, with average USDC in circulation of $73.3bn. It launched its own blockchain, Arc, in September 2026 and runs the Circle Payments Network.",
+   "aim": "Become the regulated dollar and payments layer for internet finance, earning beyond reserve interest.",
+   "products": [
+    {
+     "name": "USDC",
+     "status": "Live",
+     "what": "Regulated dollar stablecoin"
+    },
+    {
+     "name": "EURC",
+     "status": "Live",
+     "what": "Euro stablecoin"
+    },
+    {
+     "name": "Arc",
+     "status": "Mainnet September 2026",
+     "what": "Circle's own blockchain"
+    },
+    {
+     "name": "Circle Payments Network",
+     "status": "Live",
+     "what": "Cross-border payments between institutions"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2026-09-16",
+     "kind": "Launch",
+     "text": "Arc public mainnet",
+     "src": [
+      "circle_arc"
+     ]
+    },
+    {
+     "date": "2026-11-04",
+     "kind": "Acquisition",
+     "text": "Agreed to acquire Tazapay, a B2B cross-border payments platform",
+     "src": [
+      "circle_q3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-Q3",
+     "metric": "Average USDC in circulation",
+     "value": "$73.3bn",
+     "src": [
+      "circle_q3"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Revenue and reserve income",
+     "value": "$865m",
+     "src": [
+      "circle_q3b"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Reserve return rate",
+     "value": "3.5%",
+     "src": [
+      "circle_q3"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Circle Payments Network annualised volume",
+     "value": "$41.3bn",
+     "src": [
+      "circle_q3"
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "metric": "USDC share of supply",
+     "value": "24.9%",
+     "src": [
+      "dl"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Most regulated large issuer",
+     "Deep institutional and exchange distribution"
+    ],
+    "w": [
+     "Revenue tied to interest rates",
+     "Pays a large share of income to distributors such as Coinbase"
+    ],
+    "o": [
+     "Payments, Arc and non-interest revenue",
+     "Tazapay acquisition for B2B payments"
+    ],
+    "t": [
+     "Falling rates",
+     "Tether's share gains"
+    ]
+   },
+   "sources": [
+    "circle_arc",
+    "circle_q3",
+    "circle_q3b",
+    "dl"
+   ],
+   "updates": [],
+   "ticker": "CRCL",
+   "aliases": [
+    "Circle (USDC)",
+    "Circle (EURC)",
+    "Circle Internet",
+    "Arc (Circle)"
+   ]
+  },
+  {
+   "num": "03",
+   "slug": "paxos",
+   "name": "Paxos",
+   "group": "Issuers",
+   "hq": "US",
+   "layers": [
+    "Issuance",
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Paxos issues regulated stablecoins for itself and for brands, including PayPal's PYUSD and the Global Dollar (USDG), under New York supervision, and received conditional approval for a national trust charter.",
+   "aim": "Be the white-label issuer for companies that want their own regulated stablecoin.",
+   "products": [
+    {
+     "name": "PYUSD (for PayPal)",
+     "status": "Live",
+     "what": "Issued by Paxos for PayPal"
+    },
+    {
+     "name": "USDG",
+     "status": "Live",
+     "what": "Global Dollar with a partner network"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulated issuer trusted by large brands"
+    ],
+    "w": [
+     "Depends on partners' distribution"
+    ],
+    "o": [
+     "Banks and fintechs launching branded stablecoins"
+    ],
+    "t": [
+     "Brands switching issuers or issuing themselves"
+    ]
+   },
+   "sources": [
+    "charters",
+    "newchal",
+    "site_paxos"
+   ],
+   "updates": []
+  },
+  {
+   "num": "04",
+   "slug": "paypal-pyusd",
+   "name": "PayPal (PYUSD)",
+   "group": "Issuers",
+   "hq": "US",
+   "layers": [
+    "Issuance",
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "PayPal's PYUSD, issued by Paxos, peaked at about $4.2bn in early 2026 on incentives, then shrank about 32% over the year to $2.46bn and was overtaken by Ripple's RLUSD in November.",
+   "aim": "Use stablecoins to cut payment costs and keep users inside PayPal and Venmo.",
+   "products": [
+    {
+     "name": "PYUSD",
+     "status": "Live",
+     "what": "Dollar stablecoin in PayPal, Venmo and on public chains"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-24",
+     "metric": "PYUSD supply",
+     "value": "$2.46bn (−32% in 2026)",
+     "src": [
+      "rlusd"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Huge consumer and merchant reach"
+    ],
+    "w": [
+     "Supply fell when incentives ended"
+    ],
+    "o": [
+     "Settlement for merchants and cross-border payouts"
+    ],
+    "t": [
+     "Stablecoins from banks and card networks"
+    ]
+   },
+   "sources": [
+    "newchal",
+    "rlusd",
+    "rlusd_pyusd",
+    "site_paypal"
+   ],
+   "updates": [],
+   "ticker": "PYPL",
+   "aliases": [
+    "PayPal (PYUSD)",
+    "PayPal"
+   ]
+  },
+  {
+   "num": "05",
+   "slug": "ripple-rlusd",
+   "name": "Ripple (RLUSD)",
+   "group": "Issuers",
+   "hq": "US",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Ripple's RLUSD, issued under a New York trust charter, was the fastest-growing major stablecoin of 2026, up 144% to about $3.1bn, helped by institutional uses such as BlackRock BUIDL settlement and Mastercard settlement.",
+   "aim": "Build an institutional dollar for payments, tokenized assets and the XRP Ledger.",
+   "products": [
+    {
+     "name": "RLUSD",
+     "status": "Live",
+     "what": "Dollar stablecoin on Ethereum and the XRP Ledger"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-24",
+     "metric": "RLUSD supply",
+     "value": "$3.12bn (+144% in 2026)",
+     "src": [
+      "rlusd"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Strong institutional partnerships",
+     "Dual state and federal oversight"
+    ],
+    "w": [
+     "Small next to USDT and USDC"
+    ],
+    "o": [
+     "Cross-border payments and tokenized funds"
+    ],
+    "t": [
+     "Bank-issued stablecoins"
+    ]
+   },
+   "sources": [
+    "charters",
+    "newchal",
+    "rlusd"
+   ],
+   "updates": [],
+   "aliases": [
+    "Ripple (RLUSD)",
+    "Ripple"
+   ]
+  },
+  {
+   "num": "06",
+   "slug": "first-digital",
+   "name": "First Digital (FDUSD)",
+   "group": "Issuers",
+   "hq": "Hong Kong",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "First Digital Labs issues FDUSD, a dollar stablecoin used mostly for trading on Asian exchanges.",
+   "aim": "Serve Asian exchanges and trading with a Hong Kong-based dollar token.",
+   "products": [
+    {
+     "name": "FDUSD",
+     "status": "Live",
+     "what": "Dollar stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Exchange integrations in Asia"
+    ],
+    "w": [
+     "Narrow use outside trading"
+    ],
+    "o": [
+     "Hong Kong's stablecoin regime"
+    ],
+    "t": [
+     "Larger issuers' liquidity"
+    ]
+   },
+   "sources": [
+    "newchal",
+    "site_fdusd"
+   ],
+   "updates": [],
+   "aliases": [
+    "First Digital"
+   ]
+  },
+  {
+   "num": "07",
+   "slug": "usd1",
+   "name": "World Liberty (USD1)",
+   "group": "Issuers",
+   "hq": "US",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "World Liberty Financial's USD1 grew quickly in 2025 but fell about 41% in 2026 as the rotation to other dollars continued.",
+   "aim": "Build a politically connected dollar token for crypto trading and deals.",
+   "products": [
+    {
+     "name": "USD1",
+     "status": "Live",
+     "what": "Dollar stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-24",
+     "metric": "USD1 supply change in 2026",
+     "value": "−41%",
+     "src": [
+      "rlusd"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "High-profile backers"
+    ],
+    "w": [
+     "Supply fell in 2026",
+     "Political association"
+    ],
+    "o": [
+     "Deal-related issuance"
+    ],
+    "t": [
+     "Reputational and regulatory risk"
+    ]
+   },
+   "sources": [
+    "rlusd",
+    "site_wlfi"
+   ],
+   "updates": [],
+   "aliases": [
+    "World Liberty (USD1)"
+   ]
+  },
+  {
+   "num": "08",
+   "slug": "sky",
+   "name": "Sky (USDS, DAI)",
+   "group": "Synthetic and crypto-backed",
+   "hq": "Decentralised",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Sky, formerly MakerDAO, issues the crypto- and asset-backed USDS and DAI. USDS was about $4.5bn in December 2026.",
+   "aim": "Offer a decentralised dollar with savings yield, backed by crypto and tokenized assets.",
+   "products": [
+    {
+     "name": "USDS / DAI",
+     "status": "Live",
+     "what": "Decentralised dollars with a savings rate"
+    },
+    {
+     "name": "Spark",
+     "status": "Live",
+     "what": "Lending and liquidity arm"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-23",
+     "metric": "USDS supply",
+     "value": "$4.5bn",
+     "src": [
+      "usde"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Oldest decentralised dollar",
+     "Diversified collateral"
+    ],
+    "w": [
+     "Governance complexity"
+    ],
+    "o": [
+     "Tokenized Treasuries as backing"
+    ],
+    "t": [
+     "Regulated stablecoins taking DeFi share"
+    ]
+   },
+   "sources": [
+    "site_sky",
+    "sky_usds",
+    "usde"
+   ],
+   "updates": [],
+   "aliases": [
+    "Sky (USDS, DAI)",
+    "Sky (Maker)"
+   ]
+  },
+  {
+   "num": "09",
+   "slug": "ethena",
+   "name": "Ethena (USDe)",
+   "group": "Synthetic and crypto-backed",
+   "hq": "Decentralised",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Ethena's USDe is a synthetic dollar backed by crypto hedged with short futures. Supply fell sharply after October 2025, then recovered above $5bn in December 2026, the third-largest dollar token.",
+   "aim": "Pay a yield from funding rates and grow the largest DeFi-native dollar.",
+   "products": [
+    {
+     "name": "USDe",
+     "status": "Live",
+     "what": "Synthetic dollar"
+    },
+    {
+     "name": "sUSDe",
+     "status": "Live",
+     "what": "Staked version earning yield"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-09-30",
+     "metric": "USDe supply",
+     "value": "$4.87bn",
+     "src": [
+      "usde_q3"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "metric": "USDe supply",
+     "value": "$5.0bn",
+     "src": [
+      "usde"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Yield from funding rates",
+     "Wide DeFi use"
+    ],
+    "w": [
+     "Yield and supply fall when funding turns negative"
+    ],
+    "o": [
+     "New chains such as Plasma and Robinhood Chain"
+    ],
+    "t": [
+     "Exchange counterparty risk"
+    ]
+   },
+   "sources": [
+    "usde",
+    "usde_q3",
+    "usde_rev"
+   ],
+   "updates": [],
+   "aliases": [
+    "Ethena (USDe)",
+    "Ethena"
+   ]
+  },
+  {
+   "num": "10",
+   "slug": "frax",
+   "name": "Frax",
+   "group": "Synthetic and crypto-backed",
+   "hq": "Decentralised",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Frax issues frxUSD, a dollar stablecoin backed by tokenized Treasuries and other reserves, used across DeFi.",
+   "aim": "Be a DeFi dollar backed by real-world reserves.",
+   "products": [
+    {
+     "name": "frxUSD",
+     "status": "Live",
+     "what": "Dollar stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "DeFi integrations"
+    ],
+    "w": [
+     "Small scale"
+    ],
+    "o": [
+     "Tokenized reserve backing"
+    ],
+    "t": [
+     "Larger regulated issuers"
+    ]
+   },
+   "sources": [
+    "site_frax"
+   ],
+   "updates": []
+  },
+  {
+   "num": "11",
+   "slug": "liquity",
+   "name": "Liquity",
+   "group": "Synthetic and crypto-backed",
+   "hq": "Decentralised",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Liquity issues BOLD, a dollar stablecoin borrowed against ETH with no central issuer.",
+   "aim": "Offer a dollar that needs no company to keep running.",
+   "products": [
+    {
+     "name": "BOLD",
+     "status": "Live",
+     "what": "ETH-backed dollar"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Minimal governance"
+    ],
+    "w": [
+     "Small supply"
+    ],
+    "o": [
+     "Demand for censorship-resistant dollars"
+    ],
+    "t": [
+     "ETH price crashes"
+    ]
+   },
+   "sources": [
+    "site_liquity"
+   ],
+   "updates": []
+  },
+  {
+   "num": "12",
+   "slug": "eurc",
+   "name": "Circle (EURC)",
+   "group": "Euro and other currencies",
+   "hq": "US / EU",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Circle's EURC is the largest euro stablecoin, issued under MiCA. Euro stablecoins remain a tiny share of the market.",
+   "aim": "Lead the euro stablecoin market.",
+   "products": [
+    {
+     "name": "EURC",
+     "status": "Live",
+     "what": "Euro stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "MiCA-compliant",
+     "Circle's distribution"
+    ],
+    "w": [
+     "Small market"
+    ],
+    "o": [
+     "S&P sees euro stablecoins reaching up to $1.3tn by 2030"
+    ],
+    "t": [
+     "Bank consortium euro tokens"
+    ]
+   },
+   "sources": [
+    "site_eurc",
+    "sp_eur"
+   ],
+   "updates": [],
+   "aliases": [
+    "Circle (EURC)"
+   ]
+  },
+  {
+   "num": "13",
+   "slug": "sg-forge",
+   "name": "Société Générale-FORGE",
+   "group": "Euro and other currencies",
+   "hq": "France",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "SG-FORGE, Société Générale's digital assets unit, issues EURCV and USDCV stablecoins under MiCA.",
+   "aim": "Give a major bank a regulated euro and dollar token.",
+   "products": [
+    {
+     "name": "EURCV / USDCV",
+     "status": "Live",
+     "what": "Bank-issued stablecoins"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank balance sheet and licences"
+    ],
+    "w": [
+     "Small supply"
+    ],
+    "o": [
+     "Institutional settlement"
+    ],
+    "t": [
+     "Other banks' tokens"
+    ]
+   },
+   "sources": [
+    "site_sgforge"
+   ],
+   "updates": [],
+   "aliases": [
+    "Société Générale-FORGE"
+   ]
+  },
+  {
+   "num": "14",
+   "slug": "monerium",
+   "name": "Monerium",
+   "group": "Euro and other currencies",
+   "hq": "Iceland / EU",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Monerium issues euro e-money tokens (EURe) linked to IBAN accounts.",
+   "aim": "Connect bank accounts directly to on-chain euros.",
+   "products": [
+    {
+     "name": "EURe",
+     "status": "Live",
+     "what": "Euro e-money token"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "IBAN-linked"
+    ],
+    "w": [
+     "Small scale"
+    ],
+    "o": [
+     "Euro payments on chain"
+    ],
+    "t": [
+     "Larger euro issuers"
+    ]
+   },
+   "sources": [
+    "site_monerium"
+   ],
+   "updates": []
+  },
+  {
+   "num": "15",
+   "slug": "stablr",
+   "name": "StablR",
+   "group": "Euro and other currencies",
+   "hq": "Malta / Netherlands",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "StablR issues euro and dollar stablecoins under MiCA as a licensed e-money institution.",
+   "aim": "Be a MiCA-native issuer for euro tokens.",
+   "products": [
+    {
+     "name": "EURR / USDR",
+     "status": "Live",
+     "what": "E-money tokens"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "MiCA licence"
+    ],
+    "w": [
+     "Small scale"
+    ],
+    "o": [
+     "Euro adoption"
+    ],
+    "t": [
+     "Bank entrants"
+    ]
+   },
+   "sources": [
+    "site_stablr"
+   ],
+   "updates": []
+  },
+  {
+   "num": "16",
+   "slug": "schuman",
+   "name": "Schuman Financial",
+   "group": "Euro and other currencies",
+   "hq": "France",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Schuman Financial issues EURØP, a MiCA-regulated euro stablecoin.",
+   "aim": "Serve institutions wanting a regulated euro token.",
+   "products": [
+    {
+     "name": "EURØP",
+     "status": "Live",
+     "what": "Euro stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "MiCA"
+    ],
+    "w": [
+     "Early stage"
+    ],
+    "o": [
+     "Euro market growth"
+    ],
+    "t": [
+     "Circle and bank consortia"
+    ]
+   },
+   "sources": [
+    "site_schuman"
+   ],
+   "updates": []
+  },
+  {
+   "num": "17",
+   "slug": "jpmorgan-kinexys",
+   "name": "JPMorgan Kinexys",
+   "group": "Banks and tokenised deposits",
+   "hq": "US",
+   "layers": [
+    "Issuance",
+    "Networks"
+   ],
+   "models": [],
+   "summary": "JPMorgan's Kinexys runs JPM Coin deposit tokens for institutional clients, live on Base and Ethereum, as the bank's answer to stablecoins.",
+   "aim": "Keep corporate payments inside bank money as they move on chain.",
+   "products": [
+    {
+     "name": "JPM Coin",
+     "status": "Live",
+     "what": "Deposit token for institutional clients"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Bank deposits, not a new issuer"
+    ],
+    "w": [
+     "Institutional clients only"
+    ],
+    "o": [
+     "24/7 corporate treasury"
+    ],
+    "t": [
+     "Stablecoins for B2B"
+    ]
+   },
+   "sources": [
+    "kin_ms",
+    "kinexys"
+   ],
+   "updates": [],
+   "ticker": "JPM",
+   "aliases": [
+    "JPMorgan Kinexys"
+   ]
+  },
+  {
+   "num": "18",
+   "slug": "citi-token-services",
+   "name": "Citi Token Services",
+   "group": "Banks and tokenised deposits",
+   "hq": "US",
+   "layers": [
+    "Issuance",
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Citi Token Services tokenizes client deposits for 24/7 cross-border treasury movements.",
+   "aim": "Move corporate money around the clock within Citi.",
+   "products": [
+    {
+     "name": "Citi Token Services",
+     "status": "Live",
+     "what": "Tokenized deposits"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Global corporate network"
+    ],
+    "w": [
+     "Closed system"
+    ],
+    "o": [
+     "Treasury automation"
+    ],
+    "t": [
+     "Open stablecoin networks"
+    ]
+   },
+   "sources": [
+    "site_citi_ts"
+   ],
+   "updates": [],
+   "ticker": "C",
+   "aliases": [
+    "Citi Token Services"
+   ]
+  },
+  {
+   "num": "19",
+   "slug": "hsbc",
+   "name": "HSBC",
+   "group": "Banks and tokenised deposits",
+   "hq": "UK",
+   "layers": [
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "HSBC runs tokenized deposit services for corporate clients and gold tokens, part of its digital assets push.",
+   "aim": "Offer bank-grade tokenized money.",
+   "products": [
+    {
+     "name": "Tokenised Deposit Service",
+     "status": "Live",
+     "what": "Tokenized deposits"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Global footprint"
+    ],
+    "w": [
+     "Slow rollout"
+    ],
+    "o": [
+     "Cross-border treasury"
+    ],
+    "t": [
+     "Stablecoin networks"
+    ]
+   },
+   "sources": [
+    "site_hsbc"
+   ],
+   "updates": []
+  },
+  {
+   "num": "20",
+   "slug": "bny",
+   "name": "BNY",
+   "group": "Reserves and custody",
+   "hq": "US",
+   "layers": [
+    "Reserves and custody"
+   ],
+   "models": [],
+   "summary": "BNY custodies reserves for stablecoin issuers and runs a money fund for stablecoin reserves, acting as the bank behind many dollars on chain.",
+   "aim": "Be the reserve bank for regulated stablecoins.",
+   "products": [
+    {
+     "name": "Reserve custody",
+     "status": "Live",
+     "what": "Safekeeping of issuers' reserves"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest custodian"
+    ],
+    "w": [
+     "Fees small next to issuers' income"
+    ],
+    "o": [
+     "GENIUS Act reserve rules"
+    ],
+    "t": [
+     "Competition from other custodians"
+    ]
+   },
+   "sources": [
+    "site_bny"
+   ],
+   "updates": [],
+   "ticker": "BK",
+   "aliases": [
+    "BNY"
+   ]
+  },
+  {
+   "num": "21",
+   "slug": "blackrock",
+   "name": "BlackRock",
+   "group": "Reserves and custody",
+   "hq": "US",
+   "layers": [
+    "Reserves and custody"
+   ],
+   "models": [],
+   "summary": "BlackRock manages money-market funds that hold stablecoin reserves, including for Circle, and tokenized funds used as collateral.",
+   "aim": "Manage the reserves behind stablecoins.",
+   "products": [
+    {
+     "name": "Reserve funds",
+     "status": "Live",
+     "what": "Government money funds for issuers"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Largest asset manager"
+    ],
+    "w": [
+     "Low-fee product"
+    ],
+    "o": [
+     "Rising reserve assets"
+    ],
+    "t": [
+     "Issuers self-managing"
+    ]
+   },
+   "sources": [
+    "site_blackrock"
+   ],
+   "updates": [],
+   "ticker": "BLK"
+  },
+  {
+   "num": "22",
+   "slug": "cantor",
+   "name": "Cantor Fitzgerald",
+   "group": "Reserves and custody",
+   "hq": "US",
+   "layers": [
+    "Reserves and custody"
+   ],
+   "models": [],
+   "summary": "Cantor Fitzgerald manages and custodies a large share of Tether's Treasury reserves.",
+   "aim": "Earn from managing the largest stablecoin's reserves.",
+   "products": [
+    {
+     "name": "Reserve management",
+     "status": "Live",
+     "what": "Treasuries custody for Tether"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Deep Tether relationship"
+    ],
+    "w": [
+     "Concentration on one client"
+    ],
+    "o": [
+     "Growing reserves"
+    ],
+    "t": [
+     "Political and regulatory scrutiny"
+    ]
+   },
+   "sources": [
+    "site_cantor",
+    "tbill"
+   ],
+   "updates": []
+  },
+  {
+   "num": "23",
+   "slug": "state-street",
+   "name": "State Street",
+   "group": "Reserves and custody",
+   "hq": "US",
+   "layers": [
+    "Reserves and custody"
+   ],
+   "models": [],
+   "summary": "State Street offers custody and fund services for digital assets and stablecoin reserves.",
+   "aim": "Compete for reserve custody.",
+   "products": [
+    {
+     "name": "Digital asset custody",
+     "status": "Live",
+     "what": "Custody and fund services"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Custody scale"
+    ],
+    "w": [
+     "Late mover"
+    ],
+    "o": [
+     "Regulated reserve demand"
+    ],
+    "t": [
+     "BNY and crypto custodians"
+    ]
+   },
+   "sources": [
+    "site_statestreet"
+   ],
+   "updates": [],
+   "ticker": "STT"
+  },
+  {
+   "num": "24",
+   "slug": "bridge",
+   "name": "Bridge (Stripe)",
+   "group": "Infrastructure and APIs",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Bridge, bought by Stripe for about $1.1bn (closed February 2025), provides stablecoin issuance and orchestration APIs and lets companies launch their own stablecoins.",
+   "aim": "Let any business issue and move stablecoins through Stripe.",
+   "products": [
+    {
+     "name": "Issuance and orchestration APIs",
+     "status": "Live",
+     "what": "Stablecoin accounts, transfers and Open Issuance"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Stripe's merchant base"
+    ],
+    "w": [
+     "Part of a larger company"
+    ],
+    "o": [
+     "Branded stablecoins"
+    ],
+    "t": [
+     "Card networks' own tools"
+    ]
+   },
+   "sources": [
+    "bridge",
+    "tempo"
+   ],
+   "updates": [],
+   "aliases": [
+    "Bridge (Stripe)"
+   ]
+  },
+  {
+   "num": "25",
+   "slug": "bvnk",
+   "name": "BVNK",
+   "group": "Infrastructure and APIs",
+   "hq": "UK",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "BVNK provides stablecoin payment infrastructure for businesses; Mastercard agreed in March 2026 to buy it for $1.8bn.",
+   "aim": "Become Mastercard's stablecoin rails.",
+   "products": [
+    {
+     "name": "Payments infrastructure",
+     "status": "Live",
+     "what": "Stablecoin accounts and payouts"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2026-03",
+     "kind": "Acquisition",
+     "text": "Mastercard agreed to buy BVNK for $1.8bn",
+     "src": [
+      "bvnk"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Backing of Mastercard"
+    ],
+    "w": [
+     "Integration risk"
+    ],
+    "o": [
+     "Merchant settlement"
+    ],
+    "t": [
+     "Stripe/Bridge"
+    ]
+   },
+   "sources": [
+    "bvnk"
+   ],
+   "updates": []
+  },
+  {
+   "num": "26",
+   "slug": "brale",
+   "name": "Brale",
+   "group": "Infrastructure and APIs",
+   "hq": "US",
+   "layers": [
+    "Infrastructure",
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "Brale issues stablecoins for companies, including SBC, which Visa supports for settlement.",
+   "aim": "Be a white-label issuer for brands.",
+   "products": [
+    {
+     "name": "Issuance platform",
+     "status": "Live",
+     "what": "Branded stablecoins"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Visa settlement support"
+    ],
+    "w": [
+     "Small"
+    ],
+    "o": [
+     "Brand stablecoins"
+    ],
+    "t": [
+     "Paxos and Bridge"
+    ]
+   },
+   "sources": [
+    "site_brale",
+    "visa_25"
+   ],
+   "updates": []
+  },
+  {
+   "num": "27",
+   "slug": "agora",
+   "name": "Agora",
+   "group": "Infrastructure and APIs",
+   "hq": "US",
+   "layers": [
+    "Issuance",
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Agora issues AUSD, a dollar stablecoin aimed at partner apps and institutions.",
+   "aim": "Share reserve income with distribution partners.",
+   "products": [
+    {
+     "name": "AUSD",
+     "status": "Live",
+     "what": "Dollar stablecoin"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Partner model"
+    ],
+    "w": [
+     "Small supply"
+    ],
+    "o": [
+     "Fintech distribution"
+    ],
+    "t": [
+     "Larger issuers"
+    ]
+   },
+   "sources": [
+    "site_agora"
+   ],
+   "updates": []
+  },
+  {
+   "num": "28",
+   "slug": "m0",
+   "name": "M^0",
+   "group": "Infrastructure and APIs",
+   "hq": "Decentralised",
+   "layers": [
+    "Infrastructure",
+    "Issuance"
+   ],
+   "models": [],
+   "summary": "M^0 provides a platform that lets many companies issue stablecoins on shared reserves.",
+   "aim": "Make stablecoin issuance a shared utility.",
+   "products": [
+    {
+     "name": "M^0 protocol",
+     "status": "Live",
+     "what": "Shared issuance infrastructure"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Neutral infrastructure"
+    ],
+    "w": [
+     "Early"
+    ],
+    "o": [
+     "Branded stablecoins"
+    ],
+    "t": [
+     "Bridge and Paxos"
+    ]
+   },
+   "sources": [
+    "site_m0"
+   ],
+   "updates": [],
+   "aliases": [
+    "M^0"
+   ]
+  },
+  {
+   "num": "29",
+   "slug": "zerohash",
+   "name": "Zerohash",
+   "group": "Infrastructure and APIs",
+   "hq": "US",
+   "layers": [
+    "Infrastructure"
+   ],
+   "models": [],
+   "summary": "Zerohash provides crypto and stablecoin infrastructure for brokers and fintechs, backed by Interactive Brokers.",
+   "aim": "Be the back end for regulated firms adding crypto and stablecoins.",
+   "products": [
+    {
+     "name": "Infrastructure APIs",
+     "status": "Live",
+     "what": "Custody, trading and stablecoin rails"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Regulated licences"
+    ],
+    "w": [
+     "B2B margins"
+    ],
+    "o": [
+     "Banks adding stablecoins"
+    ],
+    "t": [
+     "Big crypto firms"
+    ]
+   },
+   "sources": [
+    "site_zerohash"
+   ],
+   "updates": []
+  },
+  {
+   "num": "30",
+   "slug": "visa",
+   "name": "Visa",
+   "group": "Payment networks",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments",
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Visa settles with card issuers and acquirers in stablecoins. Its annualised stablecoin settlement run rate passed $25bn by November 2026, about ten times a year earlier, across six stablecoins and ten blockchains, with over 225 stablecoin-linked card programmes.",
+   "aim": "Keep card networks central as money moves on chain.",
+   "products": [
+    {
+     "name": "Stablecoin settlement",
+     "status": "Live",
+     "what": "Settlement in USDC, EURC, PYUSD, USDG and others"
+    },
+    {
+     "name": "Stablecoin-linked cards",
+     "status": "Live",
+     "what": "Over 225 programmes"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-04",
+     "metric": "Annualised stablecoin settlement",
+     "value": "$7bn",
+     "src": [
+      "visa_apr"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Annualised stablecoin settlement",
+     "value": "Over $25bn",
+     "src": [
+      "visa_25"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Global acceptance"
+    ],
+    "w": [
+     "Stablecoin volumes tiny next to card volume"
+    ],
+    "o": [
+     "Settlement and card programmes"
+    ],
+    "t": [
+     "Direct stablecoin payments bypassing cards"
+    ]
+   },
+   "sources": [
+    "visa_25",
+    "visa_apr"
+   ],
+   "updates": [],
+   "ticker": "V"
+  },
+  {
+   "num": "31",
+   "slug": "mastercard",
+   "name": "Mastercard",
+   "group": "Payment networks",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments",
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Mastercard supports stablecoin settlement and cards and agreed to buy BVNK for $1.8bn in March 2026.",
+   "aim": "Embed digital dollars in its network.",
+   "products": [
+    {
+     "name": "Stablecoin settlement and cards",
+     "status": "Live",
+     "what": "Settlement and stablecoin-linked cards"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2026-03",
+     "kind": "Acquisition",
+     "text": "Agreed to buy BVNK for $1.8bn",
+     "src": [
+      "bvnk"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Global network"
+    ],
+    "w": [
+     "Later than Visa on disclosure"
+    ],
+    "o": [
+     "BVNK infrastructure"
+    ],
+    "t": [
+     "Stablecoins bypassing cards"
+    ]
+   },
+   "sources": [
+    "bvnk",
+    "site_mastercard"
+   ],
+   "updates": [],
+   "ticker": "MA"
+  },
+  {
+   "num": "32",
+   "slug": "stripe",
+   "name": "Stripe",
+   "group": "Payment networks",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments",
+    "Infrastructure",
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Stripe owns Bridge and Privy and co-built Tempo, a payments blockchain that launched mainnet in March 2026, giving it a full stablecoin stack for merchants.",
+   "aim": "Make stablecoins a normal payment method for its merchants.",
+   "products": [
+    {
+     "name": "Bridge",
+     "status": "Live",
+     "what": "Issuance and orchestration"
+    },
+    {
+     "name": "Tempo",
+     "status": "Mainnet March 2026",
+     "what": "Payments blockchain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Merchant base"
+    ],
+    "w": [
+     "Private; little disclosure"
+    ],
+    "o": [
+     "Machine payments and cross-border"
+    ],
+    "t": [
+     "Card networks and Circle"
+    ]
+   },
+   "sources": [
+    "bridge",
+    "tempo"
+   ],
+   "updates": []
+  },
+  {
+   "num": "33",
+   "slug": "worldpay",
+   "name": "Worldpay (Global Payments)",
+   "group": "Payment networks",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "Worldpay, the merchant acquirer now owned by Global Payments, supports stablecoin settlement and payouts for merchants.",
+   "aim": "Offer merchants stablecoin settlement.",
+   "products": [
+    {
+     "name": "Stablecoin payouts",
+     "status": "Live",
+     "what": "Merchant settlement options"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Merchant scale"
+    ],
+    "w": [
+     "Integration after the deal"
+    ],
+    "o": [
+     "Cross-border payouts"
+    ],
+    "t": [
+     "Stripe"
+    ]
+   },
+   "sources": [
+    "site_worldpay"
+   ],
+   "updates": [],
+   "ticker": "GPN",
+   "aliases": [
+    "Worldpay (Global Payments)"
+   ]
+  },
+  {
+   "num": "34",
+   "slug": "tron",
+   "name": "Tron",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Tron is the second-largest chain for stablecoins, mostly USDT used for payments in emerging markets.",
+   "aim": "Stay the cheap rail for USDT payments.",
+   "products": [
+    {
+     "name": "Tron network",
+     "status": "Live",
+     "what": "Low-fee chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Huge USDT usage"
+    ],
+    "w": [
+     "Concentration in one token"
+    ],
+    "o": [
+     "Emerging-market payments"
+    ],
+    "t": [
+     "Payment chains such as Plasma and Tempo"
+    ]
+   },
+   "sources": [
+    "chain_split",
+    "protos",
+    "site_tron"
+   ],
+   "updates": []
+  },
+  {
+   "num": "35",
+   "slug": "ethereum",
+   "name": "Ethereum",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Ethereum holds the most stablecoins, about 46% of supply, and is the base for most regulated issuers.",
+   "aim": "Remain the settlement layer for dollars on chain.",
+   "products": [
+    {
+     "name": "Ethereum and its L2s",
+     "status": "Live",
+     "what": "Main stablecoin chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [
+    {
+     "date": "2026-12-14",
+     "metric": "Stablecoin supply on Ethereum",
+     "value": "$129.6bn (46.2%)",
+     "src": [
+      "chain_split"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest share and liquidity"
+    ],
+    "w": [
+     "Fees and complexity"
+    ],
+    "o": [
+     "Institutional settlement"
+    ],
+    "t": [
+     "Purpose-built payment chains"
+    ]
+   },
+   "sources": [
+    "chain_split",
+    "site_ethereum"
+   ],
+   "updates": []
+  },
+  {
+   "num": "36",
+   "slug": "solana",
+   "name": "Solana",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Solana is a fast-growing chain for stablecoin payments and is supported by Visa for settlement.",
+   "aim": "Be the fast, cheap chain for payments.",
+   "products": [
+    {
+     "name": "Solana",
+     "status": "Live",
+     "what": "High-throughput chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Speed and cost"
+    ],
+    "w": [
+     "Past outages"
+    ],
+    "o": [
+     "Payments and tokenized assets"
+    ],
+    "t": [
+     "Payment-specific chains"
+    ]
+   },
+   "sources": [
+    "site_solana",
+    "visa_apr"
+   ],
+   "updates": []
+  },
+  {
+   "num": "37",
+   "slug": "plasma",
+   "name": "Plasma",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Plasma is a blockchain built for USDT payments.",
+   "aim": "Make USDT transfers free and fast.",
+   "products": [
+    {
+     "name": "Plasma",
+     "status": "Live",
+     "what": "Stablecoin chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Tether alignment"
+    ],
+    "w": [
+     "New"
+    ],
+    "o": [
+     "USDT payments"
+    ],
+    "t": [
+     "Tron and Stable"
+    ]
+   },
+   "sources": [
+    "site_plasma",
+    "usde_q3"
+   ],
+   "updates": []
+  },
+  {
+   "num": "38",
+   "slug": "stable",
+   "name": "Stable",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Stable is a chain designed for stablecoin payments; PYUSD is its largest token.",
+   "aim": "Serve payments with stablecoin gas.",
+   "products": [
+    {
+     "name": "Stable",
+     "status": "Live",
+     "what": "Payments chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Purpose-built"
+    ],
+    "w": [
+     "Tiny supply so far"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Competing payment chains"
+    ]
+   },
+   "sources": [
+    "site_stable"
+   ],
+   "updates": []
+  },
+  {
+   "num": "39",
+   "slug": "arc",
+   "name": "Arc (Circle)",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Arc is Circle's own blockchain, launched in September 2026 with USDC natively integrated.",
+   "aim": "Give Circle control of the rails its dollar runs on.",
+   "products": [
+    {
+     "name": "Arc",
+     "status": "Mainnet September 2026",
+     "what": "Circle's chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "USDC native"
+    ],
+    "w": [
+     "New"
+    ],
+    "o": [
+     "Institutional payments"
+    ],
+    "t": [
+     "Tempo and existing chains"
+    ]
+   },
+   "sources": [
+    "circle_arc"
+   ],
+   "updates": [],
+   "ticker": "CRCL",
+   "aliases": [
+    "Arc (Circle)"
+   ]
+  },
+  {
+   "num": "40",
+   "slug": "tempo",
+   "name": "Tempo (Stripe)",
+   "group": "Chains",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [],
+   "summary": "Tempo, incubated by Stripe and Paradigm, launched mainnet in March 2026 with fees paid in stablecoins and a protocol for machine payments.",
+   "aim": "Be the payments blockchain for merchants and AI agents.",
+   "products": [
+    {
+     "name": "Tempo",
+     "status": "Mainnet March 2026",
+     "what": "Payments chain"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Stripe distribution",
+     "Visa and Klarna support"
+    ],
+    "w": [
+     "New"
+    ],
+    "o": [
+     "Agent payments"
+    ],
+    "t": [
+     "Arc and general chains"
+    ]
+   },
+   "sources": [
+    "tempo",
+    "visa_apr"
+   ],
+   "updates": [],
+   "aliases": [
+    "Tempo (Stripe)"
+   ]
+  },
+  {
+   "num": "41",
+   "slug": "moonpay",
+   "name": "MoonPay",
+   "group": "On and off ramps",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "MoonPay lets people buy and sell crypto and stablecoins with cards and bank transfers inside wallets and apps.",
+   "aim": "Be the default on-ramp inside crypto apps.",
+   "products": [
+    {
+     "name": "On and off ramp",
+     "status": "Live",
+     "what": "Fiat to crypto"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Wide integrations"
+    ],
+    "w": [
+     "Fee pressure"
+    ],
+    "o": [
+     "Stablecoin payments"
+    ],
+    "t": [
+     "Exchanges' own ramps"
+    ]
+   },
+   "sources": [
+    "site_moonpay"
+   ],
+   "updates": []
+  },
+  {
+   "num": "42",
+   "slug": "coinbase",
+   "name": "Coinbase",
+   "group": "On and off ramps",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "Coinbase distributes USDC and shares in Circle's reserve income, and runs the Base chain.",
+   "aim": "Grow USDC balances on its platform.",
+   "products": [
+    {
+     "name": "USDC distribution",
+     "status": "Live",
+     "what": "Rewards and payments"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Share of USDC income"
+    ],
+    "w": [
+     "Rate sensitivity"
+    ],
+    "o": [
+     "Payments on Base"
+    ],
+    "t": [
+     "Tether dominance"
+    ]
+   },
+   "sources": [
+    "circle_q3b",
+    "site_coinbase"
+   ],
+   "updates": [],
+   "ticker": "COIN"
+  },
+  {
+   "num": "43",
+   "slug": "kraken",
+   "name": "Kraken",
+   "group": "On and off ramps",
+   "hq": "US",
+   "layers": [
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "Kraken is a major exchange and on-ramp for stablecoins.",
+   "aim": "Be a regulated global on-ramp.",
+   "products": [
+    {
+     "name": "Exchange",
+     "status": "Live",
+     "what": "Fiat and stablecoin trading"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Licences"
+    ],
+    "w": [
+     "Smaller than Binance"
+    ],
+    "o": [
+     "Payments"
+    ],
+    "t": [
+     "Competition"
+    ]
+   },
+   "sources": [
+    "site_kraken"
+   ],
+   "updates": []
+  },
+  {
+   "num": "44",
+   "slug": "transak",
+   "name": "Transak",
+   "group": "On and off ramps",
+   "hq": "Global",
+   "layers": [
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "Transak provides fiat on- and off-ramps for wallets and apps.",
+   "aim": "Be a licensed ramp in many countries.",
+   "products": [
+    {
+     "name": "Ramp APIs",
+     "status": "Live",
+     "what": "Fiat to crypto"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Country coverage"
+    ],
+    "w": [
+     "Fee pressure"
+    ],
+    "o": [
+     "Stablecoin payouts"
+    ],
+    "t": [
+     "MoonPay"
+    ]
+   },
+   "sources": [
+    "site_transak"
+   ],
+   "updates": []
+  },
+  {
+   "num": "45",
+   "slug": "yellow-card",
+   "name": "Yellow Card",
+   "group": "On and off ramps",
+   "hq": "Africa",
+   "layers": [
+    "Distribution and payments"
+   ],
+   "models": [],
+   "summary": "Yellow Card is a stablecoin on- and off-ramp across African markets.",
+   "aim": "Bring dollar stablecoins to African businesses and users.",
+   "products": [
+    {
+     "name": "Ramps and payments",
+     "status": "Live",
+     "what": "Local currency to stablecoins"
+    }
+   ],
+   "licenses": [],
+   "deals": [],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "African coverage"
+    ],
+    "w": [
+     "Currency and regulatory risk"
+    ],
+    "o": [
+     "Cross-border B2B"
+    ],
+    "t": [
+     "Local rules"
+    ]
+   },
+   "sources": [
+    "site_yellowcard"
+   ],
+   "updates": []
+  }
+ ],
+ "sources": {
+  "dl": {
+   "url": "https://defillama.com/stablecoins?date=20261225",
+   "publisher": "DefiLlama",
+   "date": "2026-12-25",
+   "title": "Stablecoins: total market cap and share"
+  },
+  "sp_eur": {
+   "url": "https://www.theblock.co/amp/post/388247/sp-projects-1600x-upper-bound-increase-in-euro-stablecoin-issuance-to-1-3-trillion-by-2030",
+   "publisher": "The Block",
+   "date": "",
+   "title": "S&P projects euro stablecoin issuance of up to $1.3 trillion by 2030"
+  },
+  "protos": {
+   "url": "https://protos.com/2026-was-rough-for-stablecoins/",
+   "publisher": "Protos",
+   "date": "2026-12",
+   "title": "2026 was rough for stablecoins"
+  },
+  "tether_q3": {
+   "url": "https://www.cryptobriefing.com/tether-q3-2026-profit-reserve-buffer/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-10-30",
+   "title": "Tether reports $1.5B Q3 profit as excess reserves nearly double to $8B"
+  },
+  "tether_btc": {
+   "url": "https://news.bitcoin.com/finance/tether-reports-1-5b-q3-profit-total-reserves-reach-191-5b/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-10-30",
+   "title": "Tether reports $1.5B Q3 profit; total reserves reach $191.5B"
+  },
+  "circle_q3": {
+   "url": "https://finviz.com/news/415158/circle-reports-third-quarter-2026-results",
+   "publisher": "Circle (Business Wire)",
+   "date": "2026-11-04",
+   "title": "Circle Reports Third Quarter 2026 Results"
+  },
+  "circle_q3b": {
+   "url": "https://moneycheck.com/circle-crcl-posts-85-ebitda-surge-and-226m-net-income-in-third-quarter-2026/",
+   "publisher": "MoneyCheck",
+   "date": "2026-11-04",
+   "title": "Circle posts 85% EBITDA surge and $226M net income in Q3 2026"
+  },
+  "circle_arc": {
+   "url": "https://www.financialcontent.com/article/bizwire-2026-11-4-circle-reports-third-quarter-2026-results",
+   "publisher": "Circle (Business Wire)",
+   "date": "2026-11-04",
+   "title": "Circle Q3 2026 results: Arc mainnet launch"
+  },
+  "rlusd": {
+   "url": "https://cryptonews.net/news/altcoins/33944897/",
+   "publisher": "BSC News",
+   "date": "2026-12-24",
+   "title": "RLUSD supply up 144% in 2026 as PYUSD and USD1 shrink"
+  },
+  "rlusd_pyusd": {
+   "url": "https://en.spaziocrypto.com/stablecoins/ripple-rlusd-overtakes-paypal-pyusd-551-million-stablecoin/",
+   "publisher": "SpazioCrypto",
+   "date": "2026-12-20",
+   "title": "RLUSD overtakes PYUSD by $551 million"
+  },
+  "newchal": {
+   "url": "https://coinpaprika.com/education/new-challengers/",
+   "publisher": "Coinpaprika",
+   "date": "2026",
+   "title": "The new challengers: PYUSD, RLUSD, FDUSD"
+  },
+  "usde": {
+   "url": "https://cryptonews.net/news/altcoins/33939528",
+   "publisher": "BSC News",
+   "date": "2026-12-23",
+   "title": "Ethena USDe supply climbs back to $5B"
+  },
+  "usde_q3": {
+   "url": "https://www.kucoin.com/news/flash/ethena-q3-usde-supply-rises-9-2-to-4-87-billion",
+   "publisher": "KuCoin (Alea Research)",
+   "date": "2026-09-30",
+   "title": "Ethena Q3 USDe supply rises 9.2% to $4.87 billion"
+  },
+  "usde_rev": {
+   "url": "https://defillama.com/rwa/platform/ethena",
+   "publisher": "DefiLlama",
+   "date": "2026-06",
+   "title": "Ethena platform: revenue and fee switch"
+  },
+  "visa_apr": {
+   "url": "https://investor.visa.com/news/news-details/2026/Visa-Accelerates-Stablecoin-Momentum-Adding-Five-Blockchains-for-Settlement/default.aspx",
+   "publisher": "Visa",
+   "date": "2026-04-29",
+   "title": "Visa adds five blockchains for stablecoin settlement"
+  },
+  "visa_25": {
+   "url": "https://cryptobriefing.com/visa-stablecoin-settlement-run-rate-25-billion/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11",
+   "title": "Visa's stablecoin settlement run rate tops $25 billion a year"
+  },
+  "tempo": {
+   "url": "https://crypto.news/stripe-and-paradigms-tempo-mainnet-goes-live-for-machine-payments/",
+   "publisher": "crypto.news",
+   "date": "2026-03-18",
+   "title": "Stripe and Paradigm's Tempo mainnet goes live"
+  },
+  "bridge": {
+   "url": "https://insights4vc.substack.com/p/tempo-stripes-blockchain-for-stablecoin",
+   "publisher": "Insights4VC",
+   "date": "2025",
+   "title": "Tempo: Stripe's blockchain for stablecoin payments"
+  },
+  "bvnk": {
+   "url": "https://www.mexc.com/news/956205",
+   "publisher": "CoinDesk (via MEXC)",
+   "date": "2026-03-18",
+   "title": "Tempo goes live; Mastercard to acquire BVNK for $1.8 billion"
+  },
+  "charters": {
+   "url": "https://decrypt.co/352767/tether-trump-usd1-7-fastest-moving-?amp=1",
+   "publisher": "Decrypt",
+   "date": "2025-12",
+   "title": "The fastest-moving stablecoins of 2025; national trust charter approvals"
+  },
+  "tbill": {
+   "url": "https://cryptobriefing.com/tether-treasury-bills-43-percent-central-banks/",
+   "publisher": "Crypto Briefing",
+   "date": "2026",
+   "title": "Tether's T-bill holdings compared with central banks"
+  },
+  "sky_usds": {
+   "url": "https://www.theblock.co/amp/post/401707/stablecoin-supply-300-billion-growth-stalls-tether-gains-rivals-expense",
+   "publisher": "The Block",
+   "date": "2026",
+   "title": "Stablecoin supply tops $300 billion as growth stalls"
+  },
+  "chain_split": {
+   "url": "https://stablecoininsider.org/stablecoin-supply-snapshot-2026-12-14/",
+   "publisher": "Stablecoin Insider (DefiLlama)",
+   "date": "2026-12-14",
+   "title": "Stablecoin supply snapshot, 14 December 2026"
+  },
+  "kinexys": {
+   "url": "https://www.jpmorgan.com/insights/payments/blockchain-digital-assets/introducing-kinexys",
+   "publisher": "JPMorgan",
+   "date": "2024-11-06",
+   "title": "Introducing Kinexys"
+  },
+  "kin_ms": {
+   "url": "https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum",
+   "publisher": "JPMorgan",
+   "date": "2026-10-19",
+   "title": "JPM Coin is live on Ethereum"
+  },
+  "site_paxos": {
+   "url": "https://paxos.com",
+   "publisher": "Paxos",
+   "date": "",
+   "title": "Paxos official site"
+  },
+  "site_fdusd": {
+   "url": "https://firstdigitallabs.com",
+   "publisher": "First Digital Labs",
+   "date": "",
+   "title": "First Digital Labs official site"
+  },
+  "site_wlfi": {
+   "url": "https://worldlibertyfinancial.com",
+   "publisher": "World Liberty Financial",
+   "date": "",
+   "title": "World Liberty Financial official site"
+  },
+  "site_frax": {
+   "url": "https://frax.com",
+   "publisher": "Frax",
+   "date": "",
+   "title": "Frax official site"
+  },
+  "site_liquity": {
+   "url": "https://www.liquity.org",
+   "publisher": "Liquity",
+   "date": "",
+   "title": "Liquity official site"
+  },
+  "site_sgforge": {
+   "url": "https://www.sgforge.com",
+   "publisher": "SG-FORGE",
+   "date": "",
+   "title": "SG-FORGE official site"
+  },
+  "site_monerium": {
+   "url": "https://monerium.com",
+   "publisher": "Monerium",
+   "date": "",
+   "title": "Monerium official site"
+  },
+  "site_stablr": {
+   "url": "https://www.stablr.com",
+   "publisher": "StablR",
+   "date": "",
+   "title": "StablR official site"
+  },
+  "site_schuman": {
+   "url": "https://schuman.io",
+   "publisher": "Schuman Financial",
+   "date": "",
+   "title": "Schuman Financial official site"
+  },
+  "site_citi_ts": {
+   "url": "https://www.citigroup.com",
+   "publisher": "Citi",
+   "date": "",
+   "title": "Citi official site"
+  },
+  "site_hsbc": {
+   "url": "https://www.hsbc.com",
+   "publisher": "HSBC",
+   "date": "",
+   "title": "HSBC official site"
+  },
+  "site_bny": {
+   "url": "https://www.bny.com",
+   "publisher": "BNY",
+   "date": "",
+   "title": "BNY official site"
+  },
+  "site_blackrock": {
+   "url": "https://www.blackrock.com",
+   "publisher": "BlackRock",
+   "date": "",
+   "title": "BlackRock official site"
+  },
+  "site_cantor": {
+   "url": "https://www.cantor.com",
+   "publisher": "Cantor Fitzgerald",
+   "date": "",
+   "title": "Cantor Fitzgerald official site"
+  },
+  "site_statestreet": {
+   "url": "https://www.statestreet.com",
+   "publisher": "State Street",
+   "date": "",
+   "title": "State Street official site"
+  },
+  "site_brale": {
+   "url": "https://brale.xyz",
+   "publisher": "Brale",
+   "date": "",
+   "title": "Brale official site"
+  },
+  "site_agora": {
+   "url": "https://www.agora.finance",
+   "publisher": "Agora",
+   "date": "",
+   "title": "Agora official site"
+  },
+  "site_m0": {
+   "url": "https://www.m0.org",
+   "publisher": "M^0",
+   "date": "",
+   "title": "M^0 official site"
+  },
+  "site_zerohash": {
+   "url": "https://zerohash.com",
+   "publisher": "Zerohash",
+   "date": "",
+   "title": "Zerohash official site"
+  },
+  "site_mastercard": {
+   "url": "https://www.mastercard.com",
+   "publisher": "Mastercard",
+   "date": "",
+   "title": "Mastercard official site"
+  },
+  "site_paypal": {
+   "url": "https://www.paypal.com",
+   "publisher": "PayPal",
+   "date": "",
+   "title": "PayPal official site"
+  },
+  "site_worldpay": {
+   "url": "https://www.worldpay.com",
+   "publisher": "Worldpay",
+   "date": "",
+   "title": "Worldpay official site"
+  },
+  "site_tron": {
+   "url": "https://tron.network",
+   "publisher": "TRON",
+   "date": "",
+   "title": "TRON official site"
+  },
+  "site_ethereum": {
+   "url": "https://ethereum.org",
+   "publisher": "Ethereum Foundation",
+   "date": "",
+   "title": "Ethereum Foundation official site"
+  },
+  "site_solana": {
+   "url": "https://solana.com",
+   "publisher": "Solana Foundation",
+   "date": "",
+   "title": "Solana Foundation official site"
+  },
+  "site_plasma": {
+   "url": "https://www.plasma.to",
+   "publisher": "Plasma",
+   "date": "",
+   "title": "Plasma official site"
+  },
+  "site_stable": {
+   "url": "https://stable.xyz",
+   "publisher": "Stable",
+   "date": "",
+   "title": "Stable official site"
+  },
+  "site_moonpay": {
+   "url": "https://www.moonpay.com",
+   "publisher": "MoonPay",
+   "date": "",
+   "title": "MoonPay official site"
+  },
+  "site_coinbase": {
+   "url": "https://www.coinbase.com",
+   "publisher": "Coinbase",
+   "date": "",
+   "title": "Coinbase official site"
+  },
+  "site_kraken": {
+   "url": "https://www.kraken.com",
+   "publisher": "Kraken",
+   "date": "",
+   "title": "Kraken official site"
+  },
+  "site_transak": {
+   "url": "https://transak.com",
+   "publisher": "Transak",
+   "date": "",
+   "title": "Transak official site"
+  },
+  "site_yellowcard": {
+   "url": "https://yellowcard.io",
+   "publisher": "Yellow Card",
+   "date": "",
+   "title": "Yellow Card official site"
+  },
+  "site_sky": {
+   "url": "https://sky.money",
+   "publisher": "Sky",
+   "date": "",
+   "title": "Sky official site"
+  },
+  "site_eurc": {
+   "url": "https://www.circle.com",
+   "publisher": "Circle",
+   "date": "",
+   "title": "Circle official site"
+  }
+ }
+}

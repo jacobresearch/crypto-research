@@ -9,6 +9,7 @@ import { landscapeFor } from "@/lib/landscapes";
 import Subscribe from "@/components/Subscribe";
 import TokenizedEquitiesHub from "@/components/tokenized/Hub";
 import { tokenizedProfileHref } from "@/lib/tokenizedEquities";
+import { sectorProfileHref, sectorProfiles } from "@/lib/sectorProfiles";
 import { categories, type Category } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
@@ -85,7 +86,7 @@ function Companies({ slug }: { slug: string }) {
           <p className="text-sm text-ink-3 mb-4">{layer.text}</p>
           <ul className="divide-y divide-line border-y border-line">
             {layer.companies.map((co) => {
-              const href = profileHref(co.name, co.ticker) ?? (slug === "tokenization" ? tokenizedProfileHref(co.name) : undefined);
+              const href = sectorProfileHref(slug, co.name) ?? (slug === "tokenization" ? tokenizedProfileHref(co.name) : undefined) ?? profileHref(co.name, co.ticker);
               return (
               <li key={co.name} className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-0.5">
                 <span className="sm:w-52 shrink-0 text-sm font-medium text-ink">
@@ -116,6 +117,24 @@ function Companies({ slug }: { slug: string }) {
           )}
         </div>
       ))}
+      {sectorProfiles(slug).length > 0 && (
+        <div className="mb-10">
+          <h2 className="text-2xl mb-1" style={serif}>
+            All company profiles
+          </h2>
+          <p className="text-sm text-ink-3 mb-4">What each company does in this sector, with products, deals, adoption, a SWOT and sources.</p>
+          <ul className="grid gap-px bg-line border border-line sm:grid-cols-2">
+            {sectorProfiles(slug).map((p) => (
+              <li key={p.slug} className="bg-bg">
+                <Link href={`/dashboards/${slug}/companies/${p.slug}`} className="block p-4 hover:bg-surface">
+                  <span className="text-[11px] uppercase tracking-[0.12em] text-ink-4">{p.group}</span>
+                  <span className="block text-sm font-medium text-ink">{p.name}{p.ticker && <span className="ml-2 text-xs font-normal text-ink-4">{p.ticker}</span>}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="text-xs text-ink-4">
         Companies with an arrow have a full profile. More profiles are added as their investor presentations are read.
       </p>

@@ -5,6 +5,8 @@ import { TOKENIZED_EQUITIES_HREF } from "@/lib/sectors/views";
 import { notFound } from "next/navigation";
 import { ANALYSES, analysisFor } from "@/lib/analysis";
 import { profileFor } from "@/lib/profiles";
+import { sectorProfilesForTicker } from "@/lib/sectorProfiles";
+import { categories } from "@/lib/categories";
 import type { AnalysisSection, AnalysisTable } from "@/lib/analysis/types";
 
 export const dynamicParams = false;
@@ -128,6 +130,14 @@ export default async function AnalysisPage({ params }: Params) {
             </Link>
           </>
         )}
+        {sectorProfilesForTicker(a.ticker).map(({ sector, profile }) => (
+          <span key={sector + profile.slug}>
+            {" · "}
+            <Link href={`/dashboards/${sector}/companies/${profile.slug}`} className="hover:underline">
+              {categories.find((c) => c.slug === sector)?.name ?? sector} profile
+            </Link>
+          </span>
+        ))}
       </p>
       <h1 className="text-4xl mb-2" style={serif}>
         {a.name}: business analysis

@@ -4,7 +4,26 @@ import { notFound } from "next/navigation";
 import { TOKENIZED_EQUITIES_HREF as BASE } from "@/lib/sectors/views";
 import { profileFor } from "@/lib/profiles";
 import { analysisFor } from "@/lib/analysis";
-import { MODELS, bySlug, companies, monthLabel, sources } from "@/lib/tokenizedEquities";
+import { MODELS, bySlug, companies as teCompanies, monthLabel, sources as teSources } from "@/lib/tokenizedEquities";
+import type { Company, Source } from "@/lib/tokenizedEquities";
+import { sectorFile, sectorsWithProfiles } from "@/lib/sectorProfiles";
+import { categories } from "@/lib/categories";
+
+type Ctx = { c: Company; list: Company[]; sources: Record<string, Source>; base: string; backLabel: string; context: string };
+
+function resolve(category: string, view: string, company: string): Ctx | undefined {
+  if (category === "tokenization" && view === "tokenized-equities") {
+    const c = bySlug(company);
+    return c && { c, list: teCompanies, sources: teSources, base: BASE, backLabel: "Tokenized Equities", context: "tokenized equities" };
+  }
+  if (view === "companies") {
+    const f = sectorFile(category);
+    const c = f?.companies.find((x) => x.slug === company);
+    const name = categories.find((x) => x.slug === category)?.name ?? category;
+    return c && f && { c, list: f.companies, sources: f.sources, base: `/dashboards/${category}/companies`, backLabel: `${name} companies`, context: name };
+  }
+  return undefined;
+}
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
 const h2 = "text-xl sm:text-2xl mb-3 mt-12";
@@ -14,21 +33,27 @@ export const dynamicParams = false;
 type Params = { params: Promise<{ category: string; view: string; company: string }> };
 
 export function generateStaticParams() {
-  return companies.map((c) => ({ category: "tokenization", view: "tokenized-equities", company: c.slug }));
+  return [
+    ...teCompanies.map((c) => ({ category: "tokenization", view: "tokenized-equities", company: c.slug })),
+    ...sectorsWithProfiles().flatMap((sector) =>
+      (sectorFile(sector)?.companies ?? []).map((c) => ({ category: sector, view: "companies", company: c.slug })),
+    ),
+  ];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { company: slug } = await params;
-  const c = bySlug(slug);
-  if (!c) return {};
+  const { category, view, company } = await params;
+  const ctx = resolve(category, view, company);
+  if (!ctx) return {};
+  const c = ctx.c;
   return {
-    title: `${c.name} in tokenized equities — Tokenization — Jacob Joseph`,
+    title: `${c.name} in ${ctx.context} — Jacob Joseph`,
     description: c.summary.slice(0, 300),
   };
 }
 
 // Footnote links to the public sources behind a fact.
-function Refs({ ids }: { ids?: string[] }) {
+function Refs({ ids, sources }: { ids?: string[]; sources: Record<string, Source> }) {
   if (!ids?.length) return null;
   return (
     <span className="text-[11px] text-ink-4">
@@ -51,16 +76,17 @@ const SWOT: { key: "s" | "w" | "o" | "t"; title: string }[] = [
 
 export default async function CompanyPage({ params }: Params) {
   const { category, view, company } = await params;
-  const c = category === "tokenization" && view === "tokenized-equities" ? bySlug(company) : undefined;
-  if (!c) notFound();
-  const i = companies.indexOf(c);
-  const prev = companies[i - 1];
-  const next = companies[i + 1];
+  const ctx = resolve(category, view, company);
+  if (!ctx) notFound();
+  const { c, list, sources, base: BASE_HREF, backLabel } = ctx;
+  const i = list.indexOf(c);
+  const prev = list[i - 1];
+  const next = list[i + 1];
   const deals = [...c.deals].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <article className="max-w-4xl">
-      <Link href={BASE} className="text-xs text-ink-3 hover:text-accent">
-        ← Tokenized Equities
+      <Link href={BASE_HREF} className="text-xs text-ink-3 hover:text-accent">
+        ← {backLabel}
       </Link>
       <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-3 mt-6 mb-2">{c.group}</p>
       <h2 className="text-3xl sm:text-4xl mb-2" style={serif}>
@@ -86,7 +112,7 @@ export default async function CompanyPage({ params }: Params) {
       )}
       <p className="text-base text-ink-2 leading-relaxed mb-6">{c.summary}</p>
 
-      <div className="grid gap-px bg-line border border-line sm:grid-cols-3">
+      <div className={`grid gap-px bg-line border border-line ${c.models.length ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         <div className="bg-bg p-4">
           <p className="text-xs text-ink-3 mb-1">Aim</p>
           <p className="text-sm text-ink">{c.aim}</p>
@@ -95,14 +121,16 @@ export default async function CompanyPage({ params }: Params) {
           <p className="text-xs text-ink-3 mb-1">Value-chain role</p>
           <p className="text-sm text-ink">{c.layers.join(", ")}</p>
         </div>
-        <div className="bg-bg p-4">
-          <p className="text-xs text-ink-3 mb-1">What the holder owns</p>
-          {c.models.map((m) => (
-            <p key={m} className="text-sm text-ink" title={MODELS.find((x) => x.name === m)?.owns}>
-              {m}
-            </p>
-          ))}
-        </div>
+        {c.models.length > 0 && (
+          <div className="bg-bg p-4">
+            <p className="text-xs text-ink-3 mb-1">What the holder owns</p>
+            {c.models.map((m) => (
+              <p key={m} className="text-sm text-ink" title={MODELS.find((x) => x.name === m)?.owns}>
+                {m}
+              </p>
+            ))}
+          </div>
+        )}
       </div>
 
       {c.updates.length > 0 && (
@@ -125,7 +153,7 @@ export default async function CompanyPage({ params }: Params) {
       )}
 
       <h2 className={h2} style={serif}>
-        Tokenized equity products
+        {view === "tokenized-equities" ? "Tokenized equity products" : "Products"}
       </h2>
       <div className="border border-line divide-y divide-line">
         {c.products.map((p) => (
@@ -159,7 +187,7 @@ export default async function CompanyPage({ params }: Params) {
                     <td className="p-3 text-ink-3 whitespace-nowrap">{monthLabel(a.date)}</td>
                     <td className="p-3 text-ink-2">
                       {a.metric}
-                      <Refs ids={a.src} />
+                      <Refs sources={sources} ids={a.src} />
                     </td>
                     <td className="p-3 text-ink text-right whitespace-nowrap">{a.value}</td>
                   </tr>
@@ -179,7 +207,7 @@ export default async function CompanyPage({ params }: Params) {
             {c.licenses.map((l) => (
               <li key={l.name}>
                 {l.name}
-                <Refs ids={l.src} />
+                <Refs sources={sources} ids={l.src} />
               </li>
             ))}
           </ul>
@@ -196,7 +224,7 @@ export default async function CompanyPage({ params }: Params) {
             <span className="text-ink-2">
               <span className="text-xs text-ink-4 mr-1.5">{d.kind}</span>
               {d.text}
-              <Refs ids={d.src} />
+              <Refs sources={sources} ids={d.src} />
             </span>
           </li>
         ))}
@@ -239,14 +267,14 @@ export default async function CompanyPage({ params }: Params) {
 
       <nav className="flex justify-between gap-4 mt-14 pt-6 border-t border-line text-sm">
         {prev ? (
-          <Link href={`${BASE}/${prev.slug}`} className="text-ink-2 hover:text-accent">
+          <Link href={`${BASE_HREF}/${prev.slug}`} className="text-ink-2 hover:text-accent">
             ← {prev.name}
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link href={`${BASE}/${next.slug}`} className="text-ink-2 hover:text-accent text-right">
+          <Link href={`${BASE_HREF}/${next.slug}`} className="text-ink-2 hover:text-accent text-right">
             {next.name} →
           </Link>
         )}

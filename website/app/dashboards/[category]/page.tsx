@@ -11,6 +11,7 @@ import { fetchOverviewSignals, narratives } from "@/lib/overview";
 import { contentFor } from "@/lib/sectors/content";
 import type { SectorLink } from "@/lib/sectors/types";
 import { dashboardViews } from "@/lib/sectors/views";
+import { sectorMarket } from "@/lib/sectorProfiles";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -92,6 +93,42 @@ export default async function SectorOverviewPage({ params }: Params) {
           </div>
         ))}
       </div>
+
+      {/* MARKET SIZE */}
+      {sectorMarket(slug) && (
+        <div className="mb-12">
+          <Heading sub={sectorMarket(slug)!.intro}>Market size</Heading>
+          <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-4">
+            {sectorMarket(slug)!.figures.map((f) => (
+              <a key={f.label} href={f.url} target="_blank" rel="noopener noreferrer" className="card card-hover p-5">
+                <p className="text-xs text-ink-3 mb-1">{f.label}</p>
+                <p className="text-3xl tabular-nums mb-1" style={serif}>
+                  {f.value}
+                </p>
+                <p className="text-xs text-ink-3">
+                  {f.note} · {f.publisher}
+                </p>
+              </a>
+            ))}
+          </div>
+          {sectorMarket(slug)!.outlook.length > 0 && (
+            <div className="card p-5">
+              <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2">Where forecasters see it going</p>
+              <ul className="space-y-1.5 text-sm text-ink-2">
+                {sectorMarket(slug)!.outlook.map((o) => (
+                  <li key={o.url + o.text}>
+                    {o.text}{" "}
+                    <a href={o.url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-ink-4 hover:text-accent">
+                      [{o.publisher}]
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-ink-4 mt-3">Forecasts are the named firms&apos; views, not Jacob Joseph&apos;s.</p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* KEY INDICATORS */}
       {mine.length > 0 && (

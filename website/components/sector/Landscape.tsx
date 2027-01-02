@@ -3,6 +3,7 @@ import CardActions from "@/components/CardActions";
 import { LANDSCAPE_AS_OF, type Landscape as LandscapeData } from "@/lib/landscapes";
 import { profileHref } from "@/lib/profiles";
 import { tokenizedProfileHref } from "@/lib/tokenizedEquities";
+import { sectorProfileHref } from "@/lib/sectorProfiles";
 import { chartId } from "@/lib/share";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
@@ -32,7 +33,7 @@ export default function Landscape({ data, sectorName, slug }: { data: LandscapeD
             <h3 className="text-sm font-semibold text-accent text-center mb-3">{g.name}</h3>
             <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2">
               {g.companies.map((c) => {
-                const href = profileHref(c.name, c.ticker) ?? (slug === "tokenization" ? tokenizedProfileHref(c.name) : undefined);
+                const href = (slug ? sectorProfileHref(slug, c.name) : undefined) ?? (slug === "tokenization" ? tokenizedProfileHref(c.name) : undefined) ?? profileHref(c.name, c.ticker);
                 return (
                   <li key={c.name} className="text-[13px] leading-snug text-ink">
                     {href ? (
