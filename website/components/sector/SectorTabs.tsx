@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CALENDAR_VIEW, COMPANIES_VIEW, DIRECTORY_VIEW, LANDSCAPE_VIEW, MEDIA_VIEW, hasLandscape, SECTOR_SECTIONS, dashboardViews, dashboardsHref } from "@/lib/sectors/views";
+import { CALENDAR_VIEW, COMPANIES_VIEW, DIRECTORY_VIEW, LANDSCAPE_VIEW, MEDIA_VIEW, featureViews, hasLandscape, SECTOR_SECTIONS, dashboardViews, dashboardsHref } from "@/lib/sectors/views";
 
 const pillClass = (active: boolean) =>
   `shrink-0 whitespace-nowrap rounded-full border px-3 py-1 text-xs transition-colors ${
@@ -41,6 +41,11 @@ export default function SectorTabs({ slug, directoryLabel }: { slug: string; dir
         <Link href={base} className={tabClass(current === "")} aria-current={current === "" ? "page" : undefined}>
           Overview
         </Link>
+        {featureViews(slug).map((v) => (
+          <Link key={v.id} href={`${base}/${v.id}`} className={tabClass(current === v.id)} aria-current={current === v.id ? "page" : undefined}>
+            {v.name}
+          </Link>
+        ))}
         {hasLandscape(slug) && (
           <Link
             href={`${base}/${LANDSCAPE_VIEW.id}`}

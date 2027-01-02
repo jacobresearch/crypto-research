@@ -1,0 +1,7038 @@
+{
+ "as_of": "2027-01-02",
+ "companies": [
+  {
+   "num": "01",
+   "slug": "binance",
+   "name": "Binance",
+   "group": "Exchanges and brokers",
+   "hq": "Global; tokenized securities issued from Abu Dhabi (ADGM)",
+   "layers": [
+    "Distribution and trading",
+    "Token issuance"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Brokerage access"
+   ],
+   "summary": "The largest crypto exchange by users runs two equity products side by side: ordinary brokerage access to US and Hong Kong stocks, and bStocks, transferable certificates issued by an affiliated ADGM vehicle (BTech Holdings) and backed one-for-one by the underlying shares.",
+   "aim": "Turn existing crypto balances into a multi-market investment account, with stocks that can move between brokerage and token form.",
+   "products": [
+    {
+     "name": "bStocks",
+     "status": "Live since June 2026",
+     "what": "Certificates backed 1:1 by shares; a contractual claim on the issuer, not a share in the company"
+    },
+    {
+     "name": "Binance Stocks",
+     "status": "Live, by jurisdiction",
+     "what": "Conventional brokerage access to US and Hong Kong stocks and ETFs"
+    },
+    {
+     "name": "Stock-token conversion",
+     "status": "Live for eligible securities",
+     "what": "Switch a position between brokerage and bStock form; no conversion fee reported"
+    },
+    {
+     "name": "HK stocks and HK bStocks",
+     "status": "Launched December 2026",
+     "what": "Over 1,000 Hong Kong stocks and ETFs, some as bStocks"
+    },
+    {
+     "name": "bStocks Earn, Dual Investment, Smart Portfolios",
+     "status": "Previewed November 2026",
+     "what": "Yield and structured products built on bStocks"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "bStocks prospectuses approved; admitted to the FSRA Official List (ADGM)",
+     "src": [
+      "C01-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-03-12",
+     "kind": "Investment",
+     "text": "MGX invested $2 billion for a minority stake in Binance",
+     "src": [
+      "C01-S9"
+     ]
+    },
+    {
+     "date": "2026-06-11",
+     "kind": "Launch",
+     "text": "bStocks admitted to trading after FSRA approval",
+     "src": [
+      "C01-S1"
+     ]
+    },
+    {
+     "date": "2026-08-04",
+     "kind": "Investment",
+     "text": "bStocks prospectus discloses a passive minority Binance investment in Alpaca, which executes the underlying trades",
+     "src": [
+      "C01-S10"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "kind": "Expansion",
+     "text": "Hong Kong stocks, ETFs and HK bStocks added",
+     "src": [
+      "C01-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-07-29",
+     "metric": "bStocks assets",
+     "value": "Over $500m",
+     "src": [
+      "C01-S5"
+     ]
+    },
+    {
+     "date": "2026-10-15",
+     "metric": "bStocks assets",
+     "value": "Over $1bn",
+     "src": [
+      "C01-S6"
+     ]
+    },
+    {
+     "date": "2026-10-15",
+     "metric": "Stock-token conversions, cumulative",
+     "value": "Over $6bn",
+     "src": [
+      "C01-S6"
+     ]
+    },
+    {
+     "date": "2026-11-10",
+     "metric": "bStocks assets",
+     "value": "Over $1.5bn",
+     "src": [
+      "C01-S7"
+     ]
+    },
+    {
+     "date": "2026-10-11",
+     "metric": "Share of volume outside US market hours",
+     "value": "About 56%",
+     "src": [
+      "C01-S8"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest crypto distribution and funded accounts",
+     "Own issuer plus conversion between brokerage and token form",
+     "Fastest product to $1bn in assets"
+    ],
+    "w": [
+     "Certificates give contractual exposure, not shareholder rights",
+     "Relies on third-party brokers and custodians for the underlying shares",
+     "No disclosure of bStocks revenue or active users"
+    ],
+    "o": [
+     "Non-US inventory (Hong Kong first) that rivals cannot copy quickly",
+     "Yield and collateral products on top of holdings"
+    ],
+    "t": [
+     "Regulatory limits by jurisdiction",
+     "Conflicts between exchange, issuer and lending roles",
+     "Issuer-sponsored shares could make wrappers less attractive"
+    ]
+   },
+   "sources": [
+    "C01-S1",
+    "C01-S10",
+    "C01-S3",
+    "C01-S5",
+    "C01-S6",
+    "C01-S7",
+    "C01-S8",
+    "C01-S9"
+   ],
+   "updates": [
+    {
+     "date": "2026-11-30",
+     "text": "bStocks held about $1.4bn across 119 assets on BNB Chain (RWA.xyz data).",
+     "publisher": "Altcoin Buzz",
+     "url": "https://www.altcoinbuzz.io/binance-s-1-000-hong-kong-stocks-exclude-hong-kong-buyers"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Hong Kong names Kuaishou and Meituan added as bStocks, with 1:1 conversion from held shares.",
+     "publisher": "Binance Square",
+     "url": "https://www.binance.com/en/square/post/401862693575978"
+    }
+   ]
+  },
+  {
+   "num": "02",
+   "slug": "okx",
+   "name": "OKX",
+   "group": "Exchanges and brokers",
+   "hq": "Global; separate US and international entities",
+   "layers": [
+    "Distribution and trading",
+    "Venue"
+   ],
+   "models": [
+    "Custodial entitlement",
+    "Third-party backed claim",
+    "Synthetic exposure"
+   ],
+   "summary": "OKX runs three separate equity businesses: an international order book for third-party stock tokens (first xStocks), equity perpetual swaps, and OKXICE, a US tokenized-securities venue launched under the SEC's conditional exemption with Securitize supplying the securities.",
+   "aim": "Own the investor interface and aggregate stock-token supply from several issuers into one exchange asset.",
+   "products": [
+    {
+     "name": "Unified Tokenized Stocks",
+     "status": "Live",
+     "what": "One exchange asset and order book for stock tokens from several issuers, starting with xStocks"
+    },
+    {
+     "name": "OKXICE Tokenized Securities Venue",
+     "status": "Live from 23 Nov 2026 under a temporary SEC exemption",
+     "what": "Permissioned Uniswap v4 pools on X Layer; 1:1 security entitlements via Securitize"
+    },
+    {
+     "name": "Equity perpetual swaps",
+     "status": "Live; expanded March 2026",
+     "what": "Cash-settled stock and index exposure for non-US traders"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "OKXICE LLC operates under the SEC's temporary exemption for tokenized-stock trading; not a registered exchange or broker-dealer",
+     "src": [
+      "C02-S5"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-03-05",
+     "kind": "Investment",
+     "text": "ICE invested at a $25bn OKX valuation (amount undisclosed)",
+     "src": [
+      "C02-S1"
+     ]
+    },
+    {
+     "date": "2026-10-06",
+     "kind": "Investment",
+     "text": "Circle, QRT, Ripple and SC Ventures invested at a $25bn pre-money valuation",
+     "src": [
+      "C02-S2"
+     ]
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "Launch",
+     "text": "US venue opened with 113 securities rolling out",
+     "src": [
+      "C02-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-03-05",
+     "metric": "OKX accounts (cited by ICE)",
+     "value": "120 million",
+     "src": [
+      "C02-S1"
+     ]
+    },
+    {
+     "date": "2026-11-23",
+     "metric": "Securities committed on the US venue",
+     "value": "113",
+     "src": [
+      "C02-S4"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Large global distribution",
+     "Backing from ICE, Circle and Ripple",
+     "A live US route for tokenized securities"
+    ],
+    "w": [
+     "No volume or active-user data for its equity products",
+     "Three products with different rights confuse the offer"
+    ],
+    "o": [
+     "Aggregating several issuers gives buying power over token suppliers",
+     "ICE ties could bring institutional flow"
+    ],
+    "t": [
+     "Exemption is temporary and conditional",
+     "Liquidity in US pools may depend on incentives"
+    ]
+   },
+   "sources": [
+    "C02-S1",
+    "C02-S2",
+    "C02-S3",
+    "C02-S4",
+    "C02-S5",
+    "C02-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "03",
+   "slug": "kraken-xstocks",
+   "name": "Kraken (Payward) / xStocks",
+   "group": "Exchanges and brokers",
+   "hq": "US; xStocks issued from Jersey",
+   "layers": [
+    "Token issuance",
+    "Distribution and trading",
+    "Brokerage and liquidity"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Synthetic exposure"
+   ],
+   "summary": "Payward, Kraken's parent, bought Backed Finance in January 2026 and with it xStocks, the most widely distributed stock-token brand, issued by Backed Assets (JE). It sources international shares through GTN and works with Nasdaq on an issuer-centred token design.",
+   "aim": "Build a full stack for tokenized securities, from issuance to distribution on Kraken and on third-party exchanges, wallets and DeFi.",
+   "products": [
+    {
+     "name": "xStocks",
+     "status": "Live; Backed acquired January 2026",
+     "what": "Fully backed tokens on listed stocks and ETFs, distributed across exchanges, wallets and DeFi"
+    },
+    {
+     "name": "Kraken and Kraken Pro",
+     "status": "Live",
+     "what": "Retail and professional distribution of xStocks alongside crypto and derivatives"
+    },
+    {
+     "name": "UK/EU xStocks via GTN",
+     "status": "Launched November 2026",
+     "what": "Over 200 UK and European names"
+    },
+    {
+     "name": "Single-stock futures (Bitnomial)",
+     "status": "Listed December 2026",
+     "what": "Regulated US derivatives"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "xStocks issued by Backed Assets (JE) Limited; eligibility varies by jurisdiction (UK restrictions remain)",
+     "src": [
+      "C03-S4"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-01",
+     "kind": "Acquisition",
+     "text": "Completed the acquisition of Backed Finance, issuer of xStocks",
+     "src": [
+      "C03-S1"
+     ]
+    },
+    {
+     "date": "2026-03-09",
+     "kind": "Partnership",
+     "text": "Nasdaq and Payward announced an xStocks-powered gateway for Nasdaq equity tokens",
+     "src": [
+      "C03-S5"
+     ]
+    },
+    {
+     "date": "2026-07-22",
+     "kind": "Partnership",
+     "text": "GTN to provide execution, custody and international markets",
+     "src": [
+      "C03-S3"
+     ]
+    },
+    {
+     "date": "2026-09-10",
+     "kind": "Investment",
+     "text": "Nasdaq agreed to invest $100m; Payward to use Nasdaq surveillance",
+     "src": [
+      "C03-S6"
+     ]
+    },
+    {
+     "date": "2026-11-18",
+     "kind": "Acquisition",
+     "text": "Agreed to buy Tribe Capital (closing expected Q1 2027)",
+     "src": [
+      "C03-S10"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-03",
+     "metric": "xStocks holders",
+     "value": "Over 85,000",
+     "src": [
+      "C03-S5"
+     ]
+    },
+    {
+     "date": "2026-07",
+     "metric": "xStocks holders",
+     "value": "Nearly 200,000",
+     "src": [
+      "C03-S3"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "xStocks holders",
+     "value": "Over 550,000",
+     "src": [
+      "C03-S4"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Cumulative transaction volume",
+     "value": "Over $45bn",
+     "src": [
+      "C03-S4"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "xStocks assets",
+     "value": "Over $1.1bn",
+     "src": [
+      "C03-S4"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Assets in the catalogue",
+     "value": "Over 1,500",
+     "src": [
+      "C03-S4"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Most widely distributed stock-token brand",
+     "Owns issuance after the Backed deal",
+     "Nasdaq investment and partnership"
+    ],
+    "w": [
+     "Tokens are issuer debt-style claims, not shares",
+     "Holder counts may be wallets, not people"
+    ],
+    "o": [
+     "International inventory through GTN",
+     "A route to issuer-sponsored Nasdaq tokens",
+     "Private-market origination via Tribe Capital"
+    ],
+    "t": [
+     "Issuer-sponsored shares could displace third-party wrappers",
+     "Competition from exchanges issuing their own tokens (Binance, Coinbase, Robinhood)"
+    ]
+   },
+   "sources": [
+    "C03-S1",
+    "C03-S10",
+    "C03-S3",
+    "C03-S4",
+    "C03-S5",
+    "C03-S6"
+   ],
+   "updates": [
+    {
+     "date": "2026-12-16",
+     "text": "More than 80 Hong Kong-listed companies added as xStocks in the Kraken app, alongside 200+ UK and EU names.",
+     "publisher": "Kraken",
+     "url": "https://blog.kraken.com/product/xstocks/eu-uk-and-hong-kong-listed-companies"
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Reported cumulative xStocks volume above $51bn.",
+     "publisher": "FinanceFeeds",
+     "url": "https://financefeeds.com/kraken-parent-tokenizes-88-hong-kong-stocks-as-xstocks-volume-tops-51-billion/"
+    }
+   ]
+  },
+  {
+   "num": "04",
+   "slug": "coinbase",
+   "name": "Coinbase / Base",
+   "group": "Exchanges and brokers",
+   "hq": "US; tokenization hub in Abu Dhabi (ADGM)",
+   "layers": [
+    "Token issuance",
+    "Distribution and trading",
+    "Networks"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Brokerage access"
+   ],
+   "summary": "Coinbase issues Coinbase Tokenized Stocks on its Base network through Coinbase Onchain SPV, backed by shares held with Alpaca, for non-US investors, and offers conventional US-stock brokerage in the UK. Seven of its stock tokens are accepted as collateral on Aave V4.",
+   "aim": "Use tokenized securities as a flagship application for Base and its institutional tokenization platform.",
+   "products": [
+    {
+     "name": "Coinbase Tokenized Stocks",
+     "status": "Live",
+     "what": "Certificates on Base backed by US shares held in trust; for eligible non-US persons"
+    },
+    {
+     "name": "Coinbase Tokenize",
+     "status": "Live",
+     "what": "Issuance, lifecycle, wallets and distribution for institutions"
+    },
+    {
+     "name": "Aave V4 equities hub on Base",
+     "status": "Live September 2026",
+     "what": "Seven stock tokens usable as collateral, priced by Chainlink"
+    },
+    {
+     "name": "US-stock brokerage (UK)",
+     "status": "Announced August 2026",
+     "what": "Conventional brokerage"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "FSRA Financial Services Permission (ADGM) for arranging deals and custody",
+     "src": [
+      "C04-S2"
+     ]
+    },
+    {
+     "name": "Tokens offered under Regulation S to non-US persons; minting limited to authorised participants",
+     "src": [
+      "C04-S3"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-07-02",
+     "kind": "Acquisition",
+     "text": "Bought Liquifi's token lifecycle business",
+     "src": [
+      "C04-S6"
+     ]
+    },
+    {
+     "date": "2026-08-11",
+     "kind": "Licence",
+     "text": "FSRA permission for an ADGM tokenization hub",
+     "src": [
+      "C04-S2"
+     ]
+    },
+    {
+     "date": "2026-09-25",
+     "kind": "Partnership",
+     "text": "Seven stock tokens became Aave V4 collateral on Base",
+     "src": [
+      "C04-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10-29",
+     "metric": "Tokenized stock volume on Base since launch",
+     "value": "Over $1bn",
+     "src": [
+      "C04-S4"
+     ]
+    },
+    {
+     "date": "2026-09-25",
+     "metric": "Stocks accepted as Aave collateral",
+     "value": "7",
+     "src": [
+      "C04-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "US-listed, regulated brand",
+     "Owns a network (Base) and institutional custody",
+     "Early lending use through Aave"
+    ],
+    "w": [
+     "Tokens are certificates, not shares",
+     "Only one cumulative volume figure disclosed"
+    ],
+    "o": [
+     "Tokenization as a service for issuers",
+     "Combining USDC balances with stock tokens"
+    ],
+    "t": [
+     "US retail access still restricted",
+     "Competes with Robinhood and Kraken for the same non-US investor"
+    ]
+   },
+   "sources": [
+    "C04-S2",
+    "C04-S3",
+    "C04-S4",
+    "C04-S6"
+   ],
+   "updates": [
+    {
+     "date": "2026-12-16",
+     "text": "Added 11 tokens referencing BlackRock iShares ETFs on Base; cumulative tokenized-stock trading passed $11bn since the August launch.",
+     "publisher": "The Block",
+     "url": "https://theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
+    }
+   ]
+  },
+  {
+   "num": "05",
+   "slug": "bullish-equiniti",
+   "name": "Bullish / Equiniti",
+   "group": "Exchanges and brokers",
+   "hq": "Cayman-listed; Gibraltar trading entity; Equiniti in UK and US",
+   "layers": [
+    "Shareholder record",
+    "Distribution and trading"
+   ],
+   "models": [
+    "Issuer-sponsored share"
+   ],
+   "summary": "Bullish, an institutional crypto exchange and owner of CoinDesk, is building around issuer-sponsored shares: it agreed to buy transfer agent Equiniti for $4.2 billion and has traded its own shares (BLSH) in tokenized form under a Gibraltar permission, with Wintermute as liquidity provider.",
+   "aim": "Make the shareholder register itself the product, so tokenized shares carry the same rights as ordinary ones and can trade on any venue.",
+   "products": [
+    {
+     "name": "Tokenized BLSH shares",
+     "status": "Live trading since August 2026",
+     "what": "Issuer-sponsored digital shares recorded on the register"
+    },
+    {
+     "name": "Equiniti transfer agency",
+     "status": "Acquisition approved; closing expected 6 January 2027",
+     "what": "Shareholder registers and services for listed companies"
+    },
+    {
+     "name": "Tokenization coalition",
+     "status": "12 members by November 2026",
+     "what": "Brokers and market makers including Alpaca, Apex, DriveWealth, DRW, Flow Traders, SoFi and Superstate"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "GFSC (Gibraltar) approval for tokenized securities trading for eligible non-US investors",
+     "src": [
+      "C05-S10"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-05-05",
+     "kind": "Acquisition",
+     "text": "Agreed to buy Equiniti for $4.2bn",
+     "src": [
+      "C05-S2"
+     ]
+    },
+    {
+     "date": "2026-08-12",
+     "kind": "Launch",
+     "text": "Tokenized BLSH traded against a USD stablecoin",
+     "src": [
+      "C05-S1"
+     ]
+    },
+    {
+     "date": "2026-09-24",
+     "kind": "Partnership",
+     "text": "Coalition formed with Alpaca, Apex and DriveWealth",
+     "src": [
+      "C05-S4"
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "kind": "Partnership",
+     "text": "Solana, Aptos and Ethereum named network partners",
+     "src": [
+      "C05-S6"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-05",
+     "metric": "BLSH shares made available in digital form",
+     "value": "About 151 million",
+     "src": [
+      "C05-S9"
+     ]
+    },
+    {
+     "date": "2026-10-27",
+     "metric": "Reserved shares transferred as tokens (deal-related, not trading)",
+     "value": "61 million",
+     "src": [
+      "C05-S6"
+     ]
+    },
+    {
+     "date": "2026-11-17",
+     "metric": "Coalition members",
+     "value": "12",
+     "src": [
+      "C05-S5"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Only player pairing an exchange with a major transfer agent",
+     "Real issuer-sponsored shares, not wrappers",
+     "Institutional liquidity partners"
+    ],
+    "w": [
+     "Acquisition closes only in January 2027",
+     "Little public trading activity so far"
+    ],
+    "o": [
+     "Tokenizing Equiniti clients' shares",
+     "Open servicing that earns even when trading happens elsewhere"
+    ],
+    "t": [
+     "Issuers may not pay more for tokenization",
+     "Integration risk in a $4.2bn deal"
+    ]
+   },
+   "sources": [
+    "C05-S1",
+    "C05-S10",
+    "C05-S2",
+    "C05-S4",
+    "C05-S5",
+    "C05-S6",
+    "C05-S9"
+   ],
+   "updates": [
+    {
+     "date": "2026-12-17",
+     "text": "Bullish said it had all regulatory approvals for Equiniti; closing expected 6 January 2027.",
+     "publisher": "crypto.news",
+     "url": "https://crypto.news/bullish-equiniti-acquisition-regulatory-approval/"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "SEC Division of Corporation Finance issued a no-action letter on Equiniti's securities tokenization programme.",
+     "publisher": "Coinpaper",
+     "url": "https://coinpaper.com/40797/tokenized-stocks-in-2027-are-traditional-stock-markets-about-to-change"
+    }
+   ]
+  },
+  {
+   "num": "06",
+   "slug": "backpack",
+   "name": "Backpack",
+   "group": "Exchanges and brokers",
+   "hq": "Global; European base from FTX Europe",
+   "layers": [
+    "Distribution and trading",
+    "Token issuance"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Brokerage access",
+    "Issuer-sponsored share"
+   ],
+   "summary": "Backpack pairs a brokerage for US stocks (through SEC-registered partners) with its own Solana stock tokens, which are claims on an SPV holding the shares, and lets users convert between the two. It also distributes Superstate's issuer-sponsored shares.",
+   "aim": "Compete on reversible conversion between brokerage shares and on-chain tokens.",
+   "products": [
+    {
+     "name": "Backpack Securities brokerage",
+     "status": "Live from June 2026",
+     "what": "US stocks and ETFs funded in fiat or stablecoins, for non-US clients"
+    },
+    {
+     "name": "Backpack stock tokens",
+     "status": "Live",
+     "what": "Solana tokens backed through an SPV, redeemable via Backpack"
+    },
+    {
+     "name": "Share-token conversion",
+     "status": "Live",
+     "what": "Withdraw as a token, redeposit as a brokerage position; zero conversion cost advertised"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Underlying positions held through RQD Clearing and Atomic Vault Securities (SEC-registered, FINRA/SIPC members)",
+     "src": [
+      "C06-S5"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-01",
+     "kind": "Acquisition",
+     "text": "Bought FTX Europe for $32.7m",
+     "src": [
+      "C06-S7"
+     ]
+    },
+    {
+     "date": "2025-10-15",
+     "kind": "Partnership",
+     "text": "Superstate collaboration for tokenized public equities",
+     "src": [
+      "C06-S6"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Partnership",
+     "text": "SK Securities agreement for Korean market access",
+     "src": [
+      "C06-S3"
+     ]
+    },
+    {
+     "date": "2026-11-04",
+     "kind": "Partnership",
+     "text": "Backpack stock tokens accepted as Kamino collateral",
+     "src": [
+      "C06-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10-18",
+     "metric": "Cumulative on-chain volume",
+     "value": "Over $5.3bn",
+     "src": [
+      "C06-S4"
+     ]
+    },
+    {
+     "date": "2026-10-18",
+     "metric": "Holders",
+     "value": "430,000",
+     "src": [
+      "C06-S4"
+     ]
+    },
+    {
+     "date": "2026-11-04",
+     "metric": "Cumulative on-chain volume",
+     "value": "Over $7bn",
+     "src": [
+      "C06-S5"
+     ]
+    },
+    {
+     "date": "2026-11-04",
+     "metric": "Holders",
+     "value": "590,000",
+     "src": [
+      "C06-S5"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Fast growth in holders and volume",
+     "Conversion links tokens to real brokerage liquidity"
+    ],
+    "w": [
+     "Smaller brand and balance sheet",
+     "Holder counts may be addresses"
+    ],
+    "o": [
+     "Korean access through SK Securities",
+     "Collateral use in Solana DeFi"
+    ],
+    "t": [
+     "Larger exchanges offering the same conversion",
+     "FTX Europe legacy obligations"
+    ]
+   },
+   "sources": [
+    "C06-S3",
+    "C06-S4",
+    "C06-S5",
+    "C06-S6",
+    "C06-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "07",
+   "slug": "robinhood",
+   "name": "Robinhood / Bitstamp",
+   "group": "Exchanges and brokers",
+   "hq": "US; tokens issued from Jersey",
+   "layers": [
+    "Token issuance",
+    "Distribution and trading",
+    "Networks"
+   ],
+   "models": [
+    "Synthetic exposure",
+    "Third-party backed claim"
+   ],
+   "summary": "Robinhood launched stock tokens in Europe in June 2025 as derivative contracts, then in July 2026 added transferable Stock Tokens, debt securities issued by Robinhood Assets (Jersey), on its own Arbitrum-based Robinhood Chain.",
+   "aim": "Build an international securities-distribution network on its own chain, reaching investors outside the US.",
+   "products": [
+    {
+     "name": "Classic stock tokens (EU)",
+     "status": "Live since June 2025",
+     "what": "Derivative contracts on US stocks and ETFs inside the app; no ownership or votes"
+    },
+    {
+     "name": "Robinhood Stock Tokens",
+     "status": "Live since July 2026",
+     "what": "Transferable debt securities backed by purchased collateral, usable in external wallets"
+    },
+    {
+     "name": "Robinhood Chain",
+     "status": "Mainnet live July 2026",
+     "what": "Arbitrum-based network for financial apps"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Stock Tokens issued by Robinhood Assets (Jersey); available in over 120 countries with restrictions",
+     "src": [
+      "C07-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-06-02",
+     "kind": "Acquisition",
+     "text": "Closed the roughly $200m purchase of Bitstamp",
+     "src": [
+      "C07-S5"
+     ]
+    },
+    {
+     "date": "2025-06-30",
+     "kind": "Launch",
+     "text": "Stock tokens launched in Europe; own layer-2 announced",
+     "src": [
+      "C07-S1"
+     ]
+    },
+    {
+     "date": "2026-07-01",
+     "kind": "Launch",
+     "text": "Transferable Stock Tokens and Robinhood Chain mainnet",
+     "src": [
+      "C07-S2"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10-21",
+     "metric": "Jersey-issued token market value (CoinGecko)",
+     "value": "$119m",
+     "src": [
+      "C07-S6"
+     ]
+    },
+    {
+     "date": "2026-09",
+     "metric": "Funded customers (all products)",
+     "value": "28.7 million",
+     "src": [
+      "C07-S7"
+     ]
+    },
+    {
+     "date": "2026-09",
+     "metric": "Platform assets (all products)",
+     "value": "$396bn",
+     "src": [
+      "C07-S7"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Huge retail brand and funded customer base",
+     "Own chain and issuer entity"
+    ],
+    "w": [
+     "Token assets plateaued around $110–120m",
+     "First product is a derivative with no shareholder rights"
+    ],
+    "o": [
+     "Bringing tokens to US customers if rules allow",
+     "DeFi use on Robinhood Chain"
+    ],
+    "t": [
+     "EU regulators' scrutiny of stock tokens",
+     "Issuer-sponsored alternatives"
+    ]
+   },
+   "sources": [
+    "C07-S1",
+    "C07-S2",
+    "C07-S5",
+    "C07-S6",
+    "C07-S7"
+   ],
+   "updates": [
+    {
+     "date": "2026-10-13",
+     "text": "Stock Tokens passed $15bn of cumulative trading with about 200,000 holders, 100 days after Robinhood Chain launched.",
+     "publisher": "Finance Magnates",
+     "url": "https://www.financemagnates.com/fintech/robinhood-puts-stock-token-trading-at-15-billion-as-its-blockchain-turns-100-days/"
+    },
+    {
+     "date": "2026-12",
+     "text": "Stock Tokens page lists 190+ tokens; in-kind institutional mint and redeem added through Bitstamp.",
+     "publisher": "Robinhood",
+     "url": "https://robinhood.com/rhj/stocktokens/"
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "slug": "bitget",
+   "name": "Bitget / Reality",
+   "group": "Exchanges and brokers",
+   "hq": "Global; Reality issuer in El Salvador",
+   "layers": [
+    "Token issuance",
+    "Distribution and trading"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Brokerage access"
+   ],
+   "summary": "Bitget offers two routes into equities: Stock+, a conventional US brokerage sub-account funded with crypto, and Reality rTokens, stock-linked tokens issued by a group entity in El Salvador. Under current terms rTokens are unsecured debt claims on the issuer, not interests in the shares.",
+   "aim": "Give crypto users stock exposure inside their exchange and wallet, and use stock tokens as collateral for the wider trading business.",
+   "products": [
+    {
+     "name": "Reality rTokens",
+     "status": "Live on the exchange since June 2026",
+     "what": "USDT-traded stock and ETF tokens; an unsecured debt claim on the issuer"
+    },
+    {
+     "name": "Stock+",
+     "status": "Live since June 2026",
+     "what": "Crypto-funded US brokerage account through Parsa, Atomic Vault Securities and RQD Clearing"
+    },
+    {
+     "name": "Bitget Wallet integration",
+     "status": "Live September 2026",
+     "what": "rTokens alongside Ondo and xStocks; routing API open to third parties"
+    },
+    {
+     "name": "Stock-token collateral loans and cross-asset margin",
+     "status": "Live September 2026",
+     "what": "Use stock tokens to borrow and trade"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "rTokens issued by BG El Salvador, S.A. de C.V. as unsecured contractual debt",
+     "src": [
+      "C08-S8"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2023-03-22",
+     "kind": "Investment",
+     "text": "$30m for a controlling stake in BitKeep (now Bitget Wallet)",
+     "src": [
+      "C08-S7"
+     ]
+    },
+    {
+     "date": "2026-08-28",
+     "kind": "Partnership",
+     "text": "Stocks 2.0 uses Alpaca brokerage infrastructure",
+     "src": [
+      "C08-S2"
+     ]
+    },
+    {
+     "date": "2026-09-16",
+     "kind": "Partnership",
+     "text": "Wallet added Reality, Ondo and xStocks with an open routing API",
+     "src": [
+      "C08-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-07-19",
+     "metric": "Cumulative rToken spot volume",
+     "value": "$1.16bn",
+     "src": [
+      "C08-S3"
+     ]
+    },
+    {
+     "date": "2026-11-24",
+     "metric": "Cumulative rToken spot volume",
+     "value": "About $6.4bn",
+     "src": [
+      "C08-S9"
+     ]
+    },
+    {
+     "date": "2026-11-24",
+     "metric": "Share of trading outside US hours",
+     "value": "52%",
+     "src": [
+      "C08-S9"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Large exchange and wallet distribution",
+     "Both a token and a real-share route"
+    ],
+    "w": [
+     "rTokens are unsecured issuer debt with no claim on the shares",
+     "No disclosure of assets held"
+    ],
+    "o": [
+     "Collateral and margin use",
+     "Selling routing to other apps"
+    ],
+    "t": [
+     "Issuer credit risk could hit confidence",
+     "Regulators may restrict unsecured stock tokens"
+    ]
+   },
+   "sources": [
+    "C08-S2",
+    "C08-S3",
+    "C08-S4",
+    "C08-S7",
+    "C08-S8",
+    "C08-S9"
+   ],
+   "updates": []
+  },
+  {
+   "num": "09",
+   "slug": "bybit",
+   "name": "Bybit",
+   "group": "Exchanges and brokers",
+   "hq": "Dubai; regulated entities including in Austria and Mauritius",
+   "layers": [
+    "Distribution and trading"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Brokerage access",
+    "Synthetic exposure"
+   ],
+   "summary": "Bybit started with xStocks in June 2025, added stock-linked structured products, then conventional US stock access through Infra Capital and Alpaca in October 2026, with securities lending and inbound share transfers in November.",
+   "aim": "Become a multi-asset platform where crypto users hold real shares as well as stock tokens and derivatives.",
+   "products": [
+    {
+     "name": "xStocks trading",
+     "status": "Live since June 2025",
+     "what": "Secondary trading in Backed-issued stock tokens"
+    },
+    {
+     "name": "Bybit Stocks",
+     "status": "Live October 2026",
+     "what": "Conventional shares via Infra Capital with Alpaca clearing and custody; lending from November"
+    },
+    {
+     "name": "Dual Asset on stock tokens",
+     "status": "Live July 2026",
+     "what": "Structured yield on six stock-token underlyings"
+    },
+    {
+     "name": "mStocks with Mantle",
+     "status": "Announced for November 2026",
+     "what": "Planned conversion between forms"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "MiCA crypto-service authorisation (Austrian FMA) for Bybit EU GmbH",
+     "src": [
+      "C09-S7"
+     ]
+    },
+    {
+     "name": "Stock access via Infra Capital Limited, regulated by the Mauritius FSC",
+     "src": [
+      "C09-S4"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-06-30",
+     "kind": "Partnership",
+     "text": "Listed xStocks with Backed",
+     "src": [
+      "C09-S1"
+     ]
+    },
+    {
+     "date": "2026-09-28",
+     "kind": "Partnership",
+     "text": "Franklin Templeton Benji fund shares accepted as off-exchange collateral",
+     "src": [
+      "C09-S6"
+     ]
+    },
+    {
+     "date": "2026-10-12",
+     "kind": "Launch",
+     "text": "Stock access through Infra Capital and Alpaca",
+     "src": [
+      "C09-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-11",
+     "metric": "Registered users (all products)",
+     "value": "90 million",
+     "src": [
+      "C09-S10"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Large user base",
+     "Offers tokens, real shares and derivatives"
+    ],
+    "w": [
+     "No equity-specific usage data",
+     "Relies on outside issuers and brokers"
+    ],
+    "o": [
+     "Securities lending revenue",
+     "Institutional collateral with tokenized funds"
+    ],
+    "t": [
+     "Competition from exchanges with their own issuers",
+     "Product-by-product licensing"
+    ]
+   },
+   "sources": [
+    "C09-S1",
+    "C09-S10",
+    "C09-S4",
+    "C09-S6",
+    "C09-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "10",
+   "slug": "interactive-brokers",
+   "name": "Interactive Brokers",
+   "group": "Exchanges and brokers",
+   "hq": "US; global brokerage",
+   "layers": [
+    "Brokerage and liquidity",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Brokerage access"
+   ],
+   "summary": "The global broker does not issue stock tokens. It accepts stablecoin deposits and withdrawals for eligible clients and offers crypto through zerohash, while its CFO has questioned the value of illiquid, non-fungible broker-issued tokens.",
+   "aim": "Use blockchain cash rails to fund conventional brokerage accounts rather than wrap shares.",
+   "products": [
+    {
+     "name": "Global brokerage",
+     "status": "Live",
+     "what": "Conventional securities across 170+ markets"
+    },
+    {
+     "name": "Stablecoin funding",
+     "status": "Deposits from January 2026; withdrawals from July",
+     "what": "Stablecoins in and out of USD accounts (not UK or Irish affiliates)"
+    },
+    {
+     "name": "Crypto via zerohash",
+     "status": "Live, EEA from March 2026",
+     "what": "Crypto trading inside the brokerage account"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Preliminary conditional approval for Interactive National Trust Bank (OCC)",
+     "src": [
+      "C10-S11"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-09-23",
+     "kind": "Investment",
+     "text": "Led zerohash's $104m round at a $1bn valuation",
+     "src": [
+      "C10-S3"
+     ]
+    },
+    {
+     "date": "2026-01-15",
+     "kind": "Launch",
+     "text": "Stablecoin account funding",
+     "src": [
+      "C10-S1"
+     ]
+    },
+    {
+     "date": "2026-05-05",
+     "kind": "Licence",
+     "text": "Preliminary approval for a national trust bank",
+     "src": [
+      "C10-S11"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-11",
+     "metric": "Client accounts",
+     "value": "5.83 million",
+     "src": [
+      "C10-S6"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Client equity",
+     "value": "$899.5bn",
+     "src": [
+      "C10-S6"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Global market access and low costs",
+     "Trusted regulated broker"
+    ],
+    "w": [
+     "No tokenized product of its own"
+    ],
+    "o": [
+     "Supplying brokerage to token issuers",
+     "Stablecoin funding for international clients"
+    ],
+    "t": [
+     "Crypto-native brokers offering 24/7 trading",
+     "Tokens could bypass traditional brokerage"
+    ]
+   },
+   "sources": [
+    "C10-S1",
+    "C10-S11",
+    "C10-S3",
+    "C10-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "11",
+   "slug": "ondo",
+   "name": "Ondo Finance / Ondo Global Markets",
+   "group": "Issuers and servicers",
+   "hq": "US; international token issuer",
+   "layers": [
+    "Token issuance",
+    "Brokerage and liquidity",
+    "Shareholder record"
+   ],
+   "models": [
+    "Third-party backed claim",
+    "Custodial entitlement"
+   ],
+   "summary": "Ondo issues Ondo Global Markets stock and ETF tokens for non-US investors and, since July 2026, a US custodial securities-entitlement model through its regulated subsidiaries. Buying Oasis Pro gave it a broker-dealer, an ATS and a transfer agent.",
+   "aim": "Become the main issuer of tokenized stocks and the infrastructure that distributes them, in and outside the US.",
+   "products": [
+    {
+     "name": "Ondo Global Markets",
+     "status": "Live",
+     "what": "Tokens backed by held stocks and ETFs, for non-US investors, exchanges and wallets"
+    },
+    {
+     "name": "US custodial tokenized securities",
+     "status": "Live July 2026",
+     "what": "Blockchain-recorded security entitlements for US investors, with Broadridge voting"
+    },
+    {
+     "name": "Oasis Pro Markets",
+     "status": "Live",
+     "what": "Broker-dealer, ATS and primary offerings"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Oasis Pro Markets: SEC-registered broker-dealer and ATS, FINRA/SIPC member; Oasis Pro TA: transfer agent",
+     "src": [
+      "C11-S5"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-10-07",
+     "kind": "Acquisition",
+     "text": "Completed the Oasis Pro acquisition",
+     "src": [
+      "C11-S2"
+     ]
+    },
+    {
+     "date": "2026-04-28",
+     "kind": "Partnership",
+     "text": "Broadridge proxy-voting preferences for international tokens",
+     "src": [
+      "C11-S3"
+     ]
+    },
+    {
+     "date": "2026-07-02",
+     "kind": "Launch",
+     "text": "US custodial model launched with Broadridge",
+     "src": [
+      "C11-S4"
+     ]
+    },
+    {
+     "date": "2026-09-16",
+     "kind": "Partnership",
+     "text": "Oasis Pro joined DTCC Fund/SERV",
+     "src": [
+      "C11-S6"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-05",
+     "metric": "Cumulative trading",
+     "value": "Over $18bn",
+     "src": [
+      "C11-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Regulated US stack after Oasis Pro",
+     "Products in and outside the US",
+     "Broadridge and DTCC links"
+    ],
+    "w": [
+     "Conflicting cumulative volume figures",
+     "International tokenholders are not shareholders"
+    ],
+    "o": [
+     "Selling into existing fund and broker distribution",
+     "Primary offerings for issuers"
+    ],
+    "t": [
+     "Issuer-sponsored shares and exchange-owned issuers",
+     "Regulatory change in the US"
+    ]
+   },
+   "sources": [
+    "C11-S1",
+    "C11-S2",
+    "C11-S3",
+    "C11-S4",
+    "C11-S5",
+    "C11-S6"
+   ],
+   "updates": [
+    {
+     "date": "2026-12-15",
+     "text": "Ondo Global Markets held $901.8m; with bStocks it accounts for about 60% of tokenized stock value.",
+     "publisher": "The Block",
+     "url": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-17-bitcoin-fell-32-tokenized-assets-grew-65-455688"
+    }
+   ]
+  },
+  {
+   "num": "12",
+   "slug": "dinari",
+   "name": "Dinari",
+   "group": "Issuers and servicers",
+   "hq": "US",
+   "layers": [
+    "Token issuance",
+    "Brokerage and liquidity"
+   ],
+   "models": [
+    "Secondary blockchain record",
+    "Third-party backed claim"
+   ],
+   "summary": "Dinari's dShares put stock positions on-chain. In the US a dShare is a secondary record of a share held in a brokerage account (the account books prevail); internationally, partners distribute tokenized stocks. It sells APIs to banks, wallets and fintechs.",
+   "aim": "Be the embedded tokenized-securities provider behind other financial apps.",
+   "products": [
+    {
+     "name": "US dShares and app",
+     "status": "Live",
+     "what": "On-chain record of brokerage stock positions; transferable to registered wallets"
+    },
+    {
+     "name": "International dShares",
+     "status": "Live",
+     "what": "Tokenized stocks and ETFs through partners"
+    },
+    {
+     "name": "Enterprise APIs",
+     "status": "Live",
+     "what": "Equities inside fintech and brokerage apps"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Dinari Securities LLC: US broker-dealer (CRD 329672); Dinari Inc.: technology and transfer-agent affiliate",
+     "src": [
+      "C12-S4"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-05-01",
+     "kind": "Funding",
+     "text": "$12.7m Series A; $22.65m raised in total",
+     "src": [
+      "C12-S1"
+     ]
+    },
+    {
+     "date": "2026-05-20",
+     "kind": "Partnership",
+     "text": "Selected dShares trade 24/7 with Flow Traders",
+     "src": [
+      "C12-S2"
+     ]
+    },
+    {
+     "date": "2026-09-30",
+     "kind": "Partnership",
+     "text": "Kakaopay Securities proof of concept on Korean equities",
+     "src": [
+      "C12-S5"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "Partnership",
+     "text": "Tempo and OUSD integration",
+     "src": [
+      "C12-S6"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-08-04",
+     "metric": "Securities at US launch",
+     "value": "724",
+     "src": [
+      "C12-S3"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "metric": "Securities",
+     "value": "Over 750",
+     "src": [
+      "C12-S6"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "metric": "Jurisdictions",
+     "value": "92",
+     "src": [
+      "C12-S6"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Regulated US broker-dealer",
+     "Clear legal model in the US (real shares, token as record)"
+    ],
+    "w": [
+     "Small and lightly funded",
+     "No volume or holder data"
+    ],
+    "o": [
+     "White-label supply to banks and fintechs",
+     "Korean equities via Kakaopay"
+    ],
+    "t": [
+     "Larger issuers with bigger distribution",
+     "Margin pressure on API pricing"
+    ]
+   },
+   "sources": [
+    "C12-S1",
+    "C12-S2",
+    "C12-S3",
+    "C12-S4",
+    "C12-S5",
+    "C12-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "13",
+   "slug": "securitize",
+   "name": "Securitize",
+   "group": "Issuers and servicers",
+   "hq": "US; EU entity under the DLT Pilot Regime",
+   "layers": [
+    "Token issuance",
+    "Shareholder record",
+    "Venue"
+   ],
+   "models": [
+    "Custodial entitlement",
+    "Issuer-sponsored share"
+   ],
+   "summary": "Securitize, best known for tokenized funds such as BlackRock's BUIDL, listed on the NYSE in July 2026 and launched Securitize Stocks in October: 1:1-backed security entitlements on Solana that can convert into issuer-sponsored shares when an issuer adopts them. It also supplies the securities for OKX's US venue.",
+   "aim": "Use its fund-tokenization relationships and transfer-agent licence to become the default issuer platform for tokenized public shares.",
+   "products": [
+    {
+     "name": "Securitize Stocks",
+     "status": "Live from October 2026",
+     "what": "1:1-backed convertible security entitlements for eligible US, EU and other investors"
+    },
+    {
+     "name": "Issuer-sponsored tokenization",
+     "status": "Live capability",
+     "what": "Tokenized shares recorded with issuer authorisation"
+    },
+    {
+     "name": "Securitize Markets",
+     "status": "Live",
+     "what": "US broker-dealer and ATS"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "US broker-dealer and ATS, SEC-registered transfer agent, and an EU investment firm running a trading and settlement system under the DLT Pilot Regime",
+     "src": [
+      "C13-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-06-24",
+     "kind": "Partnership",
+     "text": "Continental Stock Transfer chose Securitize as preferred tokenization provider",
+     "src": [
+      "C13-S3"
+     ]
+    },
+    {
+     "date": "2026-07-01",
+     "kind": "Listing",
+     "text": "SPAC combination completed; NYSE listing",
+     "src": [
+      "C13-S6"
+     ]
+    },
+    {
+     "date": "2026-10-08",
+     "kind": "Launch",
+     "text": "Securitize Stocks launched on Solana",
+     "src": [
+      "C13-S1"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "Partnership",
+     "text": "Joined NYSE's transfer-agent network",
+     "src": [
+      "C13-S8"
+     ]
+    },
+    {
+     "date": "2026-11-17",
+     "kind": "Acquisition",
+     "text": "Completed the River One acquisition (credit)",
+     "src": [
+      "C13-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10",
+     "metric": "Stocks at launch",
+     "value": "12",
+     "src": [
+      "C13-S1"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Stocks added",
+     "value": "13 more",
+     "src": [
+      "C13-S2"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Average tokenized assets (mostly funds)",
+     "value": "$5.0bn",
+     "src": [
+      "C13-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Full licence stack including transfer agent",
+     "Blue-chip fund clients",
+     "Public company with capital to acquire"
+    ],
+    "w": [
+     "Equity catalogue still small",
+     "Scale comes mostly from funds, not stocks"
+    ],
+    "o": [
+     "Issuers converting entitlements into native shares",
+     "Supplying venues such as OKX and NYSE"
+    ],
+    "t": [
+     "Incumbent transfer agents tokenizing themselves",
+     "Fee pressure from rival issuers"
+    ]
+   },
+   "sources": [
+    "C13-S1",
+    "C13-S2",
+    "C13-S3",
+    "C13-S5",
+    "C13-S6",
+    "C13-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "14",
+   "slug": "superstate",
+   "name": "Superstate",
+   "group": "Issuers and servicers",
+   "hq": "US",
+   "layers": [
+    "Shareholder record",
+    "Token issuance"
+   ],
+   "models": [
+    "Issuer-sponsored share"
+   ],
+   "summary": "Superstate is an SEC-registered transfer agent whose Opening Bell platform lets listed companies keep native tokenized shares alongside ordinary holdings. Galaxy, SharpLink, Forward Industries and Exodus are on it, and its Direct Issuance Program lets companies raise money from stablecoin buyers.",
+   "aim": "Make the transfer-agent relationship the entry point for issuer-sponsored tokenized shares and capital raising.",
+   "products": [
+    {
+     "name": "Opening Bell",
+     "status": "Live",
+     "what": "Native tokenized shares and shareholder records for listed companies"
+    },
+    {
+     "name": "Direct Issuance Program",
+     "status": "Live",
+     "what": "New shares bought with stablecoins on issuer-set terms"
+    },
+    {
+     "name": "FundOS",
+     "status": "Live",
+     "what": "Tokenizing and administering funds and ETFs"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Superstate Services LLC: SEC-registered transfer agent",
+     "src": [
+      "C14-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-09-03",
+     "kind": "Launch",
+     "text": "Galaxy tokenized its shares on Superstate",
+     "src": [
+      "C14-S6"
+     ]
+    },
+    {
+     "date": "2026-01-22",
+     "kind": "Funding",
+     "text": "$82.5m Series B",
+     "src": [
+      "C14-S2"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "Partnership",
+     "text": "Joined NYSE's transfer-agent network",
+     "src": [
+      "C14-S7"
+     ]
+    },
+    {
+     "date": "2026-11-17",
+     "kind": "Launch",
+     "text": "FundOS's first registered fund, Invesco's IROXX",
+     "src": [
+      "C14-S8"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-12",
+     "metric": "Listed issuers on Opening Bell",
+     "value": "4 named",
+     "src": [
+      "C14-S1"
+     ]
+    },
+    {
+     "date": "2026-01",
+     "metric": "Tokenized investment products (all)",
+     "value": "Over $1.2bn",
+     "src": [
+      "C14-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Real issuer-sponsored shares",
+     "Registered transfer agent",
+     "Capital-raising use case"
+    ],
+    "w": [
+     "Few issuers so far, mostly crypto-linked",
+     "Secondary liquidity thin"
+    ],
+    "o": [
+     "Distribution via NYSE, Backpack and the Bullish coalition",
+     "Stablecoin-funded share offerings"
+    ],
+    "t": [
+     "Computershare, Equiniti and Broadridge moving in",
+     "Issuers may see tokenization as low value"
+    ]
+   },
+   "sources": [
+    "C14-S1",
+    "C14-S2",
+    "C14-S6",
+    "C14-S7",
+    "C14-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "15",
+   "slug": "tzero",
+   "name": "tZERO",
+   "group": "Issuers and servicers",
+   "hq": "US",
+   "layers": [
+    "Token issuance",
+    "Venue",
+    "Custody and settlement",
+    "Shareholder record"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "tZERO holds brokerage, ATS, custody and transfer-agent capabilities and is now selling them to other firms. ICE invested in 2026 and licensed its patents; the CFTC registered its clearing house and designated its futures exchange in October and November.",
+   "aim": "Turn years of licences and patents into infrastructure sold to exchanges and brokers.",
+   "products": [
+    {
+     "name": "Tokenization and transfer agency",
+     "status": "Live",
+     "what": "Issue and service digital securities"
+    },
+    {
+     "name": "Brokerage and ATS",
+     "status": "Live",
+     "what": "Secondary trading of digital securities"
+    },
+    {
+     "name": "Digital securities custody",
+     "status": "Live",
+     "what": "Custody of eligible digital asset securities"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CFTC-registered clearing house (DCO) and designated contract market (DCM)",
+     "src": [
+      "C15-S5",
+      "C15-S6"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-08-31",
+     "kind": "Investment",
+     "text": "ICE investment, patent licence and design collaboration",
+     "src": [
+      "C15-S1"
+     ]
+    },
+    {
+     "date": "2026-09-14",
+     "kind": "Funding",
+     "text": "Round led by Cohodes with ICE participating",
+     "src": [
+      "C15-S2"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "Listing",
+     "text": "Agreed a SPAC combination with FG Imperii",
+     "src": [
+      "C15-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026",
+     "metric": "Verified investors",
+     "value": "About 130,000",
+     "src": [
+      "C15-S4"
+     ]
+    },
+    {
+     "date": "2026",
+     "metric": "Securities transacted and offered",
+     "value": "Over $1.7bn",
+     "src": [
+      "C15-S4"
+     ]
+    },
+    {
+     "date": "2026-08",
+     "metric": "Revenue, Jan–Aug 2026",
+     "value": "$1.16m",
+     "src": [
+      "C15-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Rare combination of licences",
+     "ICE backing"
+    ],
+    "w": [
+     "Very small revenue",
+     "Long history of slow adoption"
+    ],
+    "o": [
+     "Infrastructure for incumbents",
+     "Tokenized futures and clearing"
+    ],
+    "t": [
+     "SPAC closing not assured",
+     "Better-funded rivals"
+    ]
+   },
+   "sources": [
+    "C15-S1",
+    "C15-S2",
+    "C15-S3",
+    "C15-S4",
+    "C15-S5",
+    "C15-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "16",
+   "slug": "computershare",
+   "name": "Computershare",
+   "group": "Issuers and servicers",
+   "hq": "Australia; global",
+   "layers": [
+    "Shareholder record"
+   ],
+   "models": [
+    "Issuer-sponsored share"
+   ],
+   "summary": "One of the largest transfer agents launched Issuer-Sponsored Tokens in April 2026 with Securitize technology: a tokenized form of a participating US company's shares, with Computershare still keeping the official register. It also joined NYSE's transfer-agent network.",
+   "aim": "Protect its position as keeper of the official shareholder record as shares move on-chain.",
+   "products": [
+    {
+     "name": "Issuer-Sponsored Tokens",
+     "status": "Live; issuer adoption not disclosed",
+     "what": "Tokenized form of the same equity; Computershare stays transfer agent"
+    },
+    {
+     "name": "Registry and transfer agency",
+     "status": "Live",
+     "what": "Official records for over 25,000 companies"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Registered transfer agent; keeps the master shareholder record",
+     "src": [
+      "C16-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-04-29",
+     "kind": "Partnership",
+     "text": "Securitize technology agreement and US token launch",
+     "src": [
+      "C16-S1",
+      "C16-S2"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "Partnership",
+     "text": "Joined NYSE's transfer-agent network",
+     "src": [
+      "C16-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-09",
+     "metric": "Companies served (all services)",
+     "value": "Over 25,000",
+     "src": [
+      "C16-S3"
+     ]
+    },
+    {
+     "date": "2026-09",
+     "metric": "FY26 revenue",
+     "value": "$3.26bn",
+     "src": [
+      "C16-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Owns issuer relationships and the official record",
+     "Strong cash flow"
+    ],
+    "w": [
+     "No disclosed token adoption",
+     "Relies on a partner for technology"
+    ],
+    "o": [
+     "Tokenizing existing clients' shares",
+     "Fees for cross-venue servicing"
+    ],
+    "t": [
+     "Tokenization-native transfer agents",
+     "Bullish/Equiniti as a direct rival"
+    ]
+   },
+   "sources": [
+    "C16-S1",
+    "C16-S2",
+    "C16-S3",
+    "C16-S5"
+   ],
+   "updates": []
+  },
+  {
+   "num": "17",
+   "slug": "broadridge",
+   "name": "Broadridge",
+   "group": "Issuers and servicers",
+   "hq": "US",
+   "layers": [
+    "Shareholder record",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Broadridge handles proxy voting and shareholder communications for tokenized stocks (Ondo, Alpaca) and runs Distributed Ledger Repo, which processes hundreds of billions of dollars a day. It launched DLX, a wider digital-securities platform, in September 2026.",
+   "aim": "Carry its governance and post-trade role into tokenized markets, whatever model wins.",
+   "products": [
+    {
+     "name": "Tokenized governance / ProxyVote",
+     "status": "Live",
+     "what": "Voting delivery and entitlement reconciliation"
+    },
+    {
+     "name": "International voting preferences",
+     "status": "Live",
+     "what": "Collects tokenholders' preferences for the backing shares"
+    },
+    {
+     "name": "DLX",
+     "status": "Launched September 2026",
+     "what": "Issuance, wallets, custody, settlement and servicing"
+    },
+    {
+     "name": "Distributed Ledger Repo",
+     "status": "Live",
+     "what": "On-chain repo"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2026-04-28",
+     "kind": "Partnership",
+     "text": "Ondo voting preferences",
+     "src": [
+      "C17-S1"
+     ]
+    },
+    {
+     "date": "2026-07-20",
+     "kind": "Partnership",
+     "text": "Alpaca governance integration",
+     "src": [
+      "C17-S2"
+     ]
+    },
+    {
+     "date": "2026-09-09",
+     "kind": "Launch",
+     "text": "DLX launched",
+     "src": [
+      "C17-S3"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "Partnership",
+     "text": "Joined NYSE's transfer-agent network",
+     "src": [
+      "C17-S7"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-06",
+     "metric": "DLR average daily repo",
+     "value": "$357bn",
+     "src": [
+      "C17-S4"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "DLR average daily repo",
+     "value": "$397bn",
+     "src": [
+      "C17-S4"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Dominant in proxy and shareholder communications",
+     "Proven ledger at scale (repo)"
+    ],
+    "w": [
+     "Equity-token usage not disclosed"
+    ],
+    "o": [
+     "Servicing every tokenized-stock model"
+    ],
+    "t": [
+     "Issuers and platforms building voting in-house"
+    ]
+   },
+   "sources": [
+    "C17-S1",
+    "C17-S2",
+    "C17-S3",
+    "C17-S4",
+    "C17-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "18",
+   "slug": "figure",
+   "name": "Figure",
+   "group": "Issuers and servicers",
+   "hq": "US",
+   "layers": [
+    "Token issuance",
+    "Venue",
+    "Financing"
+   ],
+   "models": [
+    "Issuer-sponsored share"
+   ],
+   "summary": "Figure, a blockchain lending marketplace, launched OPEN in January 2026 for shares registered natively on a blockchain rather than wrapped. It used its own stock first: 2.38 million blockchain common shares were outstanding at 30 September 2026. Trading runs on Figure's ATS and borrowing on its Prime marketplace.",
+   "aim": "Link native on-chain shares to trading and financing in one system.",
+   "products": [
+    {
+     "name": "OPEN",
+     "status": "Live",
+     "what": "Blockchain-native public equity, convertible with ordinary shares"
+    },
+    {
+     "name": "Figure ATS",
+     "status": "Live",
+     "what": "Order-book trading for OPEN securities"
+    },
+    {
+     "name": "Prime",
+     "status": "Live",
+     "what": "On-chain borrowing and lending"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Figure Securities: FINRA/SIPC broker-dealer operating the ATS",
+     "src": [
+      "C18-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-01-14",
+     "kind": "Launch",
+     "text": "OPEN announced with Figure as first issuer; BitGo custody and Jump market-making",
+     "src": [
+      "C18-S1"
+     ]
+    },
+    {
+     "date": "2026-09-01",
+     "kind": "Acquisition",
+     "text": "Completed the Kiavi acquisition",
+     "src": [
+      "C18-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-09-30",
+     "metric": "Blockchain common shares outstanding",
+     "value": "2,380,904",
+     "src": [
+      "C18-S3"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Marketplace volume (mainly credit)",
+     "value": "$5.8bn",
+     "src": [
+      "C18-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Truly native on-chain shares",
+     "Financing built in"
+    ],
+    "w": [
+     "Only its own stock so far",
+     "Thin secondary trading"
+    ],
+    "o": [
+     "Other issuers adopting OPEN",
+     "Share-backed lending"
+    ],
+    "t": [
+     "Issuers preferring established transfer agents"
+    ]
+   },
+   "sources": [
+    "C18-S1",
+    "C18-S2",
+    "C18-S3",
+    "C18-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "19",
+   "slug": "tokeny",
+   "name": "Tokeny / Apex Group",
+   "group": "Issuers and servicers",
+   "hq": "Luxembourg; global",
+   "layers": [
+    "Token issuance"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Tokeny builds software for permissioned securities tokens and created the ERC-3643 standard and ONCHAINID identity framework. Apex Group, the fund administrator, took a majority stake in 2025 and targets $100bn tokenized by June 2027.",
+   "aim": "Make ERC-3643 the common compliance standard for tokenized securities.",
+   "products": [
+    {
+     "name": "T-REX platform",
+     "status": "Live",
+     "what": "Issue and administer permissioned securities"
+    },
+    {
+     "name": "ERC-3643",
+     "status": "Live standard",
+     "what": "Open-source token standard with identity and transfer rules"
+    },
+    {
+     "name": "ONCHAINID",
+     "status": "Live",
+     "what": "On-chain identity for eligibility"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-05-21",
+     "kind": "Acquisition",
+     "text": "Apex took a majority stake with a path to full control",
+     "src": [
+      "C19-S1"
+     ]
+    },
+    {
+     "date": "2026-03-18",
+     "kind": "Launch",
+     "text": "T-REX Ledger and Apex's $100bn target",
+     "src": [
+      "C19-S2"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "kind": "Partnership",
+     "text": "OpenZeppelin collaboration",
+     "src": [
+      "C19-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2025-05",
+     "metric": "Cumulative tokenized value (all assets)",
+     "value": "Over $32bn",
+     "src": [
+      "C19-S1"
+     ]
+    },
+    {
+     "date": "2026-03",
+     "metric": "Institutions supporting ERC-3643",
+     "value": "Over 140",
+     "src": [
+      "C19-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Widely backed standard",
+     "Apex distribution"
+    ],
+    "w": [
+     "Little public-equity use"
+    ],
+    "o": [
+     "Standard for regulated stock tokens in Europe"
+    ],
+    "t": [
+     "Competing standards and in-house platforms"
+    ]
+   },
+   "sources": [
+    "C19-S1",
+    "C19-S2",
+    "C19-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "20",
+   "slug": "ice-nyse",
+   "name": "ICE / NYSE",
+   "group": "Market infrastructure",
+   "hq": "US",
+   "layers": [
+    "Venue",
+    "Shareholder record"
+   ],
+   "models": [
+    "Custodial entitlement",
+    "Synthetic exposure"
+   ],
+   "summary": "ICE is spreading bets across models: an NYSE tokenized-securities platform awaiting approval, an investment in OKX and their joint US venue OKXICE, a tZERO investment and patent licence, a Trade[XYZ] deal for Hyperliquid-based perpetuals, and a network of six digital transfer agents.",
+   "aim": "Reach new crypto-native demand while keeping control of listings, standards and risk.",
+   "products": [
+    {
+     "name": "NYSE tokenized securities platform",
+     "status": "Announced January 2026; approval pending",
+     "what": "Pillar matching with blockchain post-trade; native shares and tokens fungible with ordinary shares"
+    },
+    {
+     "name": "OKXICE venue",
+     "status": "Live under temporary SEC exemption",
+     "what": "US tokenized-securities venue with OKX"
+    },
+    {
+     "name": "Transfer-agent network",
+     "status": "Six firms from November 2026",
+     "what": "Computershare, Broadridge, Securitize, Superstate and others"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "NYSE platform subject to SEC approval; OKXICE runs under the SEC innovation exemption",
+     "src": [
+      "C20-S1",
+      "C20-S7"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-01-19",
+     "kind": "Launch",
+     "text": "NYSE tokenized platform announced",
+     "src": [
+      "C20-S1"
+     ]
+    },
+    {
+     "date": "2026-03-05",
+     "kind": "Investment",
+     "text": "Minority investment in OKX at a $25bn valuation",
+     "src": [
+      "C20-S2"
+     ]
+    },
+    {
+     "date": "2026-08-31",
+     "kind": "Partnership",
+     "text": "tZERO investment, patent licence and design collaboration",
+     "src": [
+      "C20-S3"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Partnership",
+     "text": "Trade[XYZ] agreement for perpetuals",
+     "src": [
+      "C20-S5"
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "Partnership",
+     "text": "Transfer-agent network expanded to six",
+     "src": [
+      "C20-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-11-02",
+     "metric": "Digital transfer-agent partners",
+     "value": "6",
+     "src": [
+      "C20-S4"
+     ]
+    },
+    {
+     "date": "2026-11-23",
+     "metric": "Securities on OKXICE",
+     "value": "113",
+     "src": [
+      "C20-S6"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Owns the NYSE listing franchise",
+     "Options across every token model"
+    ],
+    "w": [
+     "Main NYSE platform not yet approved",
+     "No tokenized revenue disclosed"
+    ],
+    "o": [
+     "Fungible tokenized NYSE shares",
+     "Crypto distribution via OKX"
+    ],
+    "t": [
+     "Crypto venues winning 24/7 trading",
+     "Regulatory delays"
+    ]
+   },
+   "sources": [
+    "C20-S1",
+    "C20-S2",
+    "C20-S3",
+    "C20-S4",
+    "C20-S5",
+    "C20-S6",
+    "C20-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "21",
+   "slug": "nasdaq",
+   "name": "Nasdaq",
+   "group": "Market infrastructure",
+   "hq": "US",
+   "layers": [
+    "Venue",
+    "Token issuance"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Nasdaq is designing Nasdaq Equity Tokens, an issuer-controlled token framework linked to xStocks and targeted for Q2 2027. It agreed to invest $100m in Payward, bought the LeveL ATS and launched Eqlipse Digital to sell tokenization software to other market operators.",
+   "aim": "Own the issuer-centred standard for equity tokens and sell the technology to others.",
+   "products": [
+    {
+     "name": "Nasdaq Equity Tokens",
+     "status": "Target Q2 2027",
+     "what": "Issuer-centric token design connected to xStocks"
+    },
+    {
+     "name": "Eqlipse Digital",
+     "status": "Introduced October 2026",
+     "what": "Issue, settle and service digital securities for CSDs and exchanges"
+    },
+    {
+     "name": "LeveL ATS",
+     "status": "Acquired October 2026",
+     "what": "Institutional execution venue"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "LeveL is a FINRA-overseen ATS",
+     "src": [
+      "C21-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-03",
+     "kind": "Partnership",
+     "text": "Issuer-centric framework with Payward",
+     "src": [
+      "C21-S1"
+     ]
+    },
+    {
+     "date": "2026-09-10",
+     "kind": "Investment",
+     "text": "Agreed a $100m Payward investment plus a surveillance contract",
+     "src": [
+      "C21-S1"
+     ]
+    },
+    {
+     "date": "2026-10-15",
+     "kind": "Acquisition",
+     "text": "Completed the LeveL acquisition",
+     "src": [
+      "C21-S2"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "Launch",
+     "text": "Eqlipse Digital",
+     "src": [
+      "C21-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10-15",
+     "metric": "LeveL connected clients",
+     "value": "Over 2,500",
+     "src": [
+      "C21-S2"
+     ]
+    },
+    {
+     "date": "2026-09-10",
+     "metric": "Equity Tokens launch target",
+     "value": "Q2 2027",
+     "src": [
+      "C21-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Listing franchise and technology business",
+     "Alliance with the largest token issuer"
+    ],
+    "w": [
+     "No live equity tokens yet"
+    ],
+    "o": [
+     "Software sales to other exchanges",
+     "Issuer-sponsored tokens for its listed companies"
+    ],
+    "t": [
+     "Slower than crypto-native rivals",
+     "Regulatory timing"
+    ]
+   },
+   "sources": [
+    "C21-S1",
+    "C21-S2",
+    "C21-S3",
+    "C21-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "22",
+   "slug": "dtcc",
+   "name": "DTCC / DTC",
+   "group": "Market infrastructure",
+   "hq": "US",
+   "layers": [
+    "Custody and settlement"
+   ],
+   "models": [
+    "Custodial entitlement"
+   ],
+   "summary": "DTCC's Tokenization Service went live in October 2026 under an SEC staff no-action position: participants can mint tokenized entitlements to selected equities, index ETFs and Treasuries already held at DTC, and move them between registered wallets. A Solana connection is planned for the second half of 2027.",
+   "aim": "Keep the US central depository at the centre of settlement as securities take token form.",
+   "products": [
+    {
+     "name": "DTCC Tokenization Service",
+     "status": "Live October 2026",
+     "what": "Mint and burn tokenized entitlements to eligible DTC positions (Russell 1000 stocks, major-index ETFs, Treasuries); runs on Canton and DTCC's private Besu network"
+    },
+    {
+     "name": "Wallet registration",
+     "status": "Live",
+     "what": "Authorised wallets with normal securities servicing"
+    },
+    {
+     "name": "Solana connection",
+     "status": "Planned H2 2027",
+     "what": "Public-chain distribution"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "SEC staff no-action position (December 2025), three-year period",
+     "src": [
+      "C22-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2023-10-19",
+     "kind": "Acquisition",
+     "text": "Agreed to buy Securrency (about $50.5m)",
+     "src": [
+      "C22-S7",
+      "C22-S6"
+     ]
+    },
+    {
+     "date": "2026-07-15",
+     "kind": "Launch",
+     "text": "First production tokenized trades",
+     "src": [
+      "C22-S3"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "Launch",
+     "text": "Service live; 20 participants signed",
+     "src": [
+      "C22-S1"
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "kind": "Partnership",
+     "text": "Solana connection announced",
+     "src": [
+      "C22-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10-28",
+     "metric": "Participants with access agreements",
+     "value": "20",
+     "src": [
+      "C22-S1"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "metric": "Firms in working group",
+     "value": "Over 150",
+     "src": [
+      "C22-S1"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "metric": "DTC assets under custody (all)",
+     "value": "Over $114 trillion",
+     "src": [
+      "C22-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Holds almost all US securities",
+     "Regulatory standing"
+    ],
+    "w": [
+     "No balances or volumes disclosed",
+     "Relief is time-limited"
+    ],
+    "o": [
+     "Tokenized collateral",
+     "Public-chain reach"
+    ],
+    "t": [
+     "Issuer-sponsored registers bypassing DTC"
+    ]
+   },
+   "sources": [
+    "C22-S1",
+    "C22-S2",
+    "C22-S3",
+    "C22-S4",
+    "C22-S6",
+    "C22-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "23",
+   "slug": "deutsche-boerse",
+   "name": "Deutsche Börse / Clearstream",
+   "group": "Market infrastructure",
+   "hq": "Germany and Luxembourg",
+   "layers": [
+    "Custody and settlement",
+    "Token issuance"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Clearstream's D7 platform digitises securities issuance, and D7 DLT issues blockchain-native securities inside the depository; D7 DLT securities became eligible as Eurosystem collateral in June 2026. Deutsche Börse also bought a 1.5% stake in Kraken's parent for $200m.",
+   "aim": "Carry the European depository franchise into digital and tokenized securities, starting with debt.",
+   "products": [
+    {
+     "name": "D7",
+     "status": "Live; equities on roadmap",
+     "what": "Digital issuance and lifecycle"
+    },
+    {
+     "name": "D7 DLT / LuxCSD",
+     "status": "Live (debt)",
+     "what": "Blockchain-native securities within the CSD"
+    },
+    {
+     "name": "Collateral (ECMS)",
+     "status": "Live",
+     "what": "D7 DLT securities as Eurosystem collateral"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Operates regulated central securities depositories in Germany and Luxembourg",
+     "src": [
+      "C23-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-04-14",
+     "kind": "Investment",
+     "text": "$200m for a 1.5% stake in Payward (Kraken)",
+     "src": [
+      "C23-S4"
+     ]
+    },
+    {
+     "date": "2026-06-24",
+     "kind": "Regulatory",
+     "text": "D7 DLT securities accepted as Eurosystem collateral",
+     "src": [
+      "C23-S5"
+     ]
+    },
+    {
+     "date": "2026-10-21",
+     "kind": "Adoption",
+     "text": "Luxembourg settled a €1.7bn DLT government bond",
+     "src": [
+      "C23-S7"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-02",
+     "metric": "Cumulative D7 issuances (mostly conventional digital)",
+     "value": "Over 2.6 million",
+     "src": [
+      "C23-S8"
+     ]
+    },
+    {
+     "date": "2026-10-21",
+     "metric": "Luxembourg DLT bond",
+     "value": "€1.7bn",
+     "src": [
+      "C23-S7"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Central-bank collateral eligibility",
+     "Depository scale"
+    ],
+    "w": [
+     "Equity tokenization not yet live"
+    ],
+    "o": [
+     "Tokenized shares under EU rules",
+     "Crypto distribution via Kraken"
+    ],
+    "t": [
+     "Slow EU legal change"
+    ]
+   },
+   "sources": [
+    "C23-S1",
+    "C23-S4",
+    "C23-S5",
+    "C23-S7",
+    "C23-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "24",
+   "slug": "euroclear",
+   "name": "Euroclear",
+   "group": "Market infrastructure",
+   "hq": "Belgium",
+   "layers": [
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Euroclear's D-FMI issues digitally native notes that can settle in its ordinary systems. About €1.2bn was issued in 2025 and Standard Chartered issued $200m in 2026. Its work is debt-led and adjacent to equities.",
+   "aim": "Bring digital securities into existing settlement and collateral networks rather than separate ones.",
+   "products": [
+    {
+     "name": "D-FMI / D-SI",
+     "status": "Live",
+     "what": "Digitally native notes and primary settlement"
+    },
+    {
+     "name": "Collateral optimisation",
+     "status": "Live",
+     "what": "Digital assets in collateral workflows"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Within Euroclear Bank under CSDR",
+     "src": [
+      "C24-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2024-10-17",
+     "kind": "Investment",
+     "text": "Minority stake in Marketnode",
+     "src": [
+      "C24-S3"
+     ]
+    },
+    {
+     "date": "2025-01-30",
+     "kind": "Partnership",
+     "text": "Seven-year Microsoft agreement",
+     "src": [
+      "C24-S4"
+     ]
+    },
+    {
+     "date": "2026-08-20",
+     "kind": "Adoption",
+     "text": "Standard Chartered issued $200m of digital notes",
+     "src": [
+      "C24-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2025",
+     "metric": "Issuance on D-FMI",
+     "value": "About €1.2bn",
+     "src": [
+      "C24-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest international depository"
+    ],
+    "w": [
+     "No equity product"
+    ],
+    "o": [
+     "Tokenized collateral",
+     "EU 28th-regime proposal"
+    ],
+    "t": [
+     "Other depositories and chains moving faster"
+    ]
+   },
+   "sources": [
+    "C24-S1",
+    "C24-S2",
+    "C24-S3",
+    "C24-S4",
+    "C24-S5",
+    "C24-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "25",
+   "slug": "six-sdx",
+   "name": "SIX Group / SDX",
+   "group": "Market infrastructure",
+   "hq": "Switzerland",
+   "layers": [
+    "Custody and settlement",
+    "Venue"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "SIX's SDX runs a regulated digital securities platform, mostly for bonds (over CHF 2bn issued). FINMA approved merging its digital depository into SIX SIS and crypto custody in May 2026, and SIX is exploring a Swiss Financial Ledger with the Swiss National Bank.",
+   "aim": "Fold digital securities into its core Swiss post-trade business.",
+   "products": [
+    {
+     "name": "Digital securities platform",
+     "status": "Live",
+     "what": "Issue, settle and service digital securities (bond-led)"
+    },
+    {
+     "name": "Integrated CSD and crypto custody",
+     "status": "Approved May 2026",
+     "what": "Digital and traditional post-trade combined"
+    },
+    {
+     "name": "Helvetia wholesale CBDC",
+     "status": "Pilot to at least 2028",
+     "what": "Settlement in central-bank money"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "FINMA approval to merge the digital CSD into SIX SIS and offer crypto custody",
+     "src": [
+      "C25-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-07-01",
+     "kind": "Acquisition",
+     "text": "Completed the Aquis acquisition",
+     "src": [
+      "C25-S3"
+     ]
+    },
+    {
+     "date": "2026-05-05",
+     "kind": "Licence",
+     "text": "FINMA approvals",
+     "src": [
+      "C25-S1"
+     ]
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "Partnership",
+     "text": "Swiss Financial Ledger exploration with the SNB and banks",
+     "src": [
+      "C25-S8"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-12",
+     "metric": "Digital securities issued via SDX (mostly bonds)",
+     "value": "Over CHF 2bn",
+     "src": [
+      "C25-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Central-bank money settlement",
+     "Regulated end to end"
+    ],
+    "w": [
+     "Little equity activity"
+    ],
+    "o": [
+     "Swiss Financial Ledger"
+    ],
+    "t": [
+     "Small home market"
+    ]
+   },
+   "sources": [
+    "C25-S1",
+    "C25-S2",
+    "C25-S3",
+    "C25-S5",
+    "C25-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "26",
+   "slug": "lseg",
+   "name": "LSEG / London Stock Exchange",
+   "group": "Market infrastructure",
+   "hq": "UK",
+   "layers": [
+    "Venue",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "LSEG launched its Digital Markets Infrastructure for private funds in September 2025, is developing a digital securities depository, and in September 2026 announced a partnership with Payward to bring UK tokenized equity structures, with xStocks trading planned for 2027 subject to approval.",
+   "aim": "Build UK tokenized equity listings on top of digital issuance and settlement.",
+   "products": [
+    {
+     "name": "Digital Markets Infrastructure",
+     "status": "Live since September 2025",
+     "what": "Issuance and settlement for private funds"
+    },
+    {
+     "name": "Digital Securities Depository",
+     "status": "In development",
+     "what": "Record and settle native or represented securities"
+    },
+    {
+     "name": "UK tokenized equities with Payward",
+     "status": "Planned 2027, subject to approval",
+     "what": "xStocks trading on the London Stock Exchange"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "UK tokenized structures subject to regulatory permissions",
+     "src": [
+      "C26-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-09-15",
+     "kind": "Launch",
+     "text": "DMI's first private-fund transaction",
+     "src": [
+      "C26-S2"
+     ]
+    },
+    {
+     "date": "2026-09-01",
+     "kind": "Partnership",
+     "text": "Payward partnership for UK tokenized equities",
+     "src": [
+      "C26-S1"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-09-01",
+     "metric": "Planned xStocks trading",
+     "value": "2027",
+     "src": [
+      "C26-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Global data business and a major exchange",
+     "UK policy support"
+    ],
+    "w": [
+     "Public-equity tokens not live"
+    ],
+    "o": [
+     "First major exchange to list stock tokens"
+    ],
+    "t": [
+     "Approval timing",
+     "Low UK retail demand"
+    ]
+   },
+   "sources": [
+    "C26-S1",
+    "C26-S2",
+    "C26-S3",
+    "C26-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "27",
+   "slug": "hkex",
+   "name": "HKEX",
+   "group": "Market infrastructure",
+   "hq": "Hong Kong",
+   "layers": [
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "HKEX is laying groundwork rather than tokenizing shares: paperless share ownership (USM) began in November 2026, Synapse modernises Stock Connect settlement, and a multi-asset tokenization platform completed a carbon-credit pilot in December 2026.",
+   "aim": "Modernise Hong Kong post-trade so tokenized assets can follow.",
+   "products": [
+    {
+     "name": "Uncertificated Securities Market",
+     "status": "Launched November 2026",
+     "what": "Paperless shares; existing issuers move over five years"
+    },
+    {
+     "name": "Synapse",
+     "status": "Live",
+     "what": "Stock Connect post-trade"
+    },
+    {
+     "name": "Multi-asset tokenization platform",
+     "status": "Carbon pilot completed December 2026",
+     "what": "Blockchain settlement, starting with carbon credits"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "SFC conditions for tokenized authorised investment products (April 2026)",
+     "src": [
+      "C27-S7"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-11-16",
+     "kind": "Launch",
+     "text": "USM began",
+     "src": [
+      "C27-S3"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "Launch",
+     "text": "Tokenized carbon-credit pilot",
+     "src": [
+      "C27-S1"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Gateway to Chinese equities",
+     "Government support"
+    ],
+    "w": [
+     "No tokenized shares"
+    ],
+    "o": [
+     "Tokenized Hong Kong stocks for global investors"
+    ],
+    "t": [
+     "Crypto exchanges already offering HK stock tokens (Binance)"
+    ]
+   },
+   "sources": [
+    "C27-S1",
+    "C27-S2",
+    "C27-S3",
+    "C27-S5",
+    "C27-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "28",
+   "slug": "alpaca",
+   "name": "Alpaca",
+   "group": "Brokerage and custody",
+   "hq": "US; global",
+   "layers": [
+    "Brokerage and liquidity",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure",
+    "Custodial entitlement"
+   ],
+   "summary": "Alpaca is the broker that holds the underlying shares behind most third-party stock tokens, including Coinbase's and Binance's bStocks. Its Instant Tokenization Network links issuers and authorised participants for minting and redemption, and FINRA approved it to custody, clear and trade digital asset securities in December 2026.",
+   "aim": "Be the brokerage and custody backbone every stock-token issuer plugs into.",
+   "products": [
+    {
+     "name": "Broker API",
+     "status": "Live",
+     "what": "Embedded brokerage, custody and clearing for fintechs and token issuers"
+    },
+    {
+     "name": "Instant Tokenization Network",
+     "status": "Live",
+     "what": "Mint and redeem stock tokens against real shares; Wintermute is an authorised participant"
+    },
+    {
+     "name": "Digital asset securities custody",
+     "status": "FINRA approval December 2026",
+     "what": "Custody, clearing and trading of tokenized securities"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Alpaca Securities LLC (Alpaca Clearing): FINRA-approved change to handle digital asset securities",
+     "src": [
+      "C28-S4"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-01-14",
+     "kind": "Funding",
+     "text": "$150m Series D at a $1.15bn valuation plus a $40m credit line",
+     "src": [
+      "C28-S2"
+     ]
+    },
+    {
+     "date": "2026-07-16",
+     "kind": "Funding",
+     "text": "$135m equity within a $435m financing package",
+     "src": [
+      "C28-S3"
+     ]
+    },
+    {
+     "date": "2026-07-20",
+     "kind": "Partnership",
+     "text": "Broadridge governance integration",
+     "src": [
+      "C28-S6"
+     ]
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "Licence",
+     "text": "FINRA approval for digital asset securities",
+     "src": [
+      "C28-S4"
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "kind": "Partnership",
+     "text": "Wintermute live as an authorised participant",
+     "src": [
+      "C28-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2025-12",
+     "metric": "Shares held behind tokens",
+     "value": "Over $480m",
+     "src": [
+      "C28-S1"
+     ]
+    },
+    {
+     "date": "2026-07",
+     "metric": "Shares held behind tokens",
+     "value": "Over $1.5bn",
+     "src": [
+      "C28-S3"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Shares held behind tokens",
+     "value": "Over $4bn",
+     "src": [
+      "C28-S4"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Cumulative mint and redemption",
+     "value": "Over $10bn",
+     "src": [
+      "C28-S4"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Share of tokenized-stock backing (company estimate)",
+     "value": "Over 90%",
+     "src": [
+      "C28-S4"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Dominant supplier behind stock tokens",
+     "Regulated US broker",
+     "Well funded"
+    ],
+    "w": [
+     "Depends on issuers' demand",
+     "Concentration risk for the whole market"
+    ],
+    "o": [
+     "Direct custody of tokenized securities",
+     "Financing via authorised participants"
+    ],
+    "t": [
+     "DTCC and issuer-sponsored models reducing the need for wrappers",
+     "Large exchanges bringing brokerage in-house"
+    ]
+   },
+   "sources": [
+    "C28-S1",
+    "C28-S2",
+    "C28-S3",
+    "C28-S4",
+    "C28-S5",
+    "C28-S6"
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "Tokenized shares in Alpaca's custody exceeded $4.4bn, more than eight times a year earlier.",
+     "publisher": "Fortune",
+     "url": "https://fortune.com/2026/12/21/tokenized-stocks-alpaca-yoshi-yokokawa-scaling-payward-xpo-nyse-global-markets/"
+    }
+   ]
+  },
+  {
+   "num": "29",
+   "slug": "drivewealth",
+   "name": "DriveWealth",
+   "group": "Brokerage and custody",
+   "hq": "US; EU affiliate",
+   "layers": [
+    "Brokerage and liquidity",
+    "Distribution and trading"
+   ],
+   "models": [
+    "Infrastructure",
+    "Custodial entitlement"
+   ],
+   "summary": "DriveWealth provides brokerage as a service to banks, wallets and fintechs. It took part in DTCC's first production tokenized trades and its October launch group, partnered with Ripple on funding and custody, and is a founding member of the Bullish tokenization coalition.",
+   "aim": "Make tokenized shares available through the apps that already use its brokerage.",
+   "products": [
+    {
+     "name": "Brokerage-as-a-Service APIs",
+     "status": "Live",
+     "what": "Execution, clearing, custody and reporting for partners"
+    },
+    {
+     "name": "DTCC tokenization participation",
+     "status": "Live October 2026",
+     "what": "Tokenized entitlements for partner platforms"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "DriveWealth LLC: US broker-dealer; EU affiliate with MiFID II permissions and MiCA authorisation",
+     "src": [
+      "C29-S4"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-07-15",
+     "kind": "Launch",
+     "text": "Part of DTCC's first production tokenized trades",
+     "src": [
+      "C29-S7"
+     ]
+    },
+    {
+     "date": "2026-10-14",
+     "kind": "Partnership",
+     "text": "Ripple collaboration",
+     "src": [
+      "C29-S2"
+     ]
+    },
+    {
+     "date": "2026-10-15",
+     "kind": "Partnership",
+     "text": "TrueMoney / Webull Thailand investing",
+     "src": [
+      "C29-S3"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "Launch",
+     "text": "Joined DTCC's commercial launch group",
+     "src": [
+      "C29-S1"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10",
+     "metric": "Global partners",
+     "value": "Over 100",
+     "src": [
+      "C29-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Embedded in many consumer apps",
+     "Early DTCC participant"
+    ],
+    "w": [
+     "No token volume data"
+    ],
+    "o": [
+     "Tokenized shares in emerging-market wallets"
+    ],
+    "t": [
+     "Alpaca's lead with token issuers"
+    ]
+   },
+   "sources": [
+    "C29-S1",
+    "C29-S2",
+    "C29-S3",
+    "C29-S4",
+    "C29-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "30",
+   "slug": "fireblocks",
+   "name": "Fireblocks",
+   "group": "Brokerage and custody",
+   "hq": "US; global",
+   "layers": [
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Fireblocks supplies wallets, policy controls, custody technology and a tokenization engine to institutions. It bought Dynamic (onboarding) and TRES (accounting) and applied to the OCC for a national trust charter in November 2026.",
+   "aim": "Own the institutional operating workflow for digital assets, from onboarding to accounting.",
+   "products": [
+    {
+     "name": "Tokenization engine",
+     "status": "Live",
+     "what": "Issue, administer, distribute and redeem tokens"
+    },
+    {
+     "name": "Wallets and policy engine",
+     "status": "Live",
+     "what": "Key management and controlled transfers"
+    },
+    {
+     "name": "Liquidity Market",
+     "status": "Launched October 2026",
+     "what": "Liquidity sourcing for treasury and payments"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "National trust bank application filed with the OCC (pending)",
+     "src": [
+      "C30-S7"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-10-23",
+     "kind": "Acquisition",
+     "text": "Dynamic",
+     "src": [
+      "C30-S4"
+     ]
+    },
+    {
+     "date": "2026-01-08",
+     "kind": "Acquisition",
+     "text": "TRES Finance",
+     "src": [
+      "C30-S3"
+     ]
+    },
+    {
+     "date": "2026-11-03",
+     "kind": "Licence",
+     "text": "OCC trust charter application",
+     "src": [
+      "C30-S7"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10",
+     "metric": "Average monthly stablecoin flow on the platform",
+     "value": "Over $300bn",
+     "src": [
+      "C30-S8"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Widely used by institutions",
+     "Full workflow after acquisitions"
+    ],
+    "w": [
+     "No equity-specific usage"
+    ],
+    "o": [
+     "Default wallet stack for stock tokens"
+    ],
+    "t": [
+     "Bank-built custody"
+    ]
+   },
+   "sources": [
+    "C30-S1",
+    "C30-S3",
+    "C30-S4",
+    "C30-S5",
+    "C30-S7",
+    "C30-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "31",
+   "slug": "bitgo",
+   "name": "BitGo",
+   "group": "Brokerage and custody",
+   "hq": "US",
+   "layers": [
+    "Custody and settlement",
+    "Financing"
+   ],
+   "models": [
+    "Custodial entitlement",
+    "Infrastructure"
+   ],
+   "summary": "BitGo, NYSE-listed since January 2026 and a federally chartered trust bank, demonstrated goStocks in August (buy a stock, hold it as a token, borrow against it) and completed the first tokenized equity trades with Figure's OPEN.",
+   "aim": "Add trading and credit around custody so each client relationship earns more.",
+   "products": [
+    {
+     "name": "Custody and wallets",
+     "status": "Live",
+     "what": "Institutional custody and controls"
+    },
+    {
+     "name": "goStocks",
+     "status": "Demonstrated August 2026",
+     "what": "Stock purchase, tokenized entitlement and borrowing in one flow"
+    },
+    {
+     "name": "Global Markets",
+     "status": "Launched November 2026",
+     "what": "Trading, financing and derivatives"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "OCC national trust bank",
+     "src": [
+      "C31-S7"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-01-22",
+     "kind": "Listing",
+     "text": "NYSE listing (BTGO)",
+     "src": [
+      "C31-S5"
+     ]
+    },
+    {
+     "date": "2026-02-20",
+     "kind": "Launch",
+     "text": "First tokenized equity trades with Figure OPEN",
+     "src": [
+      "C31-S8"
+     ]
+    },
+    {
+     "date": "2026-08-12",
+     "kind": "Launch",
+     "text": "goStocks demo",
+     "src": [
+      "C31-S2"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "kind": "Acquisition",
+     "text": "NYDIG institutional trading business",
+     "src": [
+      "C31-S4"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Chartered custodian",
+     "Public company"
+    ],
+    "w": [
+     "goStocks not commercially live"
+    ],
+    "o": [
+     "Lending against tokenized stocks"
+    ],
+    "t": [
+     "Anchorage and banks competing for custody"
+    ]
+   },
+   "sources": [
+    "C31-S2",
+    "C31-S3",
+    "C31-S4",
+    "C31-S5",
+    "C31-S7",
+    "C31-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "32",
+   "slug": "anchorage",
+   "name": "Anchorage Digital",
+   "group": "Brokerage and custody",
+   "hq": "US",
+   "layers": [
+    "Custody and settlement",
+    "Financing"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Anchorage is a federally chartered digital-asset bank that provides custody and issues stablecoins with partners. Its equity role is the cash leg: a direct stablecoin mint and redeem link with Securitize. Tether invested $100m in 2026 and Anchorage bought payments firm Routable.",
+   "aim": "Supply custody and settlement money for tokenized securities.",
+   "products": [
+    {
+     "name": "Custody and settlement",
+     "status": "Live",
+     "what": "Institutional safekeeping"
+    },
+    {
+     "name": "Stablecoin issuance",
+     "status": "Live",
+     "what": "Bank-supervised stablecoins with partners"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "OCC national trust bank; 2021 operating agreement terminated in February 2026",
+     "src": [
+      "C32-S6"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-02-05",
+     "kind": "Investment",
+     "text": "Tether invested $100m at a $4.2bn valuation",
+     "src": [
+      "C32-S1",
+      "C32-S7"
+     ]
+    },
+    {
+     "date": "2026-10-06",
+     "kind": "Acquisition",
+     "text": "Routable",
+     "src": [
+      "C32-S3"
+     ]
+    },
+    {
+     "date": "2026-12",
+     "kind": "Partnership",
+     "text": "Securitize stablecoin mint and redemption",
+     "src": [
+      "C32-S2"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Only long-standing federally chartered crypto bank"
+    ],
+    "w": [
+     "Little direct equity activity"
+    ],
+    "o": [
+     "Cash settlement for tokenized stocks"
+    ],
+    "t": [
+     "Big banks entering custody"
+    ]
+   },
+   "sources": [
+    "C32-S1",
+    "C32-S2",
+    "C32-S3",
+    "C32-S6",
+    "C32-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "33",
+   "slug": "gtn",
+   "name": "GTN",
+   "group": "Brokerage and custody",
+   "hq": "Dubai; global",
+   "layers": [
+    "Brokerage and liquidity"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "GTN provides execution and custody across 90+ markets. Through its July 2026 partnership with Payward it sources the underlying shares for xStocks outside the US, and in November more than 200 UK and European stocks and ETFs launched as tokens on its infrastructure.",
+   "aim": "Supply non-US shares behind stock tokens.",
+   "products": [
+    {
+     "name": "Global execution API",
+     "status": "Live",
+     "what": "Orders into international markets"
+    },
+    {
+     "name": "Custody and recordkeeping",
+     "status": "Live",
+     "what": "Underlying positions for token partners"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Regulated entities in the UK, DIFC, Singapore, US, South Africa and Hong Kong",
+     "src": [
+      "C33-S3"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2022-02",
+     "kind": "Funding",
+     "text": "$20m from IFC and SBI",
+     "src": [
+      "C33-S4"
+     ]
+    },
+    {
+     "date": "2026-07-22",
+     "kind": "Partnership",
+     "text": "Payward / xStocks collaboration",
+     "src": [
+      "C33-S1"
+     ]
+    },
+    {
+     "date": "2026-11-11",
+     "kind": "Launch",
+     "text": "UK and EU xStocks",
+     "src": [
+      "C33-S2"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-11-11",
+     "metric": "UK/EU stocks and ETFs added",
+     "value": "Over 200",
+     "src": [
+      "C33-S2"
+     ]
+    },
+    {
+     "date": "2026-07",
+     "metric": "Markets covered",
+     "value": "Over 90",
+     "src": [
+      "C33-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Hard-to-copy international access"
+    ],
+    "w": [
+     "Reliant on one major partner"
+    ],
+    "o": [
+     "Hong Kong and emerging markets next"
+    ],
+    "t": [
+     "Local brokers partnering directly with exchanges"
+    ]
+   },
+   "sources": [
+    "C33-S1",
+    "C33-S2",
+    "C33-S3",
+    "C33-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "34",
+   "slug": "jpmorgan-kinexys",
+   "name": "JPMorgan / Kinexys",
+   "group": "Brokerage and custody",
+   "hq": "US; global",
+   "layers": [
+    "Custody and settlement",
+    "Financing"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Kinexys is JPMorgan's blockchain business. Its relevance to equities is cash and collateral: JPM Coin deposit tokens (on Base, and on Ethereum from October 2026), the Tokenized Collateral Network, and tokenized funds. It has processed over $4 trillion in total.",
+   "aim": "Provide bank money and collateral rails for tokenized markets.",
+   "products": [
+    {
+     "name": "Kinexys Digital Payments",
+     "status": "Live",
+     "what": "Programmable institutional payments"
+    },
+    {
+     "name": "JPM Coin",
+     "status": "Live on Base and Ethereum",
+     "what": "Deposit token for eligible institutions"
+    },
+    {
+     "name": "Tokenized Collateral Network",
+     "status": "Live",
+     "what": "Tokenized assets as collateral"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2024-11-06",
+     "kind": "Launch",
+     "text": "Onyx renamed Kinexys",
+     "src": [
+      "C34-S1"
+     ]
+    },
+    {
+     "date": "2026-05-18",
+     "kind": "Partnership",
+     "text": "Project Acacia in Australia",
+     "src": [
+      "C34-S6"
+     ]
+    },
+    {
+     "date": "2026-10-19",
+     "kind": "Launch",
+     "text": "JPM Coin on Ethereum",
+     "src": [
+      "C34-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2024-11",
+     "metric": "Cumulative processed",
+     "value": "Over $1.5tn",
+     "src": [
+      "C34-S1"
+     ]
+    },
+    {
+     "date": "2026-08",
+     "metric": "Cumulative processed",
+     "value": "Over $4tn",
+     "src": [
+      "C34-S3"
+     ]
+    },
+    {
+     "date": "2026-08",
+     "metric": "Average daily volume",
+     "value": "About $7bn",
+     "src": [
+      "C34-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest bank balance sheet",
+     "Proven scale"
+    ],
+    "w": [
+     "Not equity-specific"
+    ],
+    "o": [
+     "Deposit tokens settling stock trades"
+    ],
+    "t": [
+     "Stablecoins as cheaper cash leg"
+    ]
+   },
+   "sources": [
+    "C34-S1",
+    "C34-S3",
+    "C34-S4",
+    "C34-S5",
+    "C34-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "35",
+   "slug": "21x",
+   "name": "21X",
+   "group": "Regional platforms",
+   "hq": "Germany; US entity seeking approval",
+   "layers": [
+    "Venue",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Issuer-sponsored share",
+    "Infrastructure"
+   ],
+   "summary": "21X holds a BaFin licence under the EU DLT Pilot Regime for a combined trading and settlement system with an on-chain order book and atomic settlement. Secondary trading opened in September 2025 and it went live on Stellar in May 2026; its US entity is seeking ATS and broker-dealer approval.",
+   "aim": "Be a regulated on-chain exchange for tokenized stocks, bonds and funds in Europe and then the US.",
+   "products": [
+    {
+     "name": "DLT trading and settlement system",
+     "status": "Live in the EU",
+     "what": "On-chain order matching with securities-versus-cash settlement"
+    },
+    {
+     "name": "Primary issuance and listing",
+     "status": "Live since May 2025",
+     "what": "Admits tokenized assets"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "BaFin authorisation under the EU DLT Pilot Regime (21X AG)",
+     "src": [
+      "C35-S1"
+     ]
+    },
+    {
+     "name": "21X LLC seeking US ATS/broker-dealer approvals",
+     "src": [
+      "C35-S4"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2024-09-26",
+     "kind": "Partnership",
+     "text": "SBI Digital Markets to list securities",
+     "src": [
+      "C35-S7"
+     ]
+    },
+    {
+     "date": "2024-12-03",
+     "kind": "Licence",
+     "text": "BaFin DLT Pilot authorisation",
+     "src": [
+      "C35-S1"
+     ]
+    },
+    {
+     "date": "2025-09-08",
+     "kind": "Launch",
+     "text": "Secondary trading opened",
+     "src": [
+      "C35-S2"
+     ]
+    },
+    {
+     "date": "2026-05-06",
+     "kind": "Launch",
+     "text": "Live on Stellar",
+     "src": [
+      "C35-S3"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "One of few licensed DLT exchanges in the EU"
+    ],
+    "w": [
+     "Little visible liquidity"
+    ],
+    "o": [
+     "US expansion",
+     "Asian issuers via SBI"
+    ],
+    "t": [
+     "DLT Pilot size caps",
+     "Bigger exchanges"
+    ]
+   },
+   "sources": [
+    "C35-S1",
+    "C35-S2",
+    "C35-S3",
+    "C35-S4",
+    "C35-S7"
+   ],
+   "updates": []
+  },
+  {
+   "num": "36",
+   "slug": "progmat",
+   "name": "Progmat",
+   "group": "Regional platforms",
+   "hq": "Japan",
+   "layers": [
+    "Token issuance"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Progmat is Japan's main security-token platform, mostly for real-estate and corporate-bond tokens rather than listed shares. It moved more than ¥452bn of securities to an Avalanche L1 in July 2026 and is testing tokenized government-bond repo.",
+   "aim": "Provide shared infrastructure for Japanese digital securities and the financing around them.",
+   "products": [
+    {
+     "name": "Progmat ST",
+     "status": "Live",
+     "what": "Issuance and administration of security tokens"
+    },
+    {
+     "name": "Avalanche L1",
+     "status": "Migration completed July 2026",
+     "what": "EVM-compatible platform"
+    },
+    {
+     "name": "Tokenized JGB repo",
+     "status": "Proof of concept",
+     "what": "On-chain repo"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2026-02-25",
+     "kind": "Partnership",
+     "text": "Avalanche migration of over $2bn of securities announced",
+     "src": [
+      "C36-S2"
+     ]
+    },
+    {
+     "date": "2026-07",
+     "kind": "Launch",
+     "text": "Migration of over ¥452bn completed",
+     "src": [
+      "C36-S1"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "kind": "Partnership",
+     "text": "Strategic collaboration including Canton",
+     "src": [
+      "C36-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-07",
+     "metric": "Digital securities migrated (all types)",
+     "value": "Over ¥452bn",
+     "src": [
+      "C36-S1"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Security-token projects on Progmat",
+     "value": "51 of 103 in Japan",
+     "src": [
+      "C36-S4"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Market leader in Japanese security tokens"
+    ],
+    "w": [
+     "No listed-equity deployments"
+    ],
+    "o": [
+     "Tokenized Japanese shares later"
+    ],
+    "t": [
+     "Rules on listed-share tokens still unclear"
+    ]
+   },
+   "sources": [
+    "C36-S1",
+    "C36-S2",
+    "C36-S3",
+    "C36-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "37",
+   "slug": "odx-start",
+   "name": "Osaka Digital Exchange / START",
+   "group": "Regional platforms",
+   "hq": "Japan",
+   "layers": [
+    "Venue"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "ODX runs START, a Japanese proprietary trading system for security tokens, trading since December 2023 and mainly real-estate products. Admitted securities were worth ¥140.5bn in October 2026; fees have been waived through 2026 to build liquidity.",
+   "aim": "Create a secondary market for Japanese security tokens.",
+   "products": [
+    {
+     "name": "START",
+     "status": "Live since December 2023",
+     "what": "Secondary trading of admitted security tokens via brokers"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Proprietary trading system accessed through securities intermediaries",
+     "src": [
+      "C37-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2023-12-25",
+     "kind": "Launch",
+     "text": "START began trading",
+     "src": [
+      "C37-S1"
+     ]
+    },
+    {
+     "date": "2025-12-10",
+     "kind": "Pricing",
+     "text": "Fee waivers extended through 2026",
+     "src": [
+      "C37-S2"
+     ]
+    },
+    {
+     "date": "2026-03-25",
+     "kind": "Launch",
+     "text": "First retail tokenized corporate bond",
+     "src": [
+      "C37-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10-01",
+     "metric": "Market value of admitted securities",
+     "value": "¥140.5bn",
+     "src": [
+      "C37-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Only organised secondary market for Japanese STs"
+    ],
+    "w": [
+     "Low turnover; fees waived"
+    ],
+    "o": [
+     "Adding equity-like products"
+    ],
+    "t": [
+     "Demand stays buy-and-hold"
+    ]
+   },
+   "sources": [
+    "C37-S1",
+    "C37-S2",
+    "C37-S3"
+   ],
+   "updates": []
+  },
+  {
+   "num": "38",
+   "slug": "digift",
+   "name": "DigiFT",
+   "group": "Regional platforms",
+   "hq": "Singapore and Hong Kong",
+   "layers": [
+    "Token issuance",
+    "Distribution and trading"
+   ],
+   "models": [
+    "Tokenized fund"
+   ],
+   "summary": "DigiFT tokenizes and distributes funds for professional investors. Its equity products are fund tokens, not single stocks: bEQTY (a US equity-income strategy managed by BNY) from January 2026 and JX, a Japanese equity fund token with SBI, launched in July 2026.",
+   "aim": "Package equity exposure as tokenized funds for institutions on public chains.",
+   "products": [
+    {
+     "name": "bEQTY",
+     "status": "Launched January 2026",
+     "what": "Tokenized US equity-income fund"
+    },
+    {
+     "name": "JX",
+     "status": "Launched July 2026",
+     "what": "Japanese equity fund token on Solana with SBI"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Regulated by MAS; Hong Kong SFC Type 1 and Type 4 licences",
+     "src": [
+      "C38-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-08-21",
+     "kind": "Funding",
+     "text": "SBI-led round; $25m raised in total",
+     "src": [
+      "C38-S2"
+     ]
+    },
+    {
+     "date": "2026-01-26",
+     "kind": "Launch",
+     "text": "bEQTY with BNY",
+     "src": [
+      "C38-S1"
+     ]
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "Partnership",
+     "text": "Distribution via HashKey Exchange",
+     "src": [
+      "C38-S4"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Licensed in two Asian hubs",
+     "Blue-chip managers"
+    ],
+    "w": [
+     "Small, no AUM disclosed"
+    ],
+    "o": [
+     "Non-US equity funds on-chain"
+    ],
+    "t": [
+     "Larger fund tokenizers"
+    ]
+   },
+   "sources": [
+    "C38-S1",
+    "C38-S2",
+    "C38-S3",
+    "C38-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "39",
+   "slug": "osl",
+   "name": "OSL Group",
+   "group": "Regional platforms",
+   "hq": "Hong Kong",
+   "layers": [
+    "Distribution and trading",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "OSL, a Hong Kong-listed licensed crypto group, focuses on stablecoin trading and payments. Its Tokenworks unit tokenizes assets, but it does not run a large tokenized-stock business; it raised about $300m in 2025 and announced a $200m raise in January 2026.",
+   "aim": "Be a licensed settlement and distribution partner in Asia.",
+   "products": [
+    {
+     "name": "Trading and custody",
+     "status": "Live",
+     "what": "Institutional execution and safekeeping"
+    },
+    {
+     "name": "Tokenworks",
+     "status": "Live",
+     "what": "Tokenization and lifecycle services"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Licensed entities in Hong Kong and other jurisdictions",
+     "src": [
+      "C39-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-07-25",
+     "kind": "Funding",
+     "text": "About $300m raised",
+     "src": [
+      "C39-S5"
+     ]
+    },
+    {
+     "date": "2026-01-29",
+     "kind": "Funding",
+     "text": "$200m equity financing announced",
+     "src": [
+      "C39-S1"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Hong Kong licences"
+    ],
+    "w": [
+     "No equity-token product"
+    ],
+    "o": [
+     "Partner for tokenized Hong Kong assets"
+    ],
+    "t": [
+     "Bigger exchanges in the region"
+    ]
+   },
+   "sources": [
+    "C39-S1",
+    "C39-S2",
+    "C39-S3",
+    "C39-S5"
+   ],
+   "updates": []
+  },
+  {
+   "num": "40",
+   "slug": "bee4",
+   "name": "BEE4",
+   "group": "Regional platforms",
+   "hq": "Brazil",
+   "layers": [
+    "Venue",
+    "Custody and settlement"
+   ],
+   "models": [
+    "Issuer-sponsored share"
+   ],
+   "summary": "BEE4 runs a blockchain-based OTC market and central depository for smaller Brazilian companies, now permanently licensed by the CVM. Of R$7.0bn deposited, almost all is fixed income; its equity market had two listed companies and R$8.1m of cumulative turnover in December 2026.",
+   "aim": "Help small Brazilian companies raise equity through a digital market.",
+   "products": [
+    {
+     "name": "Organised OTC equity market",
+     "status": "Live",
+     "what": "Trading in shares of smaller companies"
+    },
+    {
+     "name": "Central depository",
+     "status": "Permanent licence 2025",
+     "what": "Registers shares and debt"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CVM permanent depository licence (January 2025) and organised OTC licence (April 2025)",
+     "src": [
+      "C40-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2022",
+     "kind": "Investment",
+     "text": "Nuclea invested; first listing",
+     "src": [
+      "C40-S3"
+     ]
+    },
+    {
+     "date": "2025-04-22",
+     "kind": "Licence",
+     "text": "Permanent OTC permission",
+     "src": [
+      "C40-S2"
+     ]
+    },
+    {
+     "date": "2026-04-29",
+     "kind": "Partnership",
+     "text": "IFC partnership and investment",
+     "src": [
+      "C40-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-12-03",
+     "metric": "Value deposited (mostly fixed income)",
+     "value": "R$7.0bn",
+     "src": [
+      "C40-S1"
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "metric": "Listed companies",
+     "value": "2",
+     "src": [
+      "C40-S1"
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "metric": "Cumulative equity turnover",
+     "value": "R$8.1m",
+     "src": [
+      "C40-S1"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Licensed native equity market"
+    ],
+    "w": [
+     "Tiny equity activity"
+    ],
+    "o": [
+     "SME capital raising in Brazil"
+    ],
+    "t": [
+     "Low investor demand"
+    ]
+   },
+   "sources": [
+    "C40-S1",
+    "C40-S2",
+    "C40-S3",
+    "C40-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "41",
+   "slug": "mesh-trade",
+   "name": "Mesh.trade",
+   "group": "Regional platforms",
+   "hq": "South Africa",
+   "layers": [
+    "Token issuance",
+    "Venue"
+   ],
+   "models": [
+    "Issuer-sponsored share",
+    "Infrastructure"
+   ],
+   "summary": "Mesh.trade (not the US payments firm Mesh) issues and trades tokenized instruments in South Africa. Its main proof point is the R100m Die MOS bond in 2024; it supports equity issuance but its equity scale is not disclosed.",
+   "aim": "Let South African companies raise and service capital on a digital register.",
+   "products": [
+    {
+     "name": "Issuer Hub",
+     "status": "Live",
+     "what": "Structure tokens and lifecycle events on a digital register"
+    },
+    {
+     "name": "Marketplace",
+     "status": "Live",
+     "what": "Primary and secondary trading"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "FSCA crypto-asset service provider licence; Category 1 and 2 FSP",
+     "src": [
+      "C41-S5"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2024-04",
+     "kind": "Launch",
+     "text": "R100m Die MOS bond",
+     "src": [
+      "C41-S2"
+     ]
+    },
+    {
+     "date": "2024-07-10",
+     "kind": "Licence",
+     "text": "FSCA CASP licence",
+     "src": [
+      "C41-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2024-04",
+     "metric": "Die MOS bond raised",
+     "value": "R100m",
+     "src": [
+      "C41-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Licensed local platform"
+    ],
+    "w": [
+     "Small scale; debt-led"
+    ],
+    "o": [
+     "Equity for SMEs"
+    ],
+    "t": [
+     "Limited local liquidity"
+    ]
+   },
+   "sources": [
+    "C41-S1",
+    "C41-S2",
+    "C41-S3",
+    "C41-S5"
+   ],
+   "updates": []
+  },
+  {
+   "num": "42",
+   "slug": "solana",
+   "name": "Solana ecosystem",
+   "group": "Networks and DeFi",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Solana is the network most stock tokens run on: xStocks, Securitize Stocks, Backpack and Ondo all use it, and DTCC plans to connect to it in the second half of 2027. xStocks value on Solana grew from about $182m in January 2026 to $442m by late July.",
+   "aim": "Be the default public chain for tokenized equities.",
+   "products": [
+    {
+     "name": "Solana network",
+     "status": "Live",
+     "what": "Shared ledger hosting many token models"
+    },
+    {
+     "name": "Token Extensions",
+     "status": "Live",
+     "what": "Transfer restrictions and issuer controls"
+    },
+    {
+     "name": "Alpenglow",
+     "status": "Activated October 2026",
+     "what": "Faster finality"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-06-30",
+     "kind": "Launch",
+     "text": "xStocks launched on Solana",
+     "src": [
+      "C42-S1"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "kind": "Launch",
+     "text": "Securitize Stocks on Solana",
+     "src": [
+      "C42-S2"
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "kind": "Partnership",
+     "text": "DTCC connection planned for H2 2027",
+     "src": [
+      "C42-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-01-19",
+     "metric": "xStocks value on Solana",
+     "value": "About $182m",
+     "src": [
+      "C42-S1"
+     ]
+    },
+    {
+     "date": "2026-07",
+     "metric": "xStocks value on Solana",
+     "value": "$442m",
+     "src": [
+      "C42-S5"
+     ]
+    },
+    {
+     "date": "2026-10",
+     "metric": "Cumulative xStocks trading on Solana",
+     "value": "$7.5bn",
+     "src": [
+      "C42-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Most stock-token issuers present",
+     "DeFi liquidity"
+    ],
+    "w": [
+     "Network outages in the past"
+    ],
+    "o": [
+     "DTCC entitlements on a public chain"
+    ],
+    "t": [
+     "Ethereum L2s (Base, Robinhood Chain)"
+    ]
+   },
+   "sources": [
+    "C42-S1",
+    "C42-S2",
+    "C42-S3",
+    "C42-S4",
+    "C42-S5"
+   ],
+   "updates": []
+  },
+  {
+   "num": "43",
+   "slug": "canton",
+   "name": "Canton Network / Digital Asset",
+   "group": "Networks and DeFi",
+   "hq": "US; global network",
+   "layers": [
+    "Networks",
+    "Token issuance"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Digital Asset builds Canton, a privacy-preserving network for regulated institutions. Canton was among the first networks for DTCC's Tokenization Service at its October 2026 launch, and Digital Asset raised $355m in June 2026 in a round led by a16z crypto.",
+   "aim": "Be the institutional network where regulated tokenized securities and cash settle privately.",
+   "products": [
+    {
+     "name": "Canton Network",
+     "status": "Live",
+     "what": "Privacy-preserving network for regulated workflows"
+    },
+    {
+     "name": "DA Registry",
+     "status": "Live",
+     "what": "Issuance controls and lifecycle for issuers"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-06-24",
+     "kind": "Funding",
+     "text": "$135m co-led by DRW and Tradeweb",
+     "src": [
+      "C43-S1"
+     ]
+    },
+    {
+     "date": "2026-06-11",
+     "kind": "Funding",
+     "text": "$355m led by a16z crypto",
+     "src": [
+      "C43-S2"
+     ]
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "Launch",
+     "text": "DTCC Tokenization Service live with Canton among initial networks",
+     "src": [
+      "C43-S3"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "kind": "Partnership",
+     "text": "OpenAssets implementation partnership; Progmat collaboration",
+     "src": [
+      "C43-S4",
+      "C43-S5"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-06",
+     "metric": "Ecosystem participants",
+     "value": "Over 700",
+     "src": [
+      "C43-S2"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Registry issuers and platforms",
+     "value": "Over 30",
+     "src": [
+      "C43-S4"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Backed by major institutions",
+     "Chosen by DTCC"
+    ],
+    "w": [
+     "Little public retail reach"
+    ],
+    "o": [
+     "Tokenized collateral and entitlements at DTC"
+    ],
+    "t": [
+     "Public chains adding privacy"
+    ]
+   },
+   "sources": [
+    "C43-S1",
+    "C43-S2",
+    "C43-S3",
+    "C43-S4",
+    "C43-S5"
+   ],
+   "updates": []
+  },
+  {
+   "num": "44",
+   "slug": "chainlink",
+   "name": "Chainlink",
+   "group": "Networks and DeFi",
+   "hq": "Global network",
+   "layers": [
+    "Networks"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Chainlink supplies the price data that stock tokens and DeFi lenders rely on: 24/5 US equity streams from January 2026 and Chainlink 24/7 from October 2026, which uses derivatives quotes when markets are closed. It also runs 21X's market data and worked on corporate-action messaging with Swift.",
+   "aim": "Be the data and messaging layer for tokenized equities across chains.",
+   "products": [
+    {
+     "name": "24/5 US Equities Streams",
+     "status": "Live January 2026",
+     "what": "Prices across regular, extended and overnight sessions"
+    },
+    {
+     "name": "Chainlink 24/7",
+     "status": "Live October 2026",
+     "what": "Continuous equity reference prices; Aave launch partner"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-09-15",
+     "kind": "Partnership",
+     "text": "Production integration with 21X",
+     "src": [
+      "C44-S5"
+     ]
+    },
+    {
+     "date": "2026-01-20",
+     "kind": "Launch",
+     "text": "24/5 equity streams",
+     "src": [
+      "C44-S1"
+     ]
+    },
+    {
+     "date": "2026-10-01",
+     "kind": "Partnership",
+     "text": "Swift hackathon dividend workflow across four chains",
+     "src": [
+      "C44-S4"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Launch",
+     "text": "Chainlink 24/7",
+     "src": [
+      "C44-S2"
+     ]
+    }
+   ],
+   "adoption": [],
+   "swot": {
+    "s": [
+     "Default oracle for DeFi lenders"
+    ],
+    "w": [
+     "Revenue terms undisclosed"
+    ],
+    "o": [
+     "Corporate actions on-chain"
+    ],
+    "t": [
+     "Off-hours prices can mislead liquidations"
+    ]
+   },
+   "sources": [
+    "C44-S1",
+    "C44-S2",
+    "C44-S4",
+    "C44-S5"
+   ],
+   "updates": []
+  },
+  {
+   "num": "45",
+   "slug": "hyperliquid",
+   "name": "Hyperliquid",
+   "group": "Networks and DeFi",
+   "hq": "Global protocol",
+   "layers": [
+    "Venue"
+   ],
+   "models": [
+    "Synthetic exposure"
+   ],
+   "summary": "Hyperliquid's HIP-3 upgrade (October 2025) lets outside deployers create perpetual futures, including on stocks and indices. HIP-3 grew to 36.5% of Hyperliquid's perpetual volume in Q3 2026, with about $122bn across the five largest equity and index markets that quarter.",
+   "aim": "Host synthetic markets on any asset, including equities, run by independent operators.",
+   "products": [
+    {
+     "name": "HyperCore",
+     "status": "Live",
+     "what": "On-chain order book and margining"
+    },
+    {
+     "name": "HIP-3 markets",
+     "status": "Live since October 2025",
+     "what": "Builder-deployed perpetuals; no shareholder rights"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-10",
+     "kind": "Launch",
+     "text": "HIP-3 live",
+     "src": [
+      "C45-S1"
+     ]
+    },
+    {
+     "date": "2026-07-28",
+     "kind": "Incident",
+     "text": "Korean stock price anomaly caused large Trade[XYZ] liquidations",
+     "src": [
+      "C45-S3"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Partnership",
+     "text": "ICE and Trade[XYZ] regulated-market pathway",
+     "src": [
+      "C45-S4"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-Q1",
+     "metric": "HIP-3 share of perpetual volume",
+     "value": "About 21%",
+     "src": [
+      "C45-S2"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "HIP-3 share of perpetual volume",
+     "value": "36.5%",
+     "src": [
+      "C45-S2"
+     ]
+    },
+    {
+     "date": "2026-Q3",
+     "metric": "Top five equity/index market volume",
+     "value": "$121.8bn",
+     "src": [
+      "C45-S2"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Deep on-chain liquidity"
+    ],
+    "w": [
+     "No ownership; leverage risk"
+    ],
+    "o": [
+     "Regulated access via ICE partner"
+    ],
+    "t": [
+     "Pricing failures when home markets are thin"
+    ]
+   },
+   "sources": [
+    "C45-S1",
+    "C45-S2",
+    "C45-S3",
+    "C45-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "46",
+   "slug": "trade-xyz",
+   "name": "Trade[XYZ]",
+   "group": "Networks and DeFi",
+   "hq": "Global",
+   "layers": [
+    "Venue"
+   ],
+   "models": [
+    "Synthetic exposure"
+   ],
+   "summary": "Trade[XYZ] is the leading HIP-3 deployer on Hyperliquid, running perpetual markets on stocks, indices and commodities. Third-party data show volume rising from $113bn in Q1 to $202bn in Q2 2026. ICE made a minority investment in October 2026.",
+   "aim": "Offer leveraged 24/7 stock exposure and move into regulated US markets with ICE.",
+   "products": [
+    {
+     "name": "Equity perpetuals",
+     "status": "Live for eligible users",
+     "what": "Long and short stock exposure"
+    },
+    {
+     "name": "Index and commodity perpetuals",
+     "status": "Live",
+     "what": "Macro exposure"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Proposed US regulated venue and clearing with ICE, subject to approval",
+     "src": [
+      "C46-S1"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-07-29",
+     "kind": "Incident",
+     "text": "Reimbursed users after a Korean-stock pricing anomaly",
+     "src": [
+      "C46-S4"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Investment",
+     "text": "ICE minority investment and exclusive regulated-market relationship",
+     "src": [
+      "C46-S1"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-Q1",
+     "metric": "Notional volume (all assets, estimate)",
+     "value": "$112.9bn",
+     "src": [
+      "C46-S3"
+     ]
+    },
+    {
+     "date": "2026-Q2",
+     "metric": "Notional volume (all assets, estimate)",
+     "value": "$202.4bn",
+     "src": [
+      "C46-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "First mover on HIP-3",
+     "ICE backing"
+    ],
+    "w": [
+     "Falling fee per dollar traded",
+     "No shareholder rights"
+    ],
+    "o": [
+     "Regulated US derivatives"
+    ],
+    "t": [
+     "Liquidation incidents"
+    ]
+   },
+   "sources": [
+    "C46-S1",
+    "C46-S2",
+    "C46-S3",
+    "C46-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "47",
+   "slug": "wintermute",
+   "name": "Wintermute",
+   "group": "Networks and DeFi",
+   "hq": "UK; New York and Singapore",
+   "layers": [
+    "Brokerage and liquidity"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Wintermute, a crypto market maker, provides liquidity for tokenized BLSH shares, became an authorised participant on Alpaca's Instant Tokenization Network in December 2026, executed its first single-stock CFD in June, and registered a US broker-dealer in August.",
+   "aim": "Supply liquidity and mint/redeem capacity that link stock tokens to real shares.",
+   "products": [
+    {
+     "name": "Institutional liquidity and OTC",
+     "status": "Live",
+     "what": "Quotes across digital and traditional exposure"
+    },
+    {
+     "name": "Alpaca authorised participant",
+     "status": "Live December 2026",
+     "what": "Mints and redeems stock tokens against shares"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "Wintermute USA LLC: SEC-registered broker-dealer, FINRA member (own-account)",
+     "src": [
+      "C47-S2"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2026-06-12",
+     "kind": "Launch",
+     "text": "First single-name equity CFD",
+     "src": [
+      "C47-S3"
+     ]
+    },
+    {
+     "date": "2026-08-06",
+     "kind": "Licence",
+     "text": "US broker-dealer registration",
+     "src": [
+      "C47-S2"
+     ]
+    },
+    {
+     "date": "2026-12-03",
+     "kind": "Partnership",
+     "text": "Alpaca ITN authorised participant",
+     "src": [
+      "C47-S1"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-H1",
+     "metric": "Institutional share of spot OTC flow (crypto)",
+     "value": "72%",
+     "src": [
+      "C47-S6"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Deep institutional relationships"
+    ],
+    "w": [
+     "Equity activity not quantified"
+    ],
+    "o": [
+     "Arbitrage between tokens and shares"
+    ],
+    "t": [
+     "Traditional market makers entering"
+    ]
+   },
+   "sources": [
+    "C47-S1",
+    "C47-S2",
+    "C47-S3",
+    "C47-S6"
+   ],
+   "updates": []
+  },
+  {
+   "num": "48",
+   "slug": "uniswap",
+   "name": "Uniswap",
+   "group": "Networks and DeFi",
+   "hq": "US (Uniswap Labs); global protocol",
+   "layers": [
+    "Venue"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Uniswap is the exchange protocol under several tokenized-stock venues, including OKXICE's permissioned pools. Permissioned Pools launched in July 2026 with Superstate, Securitize and Dowgo, and stock-token volume passed $20bn cumulative by November.",
+   "aim": "Be the on-chain trading engine for tokenized securities, with compliance built into pools.",
+   "products": [
+    {
+     "name": "Uniswap v4 pools",
+     "status": "Live",
+     "what": "Pooled trading and atomic settlement"
+    },
+    {
+     "name": "Permissioned Pools",
+     "status": "Launched July 2026",
+     "what": "Only approved wallets can trade or add liquidity"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "SEC temporary conditional exemption for tokenized-securities venues to 2031 (used by operators, not Uniswap itself)",
+     "src": [
+      "C48-S5"
+     ]
+    }
+   ],
+   "deals": [
+    {
+     "date": "2025-10-06",
+     "kind": "Acquisition",
+     "text": "Guidestar AMM team",
+     "src": [
+      "C48-S8"
+     ]
+    },
+    {
+     "date": "2026-02-11",
+     "kind": "Partnership",
+     "text": "Securitize BUIDL on UniswapX",
+     "src": [
+      "C48-S6"
+     ]
+    },
+    {
+     "date": "2026-07-23",
+     "kind": "Launch",
+     "text": "Permissioned Pools with Superstate, Securitize and Dowgo",
+     "src": [
+      "C48-S2"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-11",
+     "metric": "Cumulative stock-token volume",
+     "value": "Over $20bn",
+     "src": [
+      "C48-S3"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Stock/ETF pools on Robinhood Chain",
+     "value": "Over 40",
+     "src": [
+      "C48-S3"
+     ]
+    },
+    {
+     "date": "2026-11",
+     "metric": "Wallets trading those pools",
+     "value": "130,000",
+     "src": [
+      "C48-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Most used DEX",
+     "Compliance hooks"
+    ],
+    "w": [
+     "Liquidity depends on incentives"
+    ],
+    "o": [
+     "Engine for regulated US venues"
+    ],
+    "t": [
+     "Order-book venues for equities"
+    ]
+   },
+   "sources": [
+    "C48-S1",
+    "C48-S2",
+    "C48-S3",
+    "C48-S5",
+    "C48-S6",
+    "C48-S8"
+   ],
+   "updates": []
+  },
+  {
+   "num": "49",
+   "slug": "kamino",
+   "name": "Kamino",
+   "group": "Networks and DeFi",
+   "hq": "Solana ecosystem",
+   "layers": [
+    "Financing"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Kamino is a Solana lending protocol that accepts stock tokens as collateral: xStocks since July 2025, Superstate's issuer-sponsored FWDI shares since December 2025 and Backpack tokens since October 2026. About $50m of tokenized equities were supplied in October 2026.",
+   "aim": "Give stock tokens a borrowing use.",
+   "products": [
+    {
+     "name": "xStocks lending market",
+     "status": "Live since July 2025",
+     "what": "Borrow against stock tokens"
+    },
+    {
+     "name": "Issuer-sponsored share collateral",
+     "status": "Live December 2025",
+     "what": "Superstate FWDI"
+    },
+    {
+     "name": "Backpack collateral",
+     "status": "Live October 2026",
+     "what": "Isolated market"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-07-14",
+     "kind": "Partnership",
+     "text": "Eight xStocks as collateral with Chainlink data",
+     "src": [
+      "C49-S1"
+     ]
+    },
+    {
+     "date": "2025-12-19",
+     "kind": "Partnership",
+     "text": "Superstate FWDI collateral",
+     "src": [
+      "C49-S2"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Partnership",
+     "text": "Backpack securities collateral",
+     "src": [
+      "C49-S3"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-10",
+     "metric": "Tokenized equities supplied",
+     "value": "About $50m",
+     "src": [
+      "C49-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Early mover in equity collateral"
+    ],
+    "w": [
+     "Small balances"
+    ],
+    "o": [
+     "Margin lending for 24/7 stock traders"
+    ],
+    "t": [
+     "Liquidations when markets are closed"
+    ]
+   },
+   "sources": [
+    "C49-S1",
+    "C49-S2",
+    "C49-S3",
+    "C49-S4"
+   ],
+   "updates": []
+  },
+  {
+   "num": "50",
+   "slug": "aave",
+   "name": "Aave / Horizon",
+   "group": "Networks and DeFi",
+   "hq": "Global protocol",
+   "layers": [
+    "Financing"
+   ],
+   "models": [
+    "Infrastructure"
+   ],
+   "summary": "Aave's Horizon market lets institutions borrow stablecoins against tokenized funds (over $500m of deposits by November 2026), and a separate Aave V4 market on Base has accepted seven Coinbase stock tokens as collateral since September 2026. Aave was launch partner for Chainlink 24/7 prices.",
+   "aim": "Become the main lender against tokenized real-world assets, including stocks.",
+   "products": [
+    {
+     "name": "Horizon",
+     "status": "Live August 2025",
+     "what": "Borrow stablecoins against approved RWAs"
+    },
+    {
+     "name": "Aave V4 equities on Base",
+     "status": "Live September 2026",
+     "what": "Coinbase stock tokens as collateral"
+    }
+   ],
+   "licenses": [],
+   "deals": [
+    {
+     "date": "2025-08-26",
+     "kind": "Launch",
+     "text": "Horizon launched",
+     "src": [
+      "C50-S1"
+     ]
+    },
+    {
+     "date": "2026-09-25",
+     "kind": "Partnership",
+     "text": "Seven Coinbase stock tokens as collateral",
+     "src": [
+      "C50-S3"
+     ]
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "Partnership",
+     "text": "Chainlink 24/7 launch partner",
+     "src": [
+      "C50-S6"
+     ]
+    }
+   ],
+   "adoption": [
+    {
+     "date": "2026-02",
+     "metric": "Horizon deposits (all RWAs)",
+     "value": "Over $440m",
+     "src": [
+      "C50-S2"
+     ]
+    },
+    {
+     "date": "2026-09-25",
+     "metric": "Stock tokens accepted on Base",
+     "value": "7",
+     "src": [
+      "C50-S3"
+     ]
+    }
+   ],
+   "swot": {
+    "s": [
+     "Largest DeFi lender"
+    ],
+    "w": [
+     "Equity market small"
+    ],
+    "o": [
+     "Collateral for all stock-token issuers"
+    ],
+    "t": [
+     "Off-hours price risk"
+    ]
+   },
+   "sources": [
+    "C50-S1",
+    "C50-S2",
+    "C50-S3",
+    "C50-S6"
+   ],
+   "updates": []
+  }
+ ],
+ "sources": {
+  "C01-S1": {
+   "url": "https://www.binance.com/en/support/announcement/detail/2c0c92ed15ac42d1b14bb1eac00d22bb",
+   "publisher": "Binance",
+   "date": "2026-06-11; updated 2026-07-10",
+   "title": "Introducing bStocks: Tokenized Securities 1:1 Backing with 24/7 Trading"
+  },
+  "C01-S10": {
+   "url": "https://www.adgm.com/globalassets/market-disclosure/content/prospectus/astera-labs-bstocks---prospectus-20260804_08_04_2026_18-12-41.pdf",
+   "publisher": "BTech Holdings / ADGM disclosure platform",
+   "date": "2026-08-04",
+   "title": "Astera Labs bStocks prospectus, pp. 45-46 and 52-53"
+  },
+  "C01-S3": {
+   "url": "https://www.binance.com/en/support/announcement/detail/bacc7186b9bf46889f081561d8d7ff22",
+   "publisher": "Binance",
+   "date": "2026-11-30",
+   "title": "From Wall Street to Hong Kong: Trade Hong Kong Stocks, ETFs and HK bStocks on Binance"
+  },
+  "C01-S5": {
+   "url": "https://www.binance.com/en/research/projects/stock-price-discovery-moves-on-chain",
+   "publisher": "Binance Research",
+   "date": "2026-07-29",
+   "title": "Stock Price Discovery Moves On-Chain"
+  },
+  "C01-S6": {
+   "url": "https://www.binance.com/en/blog/markets/4864326073677731553",
+   "publisher": "Binance",
+   "date": "2026-10-15",
+   "title": "bStocks Becomes the Fastest Tokenized Equity Product to Surpass $1B AUM"
+  },
+  "C01-S7": {
+   "url": "https://www.binance.com/en/blog/markets/5857808436928612171",
+   "publisher": "Binance",
+   "date": "2026-11-10",
+   "title": "Tokenized Equities Reach a Record AUM of $4.8B as bStocks Becomes the Largest Issuer"
+  },
+  "C01-S8": {
+   "url": "https://www.binance.com/en/research/analysis/bstocks-by-the-numbers",
+   "publisher": "Binance Research",
+   "date": "2026-10-20",
+   "title": "bStocks By The Numbers"
+  },
+  "C01-S9": {
+   "url": "https://www.mediaoffice.abudhabi/en/economy/mgx-invests-in-binance-cryptocurrency-exchange-in-landmark-us2bn-deal/",
+   "publisher": "Abu Dhabi Media Office",
+   "date": "2025-03-12",
+   "title": "MGX invests in Binance cryptocurrency exchange in landmark US$2bn deal"
+  },
+  "C02-S1": {
+   "url": "https://ir.theice.com/press/news-details/2026/ICE-Makes-Investment-in-OKX-Establishing-Strategic-Relationship/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-03-05",
+   "title": "ICE Makes Investment in OKX, Establishing Strategic Relationship"
+  },
+  "C02-S2": {
+   "url": "https://www.okx.com/en-gb/learn/strategic-investment-oct-2026",
+   "publisher": "OKX",
+   "date": "2026-10-06; updated 2026-10-15",
+   "title": "OKX Announces Strategic Investment From Circle, QRT, Ripple and SC Ventures"
+  },
+  "C02-S3": {
+   "url": "https://www.okx.com/en-gb/help/okx-to-list-unified-tokenized-stocks-xzm-xbx-and-more-for-spot-trading",
+   "publisher": "OKX",
+   "date": "2026-08-19",
+   "title": "OKX to list Unified Tokenized Stocks xZM, xBX and more for spot trading"
+  },
+  "C02-S4": {
+   "url": "https://www.okx.com/en-eu/learn/okxice-tsv-launch-going-live",
+   "publisher": "OKX",
+   "date": "2026-11-23; updated 2026-11-24",
+   "title": "24/7 Securities Trading Arrives on OKXICE"
+  },
+  "C02-S5": {
+   "url": "https://www.okx.com/cdn/assets/okfe/web3-activities/okxicetsv/notices/OKXICE_Tokenized_Securities_Venue_Public_Notice_26.10.30.pdf",
+   "publisher": "OKXICE",
+   "date": "2026-10-30",
+   "title": "Public Notice of OKXICE TSV"
+  },
+  "C02-S6": {
+   "url": "https://www.okx.com/en-us/learn/equity-perpetuals",
+   "publisher": "OKX",
+   "date": "2026-03-24; updated 2026-06-02",
+   "title": "We're Launching Equity Perpetual Swaps: 20+ Stocks and Indices"
+  },
+  "C03-S1": {
+   "url": "https://blog.kraken.com/news/kraken-2025-financials",
+   "publisher": "Kraken / Payward",
+   "date": "2026",
+   "title": "2025 full-year financial highlights"
+  },
+  "C03-S10": {
+   "url": "https://www.payward.com/press-release/payward-to-acquire-tribe-capital",
+   "publisher": "Payward",
+   "date": "2026-11-18",
+   "title": "Payward to Acquire Tribe Capital, Adding Private-Market Capabilities"
+  },
+  "C03-S3": {
+   "url": "https://www.payward.com/press-release/gtn-xstocks",
+   "publisher": "Payward",
+   "date": "2026-07-22",
+   "title": "Payward and GTN partner to expand global capital market access through xStocks"
+  },
+  "C03-S4": {
+   "url": "https://www.afp.com/pt/node/3852406",
+   "publisher": "Payward via Business Wire / AFP",
+   "date": "2026-11-11",
+   "title": "xStocks Broadens Suite of Tokenized Assets, Bringing Hundreds of UK and EU-Listed Equities Onchain"
+  },
+  "C03-S5": {
+   "url": "https://blog.kraken.com/news/payward-partners-with-nasdaq",
+   "publisher": "Kraken / Payward",
+   "date": "2026-03-09",
+   "title": "Payward partners with Nasdaq to develop xStocks-powered gateway"
+  },
+  "C03-S6": {
+   "url": "https://ir.nasdaq.com/node/110981",
+   "publisher": "Nasdaq",
+   "date": "2026-09-10",
+   "title": "Nasdaq Deepens Relationship with Payward to Advance Tokenized Equities and Always-On Infrastructure"
+  },
+  "C04-S2": {
+   "url": "https://www.coinbase.com/blog/coinbase-establishes-its-tokenization-hub-in-abu-dhabi",
+   "publisher": "Coinbase",
+   "date": "2026-08-11",
+   "title": "Coinbase establishes its tokenization hub in Abu Dhabi"
+  },
+  "C04-S3": {
+   "url": "https://aave.com/blog/coinbase-tokenized-stocks",
+   "publisher": "Aave Labs",
+   "date": "2026-09-25",
+   "title": "Coinbase Tokenized Stocks Now Live on Aave V4"
+  },
+  "C04-S4": {
+   "url": "https://investor.coinbase.com/news/news-details/2026/Coinbase-Q3-2026-Earnings-Show-All-time-high-Coinbase-One-Subscribers-and-Prediction-Markets-Surpassing-200-Million-in-Annualized-Revenue/default.aspx",
+   "publisher": "Coinbase Investor Relations",
+   "date": "2026-10-29",
+   "title": "Coinbase Q3 2026 Earnings"
+  },
+  "C04-S6": {
+   "url": "https://www.coinbase.com/blog/Coinbase-acquires-LiquiFi-the-leading-token-management-platform",
+   "publisher": "Coinbase",
+   "date": "2025-07-02",
+   "title": "Coinbase acquires LiquiFi, the leading token management platform"
+  },
+  "C05-S1": {
+   "url": "https://www.bullish.com/eu/news-insights/bullish-launches-tokenized-equity-trading",
+   "publisher": "Bullish",
+   "date": "2026-08-12",
+   "title": "Bullish launches tokenized equity trading"
+  },
+  "C05-S10": {
+   "url": "https://www.bullish.com/eu/news-insights/bullish-receives-gibraltar-financial-services-commission-approval-to-offer-trading-in-tokenized-securities",
+   "publisher": "Bullish",
+   "date": "2026-06-29",
+   "title": "Bullish receives GFSC approval to offer trading in tokenized securities"
+  },
+  "C05-S2": {
+   "url": "https://investors.bullish.com/static-files/e91c6049-8105-449e-9ee3-af343ee7185e",
+   "publisher": "Bullish Investor Relations",
+   "date": "2026",
+   "title": "Equiniti Transaction Summary, investor presentation p.21"
+  },
+  "C05-S4": {
+   "url": "https://investors.bullish.com/news-releases/news-release-details/leading-market-infrastructure-firms-form-coalition-advance",
+   "publisher": "Bullish",
+   "date": "2026-09-24",
+   "title": "Leading market infrastructure firms form Coalition to advance issuer-sponsored tokenized securities"
+  },
+  "C05-S5": {
+   "url": "https://investors.bullish.com/news-releases/news-release-details/issuer-token-coalition-surges-12-firms-drw-flow-traders-sofi-and",
+   "publisher": "Bullish",
+   "date": "2026-11-17",
+   "title": "Issuer Token Coalition surges to 12 firms"
+  },
+  "C05-S6": {
+   "url": "https://www.bullish.com/us/news-insights/bullish-and-equiniti-transfer-61-million-tokenized-shares-at-the-nyse-and-has-selected-solana-aptos-and-ethereum-as-its-initial-network-partners",
+   "publisher": "Bullish",
+   "date": "2026-11-03",
+   "title": "Bullish and Equiniti transfer 61 million tokenized shares; initial network partners"
+  },
+  "C05-S9": {
+   "url": "https://equiniti.com/global/news-and-insights/newsroom/equiniti-and-bullish-recognized-by-global-custodian-for-innovation-in-tokenized-equities/",
+   "publisher": "Equiniti",
+   "date": "2026-11-18",
+   "title": "Equiniti and Bullish recognized for innovation in tokenized equities"
+  },
+  "C06-S3": {
+   "url": "https://learn.backpack.exchange/blog/backpack-sk-securities-korean-equities",
+   "publisher": "Backpack",
+   "date": "2026-10-29",
+   "title": "Backpack and SK Securities Partner to Bring Korean Equities to Investors Worldwide"
+  },
+  "C06-S4": {
+   "url": "https://backpack.exchange/tokenized-stocks",
+   "publisher": "Backpack",
+   "date": "Data through 2026-10-18",
+   "title": "Backpack Securities | Stocks onchain, as they should be"
+  },
+  "C06-S5": {
+   "url": "https://www.nasdaq.com/press-release/kamino-and-backpack-securities-expand-credit-tokenized-us-equities-2026-11-04",
+   "publisher": "Kamino via Business Wire / Nasdaq",
+   "date": "2026-11-04",
+   "title": "Kamino and Backpack Securities Expand Credit for Tokenized U.S. Equities"
+  },
+  "C06-S6": {
+   "url": "https://learn.backpack.exchange/blog/superstate-tokenized-equities-onchain",
+   "publisher": "Backpack",
+   "date": "2025-10-15",
+   "title": "Backpack x Superstate: Bringing Tokenized Public Equities Onchain"
+  },
+  "C06-S7": {
+   "url": "https://learn.backpack.exchange/blog/a-brief-history-of-backpack",
+   "publisher": "Backpack",
+   "date": "Living company history; reviewed 2026-12-06",
+   "title": "A Brief History of Backpack"
+  },
+  "C07-S1": {
+   "url": "https://robinhood.com/newsroom/robinhood-launches-stock-tokens-reveals-layer-2-blockchain-and-expands-crypto-suite-in-eu-and-us-with-perpetual-futures-and-staking/",
+   "publisher": "Robinhood",
+   "date": "2025-06-30",
+   "title": "Robinhood Launches Stock Tokens, Reveals Layer 2 Blockchain, and Expands Crypto Suite"
+  },
+  "C07-S2": {
+   "url": "https://robinhood.com/newsroom/robinhood-accelerates-global-expansion-robinhood-chain-mainnet-stock-tokens-agentic-trading/",
+   "publisher": "Robinhood",
+   "date": "2026-07-01; updated 2026-07-30",
+   "title": "Robinhood Accelerates Global Expansion with Robinhood Chain Mainnet, Stock Tokens, Agentic Trading and New Suite of DeFi"
+  },
+  "C07-S5": {
+   "url": "https://investors.robinhood.com/static-files/4183f04d-6658-438d-9045-64ffa8e7402d",
+   "publisher": "Robinhood",
+   "date": "2025-06-02",
+   "title": "Robinhood Closes Acquisition of Bitstamp"
+  },
+  "C07-S6": {
+   "url": "https://assets.coingecko.com/reports/2026/CoinGecko-Tokenized-Stocks-Report-Nov-2026.pdf",
+   "publisher": "CoinGecko",
+   "date": "2026-11; observations through 2026-10-21",
+   "title": "Tokenized Stocks: BTech Takes the Lead on Spot Markets as Onchain Trading Catches Up"
+  },
+  "C07-S7": {
+   "url": "https://investors.robinhood.com/news-releases/news-release-details/robinhood-reports-third-quarter-2026-results",
+   "publisher": "Robinhood",
+   "date": "2026-10-27",
+   "title": "Robinhood Reports Third Quarter 2026 Results"
+  },
+  "C08-S2": {
+   "url": "https://www.bitget.com/asia/support/articles/12560603893695",
+   "publisher": "Bitget",
+   "date": "2026-08-28; live page accessed 2026-12-06",
+   "title": "What Is Bitget US Stock 2.0 and What Are Its Main Advantages?"
+  },
+  "C08-S3": {
+   "url": "https://www.bitget.com/blog/articles/bitget-stocks-tokenized-equity-liquidity-report",
+   "publisher": "Bitget",
+   "date": "Undated; accessed 2026-12-06; metrics June 2–July 19, 2026",
+   "title": "Bitget Stocks: Bridging Traditional Equities and Onchain Markets"
+  },
+  "C08-S4": {
+   "url": "https://www.globenewswire.com/news-release/2026/09/16/3362860/0/en/bitget-wallet-integrates-reality-to-bring-1700-tokenized-stocks-to-100-million-users.html",
+   "publisher": "Bitget via GlobeNewswire",
+   "date": "2026-09-16",
+   "title": "Bitget Wallet Integrates Reality to Bring 1700+ Tokenized Stocks to 100 Million Users"
+  },
+  "C08-S7": {
+   "url": "https://www.bitget.com/support/articles/12560603778172",
+   "publisher": "Bitget",
+   "date": "2023-03-22",
+   "title": "Bitget invests US$30M in multi-chain wallet BitKeep, valued at US$300M"
+  },
+  "C08-S8": {
+   "url": "https://realityfinance.xyz/info/Terms_of_Service.pdf",
+   "publisher": "Reality / BG El Salvador",
+   "date": "Updated 2026-11-25",
+   "title": "Reality Terms and Conditions"
+  },
+  "C08-S9": {
+   "url": "https://mrem.bernama.com/viewsm.php?idm=56035",
+   "publisher": "Bitget via Bernama / GlobeNewswire",
+   "date": "2026-11-24",
+   "title": "Bitget rToken Hits Record $200 Million Daily Spot Volume Amid Market Volatility"
+  },
+  "C09-S1": {
+   "url": "https://www.prnewswire.com/in/news-releases/bybits-bridge-to-wall-street-gets-wider-with-xstocks-tokenized-equities-302494489.html",
+   "publisher": "Bybit via PRNewswire",
+   "date": "2025-06-30",
+   "title": "Bybit's Bridge to Wall Street Gets Wider with xStocks Tokenized Equities"
+  },
+  "C09-S10": {
+   "url": "https://www.bybit.com/en/press/post/bybits-global-user-base-surpasses-90-million-as-company-expands-into-traditional-finance-bbcb040e3914074e31b",
+   "publisher": "Bybit",
+   "date": "2026-11-20",
+   "title": "Bybit's Global User Base Surpasses 90 Million as Company Expands Into Traditional Finance"
+  },
+  "C09-S4": {
+   "url": "https://www.bybit.com/en/press/post/bybit-supports-stocks-trading-giving-eligible-global-users-access-to-1000-us-stocks-and-etfs-bb3b97094fedfd41d7b",
+   "publisher": "Bybit",
+   "date": "2026-10-12",
+   "title": "Bybit Supports Stocks Trading, Giving Eligible Global Users Access to 1,000+ U.S. Stocks and ETFs"
+  },
+  "C09-S6": {
+   "url": "https://www.bybit.com/en/press/post/bybit-and-franklin-templeton-form-strategic-collaboration-to-expand-access-to-tokenized-investing-bbc84c1fff30514f669",
+   "publisher": "Bybit",
+   "date": "2026-09-28",
+   "title": "Bybit and Franklin Templeton Form Strategic Collaboration to Expand Access to Tokenized Investing"
+  },
+  "C09-S7": {
+   "url": "https://www.fma.gv.at/en/granting-of-authorisation-bybit-eu-gmbh/",
+   "publisher": "Austrian Financial Market Authority",
+   "date": "2025-05-30; decision 2025-05-28",
+   "title": "Granting of Authorisation Bybit EU GmbH"
+  },
+  "C10-S1": {
+   "url": "https://investors.interactivebrokers.com/en/general/about/mediaRelations/1-15-26.php",
+   "publisher": "Interactive Brokers",
+   "date": "2026-01-15",
+   "title": "Interactive Brokers Announces Stablecoin Funding"
+  },
+  "C10-S11": {
+   "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/cd1373.pdf",
+   "publisher": "Office of the Comptroller of the Currency",
+   "date": "2026-05-05",
+   "title": "Corporate Decision 1373 — Application to Charter Interactive National Trust Bank"
+  },
+  "C10-S3": {
+   "url": "https://www.globenewswire.com/news-release/2025/09/23/3154607/0/en/Interactive-Brokers-leads-zerohash-capital-raise-as-Morgan-Stanley-Apollo-and-SoFi-also-make-significant-Onchain-Infrastructure-Investment-zerohash-Reaches-Unicorn-Status-and-is-no.html",
+   "publisher": "zerohash via GlobeNewswire",
+   "date": "2025-09-23",
+   "title": "Interactive Brokers leads zerohash capital raise as Morgan Stanley, Apollo and SoFi also make significant Onchain"
+  },
+  "C10-S6": {
+   "url": "https://www.interactivebrokers.com/mkt/getFileNew.php?file=202611MetricsPressRelease.pdf",
+   "publisher": "Interactive Brokers",
+   "date": "2026-12-01",
+   "title": "Brokerage Metrics and Other Financial Information for November 2026"
+  },
+  "C11-S1": {
+   "url": "https://www.prnewswire.com/news-releases/ondo-global-markets-surpasses-1-billion-in-total-value-locked-a-first-for-tokenized-stocks-302768520.html",
+   "publisher": "Ondo Finance / PR Newswire",
+   "date": "2026-05-11",
+   "title": "Ondo Global Markets Surpasses $1 Billion in Total Value Locked"
+  },
+  "C11-S2": {
+   "url": "https://ondo.finance/blog/ondo-acquires-oasis-pro",
+   "publisher": "Ondo Finance",
+   "date": "2025-10-07",
+   "title": "Ondo Finance Completes Acquisition of Oasis Pro"
+  },
+  "C11-S3": {
+   "url": "https://ondo.finance/blog/ondo-partners-with-broadridge-for-tokenized-stocks-voting-capabilities",
+   "publisher": "Ondo Finance",
+   "date": "2026-04-28",
+   "title": "Ondo Partners With Broadridge to Bring Voting Capabilities to Tokenized Stocks"
+  },
+  "C11-S4": {
+   "url": "https://www.broadridge.com/press-release/2026/ondo-finance-launches-first-ever-custodial-tokenized-securities-in-the-us",
+   "publisher": "Broadridge",
+   "date": "2026-07-02",
+   "title": "Ondo Finance Launches Custodial Tokenized Securities in the U.S."
+  },
+  "C11-S5": {
+   "url": "https://ondo.finance/blog/finra-authorizations-to-offer-tokenized-equities",
+   "publisher": "Ondo Finance",
+   "date": "2026-07-23",
+   "title": "Oasis Pro Markets Secures FINRA Authorizations"
+  },
+  "C11-S6": {
+   "url": "https://www.dtcc.com/press-releases/2026/DTCC-FundSERV-Adds-Ondo-Finance-as-First-Tokenization-Member",
+   "publisher": "DTCC",
+   "date": "2026-09-16",
+   "title": "DTCC Fund/SERV Adds Ondo Finance as First Tokenization Member"
+  },
+  "C12-S1": {
+   "url": "https://dinari.com/blog/12m-series-a-equities-onchain",
+   "publisher": "Dinari",
+   "date": "2025-05-01",
+   "title": "Dinari Raises $12.7M Series A to Bring U.S. Equities Onchain"
+  },
+  "C12-S2": {
+   "url": "https://dinari.com/blog/24-7-trading-is-live-with-flow-traders-and-dinari",
+   "publisher": "Dinari",
+   "date": "2026-05-20",
+   "title": "24/7 Trading Is Live with Flow Traders"
+  },
+  "C12-S3": {
+   "url": "https://dinari.com/blog/dinari-launches-724-tokenized-stocks-available-to-u-s-investors-and-businesses",
+   "publisher": "Dinari",
+   "date": "2026-08-04",
+   "title": "Dinari Launches 724 Tokenized Stocks Available to U.S. Investors and Businesses"
+  },
+  "C12-S4": {
+   "url": "https://dinari.com/us/disclosures",
+   "publisher": "Dinari Securities",
+   "date": "2026-10-10",
+   "title": "General Disclosures"
+  },
+  "C12-S5": {
+   "url": "https://dinari.com/blog/kakaopay-securities-and-dinari-partner-to-expand-global-access-to-korean-equities",
+   "publisher": "Dinari",
+   "date": "2026-09-30",
+   "title": "Kakaopay Securities and Dinari Partner to Expand Global Access to Korean Equities"
+  },
+  "C12-S6": {
+   "url": "https://dinari.com/blog/dinari-expands-dshares-to-tempo-and-enables-trading-with-ousd",
+   "publisher": "Dinari",
+   "date": "2026-12-02",
+   "title": "Dinari Expands dShares to Tempo and Enables Trading with Open USD"
+  },
+  "C13-S1": {
+   "url": "https://investors.securitize.io/news/news-details/2026/Securitize-Launches-Global-Onchain-Trading-of-U-S--Stocks-with-Security-Entitlements/",
+   "publisher": "Securitize",
+   "date": "2026-10-08",
+   "title": "Securitize Launches Global Onchain Trading of U.S. Stocks with Security Entitlements"
+  },
+  "C13-S2": {
+   "url": "https://s21.q4cdn.com/825684987/files/content_files/SECZ-3Q26-Earnings-Presentation_vF.pdf",
+   "publisher": "Securitize",
+   "date": "2026-11-09",
+   "title": "Q3 2026 Earnings Presentation"
+  },
+  "C13-S3": {
+   "url": "https://investors.securitize.io/news/news-details/2026/Continental-Stock-Transfer--Trust-Selects-Securitize-as-Preferred-Tokenization-Provider/default.aspx",
+   "publisher": "Securitize / Continental",
+   "date": "2026-06-24",
+   "title": "Continental Selects Securitize as Preferred Tokenization Provider"
+  },
+  "C13-S5": {
+   "url": "https://investors.securitize.io/news/news-details/2026/Securitize-Completes-Acquisition-of-River-One-Expanding-Into-6-Trillion-Asset-Backed-Finance-Market/default.aspx",
+   "publisher": "Securitize",
+   "date": "2026-11-17",
+   "title": "Securitize Completes Acquisition of River One"
+  },
+  "C13-S6": {
+   "url": "https://investors.securitize.io/news/news-details/2026/Securitize-Completes-Business-Combination-with-Cantor-Equity-Partners-II/default.aspx",
+   "publisher": "Securitize",
+   "date": "2026-07-01",
+   "title": "Securitize Completes Business Combination with Cantor Equity Partners II"
+  },
+  "C13-S8": {
+   "url": "https://www.nyse.com/research/insights/nyse-transfer-agent-partners",
+   "publisher": "NYSE",
+   "date": "2026-11-02",
+   "title": "NYSE Transfer Agent Partners"
+  },
+  "C14-S1": {
+   "url": "https://superstate.com/opening-bell",
+   "publisher": "Superstate",
+   "date": "Undated; accessed 2026-12-06",
+   "title": "Opening Bell"
+  },
+  "C14-S2": {
+   "url": "https://superstate.com/newsroom/superstate-raises-82.5m-series-b-financing",
+   "publisher": "Superstate",
+   "date": "2026-01-22",
+   "title": "Superstate Raises $82.5M Series B Financing"
+  },
+  "C14-S6": {
+   "url": "https://superstate.com/newsroom/galaxy-stock-becomes-first-sec-registered-equity-tokenized-on-a-major-blockchain",
+   "publisher": "Superstate",
+   "date": "2025-09-03",
+   "title": "Galaxy Stock Becomes First SEC-Registered Equity Tokenized on a Major Blockchain"
+  },
+  "C14-S7": {
+   "url": "https://www.nyse.com/research/insights/nyse-transfer-agent-partners",
+   "publisher": "NYSE",
+   "date": "2026-11-02",
+   "title": "NYSE Transfer Agent Partners"
+  },
+  "C14-S8": {
+   "url": "https://superstate.com/newsroom/fundos-powers-its-first-publicly-registered-fund-invesco-launches-iroxx",
+   "publisher": "Superstate",
+   "date": "2026-11-17",
+   "title": "FundOS Powers Its First Publicly Registered Fund: Invesco Launches IROXX"
+  },
+  "C15-S1": {
+   "url": "https://www.tzero.com/news/tzero-and-ice-agree-to-collaborate-on-infrastructure-for-public-tokenized-securities-markets",
+   "publisher": "tZERO",
+   "date": "2026-08-31",
+   "title": "tZERO and ICE Agree to Collaborate on Public Tokenized Securities Infrastructure"
+  },
+  "C15-S2": {
+   "url": "https://www.tzero.com/news/tzero-announces-funding-round-to-advance-infrastructure-for-tokenized-financial-markets",
+   "publisher": "tZERO",
+   "date": "2026-09-14",
+   "title": "tZERO Announces Funding Round"
+  },
+  "C15-S3": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1726726/000121390026114940/ea031050701-425_tzero.htm",
+   "publisher": "tZERO / SEC filing",
+   "date": "2026-11-02",
+   "title": "Proposed Business Combination Announcement, Form 425"
+  },
+  "C15-S4": {
+   "url": "https://www.sec.gov/Archives/edgar/data/2090452/000121390026114942/ea031050702-425_tzero.htm",
+   "publisher": "tZERO / SEC filing",
+   "date": "2026-11-02",
+   "title": "Investor Presentation Filed on Form 425"
+  },
+  "C15-S5": {
+   "url": "https://www.cftc.gov/IndustryOversight/IndustryFilings/ClearingOrganizations/59186",
+   "publisher": "CFTC",
+   "date": "2026-10-16",
+   "title": "tZERO DCO Registration"
+  },
+  "C15-S6": {
+   "url": "https://www.cftc.gov/filings/documents/2026/orgdcmtzeropublishorder261110.pdf",
+   "publisher": "CFTC",
+   "date": "2026-11-10",
+   "title": "Order of Designation: tZERO DCM"
+  },
+  "C16-S1": {
+   "url": "https://www.computershare.com/us/news/transfer-agent-services/computershare-introduces-tokenized-shares-for-us-issuers",
+   "publisher": "Computershare",
+   "date": "2026-04-29",
+   "title": "Computershare Introduces Tokenized Shares for US Issuers"
+  },
+  "C16-S2": {
+   "url": "https://investors.securitize.io/news/news-details/2026/Securitize-and-Computershare-Announce-An-Agreement-to-Enable-Tokenized-Shares-for-U-S--Issuers/default.aspx",
+   "publisher": "Securitize",
+   "date": "2026-04-29",
+   "title": "Securitize and Computershare Announce Agreement"
+  },
+  "C16-S3": {
+   "url": "https://content-assets.computershare.com/eh96rkuu9740/6xxnKXsPyGH2yHPPHxc9hF/728d9a37f97cdd541f89e51ccc9dcf8e/CPU_-_Annual_Report_-_FY26.pdf",
+   "publisher": "Computershare",
+   "date": "2026-09-01",
+   "title": "Annual Report 2026"
+  },
+  "C16-S5": {
+   "url": "https://www.nyse.com/research/insights/nyse-transfer-agent-partners",
+   "publisher": "NYSE",
+   "date": "2026-11-02",
+   "title": "NYSE Transfer Agent Partners"
+  },
+  "C17-S1": {
+   "url": "https://ondo.finance/blog/ondo-partners-with-broadridge-for-tokenized-stocks-voting-capabilities",
+   "publisher": "Ondo Finance",
+   "date": "2026-04-28",
+   "title": "Ondo Partners With Broadridge for Tokenized Stock Voting Capabilities"
+  },
+  "C17-S2": {
+   "url": "https://www.broadridge.com/press-release/2026/alpaca-and-broadridge-announce-governance-solution-for-tokenized-securities",
+   "publisher": "Broadridge",
+   "date": "2026-07-20",
+   "title": "Alpaca and Broadridge Announce Governance Solution"
+  },
+  "C17-S3": {
+   "url": "https://www.broadridge.com/press-release/2026/broadridge-launches-dlx",
+   "publisher": "Broadridge",
+   "date": "2026-09-09",
+   "title": "Broadridge Launches DLX"
+  },
+  "C17-S4": {
+   "url": "https://www.broadridge.com/press-release/2026/broadridges-dlr-processes-over-7-trillion-in-june",
+   "publisher": "Broadridge",
+   "date": "2026-07-07",
+   "title": "DLR Processes $7.5 Trillion in June"
+  },
+  "C17-S7": {
+   "url": "https://www.nyse.com/research/insights/nyse-transfer-agent-partners",
+   "publisher": "NYSE",
+   "date": "2026-11-02",
+   "title": "NYSE Transfer Agent Partners"
+  },
+  "C18-S1": {
+   "url": "https://investors.figure.com/news-releases/news-release-details/figure-announces-chain-public-equity-network-open-running",
+   "publisher": "Figure",
+   "date": "2026-01-14",
+   "title": "Figure Announces On-Chain Public Equity Network"
+  },
+  "C18-S2": {
+   "url": "https://www.figure.com/open/",
+   "publisher": "Figure",
+   "date": "Page data dated August 2026; accessed 2026-12-06",
+   "title": "On-chain Public Equity Network"
+  },
+  "C18-S3": {
+   "url": "https://investors.figure.com/news-releases/news-release-details/figure-technology-solutions-reports-third-quarter-2026-results",
+   "publisher": "Figure",
+   "date": "2026-11-12",
+   "title": "Third Quarter 2026 Results"
+  },
+  "C18-S4": {
+   "url": "https://investors.figure.com/news-releases/news-release-details/figure-completes-acquisition-kiavi",
+   "publisher": "Figure",
+   "date": "2026-09-01",
+   "title": "Figure Completes Acquisition of Kiavi"
+  },
+  "C19-S1": {
+   "url": "https://tokeny.com/apex-group-acquires-majority-stake-in-tokeny-to-catalyze-widespread-industry-tokenization-adoption/",
+   "publisher": "Tokeny / Apex Group",
+   "date": "2025-05-21",
+   "title": "Apex Group Acquires Majority Stake in Tokeny"
+  },
+  "C19-S2": {
+   "url": "https://polygon.technology/blog/apex-group-commits-100b-in-tokenized-assets-to-t-rex-ledger-new-rwa-compliance-chain-built-with-polygon-cdk",
+   "publisher": "Polygon Labs",
+   "date": "2026-03-18",
+   "title": "Apex Group Commits $100B to T-REX Ledger"
+  },
+  "C19-S4": {
+   "url": "https://www.openzeppelin.com/news/openzeppelin-and-trex-network-partner-to-advance-institutional-compliance-infrastructure",
+   "publisher": "OpenZeppelin",
+   "date": "2026-07-07",
+   "title": "OpenZeppelin and T-REX Network Partner"
+  },
+  "C20-S1": {
+   "url": "https://ir.theice.com/press/news-details/2026/The-New-York-Stock-Exchange-Develops-Tokenized-Securities-Platform/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-01-19",
+   "title": "The New York Stock Exchange Develops Tokenized Securities Platform"
+  },
+  "C20-S2": {
+   "url": "https://ir.theice.com/press/news-details/2026/ICE-Makes-Investment-in-OKX-Establishing-Strategic-Relationship/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-03-05",
+   "title": "ICE Makes Investment in OKX, Establishing Strategic Relationship"
+  },
+  "C20-S3": {
+   "url": "https://www.tzero.com/news/tzero-and-ice-agree-to-collaborate-on-infrastructure-for-public-tokenized-securities-markets",
+   "publisher": "tZERO",
+   "date": "2026-08-31",
+   "title": "tZERO and ICE Agree to Collaborate on Public Tokenized Securities Markets"
+  },
+  "C20-S4": {
+   "url": "https://www.nyse.com/research/insights/nyse-transfer-agent-partners",
+   "publisher": "NYSE",
+   "date": "2026-11-02",
+   "title": "The NYSE Group network of transfer agent partners is expanding"
+  },
+  "C20-S5": {
+   "url": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-and-TradeXYZ-to-Bring-Hyperliquid-Based-Perpetual-Markets-Onshore/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-10-29",
+   "title": "ICE and Trade[XYZ] to Bring Hyperliquid-Based Perpetual Markets Onshore"
+  },
+  "C20-S6": {
+   "url": "https://www.okx.com/en-eu/learn/okxice-tsv-launch-going-live",
+   "publisher": "OKX",
+   "date": "2026-11-23; updated 2026-11-24",
+   "title": "24/7 Securities Trading Arrives on OKXICE"
+  },
+  "C20-S7": {
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-90-sec-issues-innovation-exemption-facilitate-trading-tokenized-nms-stock-request-comment",
+   "publisher": "SEC",
+   "date": "2026-09-17",
+   "title": "SEC Issues Innovation Exemption to Facilitate Trading of Tokenized NMS Stock"
+  },
+  "C21-S1": {
+   "url": "https://ir.nasdaq.com/node/110981",
+   "publisher": "Nasdaq",
+   "date": "2026-09-10",
+   "title": "Nasdaq Deepens Relationship with Payward to Advance Tokenized Equities and Always-On Infrastructure"
+  },
+  "C21-S2": {
+   "url": "https://www.nasdaq.com/press-release/nasdaq-completes-acquisition-level-markets-advancing-its-always-vision-2026-10-15",
+   "publisher": "Nasdaq",
+   "date": "2026-10-15",
+   "title": "Nasdaq Completes Acquisition of LeveL Markets"
+  },
+  "C21-S3": {
+   "url": "https://www.nasdaq.com/articles/fintech/nasdaq-eqlipse-digital-for-tokenized-markets",
+   "publisher": "Nasdaq Financial Technology",
+   "date": "2026-10-28",
+   "title": "Nasdaq Launches Eqlipse Digital: Trusted Infrastructure Extended for Tokenized Markets"
+  },
+  "C21-S4": {
+   "url": "https://www.nasdaq.com/products/digital-liquidity-networks",
+   "publisher": "Nasdaq",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Digital Liquidity Networks"
+  },
+  "C22-S1": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
+   "publisher": "DTCC",
+   "date": "2026-10-28",
+   "title": "DTCC Tokenization Service Goes Live"
+  },
+  "C22-S2": {
+   "url": "https://www.dtcc.com/products-and-services/digital-assets/tokenization/hub",
+   "publisher": "DTCC",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Tokenization Hub and FAQs"
+  },
+  "C22-S3": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-turns-tokenization-into-reality",
+   "publisher": "DTCC",
+   "date": "2026-07-15",
+   "title": "DTC-Tokenized Assets Power Successful US Trades"
+  },
+  "C22-S4": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-to-connect-with-solana",
+   "publisher": "DTCC",
+   "date": "2026-11-12",
+   "title": "DTCC Tokenization Service to Connect with Solana"
+  },
+  "C22-S6": {
+   "url": "https://www.dtcc.com/Globals/PDFs/2024/March/26/DTCC-Annual-Financial-Statements-2023-and-2022",
+   "publisher": "DTCC",
+   "date": "2024-03-26",
+   "title": "2023 and 2022 Annual Financial Statements"
+  },
+  "C22-S7": {
+   "url": "https://www.dtcc.com/press-releases/2023/dtcc-signs-definitive-agreement-to-acquire-securrency-inc",
+   "publisher": "DTCC",
+   "date": "2023-10-19",
+   "title": "Agreement to Acquire Securrency"
+  },
+  "C23-S1": {
+   "url": "https://www.clearstream.com/clearstream-en/newsroom/260611-5317136",
+   "publisher": "Clearstream",
+   "date": "2026-06-11",
+   "title": "Clearstream Unveils Next-Generation Digital Securities Infrastructure"
+  },
+  "C23-S4": {
+   "url": "https://www.deutsche-boerse.com/dbg-en/media/news-stories/press-releases/Deutsche-B-rse-Group-Acquires-a-Stake-in-Kraken-for-200-Million-5077740",
+   "publisher": "Deutsche Börse",
+   "date": "2026-04-14",
+   "title": "Deutsche Börse Group Acquires a Stake in Kraken for $200 Million"
+  },
+  "C23-S5": {
+   "url": "https://www.clearstream.com/clearstream-en/newsroom/260624-5328988",
+   "publisher": "Clearstream",
+   "date": "2026-06-24",
+   "title": "D7 DLT Securities Accepted as Eurosystem Collateral"
+  },
+  "C23-S7": {
+   "url": "https://www.deutsche-boerse.com/dbg-en/media/news-stories/press-releases/261022-5769848",
+   "publisher": "Deutsche Börse",
+   "date": "2026-10-22",
+   "title": "Luxembourg State Treasury Issues First DLT Benchmark Bond in LuxCSD"
+  },
+  "C23-S8": {
+   "url": "https://www.deutsche-boerse.com/resource/blob/4893688/1855c8cd061ef89905158e204a391cac/data/presentation-bpk-12feb2026-en.pdf",
+   "publisher": "Deutsche Börse",
+   "date": "2026-02-12",
+   "title": "2025 Business Development Presentation"
+  },
+  "C24-S1": {
+   "url": "https://www.euroclear.com/services/en/issuer-services/digital-financial-market-infrastructure.html",
+   "publisher": "Euroclear",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "D-FMI: Digital Financial Market Infrastructure"
+  },
+  "C24-S2": {
+   "url": "https://www.euroclear.com/newsandinsights/en/press/2026/mr-06-euroclear-delivers-strong-2025-results.html",
+   "publisher": "Euroclear",
+   "date": "2026-02-04",
+   "title": "Euroclear Delivers Strong 2025 Results"
+  },
+  "C24-S3": {
+   "url": "https://www.euroclear.com/newsandinsights/en/press/2024/mr-34-euroclear-acquires-strategic-stake-in-marketnode.html",
+   "publisher": "Euroclear",
+   "date": "2024-10-17",
+   "title": "Euroclear Acquires Strategic Stake in Marketnode"
+  },
+  "C24-S4": {
+   "url": "https://www.euroclear.com/newsandinsights/en/press/2025/mr-02-euroclear-partners-with-microsoft.html",
+   "publisher": "Euroclear",
+   "date": "2025-01-30",
+   "title": "Euroclear Partners with Microsoft"
+  },
+  "C24-S5": {
+   "url": "https://www.sc.com/en/press-release/standard-chartered-becomes-first-g-sib-to-issue-digitally-native-notes-on-euroclears-d-fmi/",
+   "publisher": "Standard Chartered",
+   "date": "2026-08-20",
+   "title": "Standard Chartered Issues Digitally Native Notes on Euroclear D-FMI"
+  },
+  "C24-S6": {
+   "url": "https://www.euroclear.com/newsandinsights/en/Format/Whitepapers-Reports/28-regime.html",
+   "publisher": "Euroclear",
+   "date": "2026-05; reviewed 2026-12-06",
+   "title": "28th Regime for EU Dematerialised Debt Securities"
+  },
+  "C25-S1": {
+   "url": "https://www.six-group.com/en/newsroom/media-releases/2026/20260505-custody-consolidation.html",
+   "publisher": "SIX",
+   "date": "2026-05-05",
+   "title": "FINMA Approval to Merge Digital CSD into SIX SIS and Provide Crypto Custody"
+  },
+  "C25-S2": {
+   "url": "https://www.six-group.com/en/products-services/securities-services/digital-assets.html",
+   "publisher": "SIX",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Digital Assets Services"
+  },
+  "C25-S3": {
+   "url": "https://www.six-group.com/en/newsroom/media-releases/2025/20250701-completion-acquisition-aquis.html",
+   "publisher": "SIX",
+   "date": "2025-07-01",
+   "title": "SIX Completes Acquisition of Aquis"
+  },
+  "C25-S5": {
+   "url": "https://www.six-group.com/en/newsroom/media-releases/2024/20240620-six-helvetia-pilot.html",
+   "publisher": "SIX",
+   "date": "2024-06-20",
+   "title": "wCBDC Pilot to Continue over the Next Two Years"
+  },
+  "C25-S8": {
+   "url": "https://www.snb.ch/en/publications/communication/press-releases/2026/pre_20261124_2",
+   "publisher": "SNB",
+   "date": "2026-11-24",
+   "title": "Exploratory project for a Swiss Financial Ledger"
+  },
+  "C26-S1": {
+   "url": "https://www.lseg.com/en/media-centre/press-releases/2026/london-stock-exchange-launches-uk-tokenised-equity-structures-and-announces-partnership-with-payward",
+   "publisher": "LSEG",
+   "date": "2026-09-01",
+   "title": "London Stock Exchange to Launch UK Tokenised Equity Structures and Partners with Payward"
+  },
+  "C26-S2": {
+   "url": "https://www.lseg.com/en/media-centre/press-releases/2025/lseg-launches-digital-markets-infrastructure-platform-for-private-funds-and-facilitates-first-transaction",
+   "publisher": "LSEG",
+   "date": "2025-09-15",
+   "title": "LSEG Launches DMI Platform for Private Funds and First Transaction"
+  },
+  "C26-S3": {
+   "url": "https://www.lseg.com/en/media-centre/press-releases/2026/lseg-advances-next-generation-of-digital-markets-infrastructure-with-on-chain-settlement",
+   "publisher": "LSEG",
+   "date": "2026; reviewed 2026-12-06",
+   "title": "LSEG Advances Digital Markets Infrastructure with On-chain Settlement"
+  },
+  "C26-S4": {
+   "url": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/technical-library/lse-24-faq.pdf",
+   "publisher": "London Stock Exchange",
+   "date": "2026-07",
+   "title": "LSE 24 Frequently Asked Questions"
+  },
+  "C27-S1": {
+   "url": "https://www.hkex.com.hk/News/News-Release/2026/261202news?sc_lang=en",
+   "publisher": "HKEX",
+   "date": "2026-12-02",
+   "title": "HKEX Completes Tokenised Carbon Credit Pilot on Core Climate"
+  },
+  "C27-S2": {
+   "url": "https://www.hkex.com.hk/synapse",
+   "publisher": "HKEX",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Synapse"
+  },
+  "C27-S3": {
+   "url": "https://www.hkex.com.hk/Services/Settlement-and-Depository/USM?sc_lang=en",
+   "publisher": "HKEX",
+   "date": "Updated November 2026",
+   "title": "Uncertificated Securities Market"
+  },
+  "C27-S5": {
+   "url": "https://www.info.gov.hk/gia/general/202602/25/P2026022500167.htm",
+   "publisher": "Hong Kong Government",
+   "date": "2026-02-25",
+   "title": "Budget Speech by the Financial Secretary"
+  },
+  "C27-S7": {
+   "url": "https://apps.sfc.hk/edistributionWeb/api/circular/list-content?lang=EN&refNo=26EC22",
+   "publisher": "SFC",
+   "date": "2026-04-20",
+   "title": "Circular on Tokenisation of SFC-authorised Investment Products"
+  },
+  "C28-S1": {
+   "url": "https://alpaca.markets/blog/alpaca-holds-94-market-share-of-tokenized-us-stocks-and-etfs-setting-global-standard-for-on-chain-markets/",
+   "publisher": "Alpaca",
+   "date": "2025-12-04",
+   "title": "Alpaca Holds 94% Market Share of Tokenized US Stocks and ETFs"
+  },
+  "C28-S2": {
+   "url": "https://alpaca.markets/blog/alpaca-raises-150-million-at-a-1-15b-valuation-to-build-the-global-standard-for-brokerage-infrastructure/",
+   "publisher": "Alpaca",
+   "date": "2026-01-14",
+   "title": "Alpaca Raises $150 Million at $1.15B Valuation"
+  },
+  "C28-S3": {
+   "url": "https://alpaca.markets/blog/alpaca-raises-135-million-to-scale-agent-first-brokerage-infrastructure-for-tokenized-markets-and-ai-native-financial-services/",
+   "publisher": "Alpaca",
+   "date": "2026-07-16",
+   "title": "Alpaca Raises $135 Million to Scale Brokerage Infrastructure"
+  },
+  "C28-S4": {
+   "url": "https://alpaca.markets/blog/alpaca-secures-finra-custody-approval-for-digital-asset-securities/",
+   "publisher": "Alpaca",
+   "date": "2026-12-02",
+   "title": "Alpaca Secures FINRA Approval for Digital Asset Securities"
+  },
+  "C28-S5": {
+   "url": "https://alpaca.markets/blog/wintermute-joins-alpacas-instant-tokenization-network-to-expand-liquidity-for-tokenized-us-equities/",
+   "publisher": "Alpaca / Wintermute management interview",
+   "date": "2026-12-03",
+   "title": "Wintermute Joins Alpaca Instant Tokenization Network"
+  },
+  "C28-S6": {
+   "url": "https://www.broadridge.com/press-release/2026/alpaca-and-broadridge-announce-governance-solution-for-tokenized-securities",
+   "publisher": "Broadridge",
+   "date": "2026-07-20",
+   "title": "Alpaca and Broadridge Announce Governance Solution"
+  },
+  "C29-S1": {
+   "url": "https://www.drivewealth.com/2026/10/drivewealth-joins-initial-launch-group-for-dtcc-tokenization-service-advancing-on-chain-u-s-securities-trading/",
+   "publisher": "DriveWealth",
+   "date": "2026-10-28",
+   "title": "DriveWealth Joins Initial Launch Group for DTCC Tokenization Service"
+  },
+  "C29-S2": {
+   "url": "https://ripple.com/ripple-press/drivewealth-and-ripple-partner-to-bring-institutional-digital-asset-infrastructure-to-global-investing/",
+   "publisher": "Ripple",
+   "date": "2026-10-14",
+   "title": "DriveWealth and Ripple Partner for Global Investing"
+  },
+  "C29-S3": {
+   "url": "https://www.drivewealth.com/2026/10/drivewealth-and-truemoney-to-bring-u-s-stock-investing-to-30-million-digital-wallet-users/",
+   "publisher": "DriveWealth",
+   "date": "2026-10-15",
+   "title": "DriveWealth and TrueMoney Bring U.S. Stock Investing to 30 Million Users"
+  },
+  "C29-S4": {
+   "url": "https://www.drivewealth.com/2026/11/drivewealth-receives-mica-authorization-from-the-bank-of-lithuania-to-provide-crypto-asset-services-across-the-eu/",
+   "publisher": "DriveWealth",
+   "date": "2026-11-10",
+   "title": "DriveWealth Receives MiCA Authorization"
+  },
+  "C29-S7": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-turns-tokenization-into-reality",
+   "publisher": "DTCC",
+   "date": "2026-07-15",
+   "title": "DTC-Tokenized Assets Power Successful US Trades"
+  },
+  "C30-S1": {
+   "url": "https://www.fireblocks.com/products/tokenization",
+   "publisher": "Fireblocks",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Tokenization platform"
+  },
+  "C30-S3": {
+   "url": "https://www.prnewswire.com/news-releases/fireblocks-acquires-tres-finance-to-deliver-the-first-unified-operating-system-for-digital-assets-302654983.html",
+   "publisher": "Fireblocks via PR Newswire",
+   "date": "2026-01-08",
+   "title": "Fireblocks acquires TRES Finance"
+  },
+  "C30-S4": {
+   "url": "https://www.fireblocks.com/blog/fireblocks-acquires-dynamic",
+   "publisher": "Fireblocks",
+   "date": "2025-10-23",
+   "title": "Fireblocks acquires Dynamic"
+  },
+  "C30-S5": {
+   "url": "https://www.prnewswire.com/news-releases/fireblocks-launches-liquidity-market-bringing-streaming-otc-pricing-into-stablecoin-payments-302909484.html",
+   "publisher": "Fireblocks via PR Newswire",
+   "date": "2026-10-15; corrected 2026-10-19",
+   "title": "Fireblocks launches Liquidity Market"
+  },
+  "C30-S7": {
+   "url": "https://www.occ.gov/topics/charters-and-licensing/digital-assets-licensing-applications/index-digital-assets-licensing-applications.html",
+   "publisher": "OCC",
+   "date": "Register reviewed 2026-12-06",
+   "title": "Digital Assets Licensing Applications"
+  },
+  "C30-S8": {
+   "url": "https://www.fireblocks.com/blog/stablecoin-payments-liquidity-bottleneck",
+   "publisher": "Fireblocks",
+   "date": "2026-10-15",
+   "title": "The stablecoin payments liquidity bottleneck"
+  },
+  "C31-S2": {
+   "url": "https://www.bitgo.com/resources/blog/bitgo-demos-gostocks-buy-a-stock-tokenize-it-borrow-against-it/",
+   "publisher": "BitGo",
+   "date": "2026-08-12",
+   "title": "BitGo demos goStocks: buy a stock, tokenize it, borrow against it"
+  },
+  "C31-S3": {
+   "url": "https://investors.bitgo.com/news/news-details/2026/BitGo-Launches-Global-Markets-to-Broaden-Institutional-Offerings-Names-Pete-Janney-to-Lead-the-Business/default.aspx",
+   "publisher": "BitGo",
+   "date": "2026-11-04",
+   "title": "BitGo launches Global Markets"
+  },
+  "C31-S4": {
+   "url": "https://investors.bitgo.com/news/news-details/2026/BitGo-Announces-Third-Quarter-2026-Financial-Results/default.aspx",
+   "publisher": "BitGo",
+   "date": "2026-11-09",
+   "title": "Third-quarter 2026 financial results"
+  },
+  "C31-S5": {
+   "url": "https://www.sec.gov/Archives/edgar/data/1740604/000174060426000050/btgo-20260630.htm",
+   "publisher": "BitGo / SEC",
+   "date": "2026-08",
+   "title": "Second-quarter 2026 Form 10-Q"
+  },
+  "C31-S7": {
+   "url": "https://www.bitgo.com/press/bitgo-becomes-the-first-public-federally-chartered-digital-asset-infrastructure-company/",
+   "publisher": "BitGo",
+   "date": "2026-01-29",
+   "title": "BitGo becomes a public, federally chartered digital asset infrastructure company"
+  },
+  "C31-S8": {
+   "url": "https://bitgo.com/press/bitgo-and-figure-complete-first-tokenized-equity-trades-on-figures-alternative-trading-system/",
+   "publisher": "BitGo / Figure",
+   "date": "2026-02-20",
+   "title": "BitGo and Figure complete first tokenized equity trades on Figure ATS"
+  },
+  "C32-S1": {
+   "url": "https://www.anchorage.com/press-room/anchorage-digital-announces-100-million-strategic-investment-from-tether-first-ever-employee-tender-offer-4-2-billion-valuation",
+   "publisher": "Anchorage Digital",
+   "date": "2026-02-05",
+   "title": "Anchorage announces Tether investment and employee tender at $4.2bn valuation"
+  },
+  "C32-S2": {
+   "url": "https://www.anchorage.com/press-room/anchorage-digital-brings-federally-issued-stablecoins-to-securitize-the-worlds-largest-tokenization-platform",
+   "publisher": "Anchorage Digital",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Federally issued stablecoins come to Securitize"
+  },
+  "C32-S3": {
+   "url": "https://www.anchorage.com/press-room/anchorage-digital-acquires-routable-extending-its-institutional-platform-to-the-payment-rails-of-the-worlds-largest-companies",
+   "publisher": "Anchorage Digital",
+   "date": "2026-10-06",
+   "title": "Anchorage acquires Routable"
+  },
+  "C32-S6": {
+   "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/2026/scl2026-01.pdf",
+   "publisher": "OCC",
+   "date": "2026-02-09",
+   "title": "Termination of Operating Agreement"
+  },
+  "C32-S7": {
+   "url": "https://tether.io/news/tether-announces-100-million-strategic-equity-investment-in-anchorage-digital/",
+   "publisher": "Tether",
+   "date": "2026-02-05",
+   "title": "Tether announces $100m strategic equity investment"
+  },
+  "C33-S1": {
+   "url": "https://www.payward.com/press-release/gtn-xstocks",
+   "publisher": "Payward",
+   "date": "2026-07-22",
+   "title": "GTN and Payward partner to expand global capital-market access through xStocks"
+  },
+  "C33-S2": {
+   "url": "https://www.payward.com/press-release/xstocks-uk-eu-equities",
+   "publisher": "Payward",
+   "date": "2026-11-11",
+   "title": "xStocks expands into UK and European equities"
+  },
+  "C33-S3": {
+   "url": "https://www.prnewswire.com/apac/news-releases/gtn-and-payward-partner-to-expand-global-capital-market-access-through-xstocks-302831978.html",
+   "publisher": "GTN via PR Newswire",
+   "date": "2026-07-22",
+   "title": "GTN and Payward partnership announcement"
+  },
+  "C33-S4": {
+   "url": "https://gtngroup.com/global/insights/ifc-and-sbi-invest-in-gtn-to-empower-emerging-and-frontier-markets-with-cutting-edge-global-trading-and-investment-technology-2/",
+   "publisher": "GTN",
+   "date": "2021-12-15",
+   "title": "IFC and SBI invest in GTN"
+  },
+  "C34-S1": {
+   "url": "https://www.jpmorgan.com/insights/payments/blockchain-digital-assets/introducing-kinexys",
+   "publisher": "JPMorgan",
+   "date": "2024-11-06",
+   "title": "Introducing Kinexys"
+  },
+  "C34-S3": {
+   "url": "https://www.jpmorgan.com/payments/newsroom/kinexys-future-of-finance-awards-2026",
+   "publisher": "JPMorgan",
+   "date": "2026-08-12",
+   "title": "Kinexys recognised in Future of Finance Awards"
+  },
+  "C34-S4": {
+   "url": "https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum",
+   "publisher": "JPMorgan",
+   "date": "2026-10-19",
+   "title": "JPM Coin is live on Ethereum"
+  },
+  "C34-S5": {
+   "url": "https://www.jpmorgan.com/kinexys/digital-assets/tokenized-collateral-network",
+   "publisher": "JPMorgan",
+   "date": "Undated; reviewed 2026-12-06",
+   "title": "Tokenized Collateral Network"
+  },
+  "C34-S6": {
+   "url": "https://www.jpmorgan.com/payments/newsroom/kinexys-project-acacia-tokenization-trial-australia",
+   "publisher": "JPMorgan",
+   "date": "2026-05-18",
+   "title": "Project Acacia tokenization trial"
+  },
+  "C35-S1": {
+   "url": "https://21x.eu/21x-secures-historic-eu-license-to-launch-the-first-fully-regulated-blockchain-based-trading-venue/",
+   "publisher": "21X",
+   "date": "2024-12-03",
+   "title": "21X secures EU license"
+  },
+  "C35-S2": {
+   "url": "https://21x.eu/21x-rings-the-bell/",
+   "publisher": "21X",
+   "date": "2025-09-08",
+   "title": "21X rings the bell"
+  },
+  "C35-S3": {
+   "url": "https://21x.eu/21x-achieves-multi-chain-milestone-as-trading-and-settlement-system-goes-live-on-stellar/",
+   "publisher": "21X",
+   "date": "2026-05-06",
+   "title": "21X goes live on Stellar"
+  },
+  "C35-S4": {
+   "url": "https://21x.eu/21x-llc-seeks-regulatory-approvals-to-be-a-us-broker-dealer/",
+   "publisher": "21X",
+   "date": "2026-09-29",
+   "title": "21X LLC seeks US regulatory approvals"
+  },
+  "C35-S7": {
+   "url": "https://21x.eu/21x-announces-strategic-partnership-with-sbi-digital-markets/",
+   "publisher": "21X",
+   "date": "2024-09-26",
+   "title": "Strategic partnership with SBI Digital Markets"
+  },
+  "C36-S1": {
+   "url": "https://www.avalanche.com/about/blog/progmat-is-now-on-avalanche",
+   "publisher": "Avalanche",
+   "date": "2026-07-10",
+   "title": "Progmat is Now on Avalanche"
+  },
+  "C36-S2": {
+   "url": "https://www.avalanche.com/about/blog/progmat-migrates-2b-tokenized-securities-to-avalanche",
+   "publisher": "Avalanche",
+   "date": "2026-02-25",
+   "title": "Progmat Migrates $2B+ of its Tokenized Securities to Avalanche"
+  },
+  "C36-S3": {
+   "url": "https://progmat.co.jp/en/news/",
+   "publisher": "Progmat",
+   "date": "Dated entries February-November 2026",
+   "title": "Progmat news and ST project counter"
+  },
+  "C36-S4": {
+   "url": "https://blog.digitalasset.com/press-release/strategic-collaboration-toward-accelerating-the-on-chain-transformation",
+   "publisher": "Digital Asset / Progmat",
+   "date": "2026-11-10",
+   "title": "Strategic Collaboration toward Accelerating the On-Chain Transformation of Real World Assets Transactions"
+  },
+  "C37-S1": {
+   "url": "https://www.sbigroup.co.jp/news/2026/1001_16643.html",
+   "publisher": "ODX / SBI",
+   "date": "2026-10-01",
+   "title": "START market value exceeds JPY100 billion"
+  },
+  "C37-S2": {
+   "url": "https://files.odx.co.jp/assets/55a717e738c8466cb661df5b1f0ce976/8fa42a29b0ea401aaa1404546a49b28f/20251210-1-START%E9%81%8B%E5%96%B6%E5%A7%94%E5%93%A1%E4%BC%9A%EF%BC%88%E7%AC%AC%E5%85%AB%E5%9B%9E%EF%BC%89%E8%B3%87%E6%96%99.pdf",
+   "publisher": "ODX",
+   "date": "2025-12-10",
+   "title": "Eighth START Operating Committee materials"
+  },
+  "C37-S3": {
+   "url": "https://map.digital-asset.jp/jp/en/",
+   "publisher": "Digital Asset Japan",
+   "date": "Updated 2026; accessed 2026-12-06",
+   "title": "Japan Digital Securities Market Map: primary-source timeline"
+  },
+  "C38-S1": {
+   "url": "https://insights.digift.io/digift-introduces-first-actively-managed-tokenized-equity-fund-with-bny-as-investment-management-services-provider/",
+   "publisher": "DigiFT",
+   "date": "2026-01-26",
+   "title": "DigiFT launches tokenized US equity income fund"
+  },
+  "C38-S2": {
+   "url": "https://insights.digift.io/digift-closes-strategic-round-to-scale-institutional-grade-rwa-infrastructure/",
+   "publisher": "DigiFT",
+   "date": "2025-08-21",
+   "title": "Strategic round to scale institutional RWA infrastructure"
+  },
+  "C38-S3": {
+   "url": "https://storage.googleapis.com/disclosed-file-bucket-d4575ee/20260714593684/1/general.pdf",
+   "publisher": "SBI Global Asset Management",
+   "date": "2026-07-15",
+   "title": "Japanese equity fund on public blockchain announcement"
+  },
+  "C38-S4": {
+   "url": "https://insights.digift.io/digift-extends-distribution-of-tokenized-real-world-assets-to-hashkey-exchange/",
+   "publisher": "DigiFT",
+   "date": "2026-11-05",
+   "title": "DigiFT extends distribution to HashKey Exchange"
+  },
+  "C39-S1": {
+   "url": "https://www.osl.com/hk-en/press-release/osl-group-announces-us$200-million-equity-financing-to-accelerate-global-stablecoin-and-payment-expansion",
+   "publisher": "OSL",
+   "date": "2026-01-29",
+   "title": "US$200M equity financing for stablecoin/payment expansion"
+  },
+  "C39-S2": {
+   "url": "https://www.osl.com/en/newsroom/osl-group-powers-2was-tokenization-of-the-first-usdgo-stablecoin-market-neutral-strategy-fund",
+   "publisher": "OSL",
+   "date": "2026-10-08",
+   "title": "OSL powers 2WA USDGO Plus tokenization"
+  },
+  "C39-S3": {
+   "url": "https://www.osl.com/en/tokenworks",
+   "publisher": "OSL",
+   "date": "Undated; accessed 2026-12-06",
+   "title": "OSL Tokenworks"
+  },
+  "C39-S5": {
+   "url": "https://www.osl.com/hk-en/press-release/annual-review-building-on-the-past-gearing-up-for-the-future",
+   "publisher": "OSL",
+   "date": "2026-01-06",
+   "title": "2025 Review: Leading Asia stablecoin era"
+  },
+  "C40-S1": {
+   "url": "https://bee4.com.br/market-data/",
+   "publisher": "BEE4",
+   "date": "Snapshot 2026-12-03",
+   "title": "BEE4 Market Data"
+  },
+  "C40-S2": {
+   "url": "https://bee4.com.br/blog/bee4-licenca-cvm-mercado-de-balcao/",
+   "publisher": "BEE4",
+   "date": "2025-04-22",
+   "title": "BEE4 receives definitive CVM market license"
+  },
+  "C40-S3": {
+   "url": "https://bee4.com.br/quem-somos-bee4/",
+   "publisher": "BEE4",
+   "date": "Undated; accessed 2026-12-06",
+   "title": "Who we are: development timeline"
+  },
+  "C40-S4": {
+   "url": "https://bee4.com.br/blog/bee4-ifc-acesso-pmes-mercado-capitais/",
+   "publisher": "BEE4",
+   "date": "2026-04-29",
+   "title": "IFC partnership for SME capital-market access"
+  },
+  "C41-S1": {
+   "url": "https://www.mesh.trade/raise-capital/",
+   "publisher": "Mesh.trade",
+   "date": "Undated; accessed 2026-12-06",
+   "title": "Raise Capital"
+  },
+  "C41-S2": {
+   "url": "https://www.mesh.trade/successful-first-tokenised-bond-issuance-in-africa/",
+   "publisher": "Mesh.trade",
+   "date": "2024",
+   "title": "Successful first tokenised bond issuance"
+  },
+  "C41-S3": {
+   "url": "https://www.mesh.trade/mzar-yzar-monthly-update-august-2026/",
+   "publisher": "Mesh.trade",
+   "date": "2026-08-17; data 2026-07-31",
+   "title": "mZAR/yZAR August 2026 update"
+  },
+  "C41-S5": {
+   "url": "https://www.mesh.trade/mesh-awarded-casp-license-by-fsca/",
+   "publisher": "Mesh.trade",
+   "date": "2024-07-12",
+   "title": "Mesh awarded CASP license by FSCA"
+  },
+  "C42-S1": {
+   "url": "https://solana.com/id/news/case-study-xstocks",
+   "publisher": "Solana Foundation",
+   "date": "Original2025; includes2026-01-19 snapshot",
+   "title": "xStocks: Tokenizing Equities on Solana"
+  },
+  "C42-S2": {
+   "url": "https://solana.com/uk/news/solana-ecosystem-roundup-october-2026",
+   "publisher": "Solana Foundation",
+   "date": "2026-11-06",
+   "title": "Solana Ecosystem Roundup: October 2026"
+  },
+  "C42-S3": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-to-connect-with-solana",
+   "publisher": "DTCC",
+   "date": "2026-11-12",
+   "title": "DTCC Tokenization Service to Connect with Solana"
+  },
+  "C42-S4": {
+   "url": "https://solana.com/uk/upgrades/alpenglow",
+   "publisher": "Solana",
+   "date": "Updated2026; accessed 2026-12-06",
+   "title": "Alpenglow upgrade documentation"
+  },
+  "C42-S5": {
+   "url": "https://solana.com/el/news/overview-of-institutional-real-world-assets-on-solana",
+   "publisher": "Solana Foundation",
+   "date": "LateJuly 2026 data",
+   "title": "Overview of Institutional RWAs on Solana"
+  },
+  "C43-S1": {
+   "url": "https://blog.digitalasset.com/press-release/digital-asset-raises-135-million-to-accelerate-adoption-of-canton-network",
+   "publisher": "Digital Asset",
+   "date": "2025-06-24",
+   "title": "Digital Asset Raises $135 Million to Accelerate Adoption of Canton Network"
+  },
+  "C43-S2": {
+   "url": "https://blog.digitalasset.com/press-release/digital-asset-355m-funding-canton-capital-markets",
+   "publisher": "Digital Asset",
+   "date": "2026-06-11",
+   "title": "Digital Asset Raises $355 Million to Accelerate Canton’s Role as Onchain Infrastructure for Capital Markets"
+  },
+  "C43-S3": {
+   "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
+   "publisher": "DTCC",
+   "date": "2026-10-28",
+   "title": "DTCC Tokenization Service Goes Live"
+  },
+  "C43-S4": {
+   "url": "https://blog.digitalasset.com/press-release/openassets-and-digital-asset-partner",
+   "publisher": "Digital Asset",
+   "date": "2026-11-05",
+   "title": "OpenAssets and Digital Asset Partner to Modernize Capital Markets Infrastructure"
+  },
+  "C43-S5": {
+   "url": "https://blog.digitalasset.com/press-release/strategic-collaboration-toward-accelerating-the-on-chain-transformation",
+   "publisher": "Digital Asset / Progmat",
+   "date": "2026-11-10",
+   "title": "Strategic Collaboration toward Accelerating the On-Chain Transformation of Real World Assets Transactions"
+  },
+  "C44-S1": {
+   "url": "https://chain.link/blog/chainlink-24-5-us-equities-streams",
+   "publisher": "Chainlink",
+   "date": "2026-01-20",
+   "title": "Chainlink 24/5 US Equities Streams"
+  },
+  "C44-S2": {
+   "url": "https://chain.link/blog/introducing-chainlink-24-7",
+   "publisher": "Chainlink",
+   "date": "2026-10-29",
+   "title": "Introducing Chainlink 24/7: Always-On Markets for Real-World Assets"
+  },
+  "C44-S4": {
+   "url": "https://chain.link/blog/chainlink-swift-hackathon-2026",
+   "publisher": "Chainlink",
+   "date": "2026-10-01",
+   "title": "Chainlink at the Swift Hackathon 2026"
+  },
+  "C44-S5": {
+   "url": "https://21x.eu/first-eu-regulated-onchain-exchange-21x-adopts-chainlink-live-in-production/",
+   "publisher": "21X",
+   "date": "2025-09-15",
+   "title": "First EU-Regulated Onchain Exchange 21X Adopts Chainlink Live in Production"
+  },
+  "C45-S1": {
+   "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals",
+   "publisher": "Hyperliquid documentation",
+   "date": "Undated; accessed 2026-12-06",
+   "title": "HIP-3: Builder-Deployed Perpetuals"
+  },
+  "C45-S2": {
+   "url": "https://s3.us-east-1.amazonaws.com/static.bitwiseinvestments.com/Research/Bitwise-Staking-Report-Q4-2026.pdf",
+   "publisher": "Bitwise / Allium",
+   "date": "2026; Q3 observations",
+   "title": "Bitwise Staking Report Q4 2026"
+  },
+  "C45-S3": {
+   "url": "https://www.galaxy.com/insights/research/hyperliquid-tradexyz-oracle-liquidations",
+   "publisher": "Galaxy Research",
+   "date": "2026-07-31",
+   "title": "How One Share in Seoul Broke Hyperliquid’s Largest Equity Market"
+  },
+  "C45-S4": {
+   "url": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-and-TradeXYZ-to-Bring-Hyperliquid-Based-Perpetual-Markets-Onshore/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-10-29",
+   "title": "Intercontinental Exchange and TradeXYZ to Bring Hyperliquid-Based Perpetual Markets Onshore"
+  },
+  "C46-S1": {
+   "url": "https://ir.theice.com/press/news-details/2026/Intercontinental-Exchange-and-TradeXYZ-to-Bring-Hyperliquid-Based-Perpetual-Markets-Onshore/default.aspx",
+   "publisher": "ICE",
+   "date": "2026-10-29",
+   "title": "Intercontinental Exchange and TradeXYZ to Bring Hyperliquid-Based Perpetual Markets Onshore"
+  },
+  "C46-S2": {
+   "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/hyperliquid-improvement-proposals-hips/hip-3-builder-deployed-perpetuals",
+   "publisher": "Hyperliquid documentation",
+   "date": "Undated; accessed 2026-12-06",
+   "title": "HIP-3: Builder-Deployed Perpetuals"
+  },
+  "C46-S3": {
+   "url": "https://0xarchive.io/resources/research/tradexyz-2026-q2-report",
+   "publisher": "Hyperliquid research contributors; republished by 0xArchive",
+   "date": "2026-11-15; Q2 data",
+   "title": "TradeXYZ 2026 Q2 Report"
+  },
+  "C46-S4": {
+   "url": "https://www.galaxy.com/insights/research/hyperliquid-tradexyz-oracle-liquidations",
+   "publisher": "Galaxy Research",
+   "date": "2026-07-31",
+   "title": "How One Share in Seoul Broke Hyperliquid’s Largest Equity Market"
+  },
+  "C47-S1": {
+   "url": "https://alpaca.markets/blog/wintermute-joins-alpacas-instant-tokenization-network-to-expand-liquidity-for-tokenized-us-equities/",
+   "publisher": "Alpaca; interview with Aytzhan Belyalov",
+   "date": "2026-12-03",
+   "title": "Wintermute Joins Alpaca’s Instant Tokenization Network"
+  },
+  "C47-S2": {
+   "url": "https://www.wintermute.com/insights/news/announcements/wintermute-launches-u-s-broker-dealer-expanding-its-regulated-institutional-reach",
+   "publisher": "Wintermute",
+   "date": "2026-08-06",
+   "title": "Wintermute Launches U.S. Broker-Dealer"
+  },
+  "C47-S3": {
+   "url": "https://www.wintermute.com/insights/news/announcements/wintermute-executes-first-equity-cfd-trade-as-spacex-debuts-on-nasdaq",
+   "publisher": "Wintermute",
+   "date": "2026-06-12",
+   "title": "Wintermute Executes First Equity CFD Trade"
+  },
+  "C47-S6": {
+   "url": "https://crypto.news/wintermute-says-72-of-spot-otc-flow-was-institutional/",
+   "publisher": "Crypto.news",
+   "date": "2026-07-31",
+   "title": "Wintermute Says 72% of Spot OTC Flow Was Institutional"
+  },
+  "C48-S1": {
+   "url": "https://blog.uniswap.org/tokenized-securities-are-live",
+   "publisher": "Uniswap Labs",
+   "date": "2026-06-12",
+   "title": "Tokenized Assets like SpaceX, Apple, Tesla, and NVIDIA are Live on Uniswap"
+  },
+  "C48-S2": {
+   "url": "https://blog.uniswap.org/introducing-permissioned-pools-on-uniswap-v4",
+   "publisher": "Uniswap Labs",
+   "date": "2026-07-23",
+   "title": "Introducing Permissioned Pools on Uniswap v4"
+  },
+  "C48-S3": {
+   "url": "https://blog.uniswap.org/building-a-tokenized-securities-venue-on-uniswap",
+   "publisher": "Uniswap Labs",
+   "date": "2026-11-10",
+   "title": "Building a Tokenized Securities Venue on Uniswap"
+  },
+  "C48-S5": {
+   "url": "https://www.sec.gov/files/rules/exorders/2026/34-106402.pdf",
+   "publisher": "US SEC",
+   "date": "2026-09-17",
+   "title": "Order Granting Temporary Conditional Exemptive Relief; Release 34-106402"
+  },
+  "C48-S6": {
+   "url": "https://blog.uniswap.org/pt-BR/unlocking-defi-liquidity-for-buidl",
+   "publisher": "Uniswap Labs / Securitize",
+   "date": "2026-02-11",
+   "title": "Uniswap Labs and Securitize Partner to Unlock DeFi Liquidity for BlackRock’s BUIDL"
+  },
+  "C48-S8": {
+   "url": "https://blog.uniswap.org/pt-BR/guidestar-joins-uniswap-labs",
+   "publisher": "Uniswap Labs",
+   "date": "2025-10-06",
+   "title": "Guidestar Joins Uniswap Labs"
+  },
+  "C49-S1": {
+   "url": "https://gov.kamino.finance/t/kamino-is-integrating-xstocks-powered-by-the-chainlink-data-standard-to-enable-tokenized-equities-lending/792",
+   "publisher": "Kamino governance forum",
+   "date": "2025-07-14",
+   "title": "Kamino Integrates xStocks Powered by the Chainlink Data Standard"
+  },
+  "C49-S2": {
+   "url": "https://kamino.com/blog/superstate-brings-sec-registered-public-equity-onchain-with-kamino",
+   "publisher": "Kamino",
+   "date": "2025-12-19",
+   "title": "Superstate Brings SEC-Registered Public Equity Onchain with Kamino"
+  },
+  "C49-S3": {
+   "url": "https://kamino.com/blog/kamino-integrates-backpack-securities-tokenized-equities",
+   "publisher": "Kamino",
+   "date": "2026-10-29",
+   "title": "Kamino Integrates Backpack Securities Tokenized Equities"
+  },
+  "C49-S4": {
+   "url": "https://kamino.com/borrow?assetClass=equities&filterWalletAssets=false",
+   "publisher": "Kamino",
+   "date": "Snapshot accessed 2026-12-06",
+   "title": "Borrow: Equities Market Interface"
+  },
+  "C50-S1": {
+   "url": "https://aave.com/blog/horizon-launch",
+   "publisher": "Aave Labs",
+   "date": "2025-08-26",
+   "title": "Aave Horizon Launches"
+  },
+  "C50-S2": {
+   "url": "https://aave.com/blog/horizon-built-for-institutions",
+   "publisher": "Aave Labs",
+   "date": "2026-02-24",
+   "title": "How Aave Horizon is Built to Support Institutions"
+  },
+  "C50-S3": {
+   "url": "https://aave.com/blog/coinbase-tokenized-stocks",
+   "publisher": "Aave Labs",
+   "date": "2026-09-25",
+   "title": "Coinbase Tokenized Stocks Now Live on Aave V4"
+  },
+  "C50-S6": {
+   "url": "https://chain.link/blog/introducing-chainlink-24-7",
+   "publisher": "Chainlink",
+   "date": "2026-10-29",
+   "title": "Introducing Chainlink 24/7"
+  }
+ }
+}

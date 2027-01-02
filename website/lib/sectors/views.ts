@@ -123,10 +123,25 @@ export const CALENDAR_VIEW: SectorView = {
   description: "Confirmed dates that can move the sector, each linked to the official source.",
 };
 
+/** Flagship pages a sector has of its own, shown as tabs straight after Overview. */
+export const FEATURE_VIEWS: Record<string, SectorView[]> = {
+  tokenization: [
+    {
+      id: "tokenized-equities",
+      name: "Tokenized Equities",
+      description:
+        "Fifty companies building tokenized stocks: value-chain role, what each token gives the holder, licences, deals, adoption and a SWOT.",
+    },
+  ],
+};
+export const featureViews = (slug: string): SectorView[] => FEATURE_VIEWS[slug] ?? [];
+export const TOKENIZED_EQUITIES_HREF = "/dashboards/tokenization/tokenized-equities";
+
 export const dashboardViews = (slug: string): SectorView[] => DASHBOARD_VIEWS[slug] ?? [];
 
 /** Every page under a sector after its overview, in tab order. */
 export const sectorViews = (slug: string): SectorView[] => [
+  ...featureViews(slug),
   ...(hasLandscape(slug) ? [LANDSCAPE_VIEW] : []),
   CALENDAR_VIEW,
   ...(dashboardViews(slug).length > 1 ? [DIRECTORY_VIEW] : []),

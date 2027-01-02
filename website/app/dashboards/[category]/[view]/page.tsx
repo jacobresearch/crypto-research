@@ -7,6 +7,7 @@ import CatalystList from "@/components/catalysts/CatalystList";
 import { fetchCatalysts, upcoming } from "@/lib/catalysts";
 import { landscapeFor } from "@/lib/landscapes";
 import Subscribe from "@/components/Subscribe";
+import TokenizedEquitiesHub from "@/components/tokenized/Hub";
 import { categories, type Category } from "@/lib/categories";
 import { LIBRARY_SECTIONS, fetchLibrary } from "@/lib/library";
 import { contentFor } from "@/lib/sectors/content";
@@ -242,6 +243,7 @@ export default async function SectorViewPage({ params }: Params) {
     if (!data) notFound();
     return <Landscape data={data} sectorName={category.name} />;
   }
+  if (slug === "tokenization" && view === "tokenized-equities") return <TokenizedEquitiesHub />;
   if (view === CALENDAR_VIEW.id) return <SectorCalendar slug={slug} name={category.name} />;
   if (view === COMPANIES_VIEW.id) return <Companies slug={slug} />;
   if (view === MEDIA_VIEW.id) return <Media slug={slug} name={category.name} />;
