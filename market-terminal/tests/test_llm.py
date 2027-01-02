@@ -225,7 +225,8 @@ class Gemini(unittest.TestCase):
         post.assert_not_called()
         command = run.call_args_list[2].args[0]
         self.assertEqual(command[command.index("--mode") + 1], "plan")
-        for flag in ("--sandbox", "--disable-slash-commands", "-p"):
+        for flag in ("--sandbox", "-p"):
+            self.assertNotIn("--disable-slash-commands", command)  # it switches plan mode off
             self.assertIn(flag, command)
         self.assertEqual(command[command.index("--output-format") + 1], "stream-json")
         self.assertIn(llm.UNTRUSTED_RULE, command[command.index("-p") + 1])

@@ -59,8 +59,10 @@ GEMINI_TIMEOUT_SECONDS = 600
 GEMINI_DAILY_CALL_CAP = int(os.environ.get("GEMINI_DAILY_CALL_CAP", "60"))
 GEMINI_USAGE_FILE = Path(os.environ.get("GEMINI_USAGE_FILE", str(Path.home() / ".market-terminal" / "gemini_usage.json")))
 # It is an agent too: it runs in plan mode (research and answer, no edits), sandboxed, from an
-# empty folder, and an answer produced after any tool call is thrown away.
-GEMINI_LOCKDOWN = ["--mode", "plan", "--sandbox", "--disable-slash-commands"]
+# empty folder, and an answer produced after any tool call is thrown away. (Not
+# --disable-slash-commands: agy ignores --mode plan when it is set. Every prompt starts with
+# our own instructions, so a slash command can't lead it.)
+GEMINI_LOCKDOWN = ["--mode", "plan", "--sandbox"]
 TRUSTED_PROVIDERS = ("claude", "codex", "gemini")
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
