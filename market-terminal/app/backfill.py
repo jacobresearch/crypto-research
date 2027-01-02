@@ -140,6 +140,58 @@ def status(conn, days: int = DAYS) -> list:
              "failed": rows.get(k, (0, 0, 0, None))[2], "reached": rows.get(k, (0, 0, 0, None))[3]} for k, name in KINDS.items()]
 
 
+PACE_DAYS = 7
+
+
+def pace(done_recent: int, added_recent: int, waiting: int, today, days: int = PACE_DAYS) -> dict:
+    """Items finished per day over the last week, net of new ones found, and when the queue empties
+    at that pace. eta is None when nothing waits; "not shrinking" when new items arrive as fast."""
+    from math import ceil
+    per_day = done_recent / days
+    net = (done_recent - added_recent) / days
+    if waiting == 0:
+        eta, note = None, "done"
+    elif net <= 0:
+        eta, note = None, "not shrinking at the current pace" if per_day else "no progress this week"
+    else:
+        eta = today + timedelta(days=ceil(waiting / net))
+        note = ""
+    return {"per_day": round(per_day, 1), "net_per_day": round(net, 1), "eta": eta, "note": note}
+
+
+def progress(conn, now=None) -> list:
+    """The backfill monitor for the terminal's Health page: per kind, what's done (in total, in the
+    last 24 hours and the last week), what's waiting, and the estimated finish at the week's pace.
+    House views have their own catch-up queue (app.house_views), shown alongside."""
+    from app.house_views import KIND as HOUSE_VIEW, LOOKBACK_DAYS
+    now = now or datetime.now(timezone.utc)
+    day, week = now - timedelta(days=1), now - timedelta(days=PACE_DAYS)
+    rows = []
+    for row in status(conn):
+        with conn.cursor() as cur:
+            cur.execute(f"""SELECT COUNT(*) FILTER (WHERE status = 'summarised' AND updated_at > %s),
+                                   COUNT(*) FILTER (WHERE status = 'summarised' AND updated_at > %s),
+                                   COUNT(*) FILTER (WHERE created_at > %s)
+                            FROM documents WHERE {documents.IS_BACKFILL} AND kind = %s;""", (day, week, week, row["kind"]))
+            last_day, last_week, added = cur.fetchone()
+        rows.append({**row, "last_day": last_day, "last_week": last_week, "added_week": added,
+                     **pace(last_week, added, row["waiting"], now.date())})
+    with conn.cursor() as cur:
+        cur.execute("""SELECT COUNT(*) FILTER (WHERE status = 'summarised'),
+                              COUNT(*) FILTER (WHERE status = 'new' AND metadata ? 'reviewed' AND attempts < %s AND published_at > %s),
+                              COUNT(*) FILTER (WHERE status = 'failed' OR attempts >= %s),
+                              MIN(published_at) FILTER (WHERE status = 'summarised'),
+                              COUNT(*) FILTER (WHERE status = 'summarised' AND updated_at > %s),
+                              COUNT(*) FILTER (WHERE status = 'summarised' AND updated_at > %s),
+                              COUNT(*) FILTER (WHERE created_at > %s AND metadata ? 'reviewed' AND status <> 'skipped')
+                       FROM documents WHERE kind = %s;""",
+                    (documents.MAX_ATTEMPTS, now - timedelta(days=LOOKBACK_DAYS + 7), documents.MAX_ATTEMPTS, day, week, week, HOUSE_VIEW))
+        s_, w, f, reached, last_day, last_week, added = cur.fetchone()
+    rows.append({"kind": HOUSE_VIEW, "name": "House views", "summarised": s_, "waiting": w, "failed": f, "reached": reached,
+                 "last_day": last_day, "last_week": last_week, "added_week": added, **pace(last_week, added, w, now.date())})
+    return rows
+
+
 def main(argv=None) -> None:
     from app.ingestion.agentic import connect
 
@@ -154,9 +206,11 @@ def main(argv=None) -> None:
         if not args.status:
             totals = run(conn, args.days, args.minutes)
             print("Done: " + ", ".join(f"{KINDS[k].lower()} {d} summarised, {f} failed" for k, (d, f) in totals.items()))
-        for row in status(conn, args.days):
+        for row in progress(conn):
             reached = f", back to {row['reached']:%d %b %Y}" if row["reached"] else ""
-            print(f"{row['name']}: {row['summarised']} summarised, {row['waiting']} waiting, {row['failed']} failed{reached}.")
+            finish = f"finish around {row['eta']:%d %b %Y}" if row["eta"] else row["note"]
+            print(f"{row['name']}: {row['summarised']} summarised ({row['last_day']} in 24h, {row['per_day']}/day this week), "
+                  f"{row['waiting']} waiting, {row['failed']} failed{reached}; {finish}.")
     finally:
         conn.close()
 

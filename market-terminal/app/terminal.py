@@ -516,19 +516,41 @@ def health():
         try:
             from app import backfill as bf
             with db() as conn:
-                progress = bf.status(conn)
-            cells = "".join(f"<tr><td>{html.escape(r['name'])}</td><td>{r['summarised']}</td><td>{r['waiting']}</td>"
-                            f"<td>{r['failed']}</td><td>{r['reached']:%d %b %Y}</td></tr>" if r["reached"] else
-                            f"<tr><td>{html.escape(r['name'])}</td><td>{r['summarised']}</td><td>{r['waiting']}</td>"
-                            f"<td>{r['failed']}</td><td class='meta'>not started</td></tr>" for r in progress)
-            backfill = (f"<h2>Backfill</h2><p class='meta'>Older podcasts, posts and reports, worked through each night "
-                        f"from 22:00, newest first.</p><table><tr><th>Source</th><th>Summarised</th><th>Waiting</th>"
-                        f"<th>Failed</th><th>Back to</th></tr>{cells}</table>")
+                progress = bf.progress(conn)
+            backfill = backfill_html(progress)
         except Exception as exc:  # noqa: BLE001 - the health table must still show
             backfill = f"<p class='meta'>Backfill progress unavailable: {html.escape(str(exc)[:160])}</p>"
     return page("Health", f"<h1>System health</h1><p class='meta'>The latest run of each agent and import.</p>{down}"
                 f"<table><tr><th>Agent</th><th>Status</th><th>Last run</th><th>Where</th><th>Error</th></tr>{body}</table>"
                 f"{backfill}{capacity_html(not down)}")
+
+
+def backfill_html(progress: list) -> str:
+    """The backfill monitor: done, waiting and the estimated finish at the past week's pace."""
+    esc = html.escape
+    cells = []
+    for r in progress:
+        if r["eta"]:
+            finish = f"{r['eta']:%d %b %Y}"
+        else:
+            finish = f"<span class='meta'>{esc(r['note'])}</span>"
+        reached = f"{r['reached']:%d %b %Y}" if r["reached"] else "<span class='meta'>not started</span>"
+        cells.append(f"<tr><td>{esc(r['name'])}</td><td>{r['summarised']}</td><td>{r['last_day']}</td>"
+                     f"<td>{r['last_week']} <span class='meta'>({r['per_day']}/day)</span></td>"
+                     f"<td>{r['added_week']}</td><td>{r['waiting']}</td><td>{r['failed']}</td><td>{reached}</td><td>{finish}</td></tr>")
+    total_wait = sum(r["waiting"] for r in progress)
+    etas = [r["eta"] for r in progress if r["eta"]]
+    stuck = [r["name"] for r in progress if r["waiting"] and not r["eta"]]
+    summary = f"{total_wait} items waiting."
+    if etas and not stuck:
+        summary += f" At this week's pace the whole backfill finishes around {max(etas):%d %B %Y}."
+    elif stuck:
+        summary += f" Not finishing at the current pace: {esc(', '.join(stuck))}."
+    return (f"<h2>Backfill progress</h2><p class='meta'>Older podcasts, newsletter posts and reports are worked through each "
+            f"night from 22:00, newest first; house views catch up with each 05:00 run. The finish date divides what is "
+            f"waiting by the last 7 days' pace, net of newly found items, so it moves as the pace changes.</p>"
+            f"<p>{summary}</p><table><tr><th>Source</th><th>Done</th><th>Last 24h</th><th>Last 7 days</th><th>Found (7 days)</th>"
+            f"<th>Waiting</th><th>Failed</th><th>Back to</th><th>Est. finish</th></tr>{''.join(cells)}</table>")
 
 
 def capacity_html(database_up: bool) -> str:
