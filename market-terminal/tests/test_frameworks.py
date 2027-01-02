@@ -24,3 +24,10 @@ def test_every_summary_schema_asks_for_talk():
         assert "talk" in schema["required"] and schema["properties"]["talk"] is frameworks.TALK_SCHEMA or \
             schema["properties"]["talk"] == frameworks.TALK_SCHEMA
     assert "speaking framework" in podcasts.SYSTEM and "speaking framework" in knowledge_base.SYSTEM
+
+
+def test_pyramid():
+    talk = {"framework": "PYRAMID", "parts": ["Main.", "One.", "Two.", "Three."]}
+    assert frameworks.clean(talk, [""])[0]["framework"] == "PYRAMID"
+    assert frameworks.labelled(talk)[0] == ("Main point", "Main.")
+    assert "PYRAMID" in frameworks.TALK_SCHEMA["properties"]["framework"]["enum"]

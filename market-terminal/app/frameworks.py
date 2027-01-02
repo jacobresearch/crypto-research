@@ -5,6 +5,7 @@ in a structure that is easy to remember and say out loud when someone asks about
     WSN    What, So what, Now what           news, data moves, events
     SCQA   Situation, Complication, Question, Answer   a report, an analysis, a long argument
     PSB    Problem, Solution, Benefit        a company, product, protocol or policy
+    PYRAMID  Main point, then three supports  a conclusion drawn from several strands of evidence
 
 The model picks the framework that fits the item and fills each part in one or two spoken
 sentences. Stored as {"framework": "SCQA", "parts": [...]} on the private record only: nothing
@@ -21,6 +22,8 @@ FRAMEWORKS = {
              "use": "a report, analysis or long argument"},
     "PSB": {"name": "Problem, Solution, Benefit", "labels": ["Problem", "Solution", "Benefit"],
             "use": "a company, product, protocol or policy"},
+    "PYRAMID": {"name": "Pyramid Principle", "labels": ["Main point", "Support 1", "Support 2", "Support 3"],
+                "use": "a conclusion drawn from several strands of evidence"},
 }
 
 TALK_SCHEMA = {
@@ -40,7 +43,9 @@ in one speaking framework. Pick the one that fits:
 - WSN (What, So what, Now what): news, data moves, events.
 - SCQA (Situation, Complication, Question, Answer): a report, analysis or long argument.
 - PSB (Problem, Solution, Benefit): a company, product, protocol or policy.
-Give exactly one part per label, in order (PREP and SCQA have four, WSN and PSB three). Each part is
+- PYRAMID (Pyramid Principle: the main point first, then three separate supports that do not overlap):
+  a conclusion drawn from several strands of evidence.
+Give exactly one part per label, in order (PREP, SCQA and PYRAMID have four, WSN and PSB three). Each part is
 one or two plain spoken sentences, no bullet points. Use only facts and figures from the source;
 "Now what" is what to watch or ask next, framed as a question or hypothesis, never advice."""
 

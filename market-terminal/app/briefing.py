@@ -458,7 +458,8 @@ Rules:
 - "talking_points": up to three topics from today the analyst is most likely to be asked about, each
   as a short spoken answer in one framework: PREP (Point, Reason, Example, Point) for a view to defend;
   WSN (What, So what, Now what) for news or a data move; SCQA (Situation, Complication, Question,
-  Answer) for a longer story; PSB (Problem, Solution, Benefit) for a company, product or policy.
+  Answer) for a longer story; PSB (Problem, Solution, Benefit) for a company, product or policy;
+  PYRAMID (main point first, then three separate supports) for a conclusion several items point to.
   One part per label, in order, each one or two plain spoken sentences. "Now what" is what to watch
   or ask next, framed as a hypothesis, never advice."""
 

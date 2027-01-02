@@ -214,7 +214,8 @@ def talk(sector: str = "", days: int = 14):
                     for k, src, t, u, w, secs, tk in rows)
     intro = ("<p class='meta'>Every summary as a short answer you could give out loud: PREP for a view to defend, "
              "What · So what · Now what for news, SCQA for a report or long argument, Problem · Solution · Benefit "
-             f"for a company or product. Last {days} days.</p>")
+             "for a company or product, and the Pyramid Principle (main point, then three supports) for a conclusion "
+             f"several sources point to. Last {days} days.</p>")
     empty = "<div class='card'>None yet. Summaries written from now on include one; the briefing's <i>How to talk about today</i> has the day's top three.</div>"
     return page("Talk", f"<div class='eyebrow'>Speaking practice</div><h1>How to talk about it</h1>{intro}"
                 f"<div class='chips'>{chips}</div>{cards or empty}")
