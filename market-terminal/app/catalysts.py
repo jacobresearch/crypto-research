@@ -11,7 +11,7 @@ Only dates an official source has published, each with the page it came from:
   platform and lists the results call as an upcoming event (companies in deck_sources.yaml);
 - US SEC decision deadlines for crypto ETF applications, from the notices in the Federal Register
   that designate the date by which the Commission will approve or disapprove;
-- FDA advisory committee meetings, from the FDA's advisory committee calendar.
+- FDA advisory committee meetings, from the FDA's notices of meeting in the Federal Register.
 
 Nothing is estimated: a company that has not announced its results date has no entry. A source that
 fails is noted and the rest still publish. Stored as the signal "catalysts" for the website.
@@ -108,8 +108,9 @@ def earnings(today: date, get) -> tuple:
         if not ir.startswith("https://") or company.get("pages") or company.get("files") or company.get("page_template"):
             continue  # only Q4 sites list their events in a form we can read reliably
         try:
-            r = get(f"{ir}/feed/Event.svc/GetEventList", params={"LanguageId": 1, "eventSelection": 1, "pageSize": 20,
-                                                                  "pageNumber": 0, "includeTags": "true"},
+            # Newest first (sortOperator=1): the upcoming results call, once announced, is at the top.
+            r = get(f"{ir}/feed/Event.svc/GetEventList", params={"LanguageId": 1, "sortOperator": 1, "pageSize": 20,
+                                                                  "pageNumber": 0},
                     headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
             if r.status_code != 200 or "json" not in r.headers.get("content-type", "") and not r.text.lstrip().startswith("{"):
                 notes.append(f"{ticker}: no event list ({r.status_code})")
@@ -166,32 +167,41 @@ def sec_deadlines(today: date, get) -> tuple:
     return unique, notes
 
 
-# --- FDA advisory committee meetings ----------------------------------------------------------------
+# --- FDA advisory committee meetings (their notices in the Federal Register) --------------------------
+# The FDA's own calendar page loads its table with JavaScript, so the notices of meeting the FDA
+# publishes in the Federal Register are read instead: the same meetings, with the date in "dates".
 
-def fda_meetings(html: str, today: date) -> list:
-    out, seen = [], set()
-    for href, text in re.findall(r'<a[^>]+href="([^"]*advisory-committee-calendar/[^"]+)"[^>]*>(.*?)</a>', html, re.S):
-        text = re.sub(r"<[^>]+>|\s+", " ", text).strip()
-        m = re.match(rf"((?:{MONTHS})\s+\d{{1,2}}(?:\s*-\s*\d{{1,2}})?,\s+20\d\d):\s*(.+)", text)
-        if not m or "advisory committee" not in m.group(2).lower():
-            continue
-        first = re.sub(r"\s*-\s*\d{1,2}", "", m.group(1))
-        day = datetime.strptime(first, "%B %d, %Y").date()
-        if day < today - timedelta(days=KEEP_PAST_DAYS) or (day, m.group(2)) in seen:
-            continue
-        seen.add((day, m.group(2)))
-        name = re.sub(r"\s*(Meeting )?Announcement\s*$", "", m.group(2)).strip()
-        url = href if href.startswith("https://") else f"https://www.fda.gov{href}"
-        out.append({"date": day.isoformat(), "title": f"FDA: {name}", "kind": "biotech", "sectors": ["biotech"],
-                    "source": "US Food and Drug Administration", "url": url, "origin": "FDA calendar"})
-    return out
+SKIP_COMMITTEES = re.compile(r"tobacco|food|veterinary|science board|pediatric ethics", re.I)
+
+
+def fda_meeting_date(dates_text: str) -> Optional[date]:
+    m = re.search(rf"held on ((?:{MONTHS})\s+\d{{1,2}},\s+20\d\d)", dates_text or "")
+    return datetime.strptime(re.sub(r"\s+", " ", m.group(1)), "%B %d, %Y").date() if m else None
 
 
 def fda(today: date, get) -> tuple:
-    r = get("https://www.fda.gov/advisory-committees/advisory-committee-calendar",
+    params = {"conditions[agencies][]": "food-and-drug-administration", "conditions[type][]": "NOTICE",
+              "conditions[term]": '"Advisory Committee" "Notice of Meeting"', "order": "newest", "per_page": 100,
+              "conditions[publication_date][gte]": (today - timedelta(days=150)).isoformat(),
+              "fields[]": ["title", "dates", "html_url"]}
+    r = get("https://www.federalregister.gov/api/v1/documents.json", params=params,
             headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
     r.raise_for_status()
-    return fda_meetings(r.text, today), []
+    out, seen = [], set()
+    for doc in r.json().get("results") or []:
+        title = str(doc.get("title") or "")
+        name = title.split(";")[0].strip()
+        if "advisory committee" not in title.lower() and "panel" not in title.lower() or SKIP_COMMITTEES.search(name):
+            continue
+        day = fda_meeting_date(str(doc.get("dates") or ""))
+        if not day or day < today - timedelta(days=KEEP_PAST_DAYS) or (day, name) in seen:
+            continue
+        seen.add((day, name))
+        topic = title.split("Request for Comments-", 1)[1].strip() if "Request for Comments-" in title else ""
+        out.append({"date": day.isoformat(), "title": f"FDA: {name} meeting", "kind": "biotech", "sectors": ["biotech"],
+                    "source": "FDA notice in the Federal Register", "url": doc["html_url"], "origin": "Federal Register",
+                    **({"note": topic[:160]} if topic else {})})
+    return out, []
 
 
 # --- The signal ---------------------------------------------------------------------------------------

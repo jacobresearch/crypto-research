@@ -52,13 +52,22 @@ def test_sec_deadlines_keep_crypto_funds_only():
     assert [(e["date"], e["title"]) for e in found] == [("2027-04-02", "SEC deadline: Example Solana Trust")]
 
 
-def test_fda_meetings():
-    html = ('<a href="/advisory-committees/advisory-committee-calendar/january-20-2027-meeting">January 20, 2027: Meeting of the '
-            'Oncologic Drugs Advisory Committee Meeting Announcement</a>'
-            '<a href="/advisory-committees/advisory-committee-calendar/x">December 1, 2026: Meeting of the X Advisory Committee</a>'
-            '<a href="/news/y">February 2, 2027: Press release</a>')
-    found = c.fda_meetings(html, TODAY)
-    assert [(e["date"], e["title"]) for e in found] == [("2027-01-20", "FDA: Meeting of the Oncologic Drugs Advisory Committee")]
+def test_fda_meetings_from_the_federal_register():
+    class R:
+        status_code = 200
+        def json(self):
+            return {"results": [
+                {"title": "Peripheral and Central Nervous System Drugs Advisory Committee; Notice of Meeting; Request for Comments",
+                 "dates": "The meeting will be held on February 8, 2027, from 8:30 a.m. to 4 p.m.", "html_url": "https://www.federalregister.gov/d/a"},
+                {"title": "Tobacco Products Scientific Advisory Committee; Notice of Meeting",
+                 "dates": "The meeting will be held on January 21, 2027.", "html_url": "https://www.federalregister.gov/d/b"},
+                {"title": "Oncologic Drugs Advisory Committee; Notice of Meeting", "dates": "held on November 3, 2026",
+                 "html_url": "https://www.federalregister.gov/d/c"}]}
+        def raise_for_status(self):
+            pass
+    found, _ = c.fda(TODAY, lambda *a, **k: R())
+    assert [(e["date"], e["title"]) for e in found] == [
+        ("2027-02-08", "FDA: Peripheral and Central Nervous System Drugs Advisory Committee meeting")]
 
 
 def test_a_failing_source_leaves_the_rest():
