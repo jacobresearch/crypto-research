@@ -12,6 +12,8 @@ export type Company = {
   num: string;
   slug: string;
   name: string;
+  /** Listed companies only. */
+  ticker?: string;
   group: string;
   hq: string;
   layers: string[];
@@ -165,4 +167,9 @@ const ALIASES: Record<string, string> = {
 export function tokenizedProfileHref(name: string): string | undefined {
   const slug = ALIASES[name] ?? companies.find((c) => c.name === name)?.slug;
   return slug ? `/dashboards/tokenization/tokenized-equities/${slug}` : undefined;
+}
+
+/** The tokenized-equities profile for a listed company, by ticker. */
+export function tokenizedProfileForTicker(ticker: string): Company | undefined {
+  return companies.find((c) => c.ticker?.toLowerCase() === ticker.toLowerCase());
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { tokenizedProfileForTicker } from "@/lib/tokenizedEquities";
+import { TOKENIZED_EQUITIES_HREF } from "@/lib/sectors/views";
 import { notFound } from "next/navigation";
 import { ANALYSES, analysisFor } from "@/lib/analysis";
 import type { AnalysisSection, AnalysisTable } from "@/lib/analysis/types";
@@ -17,8 +19,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const a = analysisFor(ticker);
   return a
     ? {
-        title: `${a.name} (${a.ticker}): long-term analysis — Jacob Joseph`,
-        description: `${a.name} for a 10-to-20-year investor: business, moat, financial health, valuation, DCF, scenarios and risks, as of ${a.asOf}.`,
+        title: `${a.name} (${a.ticker}): business analysis — Jacob Joseph`,
+        description: `${a.name}: the business, its moat, market, management, financial health, customers and risks, as of ${a.asOf}.`,
       }
     : {};
 }
@@ -115,12 +117,20 @@ export default async function AnalysisPage({ params }: Params) {
         <Link href={`/companies/${a.ticker.toLowerCase()}`} className="hover:underline">
           {a.name} profile
         </Link>
+        {tokenizedProfileForTicker(a.ticker) && (
+          <>
+            {" · "}
+            <Link href={`${TOKENIZED_EQUITIES_HREF}/${tokenizedProfileForTicker(a.ticker)!.slug}`} className="hover:underline">
+              Tokenized equities profile
+            </Link>
+          </>
+        )}
       </p>
       <h1 className="text-4xl mb-2" style={serif}>
-        {a.name}: a long-term analysis
+        {a.name}: business analysis
       </h1>
       <p className="text-sm text-ink-3 mb-8">
-        For a 10-to-20-year investor. As of {a.asOf}; price {a.price}.
+        As of {a.asOf}. An analysis of the business, not a valuation or a recommendation.
       </p>
 
       <div className="grid gap-3 grid-cols-2 md:grid-cols-4 mb-8">
@@ -136,20 +146,8 @@ export default async function AnalysisPage({ params }: Params) {
       </div>
 
       <section className="card p-6 mb-10 border-l-4" style={{ borderLeftColor: "var(--chart-1)" }}>
-        <p className="text-xs font-medium uppercase tracking-wide text-accent mb-1">Conclusion</p>
-        <p className="text-2xl mb-3" style={serif}>
-          {a.verdict.rating}
-        </p>
-        <p className="text-sm text-ink-2 leading-relaxed mb-3">{a.verdict.summary}</p>
-        <p className="text-sm text-ink-2 leading-relaxed mb-2">
-          <span className="text-ink font-medium">Entry price. </span>
-          {a.verdict.entry}
-        </p>
-        <p className="text-sm text-ink-2 leading-relaxed">
-          <span className="text-ink font-medium">Position size. </span>
-          {a.verdict.sizing}
-        </p>
-        <p className="text-xs text-ink-3 mt-4">Research, not investment advice: it does not take account of anyone&apos;s circumstances.</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-accent mb-2">In brief</p>
+        <p className="text-[15px] text-ink-2 leading-relaxed">{a.summary}</p>
       </section>
 
       <nav aria-label="Sections" className="mb-10">

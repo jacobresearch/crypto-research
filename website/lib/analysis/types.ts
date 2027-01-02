@@ -1,4 +1,4 @@
-// Shape of a long-term stock analysis page (app/companies/[ticker]/analysis).
+// Shape of a company business analysis page. No valuation, price targets or buy/sell views (app/companies/[ticker]/analysis).
 
 export type AnalysisTable = { caption: string; head: string[]; rows: string[][]; note?: string };
 
@@ -17,8 +17,8 @@ export type StockAnalysis = {
   ticker: string;
   name: string;
   asOf: string;
-  price: string;
-  verdict: { rating: string; summary: string; entry: string; sizing: string };
+  /** The business in a few sentences: what it is, what drives it, what could go wrong. */
+  summary: string;
   stats: { label: string; value: string; note?: string }[];
   sections: AnalysisSection[];
   sources: { label: string; href: string }[];

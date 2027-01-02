@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOKENIZED_EQUITIES_HREF as BASE } from "@/lib/sectors/views";
+import { profileFor } from "@/lib/profiles";
+import { analysisFor } from "@/lib/analysis";
 import { MODELS, bySlug, companies, monthLabel, sources } from "@/lib/tokenizedEquities";
 
 const serif = { fontFamily: "var(--font-dm-serif), Georgia, serif" };
@@ -64,7 +66,24 @@ export default async function CompanyPage({ params }: Params) {
       <h2 className="text-3xl sm:text-4xl mb-2" style={serif}>
         {c.name}
       </h2>
-      <p className="text-sm text-ink-3 mb-6">{c.hq}</p>
+      <p className="text-sm text-ink-3 mb-6">
+        {c.hq}
+        {c.ticker && <span className="ml-2 text-xs text-ink-4 tabular-nums">{c.ticker}</span>}
+      </p>
+      {c.ticker && (profileFor(c.ticker) || analysisFor(c.ticker)) && (
+        <p className="text-sm mb-6 flex flex-wrap gap-x-5 gap-y-1">
+          {profileFor(c.ticker) && (
+            <Link href={`/companies/${c.ticker.toLowerCase()}`} className="text-accent hover:underline underline-offset-4">
+              Company profile →
+            </Link>
+          )}
+          {analysisFor(c.ticker) && (
+            <Link href={`/companies/${c.ticker.toLowerCase()}/analysis`} className="text-accent hover:underline underline-offset-4">
+              Full business analysis →
+            </Link>
+          )}
+        </p>
+      )}
       <p className="text-base text-ink-2 leading-relaxed mb-6">{c.summary}</p>
 
       <div className="grid gap-px bg-line border border-line sm:grid-cols-3">

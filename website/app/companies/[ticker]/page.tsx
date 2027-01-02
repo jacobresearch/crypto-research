@@ -6,6 +6,8 @@ import { dataCenter, figure, quarterName, series, yearBefore, type DeckCompany, 
 import { fetchSignalMetadata } from "@/lib/market";
 import { chartNotes } from "@/lib/notes";
 import { analysisFor } from "@/lib/analysis";
+import { tokenizedProfileForTicker } from "@/lib/tokenizedEquities";
+import { TOKENIZED_EQUITIES_HREF } from "@/lib/sectors/views";
 import { PROFILES, profileFor } from "@/lib/profiles";
 import { sectorContent } from "@/lib/sectors/content";
 import { chartHref } from "@/lib/sectors/views";
@@ -147,7 +149,17 @@ export default async function CompanyProfilePage({ params }: Params) {
       {analysisFor(p.ticker) && (
         <p className="mb-6">
           <Link href={`/companies/${p.ticker.toLowerCase()}/analysis`} className="text-sm text-accent hover:underline underline-offset-4">
-            Long-term analysis: business, moat, valuation and scenarios →
+            Business analysis: model, moat, management, financial health and risks →
+          </Link>
+        </p>
+      )}
+      {tokenizedProfileForTicker(p.ticker) && (
+        <p className="mb-6">
+          <Link
+            href={`${TOKENIZED_EQUITIES_HREF}/${tokenizedProfileForTicker(p.ticker)!.slug}`}
+            className="text-sm text-accent hover:underline underline-offset-4"
+          >
+            Its role in tokenized equities: products, licences, deals, adoption and SWOT →
           </Link>
         </p>
       )}

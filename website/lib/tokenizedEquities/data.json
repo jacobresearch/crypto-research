@@ -600,7 +600,8 @@
      "publisher": "The Block",
      "url": "https://theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
     }
-   ]
+   ],
+   "ticker": "COIN"
   },
   {
    "num": "05",
@@ -743,7 +744,8 @@
      "publisher": "Coinpaper",
      "url": "https://coinpaper.com/40797/tokenized-stocks-in-2027-are-traditional-stock-markets-about-to-change"
     }
-   ]
+   ],
+   "ticker": "BLSH"
   },
   {
    "num": "06",
@@ -1014,7 +1016,8 @@
      "publisher": "Robinhood",
      "url": "https://robinhood.com/rhj/stocktokens/"
     }
-   ]
+   ],
+   "ticker": "HOOD"
   },
   {
    "num": "08",
@@ -1364,7 +1367,8 @@
     "C10-S3",
     "C10-S6"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "IBKR"
   },
   {
    "num": "11",
@@ -2094,7 +2098,8 @@
     "C16-S3",
     "C16-S5"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "CPU.AX"
   },
   {
    "num": "17",
@@ -2208,7 +2213,8 @@
     "C17-S4",
     "C17-S7"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "BR"
   },
   {
    "num": "18",
@@ -2310,7 +2316,8 @@
     "C18-S3",
     "C18-S4"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "FIGR"
   },
   {
    "num": "19",
@@ -2539,7 +2546,8 @@
     "C20-S6",
     "C20-S7"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "ICE"
   },
   {
    "num": "21",
@@ -2656,7 +2664,8 @@
     "C21-S3",
     "C21-S4"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "NDAQ"
   },
   {
    "num": "22",
@@ -2892,7 +2901,8 @@
     "C23-S7",
     "C23-S8"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "DB1.DE"
   },
   {
    "num": "24",
@@ -3179,7 +3189,8 @@
     "C26-S3",
     "C26-S4"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "LSEG.L"
   },
   {
    "num": "27",
@@ -3727,7 +3738,8 @@
     "C31-S7",
     "C31-S8"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "BTGO"
   },
   {
    "num": "32",
@@ -4022,7 +4034,8 @@
     "C34-S5",
     "C34-S6"
    ],
-   "updates": []
+   "updates": [],
+   "ticker": "JPM"
   },
   {
    "num": "35",

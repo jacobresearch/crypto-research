@@ -1,6 +1,5 @@
-// NVIDIA long-term fundamental analysis, as of 1 January 2027.
-// Figures come from NVIDIA's filings and the public sources listed in `sources`; the model behind the
-// valuation tables is reproduced in the "Method" section. Pure data, rendered by app/companies/[ticker]/analysis.
+// NVIDIA business analysis, as of 1 January 2027. No valuation or buy/sell view.
+// Figures come from NVIDIA's filings and the public sources listed in `sources`. Pure data, rendered by app/companies/[ticker]/analysis.
 
 import type { StockAnalysis } from "./types";
 
@@ -8,20 +7,13 @@ export const NVDA: StockAnalysis = {
   ticker: "NVDA",
   name: "NVIDIA",
   asOf: "1 January 2027",
-  price: "$134.85 (close, 31 December 2026)",
-  verdict: {
-    rating: "Buy, moderate conviction",
-    summary:
-      "The best business in semiconductors, priced at about 8 times next year's consensus earnings because the market doubts those earnings will last. The discount is partly deserved: governance has failed badly, customers are financing purchases with NVIDIA's own help, and Google's chips are arriving in volume. But the price already assumes earnings roughly halve after fiscal 2028. On the assumptions here, the probability-weighted value is about $175 a share, 30% above the price, with a real chance of losing half.",
-    entry: "About $123 or below gives a 30% margin of safety against the probability-weighted DCF value of $175. At $134.85 the margin is 23%.",
-    sizing:
-      "A satellite position, not a core one. As an illustration only: the bear case falls about 50% in three years, so capping that loss at 1% of a portfolio implies a weight of about 2%, and at 1.5% a weight of about 3%.",
-  },
+  summary:
+    "The best business in semiconductors: it sells the chips, networking and software most AI is built on, with 66% operating margins and revenue that nearly doubled this year. Three things now matter more than demand: governance has failed badly and is under federal investigation, customers are increasingly buying with NVIDIA's own financing help, and Google's custom chips are arriving in volume. The business is strong; the question is how long earnings at this level last.",
   stats: [
     { label: "Market value", value: "$3.24T", note: "24.06bn shares" },
     { label: "Revenue, last 12 months", value: "$361.8B", note: "+98.7% in the first 9 months" },
-    { label: "Forward P/E, FY28", value: "8.1x", note: "consensus EPS $16.64" },
-    { label: "Free cash flow yield", value: "4.6%", note: "last 12 months" },
+    { label: "Operating margin", value: "66%", note: "last 12 months" },
+    { label: "Free cash flow", value: "$149B", note: "last 12 months" },
   ],
   sections: [
     {
@@ -120,7 +112,7 @@ export const NVDA: StockAnalysis = {
       paras: [
         "On the face of it, a fortress: $53.5B of cash and marketable debt securities against $32.4B of debt, which runs to 2060 at coupons of 1.55% to 5.625%. There is no cash burn; the business produced $113.7B of free cash flow in nine months.",
         "The risk is off the balance sheet. NVIDIA has guaranteed up to $118B of other companies' obligations if they default, $105B of it backing SB Energy's data centre campus in Ohio, leased to an OpenAI affiliate. It has $518B of future purchase and other commitments ($222B due within 12 months), including $390B of supply and capacity commitments, $74B of data centre leases not yet started, $32B of commitments to buy cloud capacity from neoclouds, and $20B of equity investment commitments. It also holds $109.7B of equity stakes, up from $35.1B in January. None has cost money yet, and partners have put $712M in escrow. But in a downturn these turn from growth support into losses.",
-        "Stock-based compensation was $6.0B in nine months, 2.1% of revenue, and is more than offset by buybacks: the share count fell 1.1% over the year. The weak point is price: NVIDIA bought 303 million shares for $62.1B in the first nine months, an average of about $205 a share, 52% above today's price.",
+        "Stock-based compensation was $6.0B in nine months, 2.1% of revenue, and is more than offset by buybacks: the share count fell 1.1% over the year. NVIDIA bought 303 million shares for $62.1B in the first nine months, an average of about $205 a share.",
       ],
       table: {
         caption: "Financial position, 25 October 2026 (US$ billions)",
@@ -161,71 +153,6 @@ export const NVDA: StockAnalysis = {
       },
     },
     {
-      id: "valuation",
-      title: "Valuation against its history and peers",
-      paras: [
-        "NVIDIA has never been this cheap on earnings as a large AI company. At $134.85, it trades at 14 times trailing earnings and 8 times consensus fiscal 2028 earnings, against 27 to 53 times forward earnings at each of the last five fiscal year-ends. Its free cash flow yield of 4.6% compares with 0.8% to 2.1% in those years.",
-        "It is also cheaper than every peer despite higher margins and faster growth: Broadcom trades at 20 times forward earnings, AMD at 32 times and TSMC at 17 times. The discount reflects three things: the market expects fiscal 2028 to be a peak, not a base; it is pricing governance and legal risk; and it is pricing the chance that custom chips take the top of the market.",
-      ],
-      table: {
-        caption: "Multiples now, at past fiscal year-ends and against peers",
-        head: ["", "P/E", "Fwd P/E", "P/S", "EV/EBITDA", "FCF yield"],
-        rows: [
-          ["NVIDIA now (31 Dec 2026)", "14.3", "8.1*", "9.0", "13.2", "4.6%"],
-          ["NVIDIA, end FY26 (Jan 2026)", "38.0", "26.7", "21.1", "33.9", "2.1%"],
-          ["NVIDIA, end FY25 (Jan 2025)", "47.9", "36.2", "26.8", "41.6", "1.7%"],
-          ["NVIDIA, end FY24 (Jan 2024)", "50.7", "31.2", "24.7", "43.5", "1.8%"],
-          ["NVIDIA, end FY23 (Jan 2023)", "114.7", "52.6", "18.6", "70.2", "0.8%"],
-          ["Broadcom (31 Dec 2026)", "41.6", "19.6", "17.4", "29.4", "2.5%"],
-          ["AMD (24 Dec 2026)", "104.3", "31.9", "17.5", "70.9", "0.9%"],
-          ["TSMC (24 Dec 2026)", "23.6", "16.7", "10.7", "14.0", "2.7%"],
-        ],
-        note: "*On consensus fiscal 2028 EPS of $16.64; 14.0x on fiscal 2027 EPS of $9.65. Historical and peer figures from S&P Global Market Intelligence via StockAnalysis; forward P/E uses each company's next fiscal year.",
-      },
-    },
-    {
-      id: "dcf",
-      title: "DCF and reverse DCF",
-      paras: [
-        "The DCF values free cash flow from fiscal 2028 to 2037 and a terminal value growing 3% a year, discounted at 10%. That rate is below what NVIDIA's five-year beta of 2.3 would give (about 16%), on the view that the beta reflects the last few years' swings more than long-run risk; the sensitivity table shows what a higher rate does. Net cash is added; the $110B of equity stakes is not, as a cushion against the guarantees.",
-        "Base case: fiscal 2028 revenue of $686B (6% below consensus, allowing for China and cancellations), 8% growth in fiscal 2029, a 5% dip in fiscal 2030 as customers digest capacity, then 4% to 7% growth. Free cash flow margin fades from 44% to 36%. That gives $176 a share. Bear: $67. Bull: $335. Weighted 30/50/20: $175, 30% above the price.",
-        "The reverse DCF asks what today's price assumes. Taking consensus fiscal 2028 revenue of $727B and the same fading margins, $134.85 implies revenue falling about 1% a year for the nine years after fiscal 2028 at a 10% discount rate, or growing about 3% a year at 12%. Put another way: at 16 times earnings, a fair multiple for a mature chip company, the price implies normal earnings of about $8.40 a share, half of fiscal 2028 consensus. The market is not pricing growth; it is pricing a peak.",
-      ],
-      table: {
-        caption: "Base-case DCF value per share by discount rate and terminal growth",
-        head: ["Discount rate", "2% growth", "3% growth", "4% growth"],
-        rows: [
-          ["9%", "$187", "$205", "$229"],
-          ["10%", "$164", "$176", "$193"],
-          ["11%", "$146", "$155", "$166"],
-          ["12%", "$132", "$139", "$147"],
-        ],
-        note: "At a 12% discount rate the base case is worth about today's price: the margin of safety depends on accepting a 10% rate.",
-      },
-    },
-    {
-      id: "scenarios",
-      title: "Bear, base and bull cases at 3, 5 and 10 years",
-      paras: [
-        "Prices are the share price at each horizon: a forward P/E (12, 16 and 24 times) on the next fiscal year's earnings per share. Earnings use the revenue paths above, net margins of 34% to 57%, and share counts falling 0.5%, 1% and 1.5% a year. They are not discounted to today.",
-        "Bear (30%): the AI build-out pauses after fiscal 2028 as in past hardware cycles, revenue falls by about 40% from the peak, custom chips take the top of the market and margins compress. Base (50%): fiscal 2028 is close to a plateau, then growth resumes at mid-single digits as inference, enterprise and new products offset share losses. Bull (20%): spending keeps compounding towards management's $3 trillion to $4 trillion market and NVIDIA keeps most of it.",
-      ],
-      table: {
-        caption: "Scenario projections (revenue US$ billions; EPS and price in US$)",
-        head: ["", "3 years (Jan 2030)", "5 years (Jan 2032)", "10 years (Jan 2037)"],
-        rows: [
-          ["Bear: revenue / EPS", "339 / 5.15", "370 / 5.68", "446 / 6.63"],
-          ["Bear: price (12x) / a year", "$65 / −22%", "$70 / −12%", "$82 / −5%"],
-          ["Base: revenue / EPS", "704 / 15.08", "799 / 16.76", "1,029 / 21.28"],
-          ["Base: price (16x) / a year", "$253 / +23%", "$281 / +16%", "$354 / +10%"],
-          ["Bull: revenue / EPS", "1,066 / 25.49", "1,313 / 31.78", "1,893 / 46.68"],
-          ["Bull: price (24x) / a year", "$683 / +72%", "$829 / +44%", "$1,188 / +24%"],
-          ["Probability-weighted price", "$283", "$327", "$439"],
-        ],
-        note: "Revenue and EPS are for the fiscal year ending at the horizon; prices apply the multiple to the following year's EPS. The weighted price is lifted by the bull case: the most likely outcome is the base case, about 10% a year over ten years.",
-      },
-    },
-    {
       id: "customers",
       title: "Customers, predictability, unit economics and share",
       paras: [
@@ -252,23 +179,19 @@ export const NVDA: StockAnalysis = {
         "The steelman: NVIDIA's earnings are peak-cycle earnings, inflated by a capital-spending boom its customers can no longer fund from cash flow, and increasingly financed by NVIDIA itself through guarantees, equity stakes, cloud-capacity purchases and longer payment terms. When the boom pauses, as every hardware boom has, revenue falls, the $390B of supply commitments turns into inventory, the guarantees are called and the equity stakes are written down, all at once. Meanwhile its biggest customers have built credible alternatives, so when demand returns NVIDIA gets a smaller share at lower margins. And the company is run by a founder whose conduct is part of federal investigations, with controls its own filings call ineffective.",
         "Legitimate: cyclicality and customer financing are real and new; the receivables, guarantees and equity stakes are the clearest warning signs in the filings. Custom chips at Google-scale volumes are real and will cap pricing with the largest buyers. Governance risk is real and unresolved, and a large export-control fine is possible.",
         "Exaggerated: China is already out of the numbers (the outlook assumes no China data centre compute revenue, and Hopper sales to China were $2.4B of $115.8B last quarter). The distributor cancellations rest on one unnamed source and concern the channel, not the cloud companies that buy most of the output. Chip counts overstate the TPU threat: per chip, Rubin is nearly three times as fast, and NVIDIA still sells into every cloud, including Google's.",
-        "Already in the price: at 8 times fiscal 2028 earnings, the market is pricing earnings roughly halving after fiscal 2028, a governance discount and substantial share loss. What is not fully priced is the tail: a simultaneous downturn, guarantee losses and a large fine would take the stock to the bear case's $65 to $70, about half today's price.",
       ],
     },
     {
       id: "blind-spots",
-      title: "Challenging the bull case",
+      title: "What could prove the bull case wrong",
       bullets: [
-        "A low P/E on peak earnings is not cheap. Cisco in 2001 and memory makers at every peak looked cheapest just before earnings fell. The valuation only works if fiscal 2028 is a plateau, not a summit.",
         "Guidance two years out is unusual and was given while supply, not demand, was the constraint. If supply catches up, pricing, not volume, becomes the variable.",
-        "The 10% discount rate is doing a lot of the work. At 12%, the base case is worth about today's price.",
-        "Analysts' consensus target of $232 comes from a group that was overwhelmingly positive at the October peak of $239; hold ratings rose from 2 to 12 only in November. Consensus is not independent evidence.",
         "Reinstating the CEO removed one risk and created another: the investigations continue, and their findings could force changes the board has so far avoided.",
       ],
     },
     {
       id: "scores",
-      title: "Scorecard",
+      title: "Business scorecard",
       scores: [
         ["Business quality", 9, "Full-stack leader with 66% operating margins"],
         ["Economic moat", 7, "Wide in the broad market, narrowing with the largest buyers"],
@@ -278,22 +201,6 @@ export const NVDA: StockAnalysis = {
         ["Growth potential", 8, "~75% guided for FY28; slower and cyclical after"],
         ["Profitability potential", 8, "Margins stay high but have peaked"],
         ["Disruption resistance", 6, "Custom chips are the live threat"],
-        ["Current valuation", 8, "8x FY28 consensus earnings"],
-        ["Margin of safety", 6, "23% at 10%; none at a 12% discount rate"],
-        ["Risk-adjusted return potential", 7, "Base case ~10% a year over 10 years; real downside tail"],
-      ],
-    },
-    {
-      id: "method",
-      title: "Method and assumptions",
-      bullets: [
-        "Price $134.85 (close, 31 December 2026); 24.06bn shares; market value $3,245B; enterprise value $3,223B (net of $53.5B cash and debt securities, plus $32.4B debt). Equity stakes are excluded.",
-        "Fiscal 2027 revenue of $423.7B = nine months reported ($293.7B) + the $130B fourth-quarter outlook (which includes an extra week).",
-        "DCF: free cash flow for fiscal 2028-2037, mid-year discounting from 1 January 2027, terminal growth 3%, discount rate 10%.",
-        "Revenue growth, fiscal 2028-2037. Bear: +30%, −30%, −12%, then 3-5%. Base: +62%, +8%, −5%, then 4-7%. Bull: +75%, +25%, +15%, then 6-12%. FCF margins: bear 42% falling to 28%; base 44% to 36%; bull 45% to 41%.",
-        "Reverse DCF: consensus fiscal 2028 revenue of $727B, FCF margin fading from 44% to 36%; solved for the constant revenue change in fiscal 2029-2037.",
-        "Consensus estimates: 58 to 65 analysts polled by S&P Global (via StockAnalysis), as of 21 December 2026.",
-        "This is research, not investment advice. It does not take account of anyone's circumstances, and the scenarios are assumptions, not predictions.",
       ],
     },
   ],
@@ -303,8 +210,7 @@ export const NVDA: StockAnalysis = {
     { label: "NVIDIA CEO transition (8-K, 12 November 2026)", href: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm" },
     { label: "NVIDIA reinstates Jensen Huang (8-K, 23 November 2026)", href: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm" },
     { label: "Q3 fiscal 2027 earnings call transcript", href: "https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf" },
-    { label: "Price history, statistics and consensus (StockAnalysis, S&P Global data)", href: "https://stockanalysis.com/stocks/nvda/statistics/" },
-    { label: "Historical valuation ratios (StockAnalysis)", href: "https://stockanalysis.com/stocks/nvda/financials/ratios/" },
+    { label: "Statistics and consensus estimates (StockAnalysis, S&P Global data)", href: "https://stockanalysis.com/stocks/nvda/statistics/" },
     { label: "S&P cuts NVIDIA to AA- (22 December 2026)", href: "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/" },
     { label: "What is in the Export Controls Modernization Act (NPR)", href: "https://www.opb.org/article/2026/12/22/heres-whats-in-the-new-bill-limiting-nvidia-chip-sales-to-china/" },
     { label: "Google expects to match NVIDIA on AI chip volume in 2027 (TNW, on Reuters)", href: "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027" },
