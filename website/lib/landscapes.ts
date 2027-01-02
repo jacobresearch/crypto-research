@@ -24,7 +24,7 @@ export const landscapes: Landscape[] = [
       group("Hyperscale clouds", co("Microsoft", "MSFT"), co("Amazon", "AMZN"), co("Alphabet", "GOOGL"), co("Oracle", "ORCL"), co("Alibaba Cloud")),
       group("GPU clouds", co("CoreWeave", "CRWV"), co("Nebius", "NBIS"), co("IREN", "IREN"), co("Lambda"), co("Crusoe"), co("Together AI"), co("Vultr")),
       group("Data centres, power and cooling", co("Equinix", "EQIX"), co("Digital Realty", "DLR"), co("Vertiv", "VRT"), co("Schneider Electric"), co("Eaton", "ETN"), co("Applied Digital", "APLD"), co("TeraWulf", "WULF"), co("Hut 8", "HUT")),
-      group("Networking", co("Arista Networks", "ANET"), co("Cisco", "CSCO"), co("Celestica", "CLS"), co("Coherent", "COHR"), co("Credo", "CRDO"), co("Lumentum", "LITE")),
+      group("Networking", co("Arista Networks", "ANET"), co("Cisco", "CSCO"), co("Celestica", "CLS"), co("Coherent", "COHR"), co("Credo", "CRDO"), co("Lumentum (agreed sale to Marvell)", "LITE")),
       group("Data and developer tools", co("Databricks"), co("Snowflake", "SNOW"), co("Scale AI"), co("Hugging Face"), co("Pinecone"), co("LangChain"), co("Weights & Biases (CoreWeave)")),
       group("AI applications and agents", co("Cursor (Anysphere)"), co("Perplexity"), co("Harvey"), co("Glean"), co("Sierra"), co("Cognition"), co("Palantir", "PLTR"), co("ServiceNow", "NOW")),
       group("Decentralised compute and AI networks", co("Bittensor"), co("io.net"), co("Akash Network"), co("Render Network"), co("Gensyn"), co("Aethir")),

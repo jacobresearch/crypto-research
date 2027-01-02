@@ -53,7 +53,7 @@ export const sectorContent: SectorContent[] = [
           { name: "Arista Networks", ticker: "ANET", note: "Networking switches inside AI clusters" },
           { name: "Equinix", ticker: "EQIX", note: "Data centre space and interconnection" },
           { name: "Digital Realty", ticker: "DLR", note: "Data centre space leased to cloud companies" },
-          { name: "Lumentum", ticker: "LITE", note: "Lasers and optical modules that link GPUs in a data centre" },
+          { name: "Lumentum", ticker: "LITE", note: "Lasers and optical modules that link GPUs; agreed in November 2026 to be bought by Marvell" },
           { name: "TeraWulf", ticker: "WULF", note: "Bitcoin mining sites converted to AI data centres for tenants" },
           { name: "Hut 8", ticker: "HUT", note: "Bitcoin miner building AI data centre campuses on its land and power" },
         ],

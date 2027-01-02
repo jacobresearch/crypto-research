@@ -59,7 +59,7 @@ companies:
     listing: Nasdaq
     fiscal_year_end: "0831"
     categories: [ai]
-    datasets: []
+    datasets: [sec_financials]
     ir_url: "https://investors.micron.com"
   - ticker: NVDA
     name: Nvidia
@@ -387,6 +387,152 @@ companies:
     listing: Nasdaq (from November 2026, after its merger with Churchill Capital Corp XI)
     fiscal_year_end: ""
     categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  # Added 2 January 2027 from the 2027 revenue-growth list; CIKs, fiscal year ends and
+  # listings checked against the SEC's company list and submissions.
+  - ticker: ANT
+    name: Anthropic
+    cik: "0002130357"
+    listing: Nasdaq (from November 2026)
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: CBRS
+    name: Cerebras Systems
+    cik: "0002021728"
+    listing: Nasdaq (from May 2026)
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: SNDK
+    name: Sandisk
+    cik: "0002023554"
+    listing: Nasdaq
+    fiscal_year_end: "0702"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: LITE
+    name: Lumentum
+    cik: "0001633978"
+    listing: Nasdaq (agreed in November 2026 to be acquired by Marvell)
+    fiscal_year_end: "0627"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: NBIS
+    name: Nebius Group
+    cik: "0001513845"
+    listing: Nasdaq (files 20-F and 6-K)
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: CRWV
+    name: CoreWeave
+    cik: "0001769628"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: IREN
+    name: IREN
+    cik: "0001878848"
+    listing: Nasdaq
+    fiscal_year_end: "0630"
+    categories: [ai, crypto, energy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: WULF
+    name: TeraWulf
+    cik: "0001083301"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [ai, crypto, energy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: HUT
+    name: Hut 8
+    cik: "0001964789"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [ai, crypto, energy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: AUR
+    name: Aurora Innovation
+    cik: "0001828108"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [robotics]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: SPCX
+    name: SpaceX
+    cik: "0001181412"
+    listing: Nasdaq (from June 2026)
+    fiscal_year_end: "1231"
+    categories: [space-economy, ai]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: ASTS
+    name: AST SpaceMobile
+    cik: "0001780312"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [space-economy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: BETA
+    name: BETA Technologies
+    cik: "0001784570"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [space-economy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: FRVO
+    name: Fervo Energy
+    cik: "0001853868"
+    listing: Nasdaq (from May 2026)
+    fiscal_year_end: "1231"
+    categories: [energy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: XE
+    name: X-energy
+    cik: "0002088896"
+    listing: Nasdaq (from April 2026)
+    fiscal_year_end: "1231"
+    categories: [energy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: OKLO
+    name: Oklo
+    cik: "0001849056"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [energy]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: PLSE
+    name: Pulse Biosciences
+    cik: "0001625101"
+    listing: Nasdaq
+    fiscal_year_end: "1231"
+    categories: [biotech]
+    datasets: [sec_financials]
+    ir_url: ""
+  - ticker: QBTS
+    name: D-Wave Quantum
+    cik: "0001907982"
+    listing: NYSE
+    fiscal_year_end: "1231"
+    categories: [quantum-computing]
     datasets: [sec_financials]
     ir_url: ""
   - ticker: fanuc
