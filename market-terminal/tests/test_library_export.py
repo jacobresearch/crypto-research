@@ -14,7 +14,7 @@ class FakeCursor:
     def fetchall(self):
         if self.step == 1:
             return [(7, "house_view", "ING Think", "Hydrogen: 3 calls", "https://think.ing.com/h",
-                     datetime(2027, 1, 2, tzinfo=timezone.utc), ["energy"], "Projects advance, markets lag.")]
+                     datetime(2027, 1, 2, tzinfo=timezone.utc), ["energy"], "Projects advance, markets lag.", {"sectors": ["energy"], "relevance": 4})]
         return [(7, "finding", "Data centres compete for power.", "compete with electrolysers", "p. 2")]
 
 
@@ -32,7 +32,7 @@ def test_export_writes_summaries_and_search_finds_them(tmp_path, capsys, monkeyp
     line = json.loads((tmp_path / "library.jsonl").read_text().splitlines()[0])
     assert line["items"][0]["text"] == "Data centres compete for power." and line["published"] == "2027-01-02"
     import runpy, sys
-    monkeypatch.setattr(sys, "argv", ["x", str(tmp_path / "library.jsonl"), "power", "--kind", "house_view"])
+    monkeypatch.setattr(sys, "argv", ["x", str(tmp_path / "library.jsonl"), "power", "--kind", "house_view", "--sector", "energy"])
     runpy.run_path(str(library_export.ROOT.parent / "scripts/library_search.py"), run_name="__main__")
     out = capsys.readouterr().out
-    assert "ING Think: Hydrogen: 3 calls" in out and "1 matches" in out
+    assert "ING Think: Hydrogen: 3 calls [energy; relevance 4]" in out and "1 matches" in out
