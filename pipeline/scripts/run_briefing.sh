@@ -13,4 +13,7 @@ briefed=$?
 # The public audio brief: any recently published briefing without audio is read aloud for the
 # website (Kokoro voice; app.publish also starts this right after a briefing is published).
 ./venv/bin/python -m app.public_audio --missing --commit || true
+# The library export: every summary in one file (market-terminal/data/library/) for Claude to
+# search when Jacob asks questions from his own podcasts, newsletters, house views and reports.
+./venv/bin/python -m app.library_export || true
 exit $briefed
