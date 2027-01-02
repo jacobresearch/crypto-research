@@ -67,13 +67,85 @@ CATEGORIES = ["macro", "ai", "robotics", "crypto", "stablecoins", "tokenization"
 
 # --- Discovery -------------------------------------------------------------------
 
+# Shows listed with `search:` instead of a feed are looked up in Apple's podcast directory on
+# the Mac (the cloud can't reach it) and remembered here, checked again every RESOLVE_AGAIN_DAYS.
+RESOLVED_PATH = ROOT / "data/podcast_feeds.json"
+RESOLVE_AGAIN_DAYS = 30
+APPLE_SEARCH = "https://itunes.apple.com/search"
+
+
+def _words(text: str) -> set:
+    return set(re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower()).split()) - {"the", "podcast", "show", "with", "a", "by", "and", "&"}
+
+
+def pick_show(results: list, search: str, publisher: str = "") -> Optional[dict]:
+    """The directory result that is this show: every word of the search in its title (or the
+    title's words all in the search), preferring the publisher given, then the latest episode."""
+    want, hint = _words(search), _words(publisher)
+    matches = []
+    for r in results:
+        title = _words(r.get("collectionName", ""))
+        if not r.get("feedUrl") or not title or not (want <= title or title <= want):
+            continue
+        artist = _words(r.get("artistName", ""))
+        matches.append((bool(hint and hint & artist), r.get("releaseDate", ""), r))
+    if not matches:
+        return None
+    matches.sort(key=lambda m: (m[0], m[1]), reverse=True)
+    return matches[0][2]
+
+
+def lookup_show(search: str, publisher: str = "", get=requests.get) -> dict:
+    r = get(APPLE_SEARCH, params={"term": search, "entity": "podcast", "limit": 25},
+            headers={"User-Agent": USER_AGENT}, timeout=30)
+    r.raise_for_status()
+    found = pick_show(r.json().get("results", []), search, publisher)
+    if not found:
+        raise LookupError(f"no podcast called {search!r} in Apple's directory")
+    return {"feed": found["feedUrl"], "title": found.get("collectionName", ""), "artist": found.get("artistName", ""),
+            "last_episode": (found.get("releaseDate") or "")[:10]}
+
+
+def resolve_feeds(shows: list, cache_path: Path = RESOLVED_PATH, lookup=lookup_show, today=None) -> tuple:
+    """Shows with a feed filled in, and the ones that could not be found."""
+    today = today or datetime.now(timezone.utc).date()
+    try:
+        cache = json.loads(cache_path.read_text())
+    except (OSError, ValueError):
+        cache = {}
+    out, missing, changed = [], [], False
+    for show in shows:
+        show = dict(show)
+        if not show.get("feed"):
+            key = show.get("search") or show.get("name")
+            known = cache.get(key)
+            if not known or (today - datetime.fromisoformat(known["resolved"]).date()).days > RESOLVE_AGAIN_DAYS:
+                try:
+                    known = {**lookup(key, show.get("publisher", "")), "resolved": today.isoformat()}
+                    cache[key], changed = known, True
+                    time.sleep(0.5)
+                except Exception as exc:  # noqa: BLE001 - keep the last good answer, report the rest
+                    if not known:
+                        missing.append({"show": show.get("name"), "error": f"{type(exc).__name__}: {exc}"[:200]})
+                        continue
+            show["feed"] = known["feed"]
+        out.append(show)
+    if changed:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(cache, indent=1, sort_keys=True))
+    return out, missing
+
+
 def load_shows(path: Path = SHOWS_PATH) -> list:
     import yaml
     shows = [s for s in yaml.safe_load(path.read_text())["podcasts"] if s.get("enabled", True)]
     for show in shows:
-        if not show.get("feed"):
-            raise ValueError(f"{show.get('name')} has no feed")
-    return shows
+        if not show.get("feed") and not show.get("search"):
+            raise ValueError(f"{show.get('name')} has no feed or search")
+    found, missing = resolve_feeds(shows)
+    for m in missing:
+        print(f"Warning: podcast not found: {m['show']} ({m['error']})", file=sys.stderr)
+    return found
 
 
 def audio_url(entry) -> Optional[str]:
@@ -478,8 +550,20 @@ def main(argv: Optional[list] = None) -> None:
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--discover-only", action="store_true")
+    parser.add_argument("--show-feeds", action="store_true",
+                        help="look up the shows listed by name and print which feed each matched, then stop")
     parser.add_argument("--limit", type=int, default=50, help="most episodes to process this run")
     args = parser.parse_args(argv)
+
+    if args.show_feeds:
+        import yaml
+        listed = [x for x in yaml.safe_load(SHOWS_PATH.read_text())["podcasts"] if x.get("search") and x.get("enabled", True)]
+        _, missing = resolve_feeds(listed)
+        cache = json.loads(RESOLVED_PATH.read_text()) if RESOLVED_PATH.exists() else {}
+        for x in listed:
+            hit = cache.get(x.get("search") or x["name"])
+            print(f"{x['name']}: " + (f"{hit['title']} by {hit['artist']}, last episode {hit['last_episode']}" if hit else "NOT FOUND"))
+        return
 
     started = time.monotonic()
     conn = connect()

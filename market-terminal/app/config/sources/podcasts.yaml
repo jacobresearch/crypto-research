@@ -1,7 +1,7 @@
 # Podcasts for the podcast pipeline (app.podcasts), from the user's list of
 # 31 December 2026. Feeds found through Apple's podcast directory.
 #
-# Each show: name, feed, categories, and optionally
+# Each show: name, feed (or search: a name to look up in Apple's directory), categories, and optionally
 #   enabled: false   to stop processing a show without deleting it.
 #   skip_titles:     patterns (regular expressions, case ignored); episodes
 #                    whose titles match are never processed.
@@ -272,6 +272,146 @@ podcasts:
 # Not yet matched to a feed. Send a link (Apple, Spotify, YouTube or RSS) to add one.
 # The Protocol and CoinDesk Reports may already come through the CoinDesk
 # Podcast Network feed above.
+  # Added 2 January 2027 from the user's list: looked up by name in Apple's directory on the
+  # Mac (python -m app.podcasts --show-feeds prints what each matched).
+  - name: "Acquiring Minds"
+    publisher: "Will Smith"
+    search: "Acquiring Minds"
+    categories: [macro]
+  - name: "At Any Rate"
+    publisher: "J.P. Morgan"
+    search: "At Any Rate"
+    categories: [macro]
+  - name: "Basis Points"
+    search: "Basis Points"
+    categories: [macro]
+  - name: "Behind the Balance Sheet"
+    search: "Behind the Balance Sheet"
+    categories: [macro]
+  - name: "BG2"
+    publisher: "Brad Gerstner"
+    search: "BG2Pod"
+    categories: [ai, technology]
+  - name: "Business Breakdowns"
+    publisher: "Colossus"
+    search: "Business Breakdowns"
+    categories: [technology]
+  - name: "Capital Allocators"
+    publisher: "Ted Seides"
+    search: "Capital Allocators"
+    categories: [macro]
+  - name: "Cheeky Pint"
+    publisher: "Stripe"
+    search: "Cheeky Pint"
+    categories: [payments, fintech, ai]
+  - name: "Credit Exchange"
+    publisher: "Debtwire"
+    search: "Credit Exchange"
+    categories: [macro]
+  - name: "David Senra"
+    publisher: "David Senra"
+    search: "David Senra"
+    categories: [technology]
+  - name: "Founders"
+    publisher: "David Senra"
+    search: "Founders"
+    categories: [technology]
+  - name: "Moonfare Deal Talk"
+    publisher: "Moonfare"
+    search: "Moonfare Deal Talk"
+    categories: [macro]
+  - name: "Dry Powder"
+    search: "Dry Powder"
+    categories: [macro]
+  - name: "Dwarkesh Podcast"
+    publisher: "Dwarkesh Patel"
+    search: "Dwarkesh Podcast"
+    categories: [ai]
+  - name: "FICC Focus"
+    search: "FICC Focus"
+    categories: [macro]
+  - name: "Forged in America"
+    search: "Forged in America"
+    categories: [technology, robotics]
+  - name: "Invest Like the Best"
+    publisher: "Colossus"
+    search: "Invest Like the Best"
+    categories: [technology, macro]
+  - name: "Joys of Compounding"
+    search: "Joys of Compounding"
+    categories: [macro]
+  - name: "Masters in Business"
+    publisher: "Bloomberg"
+    search: "Masters in Business"
+    categories: [macro]
+  - name: "Money Stuff: The Podcast"
+    publisher: "Bloomberg"
+    search: "Money Stuff"
+    categories: [macro, fintech]
+  - name: "Octus Radio"
+    publisher: "Octus"
+    search: "Octus Radio"
+    categories: [macro]
+  - name: "Powers"
+    search: "Powers"
+    categories: [macro]
+  - name: "Private Equity Deals"
+    search: "Private Equity Deals"
+    categories: [macro]
+  - name: "PE FunCast"
+    search: "PE FunCast"
+    categories: [macro]
+  - name: "Sourcery"
+    publisher: "Molly O'Shea"
+    search: "Sourcery"
+    categories: [technology, fintech]
+  - name: "TBPN"
+    search: "TBPN"
+    categories: [technology, ai]
+  - name: "Compound & Friends"
+    publisher: "Ritholtz"
+    search: "Compound and Friends"
+    categories: [macro]
+  - name: "Credit Edge"
+    publisher: "Bloomberg"
+    search: "Credit Edge"
+    categories: [macro]
+  - name: "David Rubenstein"
+    publisher: "Bloomberg"
+    search: "David Rubenstein Show"
+    categories: [macro]
+  - name: "Iced Coffee Hour"
+    publisher: "Graham Stephan"
+    search: "Iced Coffee Hour"
+    categories: [macro]
+  - name: "Intrinsic Value Podcast"
+    search: "Intrinsic Value"
+    categories: [macro]
+  - name: "The Knowledge Project"
+    publisher: "Shane Parrish"
+    search: "The Knowledge Project"
+    categories: [technology]
+  - name: "The Khanversation"
+    search: "The Khanversation"
+    categories: [macro]
+  - name: "The Real Eisman Playbook"
+    publisher: "Steve Eisman"
+    search: "Real Eisman Playbook"
+    categories: [macro]
+  - name: "The Private Equity Podcast"
+    search: "The Private Equity Podcast"
+    categories: [macro]
+  - name: "Benchmark Breakfast"
+    search: "Benchmark Breakfast"
+    categories: [macro]
+  - name: "ValueHive"
+    search: "ValueHive"
+    categories: [macro]
+  - name: "Yet Another Value Podcast"
+    publisher: "Andrew Walker"
+    search: "Yet Another Value"
+    categories: [macro]
+
 not_found:
   - "CoinDesk Reports"
   - "The Protocol (CoinDesk)"

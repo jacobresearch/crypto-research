@@ -119,3 +119,29 @@ class Fallback(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShowLookup(unittest.TestCase):
+    RESULTS = [
+        {"collectionName": "Founders", "artistName": "David Senra", "feedUrl": "https://a", "releaseDate": "2026-12-30"},
+        {"collectionName": "Founders Club", "artistName": "Someone", "feedUrl": "https://b", "releaseDate": "2026-12-31"},
+        {"collectionName": "The Founders Podcast", "artistName": "Other", "feedUrl": "https://c", "releaseDate": "2025-01-01"},
+    ]
+
+    def test_prefers_exact_title_and_publisher(self):
+        self.assertEqual(podcasts.pick_show(self.RESULTS, "Founders", "David Senra")["feedUrl"], "https://a")
+        self.assertIsNone(podcasts.pick_show(self.RESULTS, "Acquiring Minds"))
+
+    def test_resolved_feeds_are_remembered(self):
+        import tempfile
+        from pathlib import Path
+        cache = Path(tempfile.mkdtemp()) / "feeds.json"
+        lookup = mock.Mock(return_value={"feed": "https://a", "title": "Founders", "artist": "David Senra", "last_episode": "2026-12-30"})
+        shows = [{"name": "Founders", "search": "Founders", "publisher": "David Senra"}, {"name": "Old", "feed": "https://x"}]
+        found, missing = podcasts.resolve_feeds(shows, cache, lookup=lookup)
+        self.assertEqual([s["feed"] for s in found], ["https://a", "https://x"])
+        podcasts.resolve_feeds(shows, cache, lookup=lookup)
+        self.assertEqual(lookup.call_count, 1)
+        _, missing = podcasts.resolve_feeds([{"name": "Gone", "search": "Gone"}], cache,
+                                            lookup=mock.Mock(side_effect=LookupError("none")))
+        self.assertEqual(missing[0]["show"], "Gone")
